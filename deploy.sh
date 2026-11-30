@@ -53,6 +53,11 @@ install_deps() {
   pnpm install --frozen-lockfile || die "pnpm install failed"
 }
 
+format() {
+  log "Formatting code"
+  pnpm run format || die "Format failed"
+}
+
 check() {
   if [[ "${SKIP_CHECK:-0}" == "1" ]]; then
     log "Skipping checks (SKIP_CHECK=1)"
@@ -141,6 +146,7 @@ deploy() {
 main() {
   preflight
   install_deps
+  format
   check
   build
   if [[ "$RUN_INFRA" == "1" ]]; then

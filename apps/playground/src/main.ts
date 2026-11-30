@@ -1,4 +1,6 @@
+import './tokens.css';
 import './style.css';
+import { initTheme, initThemeMenu, onThemeChange } from './theme';
 import { installCaptureTap } from './audio-capture';
 import { initBackgroundAudio } from './background-audio';
 import { initPwa } from './pwa';
@@ -31,6 +33,13 @@ function el(id: string): HTMLElement {
   if (!e) throw new Error(`missing #${id}`);
   return e;
 }
+
+// Apply saved ThemeCAD color theme and wire the top-bar Theme switcher.
+initTheme();
+initThemeMenu(el('theme-btn') as HTMLButtonElement);
+onThemeChange(() => {
+  codeEditor?.syncTheme();
+});
 
 // Restore the window layout before the player is defined, so it is not moved after it connects.
 const panels = initPanels({

@@ -33,6 +33,7 @@ export interface CodeEditorOptions {
 
 export interface CodeEditorHandle {
   setDiagnostics(ds: readonly object[]): void;
+  syncTheme(): void;
   focus(): void;
   dispose(): void;
 }
@@ -315,39 +316,7 @@ function register(): void {
     },
   });
 
-  monaco.editor.defineTheme(THEME, {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [
-      { token: 'comment', foreground: '8a7480', fontStyle: 'italic' },
-      { token: 'keyword', foreground: 'c792ea', fontStyle: 'bold' },
-      { token: 'type', foreground: 'ff6b85', fontStyle: 'bold' },
-      { token: 'predefined', foreground: '7fdbca' },
-      { token: 'constant', foreground: 'f78c6c' },
-      { token: 'method', foreground: '82aaff' },
-      { token: 'identifier', foreground: 'fbeee6' },
-      { token: 'number', foreground: 'ffd479' },
-      { token: 'operator', foreground: 'ff8fa3' },
-      { token: 'delimiter', foreground: 'a8949f' },
-      { token: 'string', foreground: 'ffb38a' },
-      { token: 'string.rest', foreground: '8a7480' },
-      { token: 'string.bracket', foreground: 'c7a4ff' },
-      { token: 'string.op', foreground: 'ff7a95' },
-      { token: 'string.number', foreground: 'ffd479' },
-    ],
-    colors: {
-      'editor.background': '#1a1117',
-      'editor.foreground': '#fbeee6',
-      'editor.lineHighlightBackground': '#24161f',
-      'editor.selectionBackground': '#ff4f6d55',
-      'editorCursor.foreground': '#ffa45b',
-      'editorLineNumber.foreground': '#6e5a66',
-      'editorLineNumber.activeForeground': '#fbeee6',
-      'editorWidget.background': '#24161f',
-      'editorWidget.border': '#ff4f6d44',
-      'editorSuggestWidget.selectedBackground': '#ff4f6d33',
-    },
-  });
+  defineMonacoTheme();
 
   monaco.languages.registerCompletionItemProvider(LANG, {
     triggerCharacters: ['.', '"', "'", ':', ' '],
@@ -412,6 +381,81 @@ function register(): void {
       }
       const d = lookup(w.word);
       return d ? { range, contents: [{ value: markdown(d, w.word) }] } : null;
+    },
+  });
+}
+
+// ---- theme sync from ThemeCAD CSS variables
+
+let colorCanvas: CanvasRenderingContext2D | null | undefined;
+function cssColorToHex(value: string, fallback: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return fallback;
+  if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed;
+  try {
+    if (colorCanvas === undefined) {
+      const c = document.createElement('canvas');
+      c.width = 1;
+      c.height = 1;
+      colorCanvas = c.getContext('2d', { willReadFrequently: true });
+    }
+    if (!colorCanvas) return fallback;
+    colorCanvas.clearRect(0, 0, 1, 1);
+    colorCanvas.fillStyle = trimmed;
+    colorCanvas.fillRect(0, 0, 1, 1);
+    const d = colorCanvas.getImageData(0, 0, 1, 1).data;
+    const hex = (n: number): string => n.toString(16).padStart(2, '0');
+    return `#${hex(d[0] ?? 0)}${hex(d[1] ?? 0)}${hex(d[2] ?? 0)}`;
+  } catch {
+    return fallback;
+  }
+}
+
+function readTokenHex(name: string, fallback: string): string {
+  if (typeof document === 'undefined') return fallback;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name);
+  return cssColorToHex(raw, fallback);
+}
+
+function defineMonacoTheme(): void {
+  const bg = readTokenHex('--code-bg', '#1a1117');
+  const surface = readTokenHex('--code-bg-2', '#24161f');
+  const fg = readTokenHex('--code-fg', '#fbeee6');
+  const accent = readTokenHex('--accent', '#ff4f6d');
+  const accent2 = readTokenHex('--accent-2', '#ffa45b');
+  const muted = readTokenHex('--muted', '#725d67');
+
+  monaco.editor.defineTheme(THEME, {
+    base: 'vs-dark',
+    inherit: true,
+    rules: [
+      { token: 'comment', foreground: '8a7480', fontStyle: 'italic' },
+      { token: 'keyword', foreground: 'c792ea', fontStyle: 'bold' },
+      { token: 'type', foreground: accent.slice(1), fontStyle: 'bold' },
+      { token: 'predefined', foreground: '7fdbca' },
+      { token: 'constant', foreground: 'f78c6c' },
+      { token: 'method', foreground: '82aaff' },
+      { token: 'identifier', foreground: fg.slice(1) },
+      { token: 'number', foreground: 'ffd479' },
+      { token: 'operator', foreground: 'ff8fa3' },
+      { token: 'delimiter', foreground: 'a8949f' },
+      { token: 'string', foreground: accent2.slice(1) },
+      { token: 'string.rest', foreground: '8a7480' },
+      { token: 'string.bracket', foreground: 'c7a4ff' },
+      { token: 'string.op', foreground: accent.slice(1) },
+      { token: 'string.number', foreground: 'ffd479' },
+    ],
+    colors: {
+      'editor.background': bg,
+      'editor.foreground': fg,
+      'editor.lineHighlightBackground': surface,
+      'editor.selectionBackground': `${accent}55`,
+      'editorCursor.foreground': accent2,
+      'editorLineNumber.foreground': muted,
+      'editorLineNumber.activeForeground': fg,
+      'editorWidget.background': surface,
+      'editorWidget.border': `${accent}44`,
+      'editorSuggestWidget.selectedBackground': `${accent}33`,
     },
   });
 }
@@ -527,6 +571,10 @@ export function mountCodeEditor(textarea: HTMLTextAreaElement, opts: CodeEditorO
         });
       }
       monaco.editor.setModelMarkers(model, 'tartlet', markers);
+    },
+    syncTheme() {
+      defineMonacoTheme();
+      monaco.editor.setTheme(THEME);
     },
     focus() {
       ed.focus();
