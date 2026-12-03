@@ -24,23 +24,30 @@ recursion and no JavaScript.
 ## A complete example
 
 ```js
-setcpm(100/4)
-song("intro@4 verse@16 chorus@16 verse'@16 chorus@16 bridge@8 chorus'@16 outro@8", "once")
-tempomap("0:25 92:25 100:15")
+setcpm(100 / 4);
+song("intro@4 verse@16 chorus@16 verse'@16 chorus@16 bridge@8 chorus'@16 outro@8", 'once');
+tempomap('0:25 92:25 100:15');
 
-const key   = "D:minor"
-const riff  = note("<d2 d2 f2 c2>").s("sawtooth")
-const hook  = n("0 2 4 2 5 4 2 1").scale(key).s("triangle")
-const verse = n("<0 ~ 2 4>").scale(key).s("sine")
+const key = 'D:minor';
+const riff = note('<d2 d2 f2 c2>').s('sawtooth');
+const hook = n('0 2 4 2 5 4 2 1').scale(key).s('triangle');
+const verse = n('<0 ~ 2 4>').scale(key).s('sine');
 
-drums: s("bd*2 sd, hh*8").gain(bysec("verse:.6 *:.9"))
-         .exceptSections("intro outro").atEnd(1, x => x.ply(2))
-bass:  riff.lpf(env("300 2400", "section")).exceptSections("intro")
-pad:   note("<[d3,f3,a3] [c3,e3,g3]>").s("triangle").room(.5)
-         .gain(env("0 1@3 .3", "song")).sections("intro bridge outro")
-lead:  hook.sections("chorus").variant(x => x.add(12))
-         .scale(bysec("chorus':F:major *:D:minor"))
-melody: verse.sections("verse")
+drums: s('bd*2 sd, hh*8')
+  .gain(bysec('verse:.6 *:.9'))
+  .exceptSections('intro outro')
+  .atEnd(1, (x) => x.ply(2));
+bass: riff.lpf(env('300 2400', 'section')).exceptSections('intro');
+pad: note('<[d3,f3,a3] [c3,e3,g3]>')
+  .s('triangle')
+  .room(0.5)
+  .gain(env('0 1@3 .3', 'song'))
+  .sections('intro bridge outro');
+lead: hook
+  .sections('chorus')
+  .variant((x) => x.add(12))
+  .scale(bysec("chorus':F:major *:D:minor"));
+melody: verse.sections('verse');
 ```
 
 This is about four minutes of music from seven short bindings:
@@ -57,7 +64,7 @@ The rest of this guide explains each piece.
 `song` declares the sections of the piece once, for every track:
 
 ```js
-song("intro@4 verse@16 chorus@16 verse'@16 chorus@16 bridge@8 chorus'@16 outro@8", "once")
+song("intro@4 verse@16 chorus@16 verse'@16 chorus@16 bridge@8 chorus'@16 outro@8", 'once');
 ```
 
 - **Section names** are lowercase words (`[a-z][a-z0-9_]*`).
@@ -78,12 +85,12 @@ account for any [tempo map](#changing-tempo-tempomap).
 everywhere else.
 
 ```js
-const riff = note("<d2 d2 f2 c2>").s("sawtooth")
+const riff = note('<d2 d2 f2 c2>').s('sawtooth');
 
-drums: s("bd*2 sd, hh*8").exceptSections("intro outro")
-bass:  riff.lpf(300).exceptSections("intro")
-lead:  hook.sections("chorus")
-pad:   chords.sections("intro outro bridge")
+drums: s('bd*2 sd, hh*8').exceptSections('intro outro');
+bass: riff.lpf(300).exceptSections('intro');
+lead: hook.sections('chorus');
+pad: chords.sections('intro outro bridge');
 ```
 
 Each occurrence of a section restarts the track at local time zero, as in `form`. Write a part
@@ -106,8 +113,8 @@ track plays in gives the benign warning `W-SONG-UNUSED`.
 `name:value` pairs. It can end with a `*:value` default.
 
 ```js
-drums: s("bd sd").gain(bysec("intro:.4 verse:.6 *:.9"))
-lead:  hook.add(bysec("chorus:0 chorus':2 *:0"))
+drums: s('bd sd').gain(bysec('intro:.4 verse:.6 *:.9'));
+lead: hook.add(bysec("chorus:0 chorus':2 *:0"));
 ```
 
 Without a `*` entry, an unlisted section gives no value. A control stays unset there, and `add`
@@ -123,8 +130,8 @@ leaves the value unchanged.
 In both cases the envelope does not repeat within its span.
 
 ```js
-bass: riff.lpf(env("300 2400", "section"))  // opens through every section
-pad:  chords.gain(env("0 1@3 .3", "song"))   // one arc over the whole piece
+bass: riff.lpf(env('300 2400', 'section')); // opens through every section
+pad: chords.gain(env('0 1@3 .3', 'song')); // one arc over the whole piece
 ```
 
 ### Changing key: `.scale(pattern)`
@@ -133,8 +140,8 @@ pad:  chords.gain(env("0 1@3 .3", "song"))   // one arc over the whole piece
 each event's onset, which is how you modulate:
 
 ```js
-hook.scale("<D:minor F:major>")
-hook.scale(bysec("verse:D:minor bridge:F:major"))
+hook.scale('<D:minor F:major>');
+hook.scale(bysec('verse:D:minor bridge:F:major'));
 ```
 
 A string that is not a scale gives `E-ARG-SCALE`.
@@ -147,7 +154,7 @@ These apply `f` only during the first or last `k` cycles of every section, where
 constant. Use them for fills, pickups, risers and cadences:
 
 ```js
-drums: kit.atEnd(1, x => x.ply(2).gain(1.1))
+drums: kit.atEnd(1, (x) => x.ply(2).gain(1.1));
 ```
 
 They need a `song`. Outside one, they give `W-ARG-UNSUPPORTED` and do nothing.
@@ -163,7 +170,10 @@ They need a `song`. Outside one, they give `W-ARG-UNSUPPORTED` and do nothing.
 It works inside a `song` or a `form`.
 
 ```js
-lead: tune.sections("verse").variant(x => x.add(12), x => x.canon(2, 1/2, 7))
+lead: tune.sections('verse').variant(
+  (x) => x.add(12),
+  (x) => x.canon(2, 1 / 2, 7),
+);
 ```
 
 Without `.variant`, a prime only reseeds random draws. On a deterministic part, a prime alone
@@ -174,7 +184,7 @@ changes nothing.
 Both `song` and `form` layouts support repeat groups and numbered endings:
 
 ```js
-song("intro@4 (theme@8 1.half@2 2.full@2)*2 coda@4")
+song('intro@4 (theme@8 1.half@2 2.full@2)*2 coda@4');
 //   plays: intro theme half theme full coda
 ```
 
@@ -189,8 +199,8 @@ song("intro@4 (theme@8 1.half@2 2.full@2)*2 coda@4")
 ## Changing tempo: `tempomap`
 
 ```js
-setcpm(100/4)
-tempomap("0:25 92:25 100:15")   // steady, then a ritardando over the last 8 cycles
+setcpm(100 / 4);
+tempomap('0:25 92:25 100:15'); // steady, then a ritardando over the last 8 cycles
 ```
 
 - **Points:** `cycle:cpm` pairs, in order. The tempo changes linearly between two points.
@@ -231,16 +241,16 @@ the host or the prompt.
 
 If you wrote longer pieces before these features existed, here is what replaces what:
 
-| Instead of… | Write… |
-| --- | --- |
-| a separate `form` layout in every track | one `song` line plus `.sections(…)` per track |
-| `enter(32)`, `exit(48)`, `during(16, 24, f)` | `.sections("chorus")`, `.atEnd(1, f)` |
-| a 64-entry `<…>` or parts `A`–`Z` | `arrange(…)` or `form` with `AA`, `AB`, … |
-| writing a repeated section out twice | `( … )*2` with `1.`/`2.` endings |
-| a prime that changed nothing | `.variant(f)` |
-| one `setcpm` for the whole piece | `tempomap(…)` |
-| repeating a part to change key | `.scale(bysec(…))` |
-| an `exit` on every track to end the piece | `song(…, "once")` |
+| Instead of…                                  | Write…                                        |
+| -------------------------------------------- | --------------------------------------------- |
+| a separate `form` layout in every track      | one `song` line plus `.sections(…)` per track |
+| `enter(32)`, `exit(48)`, `during(16, 24, f)` | `.sections("chorus")`, `.atEnd(1, f)`         |
+| a 64-entry `<…>` or parts `A`–`Z`            | `arrange(…)` or `form` with `AA`, `AB`, …     |
+| writing a repeated section out twice         | `( … )*2` with `1.`/`2.` endings              |
+| a prime that changed nothing                 | `.variant(f)`                                 |
+| one `setcpm` for the whole piece             | `tempomap(…)`                                 |
+| repeating a part to change key               | `.scale(bysec(…))`                            |
+| an `exit` on every track to end the piece    | `song(…, "once")`                             |
 
 ## How it works
 
@@ -262,17 +272,17 @@ If you wrote longer pieces before these features existed, here is what replaces 
 
 ## Diagnostics
 
-| Id | Meaning |
-| --- | --- |
-| `I-SONG-LENGTH` | Total length in cycles and seconds. |
-| `W-SONG-UNUSED` | A song section that no track plays in (benign). |
-| `W-SONG-SHORT` | The piece is shorter than the host's target (off by default). |
-| `E-ARG-MISSING` | Unknown section name. |
-| `E-ARG-GRAMMAR` | Bad layout, repeat, ending or tempo map. |
-| `E-ARG-SCALE` | A `scale` pattern value is not a scale. |
-| `E-NAME-DUP` | A second `song` or `tempomap`. |
-| `W-ARG-UNSUPPORTED` | `atStart`/`atEnd` used without a `song`. |
-| `W-RANGE` | Tempo value clamped. |
-| `I-TEMPO-OVERRIDE` | `tempomap` overrides `setcpm`. |
+| Id                  | Meaning                                                       |
+| ------------------- | ------------------------------------------------------------- |
+| `I-SONG-LENGTH`     | Total length in cycles and seconds.                           |
+| `W-SONG-UNUSED`     | A song section that no track plays in (benign).               |
+| `W-SONG-SHORT`      | The piece is shorter than the host's target (off by default). |
+| `E-ARG-MISSING`     | Unknown section name.                                         |
+| `E-ARG-GRAMMAR`     | Bad layout, repeat, ending or tempo map.                      |
+| `E-ARG-SCALE`       | A `scale` pattern value is not a scale.                       |
+| `E-NAME-DUP`        | A second `song` or `tempomap`.                                |
+| `W-ARG-UNSUPPORTED` | `atStart`/`atEnd` used without a `song`.                      |
+| `W-RANGE`           | Tempo value clamped.                                          |
+| `I-TEMPO-OVERRIDE`  | `tempomap` overrides `setcpm`.                                |
 
 Each diagnostic names the `song` line or the track line to rewrite, so repairs stay local.

@@ -24,8 +24,7 @@ or fetched; a few constants describe the whole space.
 // proposed syntax: not accepted today
 
 // A small spruce box with a sound hole: a plucked instrument body.
-$: note('e3 g3 b3 e4').s('triangle').decay(0.3)
-     .cavity('box').cavsize(0.45).material('spruce').cavhole(0.3);
+$: note('e3 g3 b3 e4').s('triangle').decay(0.3).cavity('box').cavsize(0.45).material('spruce').cavhole(0.3);
 
 // The same pattern in a modelled concrete hall.
 $: s('cp*2').space('model').spaceshape('box').spacesize(18).spacemat('concrete').room(0.5);
@@ -51,15 +50,15 @@ nothing is fetched. Acoustic rendering adds these:
   by a hash of the quantised parameters, never from `Math.random`. The same parameters give
   byte-identical responses on one engine. Arithmetic uses a fixed operation order; small
 - **Renders are cached and rate-limited.** Parameters are quantised for the cache, as for
-cross-engine differences are accepted. Ordinary floating point is used; identical output
-across engines is not a goal (see [Decisions](#decisions)).
+  cross-engine differences are accepted. Ordinary floating point is used; identical output
+  across engines is not a goal (see [Decisions](#decisions)).
   `body` and `fir`. A patterned control cannot trigger an unbounded stream of renders.
 - **The core never renders.** `core` carries the control values; the checker validates
 - **Responses are prerendered.** A response is computed ahead of playback from constant
-   parameters and then used as a fixed filter. Nothing is ray-traced in real time.
+  parameters and then used as a fixed filter. Nothing is ray-traced in real time.
 - **Positions are static.** Source and listener positions (`cavsrc`, `cavmic`, `spacesrc`)
-   take constants only, because every new position would be a new render. A sound cannot
-   move inside a cavity.
+  take constants only, because every new position would be a new render. A sound cannot
+  move inside a cavity.
   enums and ranges. All geometry, ray tracing and synthesis live in `@tartlet/webaudio`
   (`dsp.ts` for pure code, unit-tested in Node).
 - **Gain is bounded.** Every rendered response is normalised to unit energy and trimmed to the
@@ -141,16 +140,16 @@ A small cavity applied per voice, in the slot of the body stage (see
 [Where new stages sit](dsp.md#where-new-stages-sit)). When both `body` and `cavity` are set,
 `cavity` wins and the checker reports `W-ARG-UNSUPPORTED` on `body`.
 
-| Control      | Range         | Meaning                                                             |
-| ------------ | ------------- | ------------------------------------------------------------------- |
-| `cavity`     | enum          | `none`, `box`, `cylinder`, `sphere`, `tube` (open cylinder).        |
-| `cavsize`    | 0.05–2 m      | Largest inside dimension.                                           |
-| `cavratio`   | 0.1–1         | Ratio of the smaller dimensions to the largest. Default 0.5.        |
-| `material`   | enum          | `spruce`, `maple`, `wood`, `metal`, `glass`, `plastic`, `skin`, `felt`. |
-| `cavhole`    | 0–1           | Opening size as a share of one face. 0 is closed. Adds the air mode. |
-| `cavsrc`     | 0–1           | Source position along the main axis. Default 0.3. Constant only.    |
-| `cavmic`     | 0–1           | Listener position along the main axis. Default 0.7. Outside the hole when `cavhole` > 0. Constant only. |
-| `cavmix`     | 0–1           | Wet share. Default 1.                                               |
+| Control    | Range    | Meaning                                                                                                 |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| `cavity`   | enum     | `none`, `box`, `cylinder`, `sphere`, `tube` (open cylinder).                                            |
+| `cavsize`  | 0.05–2 m | Largest inside dimension.                                                                               |
+| `cavratio` | 0.1–1    | Ratio of the smaller dimensions to the largest. Default 0.5.                                            |
+| `material` | enum     | `spruce`, `maple`, `wood`, `metal`, `glass`, `plastic`, `skin`, `felt`.                                 |
+| `cavhole`  | 0–1      | Opening size as a share of one face. 0 is closed. Adds the air mode.                                    |
+| `cavsrc`   | 0–1      | Source position along the main axis. Default 0.3. Constant only.                                        |
+| `cavmic`   | 0–1      | Listener position along the main axis. Default 0.7. Outside the hole when `cavhole` > 0. Constant only. |
+| `cavmix`   | 0–1      | Wet share. Default 1.                                                                                   |
 
 - Responses are capped at 100 ms, so a per-voice `ConvolverNode` costs about 3 budget units,
   like `body` (TS-42).
@@ -166,13 +165,13 @@ A new `space` value, `model`, renders the `orbit`'s reverb response instead of c
 generated preset. `room` and `size` keep setting the wet level and scaling the length, and
 `spacepre` and `spacedamp` still apply (TS-84).
 
-| Control      | Range        | Meaning                                                          |
-| ------------ | ------------ | ---------------------------------------------------------------- |
-| `spaceshape` | enum         | `box`, `cylinder`, `dome` (half sphere), `corridor` (long box).  |
-| `spacesize`  | 2–100 m      | Largest inside dimension.                                        |
-| `spaceratio` | 0.1–1        | Ratio of the smaller dimensions to the largest. Default 0.6.     |
-| `spacemat`   | enum         | `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow`. |
-| `spacesrc`   | 0–1          | Source distance from the listener, as a share of the size. Constant only. |
+| Control      | Range   | Meaning                                                                                |
+| ------------ | ------- | -------------------------------------------------------------------------------------- |
+| `spaceshape` | enum    | `box`, `cylinder`, `dome` (half sphere), `corridor` (long box).                        |
+| `spacesize`  | 2–100 m | Largest inside dimension.                                                              |
+| `spaceratio` | 0.1–1   | Ratio of the smaller dimensions to the largest. Default 0.6.                           |
+| `spacemat`   | enum    | `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow`. |
+| `spacesrc`   | 0–1     | Source distance from the listener, as a share of the size. Constant only.              |
 
 - Air absorption applies, and `distance` (TS-70) keeps shifting the dry/wet balance on top.
 - Compressor-style "last onset wins" rules apply: an `orbit` has one modelled space at a
@@ -260,26 +259,25 @@ Each would follow [Adding a diagnostic](diagnostics.md#adding-a-diagnostic).
 4. The render worker, cache, rate limit and fallback in the engine.
 5. Tier A1: `cavity` and its controls, with a TS entry for its interaction with `body`.
 6. Tier A0: re-derive the `body` presets as parameter sets, compare them, and replace the
-    hand-designed library once they are at least as good.
+   hand-designed library once they are at least as good.
 7. Tier A2: `space("model")`, with air absorption.
-
 
 ## Decisions
 
 - **Numerics.** Rendered responses need not be identical across engines. The renderer uses
-   ordinary floating point with a fixed operation order. Byte-identical results are promised
-   on one engine only.
+  ordinary floating point with a fixed operation order. Byte-identical results are promised
+  on one engine only.
 - **`body` presets.** They will become named parameter sets over the renderer and replace
-   the current hand-designed library. The switch is gated by Tier A0's listening and
-   property tests (see [Tier A0](#tier-a0-the-renderer)).
+  the current hand-designed library. The switch is gated by Tier A0's listening and
+  property tests (see [Tier A0](#tier-a0-the-renderer)).
 - **Shapes.** A closed set of analytic shapes is enough to start. Composite shapes (for
-   example a box with a neck) can be added later if needed.
+  example a box with a neck) can be added later if needed.
 - **Positions.** Source and listener positions are static constants. Moving sources would
-   mean a new render for every position, which is too costly and complex for now.
+  mean a new render for every position, which is too costly and complex for now.
 - **Where rendering runs.** Responses are prerendered in a separate render worker, never in
-   the evaluation worker and never in real time.
+  the evaluation worker and never in real time.
 - **Cavity versus physical models.** A prerendered cavity is a fixed linear filter. String
-   and body coupling and nonlinearities belong to later work (see [Later](#later)).
+  and body coupling and nonlinearities belong to later work (see [Later](#later)).
 
 ## Later
 
@@ -287,26 +285,26 @@ These ideas are out of scope for this proposal and are listed so the design does
 them out:
 
 - **Composite shapes**, such as a box with a neck, still closed and named, with a few extra
-   clamped parameters.
+  clamped parameters.
 - **Coupling and nonlinearity.** Simple, tunable controls layered on the prerendered filter,
-   for example feedback between a voice and its cavity's air mode, or a soft saturation of
-   strong modes. Each would need its own proposal, and its cost must stay bounded by
-   constants. Full string and body energy exchange stays with the physical models in
-   [instruments.md](instruments.md#tier-2-physical-and-modal-models).
+  for example feedback between a voice and its cavity's air mode, or a soft saturation of
+  strong modes. Each would need its own proposal, and its cost must stay bounded by
+  constants. Full string and body energy exchange stays with the physical models in
+  [instruments.md](instruments.md#tier-2-physical-and-modal-models).
 - **Moving sources.** If positions ever become patternable, a language provision such as a
-   small fixed set of interpolated precomputed positions would be needed. Free movement is
-   not planned.
+  small fixed set of interpolated precomputed positions would be needed. Free movement is
+  not planned.
 - Responses are capped at 10 s and prerendered as soon as evaluation reveals the `orbit`'s
-   constant space parameters, ahead of the first note that needs them.
+  constant space parameters, ahead of the first note that needs them.
 - **When it runs.** Renders are prerendered. As soon as evaluation produces a constant
-   parameter set, the engine queues its render, so most responses are ready before playback
-   reaches them. Real-time ray tracing is never attempted.
+  parameter set, the engine queues its render, so most responses are ready before playback
+  reaches them. Real-time ray tracing is never attempted.
 - **Where it runs.** A per-voice render takes on the order of milliseconds; a large space
-   can take far longer. Renders always run in a separate static render worker loaded from a
-   `blob:` URL (ADR-003). They never run in the evaluation worker, which stays free of
-   `webaudio`, and never on the audio thread. If workers are refused, renders run on the
-   main thread in small idle-time slices.
-   `space("model")`, `body` on a track that also sets `cavity`, or a patterned value for
-   `cavsrc`, `cavmic` or `spacesrc` (the default is used).
-   validation and the constant-only rule for positions get X-style tests in
-   `packages/check/test`.
+  can take far longer. Renders always run in a separate static render worker loaded from a
+  `blob:` URL (ADR-003). They never run in the evaluation worker, which stays free of
+  `webaudio`, and never on the audio thread. If workers are refused, renders run on the
+  main thread in small idle-time slices.
+  `space("model")`, `body` on a track that also sets `cavity`, or a patterned value for
+  `cavsrc`, `cavmic` or `spacesrc` (the default is used).
+  validation and the constant-only rule for positions get X-style tests in
+  `packages/check/test`.

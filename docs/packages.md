@@ -43,7 +43,7 @@ The expression-language lexer and parser.
 IR types, the codec and the sample path grammar.
 
 - Types:
-   - `Program`, `Settings`, `Binding`, `Output`, `ResourceDecl`, `Advisory`, `LiveParamDecl`;
+  - `Program`, `Settings`, `Binding`, `Output`, `ResourceDecl`, `Advisory`, `LiveParamDecl`;
   - `PatternNode` and its variants, `Arg`, `FunctionValue`, `ConstValue`;
   - `Diagnostic`, `Fix`, `Provenance`, `SourceRange`, `Offset`;
   - `LimitsConfig` and `QueryBudget`.
@@ -181,9 +181,9 @@ rseed })`, `speedRate`, `MAX_TRANSPOSE` and the General MIDI map `GM_DRUMS`.
   and gate worklets from `blob:` URLs; the last two are optional.
 - The engine has:
   - `play(controls, time, duration)` and `stopAll()`;
-   - `noteOn(controls, time?)`, which starts a sustained live voice through the safety chain
-     and returns a `VoiceHandle` supporting continuous parameter modulation and a `noteOff`
-     release lifecycle;
+  - `noteOn(controls, time?)`, which starts a sustained live voice through the safety chain
+    and returns a `VoiceHandle` supporting continuous parameter modulation and a `noteOff`
+    release lifecycle;
   - `ctx`, and `unknown`, the set of sound names it could not play;
   - `setLibrary(library)`, which installs host samples (they win over kit sounds);
   - `skippedSamples`, the number of events skipped while their sample was loading;
@@ -197,12 +197,12 @@ rseed })`, `speedRate`, `MAX_TRANSPOSE` and the General MIDI map `GM_DRUMS`.
 
 - `TartletPlayerElement` and `defineTartletPlayer()`. See [embedding.md](embedding.md).
 - Realtime parameter and voice methods on `<tartlet-player>`:
-   - `params`, `setParam(name, value)` and `setParams(params)`: read and update live `param(...)`
-     overrides across the evaluator, scheduler and active held voices.
-   - `noteOn(id, controls)`, `updateVoice(id, controls, glideSeconds?)`, `noteOff(id)` and
-     `releaseAll()`: start or retrigger held voices (merging live `params`), continuously
-     modulate pitch, level, filter and pan controls with optional gliding, and release voices
-     via their ADSR release envelope.
+  - `params`, `setParam(name, value)` and `setParams(params)`: read and update live `param(...)`
+    overrides across the evaluator, scheduler and active held voices.
+  - `noteOn(id, controls)`, `updateVoice(id, controls, glideSeconds?)`, `noteOff(id)` and
+    `releaseAll()`: start or retrigger held voices (merging live `params`), continuously
+    modulate pitch, level, filter and pan controls with optional gliding, and release voices
+    via their ADSR release envelope.
 
 ## @tartlet/cli (private)
 
@@ -216,17 +216,17 @@ rseed })`, `speedRate`, `MAX_TRANSPOSE` and the General MIDI map `GM_DRUMS`.
 
 - `runSource(source, span, seed?)`, `runFixture(fixture)` and `canon(events)`. See
   [testing.md](testing.md).
-   `parseScale("D:minor")`, `degreeToMidi(degree, scale)`, `midiToFreq(midi)`,
-   `freqToMidi(freq)` and `quantizeMidi(midi, scale)` (snaps a continuous MIDI pitch to the
-   nearest scale tone across octaves).
-     `params` lists declared live parameters (`param(name, defaultValue, min?, max?)`).
-   - `query(span, { provenance, limits?, controls? })` returns
-     `{ events, byOutput, muted: Map<outputId, Diagnostic> }`. Passing `controls` (a
-     `ReadonlyMap<string, unknown>`) supplies runtime values for `param(...)` nodes, clamped to
-     `[min, max]` when declared and falling back to `defaultValue`.
-   `query(span, provenance)` queries the current program with the latest live controls.
+  `parseScale("D:minor")`, `degreeToMidi(degree, scale)`, `midiToFreq(midi)`,
+  `freqToMidi(freq)` and `quantizeMidi(midi, scale)` (snaps a continuous MIDI pitch to the
+  nearest scale tone across octaves).
+  `params` lists declared live parameters (`param(name, defaultValue, min?, max?)`).
+  - `query(span, { provenance, limits?, controls? })` returns
+    `{ events, byOutput, muted: Map<outputId, Diagnostic> }`. Passing `controls` (a
+    `ReadonlyMap<string, unknown>`) supplies runtime values for `param(...)` nodes, clamped to
+    `[min, max]` when declared and falling back to `defaultValue`.
+    `query(span, provenance)` queries the current program with the latest live controls.
 - `Evaluator` is the host-neutral async interface, with `check`, `query`, `setParams(params)`
-   (updates live `param(...)` values across subsequent queries) and `dispose`.
-   `stop`, `setCps`, `setControls(controls)`, `inject(...)` (dispatches an immediate one-shot
-   event through `onEvent` alongside scheduled pattern events), `position()`, `running` and
-   `mapping`. Onsets in a window are dispatched in time order, which mono lines rely on (TS-42).
+  (updates live `param(...)` values across subsequent queries) and `dispose`.
+  `stop`, `setCps`, `setControls(controls)`, `inject(...)` (dispatches an immediate one-shot
+  event through `onEvent` alongside scheduled pattern events), `position()`, `running` and
+  `mapping`. Onsets in a window are dispatched in time order, which mono lines rely on (TS-42).

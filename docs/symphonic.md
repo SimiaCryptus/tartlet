@@ -6,7 +6,7 @@
 - `env`, `.during`, `.enter`, `.exit`, `.fadein` and `.fadeout`;
 - `.invert`, `.retro`, `.sequence`, `.canon`, `.prolation`, `.fragment` and `.augment`;
 - `ints` (all names in the table except the `period` sequences), `sieve`, `lsys` without
-   stochastic rules, `.permute(n, k)`, `.ring("plainhunt", bells)`, `row` and `.rowform`;
+  stochastic rules, `.permute(n, k)`, `.ring("plainhunt", bells)`, `row` and `.rowform`;
 - `.phase`, `.additive`, `.subtractive` and `.converge`;
 - the repeat-period report of `sanity`, and `tartlet sanity --cycles n`.
 
@@ -82,14 +82,14 @@ the safety chain cannot be bypassed and nothing is fetched. Long-form work adds 
 
 ### What locality allows
 
-| Kind of construct                        | Cost of cycle `c`         | Offered as                |
-| ---------------------------------------- | ------------------------- | ------------------------- |
-| Function of the cycle number             | O(1)                      | Directly.                 |
-| Bit-level or digit-level sequences       | O(log c)                  | Directly.                 |
-| Rewriting systems with a fixed tree      | O(generations)            | Directly, with a cap.     |
-| Self-similar nesting                     | O(depth)                  | Directly, with a cap.     |
-| Recurrences that need every earlier step | O(c)                      | Only with a `period`.     |
-| Counting onsets since the start          | O(events in cycles 0..c)  | Only with a `period`.     |
+| Kind of construct                        | Cost of cycle `c`        | Offered as            |
+| ---------------------------------------- | ------------------------ | --------------------- |
+| Function of the cycle number             | O(1)                     | Directly.             |
+| Bit-level or digit-level sequences       | O(log c)                 | Directly.             |
+| Rewriting systems with a fixed tree      | O(generations)           | Directly, with a cap. |
+| Self-similar nesting                     | O(depth)                 | Directly, with a cap. |
+| Recurrences that need every earlier step | O(c)                     | Only with a `period`. |
+| Counting onsets since the start          | O(events in cycles 0..c) | Only with a `period`. |
 
 ## Part 1: form
 
@@ -153,16 +153,16 @@ A motif is a binding. Development is a set of transforms on it. To stay musical,
 transforms work on **scale degrees** (`n` before `.scale`) where they can, so an inverted
 minor motif stays in minor.
 
-| Transform               | Meaning                                                                       | Built from                     |
-| ----------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
-| `.invert(axis = 0)`     | Mirrors degrees (or semitones on `note`) around `axis`.                       | `fmap`                         |
-| `.retro(n = 1)`         | Plays each `n`-cycle window backwards.                                        | `x.fast(n).rev().slow(n)`      |
-| `.sequence(step, k)`    | Repeats the receiver `k` times per group, each copy `step` degrees higher.    | `slowcat` of `add`             |
-| `.fragment(f)`          | Repeats the first fraction `f` of each cycle.                                 | `linger` (exists)              |
-| `.augment(k)`           | Plays `k` times slower (`k` may be a pattern).                                | `slow` (exists)                |
-| `.ornament(kind)`       | Subdivides notes into `turn`, `mordent`, `trill`, `appoggiatura` figures.     | `ply` + degree offsets         |
-| `.expand(k)`            | Multiplies intervals from the first note by `k`, on degrees.                  | `fmap` with onset reference    |
-| `.develop(period, f…)`  | Applies a seeded one of the given transforms per `period`-cycle phrase.       | `someCyclesBy`-style draws     |
+| Transform              | Meaning                                                                    | Built from                  |
+| ---------------------- | -------------------------------------------------------------------------- | --------------------------- |
+| `.invert(axis = 0)`    | Mirrors degrees (or semitones on `note`) around `axis`.                    | `fmap`                      |
+| `.retro(n = 1)`        | Plays each `n`-cycle window backwards.                                     | `x.fast(n).rev().slow(n)`   |
+| `.sequence(step, k)`   | Repeats the receiver `k` times per group, each copy `step` degrees higher. | `slowcat` of `add`          |
+| `.fragment(f)`         | Repeats the first fraction `f` of each cycle.                              | `linger` (exists)           |
+| `.augment(k)`          | Plays `k` times slower (`k` may be a pattern).                             | `slow` (exists)             |
+| `.ornament(kind)`      | Subdivides notes into `turn`, `mordent`, `trill`, `appoggiatura` figures.  | `ply` + degree offsets      |
+| `.expand(k)`           | Multiplies intervals from the first note by `k`, on degrees.               | `fmap` with onset reference |
+| `.develop(period, f…)` | Applies a seeded one of the given transforms per `period`-cycle phrase.    | `someCyclesBy`-style draws  |
 
 - `.expand` needs the first note of each cycle as a reference. That is a per-cycle query of
   the receiver, so it is local.
@@ -241,23 +241,23 @@ combine with `.mod`, `.add`, `.range` and `.scale`.
 
 `ints(name, steps = 1, ...args)` selects from a closed set:
 
-| Name         | Value at index `i`                                                 | Cost      |
-| ------------ | ------------------------------------------------------------------ | --------- |
-| `ruler`      | The number of times 2 divides `i + 1`. Rhythmic hierarchy.         | O(log i)  |
-| `thuemorse`  | Parity of the number of 1 bits in `i`. Never repeats a block three times. | O(log i) |
-| `norgard`    | The infinity series: `a(2i) = −a(i)`, `a(2i+1) = a(i) + 1`.         | O(log i)  |
-| `fib`        | The `i`-th Fibonacci number modulo `m` (argument, default 12).     | O(log i)  |
-| `sturm`      | `⌊(i+1)·p/q⌋ − ⌊i·p/q⌋` for constants `p < q`: an evenly spread 0/1 rhythm. | O(1) |
-| `vdc`        | The base-`b` radical inverse of `i`, scaled to `[0, 1)`: "even randomness". | O(log i) |
-| `prime`      | 1 if `i` is prime, else 0 (deterministic Miller–Rabin for 32 bits). | O(log i)  |
-| `collatz`    | The number of Collatz steps from `i + 1` to 1, capped at 1024.      | ≤ 1024    |
-| `digits`     | The digits of `i` in base `b`, read in order across steps.          | O(log i)  |
+| Name        | Value at index `i`                                                          | Cost     |
+| ----------- | --------------------------------------------------------------------------- | -------- |
+| `ruler`     | The number of times 2 divides `i + 1`. Rhythmic hierarchy.                  | O(log i) |
+| `thuemorse` | Parity of the number of 1 bits in `i`. Never repeats a block three times.   | O(log i) |
+| `norgard`   | The infinity series: `a(2i) = −a(i)`, `a(2i+1) = a(i) + 1`.                 | O(log i) |
+| `fib`       | The `i`-th Fibonacci number modulo `m` (argument, default 12).              | O(log i) |
+| `sturm`     | `⌊(i+1)·p/q⌋ − ⌊i·p/q⌋` for constants `p < q`: an evenly spread 0/1 rhythm. | O(1)     |
+| `vdc`       | The base-`b` radical inverse of `i`, scaled to `[0, 1)`: "even randomness". | O(log i) |
+| `prime`     | 1 if `i` is prime, else 0 (deterministic Miller–Rabin for 32 bits).         | O(log i) |
+| `collatz`   | The number of Collatz steps from `i + 1` to 1, capped at 1024.              | ≤ 1024   |
+| `digits`    | The digits of `i` in base `b`, read in order across steps.                  | O(log i) |
 
 ```js
 // proposed syntax: not accepted today
 $: n(ints('norgard', 8)).scale('C:major').s('triangle'); // never-repeating self-similar melody
-$: s('hh*8').gain(ints('ruler', 8).range(0.3, 1));       // accents from the binary hierarchy
-$: s('bd').struct(ints('sturm', 16, 5, 13));             // 5 hits spread over 13, drifting
+$: s('hh*8').gain(ints('ruler', 8).range(0.3, 1)); // accents from the binary hierarchy
+$: s('bd').struct(ints('sturm', 16, 5, 13)); // 5 hits spread over 13, drifting
 ```
 
 - Indices are capped at 2³¹ − 1. At 16 steps per cycle and 1 cps that is over four years.
@@ -270,8 +270,8 @@ $: s('bd').struct(ints('sturm', 16, 5, 13));             // 5 hits spread over 1
 
 ```js
 // proposed syntax: not accepted today
-$: n(formula('(i * 7) % 12', 8)).add(48).s('sine');      // circle of fifths, one note per step
-$: s('hh*16').mask(formula('(i & (i >> 3)) % 3', 16));  // bit-twiddled rhythm
+$: n(formula('(i * 7) % 12', 8)).add(48).s('sine'); // circle of fifths, one note per step
+$: s('hh*16').mask(formula('(i & (i >> 3)) % 3', 16)); // bit-twiddled rhythm
 ```
 
 - Variables: `i` (global step), `c` (cycle number) and `k` (step within the cycle).
@@ -291,7 +291,9 @@ result evenly over `cycles` cycles:
 
 ```js
 // proposed syntax: not accepted today
-$: n(lsys('0', '0=0 2, 2=4, 4=0 4', 6, 8)).scale('A:minor').s('triangle');
+$: n(lsys('0', '0=0 2, 2=4, 4=0 4', 6, 8))
+  .scale('A:minor')
+  .s('triangle');
 $: s(lsys('bd', 'bd=bd hh, hh=sd bd', 5, 4));
 ```
 
@@ -370,13 +372,13 @@ Iterated maps need their history and follow the bounded-memory rule:
 
 Processes are transforms whose effect is a function of the cycle number, so they are local.
 
-| Transform                   | Process                                                                     |
-| --------------------------- | --------------------------------------------------------------------------- |
+| Transform                   | Process                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `.phase(step)`              | Cycle `c` is delayed by `(c · step) mod 1`. Stacked with the original, two identical parts drift apart and back together. |
-| `.additive(n)`              | The receiver is cut into `n` steps. Cycle `c` plays the first `(c mod n) + 1` steps, stretched to fill the cycle. |
-| `.subtractive(n)`           | The reverse: one step fewer each cycle.                                     |
-| `.converge(at, r1, r2, …)`  | A tempo canon: layers at constant speed ratios that coincide exactly at cycle `at`. |
-| `.isorhythm(color, period)` | The `k`-th onset of the receiver within each `period` takes the `k`-th value of `color`, wrapping. |
+| `.additive(n)`              | The receiver is cut into `n` steps. Cycle `c` plays the first `(c mod n) + 1` steps, stretched to fill the cycle.         |
+| `.subtractive(n)`           | The reverse: one step fewer each cycle.                                                                                   |
+| `.converge(at, r1, r2, …)`  | A tempo canon: layers at constant speed ratios that coincide exactly at cycle `at`.                                       |
+| `.isorhythm(color, period)` | The `k`-th onset of the receiver within each `period` takes the `k`-th value of `color`, wrapping.                        |
 
 - `.phase` is a stepwise approximation of continuous phasing: the shift changes at cycle
   boundaries. A continuous version needs in-note control (TS-33) and is not proposed.
@@ -421,7 +423,10 @@ const theme = n('0 2 [4 3] 1 0 ~ -1 ~').slow(2);
 const arc = env('0.2 1@3 0.6 1@2 0', 32);
 
 melody: form("A@16 B@8 A'@8", theme, theme.invert().sequence(1, 4))
-  .scale(key).s('voice').syl('ah').gain(arc.range(0.4, 0.9));
+  .scale(key)
+  .s('voice')
+  .syl('ah')
+  .gain(arc.range(0.4, 0.9));
 chords: harm.s('choir').gain(arc.range(0.2, 0.5)).legato(1);
 arp: n(ints('ruler', 8).mod(4)).tones(harm).s('triangle').gain(0.4);
 bass: harm.rootNotes(2).s('sawtooth').cutoff(arc.range(200, 900));

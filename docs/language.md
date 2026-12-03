@@ -35,11 +35,11 @@ exactly like any other name.
 ## A first document
 
 ```js
-setcpm(92 / 4)
+setcpm(92 / 4);
 
-$: s("bd*2 [~ bd] sd ~, hh*8").gain(.8)
-$: note("<d2 d2 f2 c2>").s("sawtooth").lpf(600).release(.2)
-$: n("<0 2 4 6>").scale("D:minor").s("triangle").room(.4).slow(2)
+$: s('bd*2 [~ bd] sd ~, hh*8').gain(0.8);
+$: note('<d2 d2 f2 c2>').s('sawtooth').lpf(600).release(0.2);
+$: n('<0 2 4 6>').scale('D:minor').s('triangle').room(0.4).slow(2);
 ```
 
 Each `$:` line is a track. Tracks are checked independently: a broken track is muted and the
@@ -52,12 +52,12 @@ input (TS-21). A method chain may continue on the next line when that line start
 
 ```js
 // Line comments and /* block comments */ are kept in the syntax tree.
-setcpm(120 / 4)               // tempo directive
-const kick = s("bd*4")        // binding
-let hat = s("hh*8")           // `let` behaves exactly like `const`
-$: kick                       // anonymous output
-hats: hat.gain(.5)            // named output
-s("cp").label("claps")        // a bare expression is also an output (TS-16)
+setcpm(120 / 4); // tempo directive
+const kick = s('bd*4'); // binding
+let hat = s('hh*8'); // `let` behaves exactly like `const`
+$: kick; // anonymous output
+hats: hat.gain(0.5); // named output
+s('cp').label('claps'); // a bare expression is also an output (TS-16)
 ```
 
 ### Outputs
@@ -137,7 +137,7 @@ Anything else gives `E-ARG-FUNCTION` or `E-LX-LAMBDA`.
 ### Rejected constructs
 
 | Construct                                                                                                                                                                                                                                          | Diagnostic          |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
 | `import`, `export`                                                                                                                                                                                                                                 | `E-LX-IMPORT`       |
 | `function`, `class`, `new`, `async`, `await`, `var`, `yield`, `delete`, `typeof`, `void`, `this`, `super`, `with`, `debugger`                                                                                                                      | `E-LX-KEYWORD`      |
 | Loops, `if`, `switch`, `try`, `throw`, `return` outside a lambda block, `?:`                                                                                                                                                                       | `E-LX-CONTROL`      |
@@ -155,15 +155,15 @@ A `const` binding whose value is a lambda names a function (TS-48, Tartlet exten
 take several parameters, and parameters may have constant defaults.
 
 ```js
-const chop = (x, n = 2) => x.ply(n).gain(.8)
-const beat = k => s("bd").euclid(k, 8)
-const twice = (x, f) => stack(x, x.apply(f))
+const chop = (x, n = 2) => x.ply(n).gain(0.8);
+const beat = (k) => s('bd').euclid(k, 8);
+const twice = (x, f) => stack(x, x.apply(f));
 
-$: s("hh*4").every(4, chop(3))   // as a function value; arguments follow the pattern
-$: s("sd*2").apply(chop, 3)      // through .apply
-$: s("cp*2").chop()              // as a method
-$: beat(5)                       // as a pattern builder
-$: s("a").twice(y => y.late(1 / 2)) // with a function parameter
+$: s('hh*4').every(4, chop(3)); // as a function value; arguments follow the pattern
+$: s('sd*2').apply(chop, 3); // through .apply
+$: s('cp*2').chop(); // as a method
+$: beat(5); // as a pattern builder
+$: s('a').twice((y) => y.late(1 / 2)); // with a function parameter
 ```
 
 - Functions are expanded inline when the document is checked. Nothing runs as JavaScript.
@@ -183,7 +183,7 @@ $: s("a").twice(y => y.late(1 / 2)) // with a function parameter
 Mini-notation is the language inside pattern strings.
 
 | Syntax               | Meaning                                                                                                          |
-|----------------------|------------------------------------------------------------------------------------------------------------------|
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `a b c`              | Divides the cycle equally among the steps.                                                                       |
 | `~`                  | A rest.                                                                                                          |
 | `[a b]`              | A subdivision: a group occupying one step.                                                                       |
@@ -222,8 +222,8 @@ empty string are false; everything else is true.
 
 ## How patterns combine
 
-Time is measured in **cycles** and is exact. Each event has a *whole* (its full duration) and
-a *part* (the fragment inside the queried window). A pattern is a pure function of time, so
+Time is measured in **cycles** and is exact. Each event has a _whole_ (its full duration) and
+a _part_ (the fragment inside the queried window). A pattern is a pure function of time, so
 the same window always gives the same events.
 
 - **Controls take their structure from the receiver** (TS-34). In `s("hh*4").gain("<.5 1>")`
@@ -252,7 +252,7 @@ the same window always gives the same events.
 Signals are continuous and produce values in [0, 1]:
 
 | Signal                | Shape                                                                  |
-|-----------------------|------------------------------------------------------------------------|
+| --------------------- | ---------------------------------------------------------------------- |
 | `sine`                | A smooth wave from 0.5 up to 1, down to 0 and back, once per cycle.    |
 | `cosine`              | The same wave, a quarter cycle earlier.                                |
 | `saw` / `isaw`        | Climbs from 0 to 1 / falls from 1 to 0 across each cycle.              |
@@ -284,13 +284,13 @@ fix, is dropped, and the track plays.
 - Envelope: `attack`, `decay`, `sustain` (defaults to 1, so `decay` alone changes nothing),
   `release`, all in seconds except `sustain` (a fraction of the peak).
 - Effects:
-    - `room` (compatibility alias `reverb`, 0–1) and `size`: a convolution reverb shared per
-      `orbit`;
-    - `delay` (0–1), `delaytime` (seconds) and `delayfeedback` (compatibility alias `feedback`,
-      0–0.98): a feedback delay shared per `orbit`;
-    - `shape` (0–1, soft clipping), `crush` (1–16 bits) and `vowel` (a formant filter:
-      `a e i o u ae ah aw eh er ih oh oo uh`; unknown vowels give `W-ARG-VOWEL` and sing `ah`);
-    - `orbit` (0–15): the effects bus.
+  - `room` (compatibility alias `reverb`, 0–1) and `size`: a convolution reverb shared per
+    `orbit`;
+  - `delay` (0–1), `delaytime` (seconds) and `delayfeedback` (compatibility alias `feedback`,
+    0–0.98): a feedback delay shared per `orbit`;
+  - `shape` (0–1, soft clipping), `crush` (1–16 bits) and `vowel` (a formant filter:
+    `a e i o u ae ah aw eh er ih oh oo uh`; unknown vowels give `W-ARG-VOWEL` and sing `ah`);
+  - `orbit` (0–15): the effects bus.
 - Note length and timing (L3, TS-59): `legato` (alias `clip`, 0–8) scales how long a note
   sounds as a share of its step; `nudge` (−0.05–0.25 s) moves it in real time.
 
@@ -398,33 +398,33 @@ description of a simple space: a named shape, a size, a material and positions. 
 rendered ahead of playback and then used as a fixed filter. No file is captured or fetched.
 
 - `cavity`: a small resonant cavity on each voice, `box`, `cylinder`, `sphere`, `tube` (an
-   open cylinder) or `none`. It sits where `body` sits. When a track sets both, `cavity` wins
-   and `body` gives `W-ARG-UNSUPPORTED`.
-   - `cavsize` (0.05–2 m): the largest inside dimension.
-   - `cavratio` (0.1–1, default 0.5): the ratio of the smaller dimensions to the largest.
-   - `material`: `spruce`, `maple`, `wood`, `metal`, `glass`, `plastic`, `skin` or `felt`.
-   - `cavhole` (0–1): the opening as a share of one face. 0 is closed. An opening adds the
-     air (Helmholtz) resonance, like the air mode of a guitar body.
-   - `cavsrc` (default 0.3) and `cavmic` (default 0.7): the source and listener positions
-     along the main axis, 0–1.
-   - `cavmix` (0–1, default 1): the wet share.
+  open cylinder) or `none`. It sits where `body` sits. When a track sets both, `cavity` wins
+  and `body` gives `W-ARG-UNSUPPORTED`.
+  - `cavsize` (0.05–2 m): the largest inside dimension.
+  - `cavratio` (0.1–1, default 0.5): the ratio of the smaller dimensions to the largest.
+  - `material`: `spruce`, `maple`, `wood`, `metal`, `glass`, `plastic`, `skin` or `felt`.
+  - `cavhole` (0–1): the opening as a share of one face. 0 is closed. An opening adds the
+    air (Helmholtz) resonance, like the air mode of a guitar body.
+  - `cavsrc` (default 0.3) and `cavmic` (default 0.7): the source and listener positions
+    along the main axis, 0–1.
+  - `cavmix` (0–1, default 1): the wet share.
 - `space("model")`: renders the `orbit`'s reverb from a modelled space instead of a preset.
-   `room`, `size`, `spacepre` and `spacedamp` still apply. Air absorption is included, and
-   `distance` still shifts the dry/wet balance.
-   - `spaceshape`: `box`, `cylinder`, `dome` (a half sphere) or `corridor` (a long box).
-   - `spacesize` (2–100 m): the largest inside dimension.
-   - `spaceratio` (0.1–1, default 0.6): the ratio of the smaller dimensions to the largest.
-   - `spacemat`: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`,
-     `curtain` or `snow`.
-   - `spacesrc` (0–1): the source distance from the listener, as a share of the size.
-   - An `orbit` has one modelled space at a time; the latest onset wins, and `I-DSP-ORBIT`
-     notes when tracks disagree.
+  `room`, `size`, `spacepre` and `spacedamp` still apply. Air absorption is included, and
+  `distance` still shifts the dry/wet balance.
+  - `spaceshape`: `box`, `cylinder`, `dome` (a half sphere) or `corridor` (a long box).
+  - `spacesize` (2–100 m): the largest inside dimension.
+  - `spaceratio` (0.1–1, default 0.6): the ratio of the smaller dimensions to the largest.
+  - `spacemat`: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`,
+    `curtain` or `snow`.
+  - `spacesrc` (0–1): the source distance from the listener, as a share of the size.
+  - An `orbit` has one modelled space at a time; the latest onset wins, and `I-DSP-ORBIT`
+    notes when tracks disagree.
 - **Positions are constants.** `cavsrc`, `cavmic` and `spacesrc` take constants only. A
-   patterned value gives `W-ARG-UNSUPPORTED`, and the default is used.
+  patterned value gives `W-ARG-UNSUPPORTED`, and the default is used.
 - **Rendering never delays playback.** Until a response is ready, the voice uses the nearest
-   `body` preset, or the `orbit` uses the matching `space` preset (`I-DSP-RENDER`). Responses
-   are cached, and only a few renders start per second. A patterned `cavsize`, `material` or
-   similar control may therefore play the nearest cached response.
+  `body` preset, or the `orbit` uses the matching `space` preset (`I-DSP-RENDER`). Responses
+  are cached, and only a few renders start per second. A patterned `cavsize`, `material` or
+  similar control may therefore play the nearest cached response.
 
 ### Response curves and dynamics (Tartlet extensions, TS-86 to TS-89)
 
@@ -446,13 +446,13 @@ rendered ahead of playback and then used as a fixed filter. No file is captured 
 
 - Unknown constant values of enum controls (`earsplit`, `space`, `spectral`, `fir`, `firlen`,
 - Controls that the track's sounds or modes ignore give `W-ARG-UNSUPPORTED`: for example
-   `body`, `cab`, `curve`, `envcurve`, `cavity`, `material`, `spaceshape`, `spacemat`) give
-   `W-ARG-MODE`, and the default is used (for the last four: `none`, `wood`, `box`, `plaster`).
+  `body`, `cab`, `curve`, `envcurve`, `cavity`, `material`, `spaceshape`, `spacemat`) give
+  `W-ARG-MODE`, and the default is used (for the last four: `none`, `wood`, `box`, `plaster`).
   `iphase` on noise, `icorr` on an oscillator, `scomb` without `spectral("comb")`,
   `firwidth` without a band `fir`, `drive` without a `curve`, `bodysize` without a `body`,
-   `spacepre` without a `space`, cavity controls without a `cavity`, `body` on a track that
-   also sets `cavity`, space model controls without `space("model")`, and patterned values
-   for `cavsrc`, `cavmic` or `spacesrc`.
+  `spacepre` without a `space`, cavity controls without a `cavity`, `body` on a track that
+  also sets `cavity`, space model controls without `space("model")`, and patterned values
+  for `cavsrc`, `cavmic` or `spacesrc`.
 
 ## Core transforms
 
@@ -577,10 +577,10 @@ Unless noted, arguments are constants.
 `form(layout, ...parts)` plays sections in order and then repeats.
 
 ```js
-const verse = n("0 2 4 2").scale("D:minor").s("triangle")
-const chorus = n("<4 5> 7").scale("D:minor").s("sawtooth")
-$: form("A@8 B@4 A'@8 B@4", verse, chorus)
-$: form("A@4 B", s("bd*4"), s("cp")).once()
+const verse = n('0 2 4 2').scale('D:minor').s('triangle');
+const chorus = n('<4 5> 7').scale('D:minor').s('sawtooth');
+$: form("A@8 B@4 A'@8 B@4", verse, chorus);
+$: form('A@4 B', s('bd*4'), s('cp')).once();
 ```
 
 - The layout is a list of sections: a capital letter (A is the first part, B the second, …),
@@ -622,19 +622,20 @@ $: form("A@4 B", s("bd*4"), s("cp")).once()
 - `ints(name, steps?, a?, b?)`: a named integer sequence, `steps` values per cycle (1–1024,
   default 1), counted from the start of the piece. Sequences:
 
-  | Name | Values |
-    | --- | --- |
-  | `ruler` | The number of times 2 divides i + 1: 0 1 0 2 0 1 0 3 … |
-  | `thuemorse` | Parity of the bits of i: 0 1 1 0 1 0 0 1 … |
-  | `norgard` | Nørgård's infinity series: 0 1 −1 2 1 0 −2 3 … |
-  | `fib` | Fibonacci numbers modulo a (default 12). |
-  | `sturm` | A Sturmian 0/1 sequence of slope a/b (defaults 1/2). |
-  | `vdc` | The van der Corput sequence in base a (default 2), values in [0, 1). |
-  | `prime` | 1 when i is prime, else 0. |
-  | `collatz` | Collatz steps from i + 1 to 1 (capped at 1024). |
-  | `digits` | The digits of 0 1 2 3 … written one after another, in base a (default 10). |
+  | Name        | Values                                                                     |
+  | ----------- | -------------------------------------------------------------------------- |
+  | `ruler`     | The number of times 2 divides i + 1: 0 1 0 2 0 1 0 3 …                     |
+  | `thuemorse` | Parity of the bits of i: 0 1 1 0 1 0 0 1 …                                 |
+  | `norgard`   | Nørgård's infinity series: 0 1 −1 2 1 0 −2 3 …                             |
+  | `fib`       | Fibonacci numbers modulo a (default 12).                                   |
+  | `sturm`     | A Sturmian 0/1 sequence of slope a/b (defaults 1/2).                       |
+  | `vdc`       | The van der Corput sequence in base a (default 2), values in [0, 1).       |
+  | `prime`     | 1 when i is prime, else 0.                                                 |
+  | `collatz`   | Collatz steps from i + 1 to 1 (capped at 1024).                            |
+  | `digits`    | The digits of 0 1 2 3 … written one after another, in base a (default 10). |
 
   Unknown names give `W-ARG-MODE` and are silent. Use the result as a value: `n(ints("norgard", 8))`.
+
 - `sieve(expr, steps)`: a rhythm from residue classes over `steps` steps per cycle (1–1024).
   `m@r` keeps steps with remainder r modulo m (m from 1 to 1 000 000); `|` joins, `&`
   intersects, `-` complements, and parentheses group:
@@ -691,10 +692,10 @@ on a kit sound has no audible effect, because the kit has one take per sound.
 TS-90 to TS-94; see [samples.md](samples.md).
 
 ```js
-sample("kick", "./drums/kick.wav")
-samples("./keys/")
-$: s("kick*4")
-$: note("c4 e4 g4").s("rhodes")
+sample('kick', './drums/kick.wav');
+samples('./keys/');
+$: s('kick*4');
+$: note('c4 e4 g4').s('rhodes');
 ```
 
 Sounds declared with `sample(...)` or found in a bank declared with `samples(...)` play
@@ -751,7 +752,7 @@ the document declares samples.
 ## Limits
 
 | Limit                                     | Default       | Diagnostic                                 |
-|-------------------------------------------|---------------|--------------------------------------------|
+| ----------------------------------------- | ------------- | ------------------------------------------ |
 | Source size                               | 65 536 bytes  | `E-LIMIT-SOURCE` (program rejected)        |
 | Expression and mini-notation nesting      | 32 levels     | `E-LIMIT-DEPTH`                            |
 | Mini-notation factors, replication, steps | 1024          | `E-LIMIT-MULTIPLIER`                       |
@@ -777,7 +778,7 @@ the broken tracks or definitions; `--all` includes cosmetic notes and `--json` p
 diagnostic.
 
 | Area               | Ids                                                                                                                                                                                                                         |
-|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Syntax             | `E-SYN-UNEXPECTED`, `E-SYN-UNTERMINATED`, `E-SYN-CHAR`, `E-SYN-EXPR`, `E-NOT-YET`                                                                                                                                           |
 | Closed language    | `E-LX-IMPORT`, `E-LX-KEYWORD`, `E-LX-CONTROL`, `E-LX-MEMBER`, `E-LX-ASSIGN`, `E-LX-INTERP`, `E-LX-LAMBDA`, `E-LX-HOST`, `E-LX-PROTO`, `E-LX-SPREAD`, `E-LX-CALL`                                                            |
 | Mini-notation      | `E-MINI-CHAR`, `E-MINI-UNEXPECTED`, `E-MINI-UNCLOSED`, `E-MINI-REPLICATE`, `E-MINI-FACTOR`, `E-MINI-WEIGHT`, `E-MINI-DEGRADE`, `E-MINI-EUCLID`, `E-MINI-INDEX`                                                              |
@@ -792,6 +793,7 @@ diagnostic.
 
 Advisories are also summarised per output in the program (`advisories`: headphones and
 pulse range), so hosts can warn before playback.
+
 - `space`: `room`, `hall`, `plate`, `church`, `outdoor` or `model`. It picks the reverb
-   character for the `orbit`; `room` and `size` still set the amount and length. `model`
-   renders the response from a described space ([below](#acoustic-rendering-tartlet-extensions)).
+  character for the `orbit`; `room` and `size` still set the amount and length. `model`
+  renders the response from a described space ([below](#acoustic-rendering-tartlet-extensions)).
