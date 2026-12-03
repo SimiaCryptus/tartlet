@@ -1,0 +1,59 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "feline-philharmonic",
+  "name": "Feline Philharmonic",
+  "description": "Five musical genres — classical opera waltz, lo-fi chillhop, neon synthwave, bossa nova, and midnight funk — performed by real open-source recordings of cats (Siamese, British Shorthair, Cornish Rex, young Kitten, Pleading Domestic Shorthair, Whiskers purring, and percussive Cat Hiss). All clips are imported by URL and automatically resampled and retuned to concert pitch. Full credits in ./clips/open/CREDITS.md.",
+  "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
+  "license": "CC-BY-SA-4.0",
+  "category": "Novelty & Clips",
+  "tags": ["cats", "clips", "importClip", "wav", "retune", "multi-genre"],
+  "exportedAt": "2026-11-22T20:00:00.000Z",
+  "sketches": [
+    {
+      "id": "aria-of-the-siamese",
+      "name": "Aria of the Siamese",
+      "description": "A dramatic C minor operatic waltz: Siamese soprano leads the aria over British Shorthair & Pleading Cat choral harmonies and a warm Whiskers purr bass.",
+      "category": "Classical",
+      "tags": ["classical", "opera", "waltz", "96 bpm", "C minor", "cats"],
+      "source": "setcpm(96/3)\n\n// Open-source cat recordings from Wikimedia Commons (see ./clips/open/CREDITS.md)\nimportClip(\"siamese\", \"./clips/open/siamese.wav\", \"g4\")\nimportClip(\"shorthair\", \"./clips/open/british-shorthair.wav\", \"c4\")\nimportClip(\"pleading\", \"./clips/open/pleading-cat.wav\", \"eb4\")\nimportClip(\"purr\", \"./clips/open/cat-purr.wav\", \"c3\")\nimportClip(\"applause\", \"./clips/open/applause.wav\")\n\nsong(\"overture aria climax brava\")\n\n// Siamese soprano lead aria\naria: note(\"<g4 ab4 g4> <f4 eb4 d4> <eb4 g4 c5> <b4 ~ g4>\").s(\"siamese\").room(.55).gain(.75).sections(\"aria climax brava\")\n\n// British Shorthair & Pleading Cat waltz accompaniment (oom-pah-pah)\nchords: note(\"~ [c4,eb4] [c4,eb4]\").s(\"<shorthair pleading>\").room(.5).gain(.55)\n\n// Whiskers purr continuo bass\nbass: note(\"<c3 f2 g2 c3> ~ ~\").s(\"purr\").lpf(1100).room(.4).gain(.8)\n\n// Curtain call applause\ncurtain: s(\"applause ~ ~\").gain(.45).sections(\"brava\")\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "alley-cat-lofi-chillhop",
+      "name": "Alley Cat Lo-Fi Chillhop",
+      "description": "82 BPM dusty chillhop: Cat Hiss snare accents, warm Whiskers purr sub-pad, jazzy British Shorthair & Cornish Rex seventh chords, and a sleepy Kitten lead.",
+      "category": "Lo-Fi",
+      "tags": ["lofi", "hip-hop", "chillhop", "82 bpm", "Eb major", "cats"],
+      "source": "setcpm(82/4)\n\n// Open-source cat recordings (see ./clips/open/CREDITS.md)\nimportClip(\"shorthair\", \"./clips/open/british-shorthair.wav\", \"eb4\")\nimportClip(\"cornish\", \"./clips/open/cornish-rex.wav\", \"g4\")\nimportClip(\"kitten\", \"./clips/open/kitten.wav\", \"bb4\")\nimportClip(\"purr\", \"./clips/open/cat-purr.wav\", \"eb2\")\nimportClip(\"hiss\", \"./clips/open/cat-hiss.wav\")\n\n// Dusty boom-bap beat with percussive Cat Hiss snares\nbeat: s(\"bd ~ [~ bd] ~, ~ hiss ~ hiss\").lpf(3600).swing(4).gain(.75)\n\n// Warm Whiskers purr bass\nbass: note(\"<eb2 c2 f2 bb1>\").s(\"purr\").lpf(800).gain(.82)\n\n// Jazzy British Shorthair & Cornish Rex seventh chords\nchords: note(\"<[eb3,g3,bb3,d4] [c3,eb3,g3,bb3] [f3,ab3,c4,eb4] [bb2,d3,f3,ab3]>\").s(\"<shorthair cornish>\").lpf(2200).room(.45).gain(.52)\n\n// Lazy Kitten top melody\nmelody: n(\"0 ~ 2 4 ~ 6 4 ~\").scale(\"Eb4:major pentatonic\").s(\"kitten\").delay(.35).delaytime(3/8).room(.4).gain(.6)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "neon-catnip-synthwave",
+      "name": "Neon Catnip Synthwave",
+      "description": "118 BPM 80s retro synthwave: shimmering Kitten & Cornish Rex arpeggios, lush Pleading Cat pads, gated Cat Hiss snare, and pulsing Purr bass.",
+      "category": "Electronic",
+      "tags": ["synthwave", "80s", "118 bpm", "A minor", "cats"],
+      "source": "setcpm(118/4)\n\n// Open-source cat recordings (see ./clips/open/CREDITS.md)\nimportClip(\"kitten\", \"./clips/open/kitten.wav\", \"a4\")\nimportClip(\"cornish\", \"./clips/open/cornish-rex.wav\", \"e4\")\nimportClip(\"pleading\", \"./clips/open/pleading-cat.wav\", \"a3\")\nimportClip(\"purr\", \"./clips/open/cat-purr.wav\", \"a2\")\nimportClip(\"hiss\", \"./clips/open/cat-hiss.wav\")\n\n// Gated 80s drums with Cat Hiss snare wash\ndrums: s(\"bd ~ bd ~, ~ [sd,hiss] ~ [sd,hiss], hh*8\").room(.35).gain(.8)\n\n// Driving 8th-note Purr bass\nbass: note(\"<a2*8 f2*8 c2*8 g2*8>\").s(\"purr\").lpf(1200).gain(.75)\n\n// Shimmering Kitten & Cornish Rex 16th-note arpeggio\narp: n(\"0 2 4 7 4 2 0 4\").scale(\"A4:minor\").s(\"<kitten cornish>\").delay(.3).delaytime(3/16).room(.4).gain(.65)\n\n// Lush Pleading Cat synthwave pad\npad: note(\"<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>\").s(\"pleading\").lpf(1800).room(.65).gain(.5)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "ipanema-tabby-bossa-nova",
+      "name": "Ipanema Tabby Bossa Nova",
+      "description": "114 BPM F major bossa nova: gentle Whiskers purr bass, syncopated Siamese & British Shorthair vocal melodies, and crisp Cat Hiss shaker.",
+      "category": "Latin Jazz",
+      "tags": ["bossa nova", "jazz", "114 bpm", "F major", "cats"],
+      "source": "setcpm(114/4)\n\n// Open-source cat recordings (see ./clips/open/CREDITS.md)\nimportClip(\"siamese\", \"./clips/open/siamese.wav\", \"f4\")\nimportClip(\"shorthair\", \"./clips/open/british-shorthair.wav\", \"c4\")\nimportClip(\"purr\", \"./clips/open/cat-purr.wav\", \"f2\")\nimportClip(\"hiss\", \"./clips/open/cat-hiss.wav\")\n\n// Bossa clave + soft Cat Hiss shaker\nperc: s(\"rim ~ ~ rim ~ ~ rim ~, hiss*8\").hpf(3000).gain(.4)\n\n// Syncopated Purr bass\nbass: note(\"<f2 ~ [~ c3] f2> <g2 ~ [~ d3] g2>\").s(\"purr\").lpf(900).gain(.82)\n\n// British Shorthair guitar-style bossa comping\ncomp: note(\"[f3,a3,c4,e4] ~ ~ [f3,a3,c4,e4] ~ [g3,b3,d4,f4] ~ ~\").s(\"shorthair\").lpf(2400).room(.35).gain(.55)\n\n// Breezy Siamese lead melody\nlead: n(\"4 2 0 ~ 2 4 5 4\").scale(\"F4:major\").s(\"siamese\").room(.45).gain(.7)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "midnight-tomcat-funk",
+      "name": "Midnight Tomcat Funk",
+      "description": "116 BPM E Dorian disco-funk: punchy Purr & British Shorthair bassline, staccato Kitten & Cornish Rex clavinet riffs, Siamese diva hook, Cat Hiss & Cowbell percussion.",
+      "category": "Funk",
+      "tags": ["funk", "disco", "116 bpm", "E dorian", "cats"],
+      "source": "setcpm(116/4)\n\n// Open-source cat & percussion clips (see ./clips/open/CREDITS.md)\nimportClip(\"siamese\", \"./clips/open/siamese.wav\", \"e4\")\nimportClip(\"shorthair\", \"./clips/open/british-shorthair.wav\", \"e3\")\nimportClip(\"cornish\", \"./clips/open/cornish-rex.wav\", \"b3\")\nimportClip(\"kitten\", \"./clips/open/kitten.wav\", \"e4\")\nimportClip(\"purr\", \"./clips/open/cat-purr.wav\", \"e2\")\nimportClip(\"hiss\", \"./clips/open/cat-hiss.wav\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\n\n// Tight disco-funk beat + cowbell + Cat Hiss offbeats\ndrums: s(\"bd*4, ~ sd ~ sd, [~ hiss]*4\").gain(.8)\nbell: s(\"cowbell ~ [~ cowbell] ~ cowbell ~ ~ ~\").gain(.45)\n\n// Funky Purr & British Shorthair bassline\nbass: note(\"e2 ~ [e2 g2] a2 ~ b2 [a2 g2] e2\").s(\"<purr shorthair>\").lpf(1300).gain(.82)\n\n// Staccato Kitten & Cornish Rex clavinet-style funk riffs\nclav: n(\"0 ~ 3 4 ~ 6 4 3\").scale(\"E4:dorian\").s(\"<kitten cornish>\").gain(.65)\n\n// Siamese diva chorus hook\ndiva: note(\"~ ~ b4 [a4 g4] e4 ~ ~ ~\").s(\"siamese\").room(.4).gain(.72)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    }
+  ]
+}

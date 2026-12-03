@@ -1,0 +1,59 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "canine-chorus",
+  "name": "Canine Chorus",
+  "description": "Five musical genres — Baroque fugue, jazz swing, acid techno, dub reggae, and punk rock — performed by real open-source recordings of barking dog breeds (Rottweiler, Bull Terrier, Danish-Swedish Farmdog, Medium House Dog, Terrier, and Studio Hound). Each WAV clip is imported by URL and automatically resampled and retuned to concert pitch by Tartlet. Full credits and licenses in ./clips/open/CREDITS.md.",
+  "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
+  "license": "CC-BY-SA-4.0",
+  "category": "Novelty & Clips",
+  "tags": ["dogs", "clips", "importClip", "wav", "retune", "multi-genre"],
+  "exportedAt": "2026-11-22T20:00:00.000Z",
+  "sketches": [
+    {
+      "id": "baroque-bark-fugue",
+      "name": "Baroque Bark Fugue",
+      "description": "A three-voice D minor Baroque fugue: Terrier leads the subject, Bull Terrier answers at the fifth, Rottweiler anchors the basso continuo, and the Danish-Swedish Farmdog growls the pedal tones.",
+      "category": "Classical",
+      "tags": ["classical", "baroque", "fugue", "112 bpm", "D minor", "dogs"],
+      "source": "setcpm(112/4)\n\n// Open-source dog breed recordings from Wikimedia Commons (see ./clips/open/CREDITS.md)\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"d4\")\nimportClip(\"bullterrier\", \"./clips/open/bull-terrier.wav\", \"a3\")\nimportClip(\"rottweiler\", \"./clips/open/rottweiler.wav\", \"d3\")\nimportClip(\"farmdog\", \"./clips/open/farmdog.wav\", \"d2\")\n\nsong(\"subject answer stretto finale\")\n\n// Soprano subject: Terrier\nsoprano: note(\"d4 a3 f4 e4 d4 c#4 d4 ~\").s(\"terrier\").room(.45).gain(.75)\n\n// Alto answer at the fifth: Bull Terrier\nalto: note(\"~ ~ a3 e4 c4 b3 a3 g3\").s(\"bullterrier\").room(.45).gain(.7).sections(\"answer stretto finale\")\n\n// Basso continuo: Rottweiler\nbass: note(\"<d3 a2 bb2 a2> <g2 a2 d3 a2>\").s(\"rottweiler\").lpf(1600).room(.35).gain(.8)\n\n// Pedal point: Danish-Swedish Farmdog\npedal: note(\"d2 ~ ~ a1\").s(\"farmdog\").lpf(900).room(.4).gain(.65).sections(\"stretto finale\")\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "kennel-club-swing",
+      "name": "Kennel Club Swing",
+      "description": "Swung F major jazz combo: walking Rottweiler bass, Bull Terrier & Terrier horn-section call-and-response, Medium House Dog comping, and brushed kit.",
+      "category": "Jazz",
+      "tags": ["jazz", "swing", "128 bpm", "F major", "dogs"],
+      "source": "setcpm(128/4)\n\n// Open-source dog breed clips (see ./clips/open/CREDITS.md)\nimportClip(\"rottweiler\", \"./clips/open/rottweiler.wav\", \"f2\")\nimportClip(\"bullterrier\", \"./clips/open/bull-terrier.wav\", \"c4\")\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"f4\")\nimportClip(\"hound\", \"./clips/open/medium-dog.wav\", \"a3\")\n\n// Walking Rottweiler upright bass\nwalk: note(\"<f2 a2 c3 d3> <bb2 d3 c3 g2>\").s(\"rottweiler\").lpf(1400).gain(.8)\n\n// Call-and-response swung lead: Bull Terrier & Terrier\nhorns: n(\"0 ~ 2 4 ~ 5 4 2\").scale(\"F4:major\").s(\"<bullterrier terrier>\").swing(4).room(.35).gain(.72)\n\n// Medium house dog chordal comping\ncomp: note(\"~ [a3,c4] ~ [bb3,d4]\").s(\"hound\").swing(4).lpf(2200).room(.3).gain(.55)\n\n// Brushed jazz ride & hi-hat\nkit: s(\"rd ~ rd rd, ~ hh ~ hh\").swing(4).gain(.45)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "sub-woofer-acid-techno",
+      "name": "Sub-Woofer Acid Techno",
+      "description": "132 BPM warehouse techno driven by Studio Hound sub-woofs, resonant acid Terrier arps, Bull Terrier chord stabs, and open-source Cowbell offbeats.",
+      "category": "Electronic",
+      "tags": ["techno", "acid", "132 bpm", "A minor", "dogs"],
+      "source": "setcpm(132/4)\n\n// Open-source dog & percussion clips (see ./clips/open/CREDITS.md)\nimportClip(\"woofer\", \"./clips/open/woofer.wav\", \"a2\")\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"a3\")\nimportClip(\"bullterrier\", \"./clips/open/bull-terrier.wav\", \"e4\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\n\n// Driving four-on-the-floor + Studio Hound sub-woofer\ndrums: s(\"bd*4, ~ cp ~ cp, [~ hh]*4\").gain(.85)\nsub: note(\"a1 ~ a1 [a1 g1]\").s(\"woofer\").lpf(700).gain(.8)\n\n// Resonant acid Terrier 16th-note line\nacid: n(\"0 0 3 7 0 5 3 10\").scale(\"A3:minor\").s(\"terrier\").lpf(sine.range(500, 3200).slow(4)).lpq(6).gain(.68)\n\n// Syncopated Bull Terrier warehouse stabs + Cowbell\nstabs: note(\"~ [a3,c4,e4] ~ ~\").s(\"bullterrier\").delay(.35).delaytime(3/16).room(.4).gain(.55)\nbell: s(\"~ cowbell ~ [cowbell ~]\").gain(.45)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "yard-dog-dub-reggae",
+      "name": "Yard Dog Dub Reggae",
+      "description": "Heavy G minor dub riddim: deep Rottweiler & Farmdog bassline, offbeat Medium House Dog & Terrier skank chops drenched in echo.",
+      "category": "Reggae",
+      "tags": ["reggae", "dub", "78 bpm", "G minor", "dogs"],
+      "source": "setcpm(78/4)\n\n// Open-source dog breed clips (see ./clips/open/CREDITS.md)\nimportClip(\"rottweiler\", \"./clips/open/rottweiler.wav\", \"g2\")\nimportClip(\"farmdog\", \"./clips/open/farmdog.wav\", \"g2\")\nimportClip(\"hound\", \"./clips/open/medium-dog.wav\", \"g3\")\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"d4\")\n\n// One-drop drums\ndrums: s(\"~ ~ [bd,rim] ~, hh*8?0.7\").room(.35).gain(.8)\n\n// Deep dub Rottweiler & Farmdog bass\nbass: note(\"g2 ~ [g2 bb2] ~ f2 ~ [d2 f2] ~\").s(\"<rottweiler farmdog>\").lpf(900).gain(.85)\n\n// Offbeat skank chords on Medium House Dog\nskank: note(\"~ [g3,bb3,d4] ~ [f3,a3,c4]\").s(\"hound\").delay(.45).delaytime(3/8).delayfeedback(.5).room(.4).gain(.55)\n\n// Dub echo Terrier lead bursts\ndub: note(\"~ ~ d4 [f4 g4]\").s(\"terrier\").degradeBy(.25).seed(\"dubdog\").delay(.6).delaytime(3/16).room(.5).gain(.6)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "hound-dog-punk-rock",
+      "name": "Hound Dog Punk Rock",
+      "description": "Fast 168 BPM E minor garage punk with overdriven Bull Terrier & Rottweiler power chords, Farmdog growl breakdowns, Terrier vocal hook, and concert hall applause.",
+      "category": "Rock",
+      "tags": ["rock", "punk", "168 bpm", "E minor", "dogs"],
+      "source": "setcpm(168/4)\n\n// Open-source dog & SFX clips (see ./clips/open/CREDITS.md)\nimportClip(\"bullterrier\", \"./clips/open/bull-terrier.wav\", \"e3\")\nimportClip(\"rottweiler\", \"./clips/open/rottweiler.wav\", \"e2\")\nimportClip(\"farmdog\", \"./clips/open/farmdog.wav\", \"e2\")\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"e4\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\nimportClip(\"applause\", \"./clips/open/applause.wav\")\n\nsong(\"verse chorus breakdown encore\")\n\n// Driving punk kit + cowbell\nkit: s(\"bd sd [bd bd] sd, hh*8\").gain(.85)\nbell: s(\"cowbell*4\").gain(.35).sections(\"chorus encore\")\n\n// Overdriven Bull Terrier & Rottweiler power chords\nguitars: note(\"<[e3,b3]*4 [c3,g3]*4 [d3,a3]*4 [b2,f#3]*4>\").s(\"bullterrier\").shape(.35).gain(.65)\nbass: note(\"<e2*4 c2*4 d2*4 b1*4>\").s(\"rottweiler\").lpf(1100).gain(.8)\n\n// Frantic Terrier lead + Farmdog growl breakdown\nlead: n(\"0 0 3 5 7 5 3 0\").scale(\"E4:minor pentatonic\").s(\"terrier\").gain(.72).sections(\"verse chorus encore\")\ngrowl: note(\"e2 ~ g2 e2\").s(\"farmdog\").shape(.4).gain(.8).sections(\"breakdown\")\ncrowd: s(\"applause ~ ~ ~\").gain(.45).sections(\"encore\")\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    }
+  ]
+}

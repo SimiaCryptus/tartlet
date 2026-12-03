@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:02.642 --> 00:00:11.682
+Our final app is a continuous-pitch Theremin built on Tartlet's live updateVoice API, canvas aurora visuals, and tonal pitch quantization.
+
+2
+00:00:12.567 --> 00:00:21.047
+Slide across the two-dimensional stage to bend pitch horizontally and swell volume vertically, watching the HUD readouts update in real time.
+
+3
+00:00:22.031 --> 00:00:29.551
+Enable Snap to quantize pitch to a musical scale, then open the Sound Lab drawer to switch to a vocal Aah timbre.
+
+4
+00:00:30.336 --> 00:00:37.776
+Close the lab, toggle Hold to sustain an expressive drone, and hit Jam to layer Tartlet's live-coupled accompaniment.
+
+5
+00:00:38.710 --> 00:00:45.110
+Press Stop to silence every voice cleanly. That wraps up our tour of the Tartlet music runtime!
+

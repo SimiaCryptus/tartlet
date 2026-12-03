@@ -6,6 +6,7 @@
   "category": "tool",
   "href": "http://tartlet.cognotik.com/",
   "readme": "README.md",
+  "demo": "demo/series/index.html",
   "license": "Apache-2.0",
   "section": "tools",
   "icon": "TT",

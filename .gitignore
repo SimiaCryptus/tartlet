@@ -3,17 +3,10 @@ dist
 corpus/adapters.local.mjs
 test-results
 playwright-report
+e2e/.tts-cache/
+e2e/test-results/
 coverage/
 pnpm*
 .github/
-
-albums
-*.md
-docs/
-terraform/
-
-#apps/sfx-demo
-#apps/synth-keyboard
-#apps/theremin
-
+*.mp*
 

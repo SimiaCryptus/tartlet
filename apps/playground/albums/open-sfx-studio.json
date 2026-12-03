@@ -1,0 +1,41 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "open-sfx-studio",
+  "name": "Open SFX Studio",
+  "description": "Stock open-source sound effects and cross-species ensembles built from Wikimedia Commons recordings (Pararira Matatu brass horn, cowbell, rooster crow, concert hall applause, plus barking dogs and meowing cats) imported by URL and automatically resampled and retuned by Tartlet. Full credits and licenses in ./clips/open/CREDITS.md.",
+  "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
+  "license": "CC-BY-SA-4.0",
+  "category": "Sound Design",
+  "tags": ["sfx", "clips", "importClip", "wav", "dogs", "cats", "open-source"],
+  "exportedAt": "2026-11-22T20:00:00.000Z",
+  "sketches": [
+    {
+      "id": "matatu-brass-cowbell-jam",
+      "name": "Matatu Brass & Cowbell Jam",
+      "description": "116 BPM Afro-funk brass jam built around the open-source Pararira Matatu horn, public-domain cowbell polyrhythms, and concert hall applause.",
+      "category": "Afro-Funk",
+      "tags": ["afro-funk", "brass", "cowbell", "116 bpm", "D dorian"],
+      "source": "setcpm(116/4)\n\n// Open-source stock audio clips (see ./clips/open/CREDITS.md)\nimportClip(\"horn\", \"./clips/open/matatu-horn.wav\", \"d4\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\nimportClip(\"applause\", \"./clips/open/applause.wav\")\n\nsong(\"groove@3 ovation\")\n\n// Polyrhythmic cowbell & drum groove\ndrums: s(\"bd ~ [~ bd] ~, ~ sd ~ [sd ~], hh*8\").gain(.8)\nbell: s(\"cowbell(5,8)\").gain(.55)\n\n// Calibrated Pararira Matatu horn melodies & bass stabs\nlead: n(\"0 ~ 2 3 5 ~ 3 2\").scale(\"D4:dorian\").s(\"horn\").room(.35).gain(.72)\nbass: note(\"d2 ~ f2 g2\").s(\"horn\").lpf(900).gain(.75)\n\n// Concert hall applause on the turnaround\ncrowd: s(\"applause ~ ~ ~\").gain(.5).sections(\"ovation\")\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "barnyard-dawn-breakbeat",
+      "name": "Barnyard Dawn Breakbeat",
+      "description": "108 BPM breakbeat featuring a calibrated Rooster crow fanfare, Cowbell percussion, and Matatu horn bassline.",
+      "category": "Breakbeat",
+      "tags": ["breakbeat", "rooster", "cowbell", "108 bpm", "G major"],
+      "source": "setcpm(108/4)\n\n// Open-source stock audio clips (see ./clips/open/CREDITS.md)\nimportClip(\"rooster\", \"./clips/open/rooster.wav\", \"g4\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\nimportClip(\"horn\", \"./clips/open/matatu-horn.wav\", \"g3\")\n\n// Crisp breakbeat + cowbell\nbeat: s(\"bd ~ [~ bd] ~, ~ sd ~ [~ sd], hh*8\").gain(.82)\nbell: s(\"~ cowbell ~ [cowbell ~]\").gain(.5)\n\n// Calibrated Rooster crow fanfare\nfanfare: note(\"g4 ~ [b4 d5] ~ g4 ~ ~ ~\").s(\"rooster\").room(.4).gain(.65)\n\n// Matatu horn bassline\nbass: note(\"g2 ~ d2 e2\").s(\"horn\").lpf(1000).gain(.75)\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "dogs-vs-cats-concerto",
+      "name": "Dogs vs. Cats: Concerto in C",
+      "description": "A grand 124 BPM C minor musical duel where Rottweiler, Bull Terrier, and Terrier trade bars with Siamese, British Shorthair, and Kitten, backed by Cat Hiss, Cowbell, Matatu Horn, and Applause.",
+      "category": "Crossover",
+      "tags": ["dogs", "cats", "duel", "124 bpm", "C minor", "orchestra"],
+      "source": "setcpm(124/4)\n\n// Open-source dog, cat & SFX clips from Wikimedia Commons (see ./clips/open/CREDITS.md)\nimportClip(\"rottweiler\", \"./clips/open/rottweiler.wav\", \"c3\")\nimportClip(\"terrier\", \"./clips/open/terrier-bark.wav\", \"c4\")\nimportClip(\"siamese\", \"./clips/open/siamese.wav\", \"g4\")\nimportClip(\"kitten\", \"./clips/open/kitten.wav\", \"c5\")\nimportClip(\"hiss\", \"./clips/open/cat-hiss.wav\")\nimportClip(\"cowbell\", \"./clips/open/cowbell.wav\")\nimportClip(\"horn\", \"./clips/open/matatu-horn.wav\", \"c3\")\nimportClip(\"applause\", \"./clips/open/applause.wav\")\n\nsong(\"dogs cats duet finale\")\n\n// Rhythm section: kit, cowbell, and Cat Hiss accents\ndrums: s(\"bd*2 [~ bd] sd, hh*8\").gain(.8)\naccents: s(\"~ cowbell ~ hiss\").gain(.48)\n\n// Matatu horn bass anchoring the whole concerto\nbass: note(\"<c2 eb2 f2 g2>\").s(\"horn\").lpf(900).gain(.75)\n\n// Team Dogs: Rottweiler & Terrier\ndogLead: n(\"0 0 2 4 3 2 0 ~\").scale(\"C4:minor\").s(\"terrier\").room(.35).gain(.72).sections(\"dogs duet finale\")\ndogBass: note(\"c3 ~ g2 c3\").s(\"rottweiler\").lpf(1400).gain(.7).sections(\"dogs duet finale\")\n\n// Team Cats: Siamese & Kitten\ncatLead: n(\"4 5 7 4 3 2 0 ~\").scale(\"C4:minor\").s(\"<siamese kitten>\").room(.4).gain(.72).sections(\"cats duet finale\")\n\n// Standing ovation on the finale\novation: s(\"applause ~ ~ ~\").gain(.55).sections(\"finale\")\n",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    }
+  ]
+}
