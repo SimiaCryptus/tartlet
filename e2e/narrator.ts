@@ -1,28 +1,12 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import type { Page } from "@playwright/test";
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import type { Page } from '@playwright/test';
 
 export type TtsProvider =
-  | "elevenlabs"
-  | "openai"
-  | "edge-tts"
-  | "piper"
-  | "say"
-  | "espeak-ng"
-  | "espeak"
-  | "ffmpeg-flite";
+  'elevenlabs' | 'openai' | 'edge-tts' | 'piper' | 'say' | 'espeak-ng' | 'espeak' | 'ffmpeg-flite';
 
 export interface NarrationCue {
   index: number;
@@ -35,7 +19,7 @@ export interface NarrationCue {
 
 export interface NarratorOptions {
   enabled?: boolean;
-  provider?: TtsProvider | "auto";
+  provider?: TtsProvider | 'auto';
   voice?: string;
   model?: string;
   cacheDir?: string;
@@ -64,7 +48,7 @@ export interface ComposedVideoResult {
 
 function commandExists(cmd: string): boolean {
   try {
-    execFileSync("which", [cmd], { stdio: "ignore" });
+    execFileSync('which', [cmd], { stdio: 'ignore' });
     return true;
   } catch {
     return false;
@@ -73,9 +57,9 @@ function commandExists(cmd: string): boolean {
 
 function ffmpegHasFlite(): boolean {
   try {
-    const out = execFileSync("ffmpeg", ["-hide_banner", "-filters"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
+    const out = execFileSync('ffmpeg', ['-hide_banner', '-filters'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
     });
     return /\bflite\b/.test(out);
   } catch {
@@ -85,86 +69,63 @@ function ffmpegHasFlite(): boolean {
 
 export function hasElevenLabsConfig(): boolean {
   const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
-  const voiceId = (
-    process.env.ELEVENLABS_VOICE_ID || process.env.DEMO_TTS_VOICE
-  )?.trim();
+  const voiceId = (process.env.ELEVENLABS_VOICE_ID || process.env.DEMO_TTS_VOICE)?.trim();
   return Boolean(apiKey && voiceId);
 }
 
-export function detectTtsProvider(
-  requested: TtsProvider | "auto" = "auto",
-): TtsProvider {
-  if (requested !== "auto") {
+export function detectTtsProvider(requested: TtsProvider | 'auto' = 'auto'): TtsProvider {
+  if (requested !== 'auto') {
     return requested;
   }
-  if (hasElevenLabsConfig()) return "elevenlabs";
-  if (commandExists("edge-tts")) return "edge-tts";
-  if (commandExists("piper") && process.env.DEMO_PIPER_MODEL) return "piper";
+  if (hasElevenLabsConfig()) return 'elevenlabs';
+  if (commandExists('edge-tts')) return 'edge-tts';
+  if (commandExists('piper') && process.env.DEMO_PIPER_MODEL) return 'piper';
   if (process.env.OPENAI_API_KEY && !process.env.OPENAI_BASE_URL) {
-    return "openai";
+    return 'openai';
   }
-  if (process.platform === "darwin" && commandExists("say")) return "say";
-  if (commandExists("espeak-ng")) return "espeak-ng";
-  if (commandExists("espeak")) return "espeak";
-  if (ffmpegHasFlite()) return "ffmpeg-flite";
+  if (process.platform === 'darwin' && commandExists('say')) return 'say';
+  if (commandExists('espeak-ng')) return 'espeak-ng';
+  if (commandExists('espeak')) return 'espeak';
+  if (ffmpegHasFlite()) return 'ffmpeg-flite';
 
   throw new Error(
-    "No TTS engine found for narrated demo video. Set ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID, install edge-tts/espeak-ng/piper/ffmpeg(libflite), or set OPENAI_API_KEY.",
+    'No TTS engine found for narrated demo video. Set ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID, install edge-tts/espeak-ng/piper/ffmpeg(libflite), or set OPENAI_API_KEY.',
   );
 }
 
-export function resolveEffectiveVoice(
-  provider: TtsProvider,
-  explicitVoice?: string,
-): string {
-  if (provider === "elevenlabs") {
-    return (
-      explicitVoice ||
-      process.env.ELEVENLABS_VOICE_ID ||
-      process.env.DEMO_TTS_VOICE ||
-      ""
-    ).trim();
+export function resolveEffectiveVoice(provider: TtsProvider, explicitVoice?: string): string {
+  if (provider === 'elevenlabs') {
+    return (explicitVoice || process.env.ELEVENLABS_VOICE_ID || process.env.DEMO_TTS_VOICE || '').trim();
   }
-  if (provider === "openai") return explicitVoice || "nova";
-  if (provider === "edge-tts") return explicitVoice || "en-US-AriaNeural";
-  if (provider === "ffmpeg-flite") return explicitVoice || "slt";
-  return explicitVoice || "default";
+  if (provider === 'openai') return explicitVoice || 'nova';
+  if (provider === 'edge-tts') return explicitVoice || 'en-US-AriaNeural';
+  if (provider === 'ffmpeg-flite') return explicitVoice || 'slt';
+  return explicitVoice || 'default';
 }
 
-export function resolveEffectiveModel(
-  provider: TtsProvider,
-  explicitModel?: string,
-): string {
-  if (provider === "elevenlabs") {
+export function resolveEffectiveModel(provider: TtsProvider, explicitModel?: string): string {
+  if (provider === 'elevenlabs') {
     return (
       explicitModel ||
       process.env.ELEVENLABS_MODEL_ID ||
       process.env.DEMO_TTS_MODEL ||
-      "eleven_multilingual_v2"
+      'eleven_multilingual_v2'
     ).trim();
   }
-  if (provider === "openai") {
-    return explicitModel || process.env.DEMO_TTS_MODEL || "tts-1";
+  if (provider === 'openai') {
+    return explicitModel || process.env.DEMO_TTS_MODEL || 'tts-1';
   }
-  if (provider === "piper") {
-    return explicitModel || process.env.DEMO_PIPER_MODEL || "";
+  if (provider === 'piper') {
+    return explicitModel || process.env.DEMO_PIPER_MODEL || '';
   }
-  return explicitModel || "default";
+  return explicitModel || 'default';
 }
 
 export function probeDurationMs(mediaPath: string): number {
   const out = execFileSync(
-    "ffprobe",
-    [
-      "-v",
-      "error",
-      "-show_entries",
-      "format=duration",
-      "-of",
-      "default=noprint_wrappers=1:nokey=1",
-      mediaPath,
-    ],
-    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', mediaPath],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
   ).trim();
   const seconds = Number.parseFloat(out);
   if (!Number.isFinite(seconds) || seconds <= 0) {
@@ -182,27 +143,21 @@ async function synthesizeWithElevenLabs(
 ): Promise<void> {
   const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
   if (!apiKey) {
-    throw new Error(
-      "ELEVENLABS_API_KEY is required when using ElevenLabs TTS",
-    );
+    throw new Error('ELEVENLABS_API_KEY is required when using ElevenLabs TTS');
   }
   if (!voiceId) {
-    throw new Error(
-      "ELEVENLABS_VOICE_ID (or DEMO_TTS_VOICE) is required when using ElevenLabs TTS",
-    );
+    throw new Error('ELEVENLABS_VOICE_ID (or DEMO_TTS_VOICE) is required when using ElevenLabs TTS');
   }
 
-  const baseUrl = (
-    process.env.ELEVENLABS_BASE_URL || "https://api.elevenlabs.io"
-  ).replace(/\/+$/, "");
+  const baseUrl = (process.env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io').replace(/\/+$/, '');
   const url = `${baseUrl}/v1/text-to-speech/${encodeURIComponent(voiceId)}`;
 
   const resp = await fetch(url, {
-    method: "POST",
+    method: 'POST',
     headers: {
-      "xi-api-key": apiKey,
-      "Content-Type": "application/json",
-      Accept: "audio/mpeg",
+      'xi-api-key': apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'audio/mpeg',
     },
     body: JSON.stringify({
       text,
@@ -211,20 +166,16 @@ async function synthesizeWithElevenLabs(
   });
   if (!resp.ok) {
     const body = await resp.text();
-    throw new Error(`ElevenLabs TTS failed (${resp.status}): ${body}`);
+    throw new Error(`ElevenLabs TTS failed (${String(resp.status)}): ${body}`);
   }
 
   const rawMp3Path = path.join(
     tempDir,
-    `elevenlabs-raw-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.mp3`,
+    `elevenlabs-raw-${String(Date.now())}-${Math.random().toString(36).slice(2, 8)}.mp3`,
   );
   const bytes = Buffer.from(await resp.arrayBuffer());
   writeFileSync(rawMp3Path, bytes);
-  execFileSync(
-    "ffmpeg",
-    ["-y", "-i", rawMp3Path, "-ar", "44100", "-ac", "1", outWavPath],
-    { stdio: "ignore" },
-  );
+  execFileSync('ffmpeg', ['-y', '-i', rawMp3Path, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
 }
 
 async function synthesizeWithOpenAi(
@@ -236,33 +187,29 @@ async function synthesizeWithOpenAi(
 ): Promise<void> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    throw new Error("OPENAI_API_KEY is required when DEMO_TTS_PROVIDER=openai");
+    throw new Error('OPENAI_API_KEY is required when DEMO_TTS_PROVIDER=openai');
   }
-  const resp = await fetch("https://api.openai.com/v1/audio/speech", {
-    method: "POST",
+  const resp = await fetch('https://api.openai.com/v1/audio/speech', {
+    method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       model,
       voice,
       input: text,
-      response_format: "wav",
+      response_format: 'wav',
     }),
   });
   if (!resp.ok) {
     const body = await resp.text();
-    throw new Error(`OpenAI TTS failed (${resp.status}): ${body}`);
+    throw new Error(`OpenAI TTS failed (${String(resp.status)}): ${body}`);
   }
-  const rawPath = path.join(tempDir, `openai-raw-${Date.now()}.wav`);
+  const rawPath = path.join(tempDir, `openai-raw-${String(Date.now())}.wav`);
   const bytes = Buffer.from(await resp.arrayBuffer());
   writeFileSync(rawPath, bytes);
-  execFileSync(
-    "ffmpeg",
-    ["-y", "-i", rawPath, "-ar", "44100", "-ac", "1", outWavPath],
-    { stdio: "ignore" },
-  );
+  execFileSync('ffmpeg', ['-y', '-i', rawPath, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
 }
 
 export async function synthesizeClip(
@@ -273,134 +220,109 @@ export async function synthesizeClip(
   tempDir: string,
   model?: string,
 ): Promise<number> {
-  if (provider === "elevenlabs") {
+  if (provider === 'elevenlabs') {
     await synthesizeWithElevenLabs(
       text,
       outWavPath,
-      resolveEffectiveVoice("elevenlabs", voice),
-      resolveEffectiveModel("elevenlabs", model),
+      resolveEffectiveVoice('elevenlabs', voice),
+      resolveEffectiveModel('elevenlabs', model),
       tempDir,
     );
     return probeDurationMs(outWavPath);
   }
 
-  if (provider === "openai") {
+  if (provider === 'openai') {
     await synthesizeWithOpenAi(
       text,
       outWavPath,
-      resolveEffectiveVoice("openai", voice),
-      resolveEffectiveModel("openai", model),
+      resolveEffectiveVoice('openai', voice),
+      resolveEffectiveModel('openai', model),
       tempDir,
     );
     return probeDurationMs(outWavPath);
   }
 
-  if (provider === "edge-tts") {
-    const mp3Path = outWavPath.replace(/\.wav$/, ".mp3");
-    execFileSync(
-      "edge-tts",
-      [
-        "--voice",
-        voice || "en-US-AriaNeural",
-        "--text",
-        text,
-        "--write-media",
-        mp3Path,
-      ],
-      { stdio: "ignore" },
-    );
-    execFileSync(
-      "ffmpeg",
-      ["-y", "-i", mp3Path, "-ar", "44100", "-ac", "1", outWavPath],
-      { stdio: "ignore" },
-    );
+  if (provider === 'edge-tts') {
+    const mp3Path = outWavPath.replace(/\.wav$/, '.mp3');
+    execFileSync('edge-tts', ['--voice', voice || 'en-US-AriaNeural', '--text', text, '--write-media', mp3Path], {
+      stdio: 'ignore',
+    });
+    execFileSync('ffmpeg', ['-y', '-i', mp3Path, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
     return probeDurationMs(outWavPath);
   }
 
-  if (provider === "piper") {
+  if (provider === 'piper') {
     const piperModel = process.env.DEMO_PIPER_MODEL;
     if (!piperModel) {
-      throw new Error("DEMO_PIPER_MODEL must be set when using piper TTS");
+      throw new Error('DEMO_PIPER_MODEL must be set when using piper TTS');
     }
-    const rawWav = outWavPath.replace(/\.wav$/, ".raw.wav");
-    execFileSync("piper", ["--model", piperModel, "--output_file", rawWav], {
+    const rawWav = outWavPath.replace(/\.wav$/, '.raw.wav');
+    execFileSync('piper', ['--model', piperModel, '--output_file', rawWav], {
       input: text,
-      stdio: ["pipe", "ignore", "ignore"],
+      stdio: ['pipe', 'ignore', 'ignore'],
     });
-    execFileSync(
-      "ffmpeg",
-      ["-y", "-i", rawWav, "-ar", "44100", "-ac", "1", outWavPath],
-      { stdio: "ignore" },
-    );
+    execFileSync('ffmpeg', ['-y', '-i', rawWav, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
     return probeDurationMs(outWavPath);
   }
 
-  if (provider === "say") {
-    const aiffPath = outWavPath.replace(/\.wav$/, ".aiff");
-    const args = ["-o", aiffPath];
-    if (voice) args.push("-v", voice);
+  if (provider === 'say') {
+    const aiffPath = outWavPath.replace(/\.wav$/, '.aiff');
+    const args = ['-o', aiffPath];
+    if (voice) args.push('-v', voice);
     args.push(text);
-    execFileSync("say", args, { stdio: "ignore" });
-    execFileSync(
-      "ffmpeg",
-      ["-y", "-i", aiffPath, "-ar", "44100", "-ac", "1", outWavPath],
-      { stdio: "ignore" },
-    );
+    execFileSync('say', args, { stdio: 'ignore' });
+    execFileSync('ffmpeg', ['-y', '-i', aiffPath, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
     return probeDurationMs(outWavPath);
   }
 
-  if (provider === "espeak-ng" || provider === "espeak") {
-    const rawWav = outWavPath.replace(/\.wav$/, ".raw.wav");
-    const args = ["-w", rawWav, "-s", "165"];
-    if (voice) args.push("-v", voice);
+  if (provider === 'espeak-ng' || provider === 'espeak') {
+    const rawWav = outWavPath.replace(/\.wav$/, '.raw.wav');
+    const args = ['-w', rawWav, '-s', '165'];
+    if (voice) args.push('-v', voice);
     args.push(text);
-    execFileSync(provider, args, { stdio: "ignore" });
-    execFileSync(
-      "ffmpeg",
-      ["-y", "-i", rawWav, "-ar", "44100", "-ac", "1", outWavPath],
-      { stdio: "ignore" },
-    );
+    execFileSync(provider, args, { stdio: 'ignore' });
+    execFileSync('ffmpeg', ['-y', '-i', rawWav, '-ar', '44100', '-ac', '1', outWavPath], { stdio: 'ignore' });
     return probeDurationMs(outWavPath);
   }
 
   // Zero-dependency offline fallback: ffmpeg's built-in libflite source.
-  const textFile = outWavPath.replace(/\.wav$/, ".txt");
-  writeFileSync(textFile, text, "utf8");
-  const escapedPath = textFile.replace(/\\/g, "\\\\").replace(/:/g, "\\:");
-  const fliteVoice = voice || "slt";
+  const textFile = outWavPath.replace(/\.wav$/, '.txt');
+  writeFileSync(textFile, text, 'utf8');
+  const escapedPath = textFile.replace(/\\/g, '\\\\').replace(/:/g, '\\:');
+  const fliteVoice = voice || 'slt';
   execFileSync(
-    "ffmpeg",
+    'ffmpeg',
     [
-      "-y",
-      "-f",
-      "lavfi",
-      "-i",
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
       `flite=textfile=${escapedPath}:voice=${fliteVoice}`,
-      "-ar",
-      "44100",
-      "-ac",
-      "1",
+      '-ar',
+      '44100',
+      '-ac',
+      '1',
       outWavPath,
     ],
-    { stdio: "ignore" },
+    { stdio: 'ignore' },
   );
   return probeDurationMs(outWavPath);
 }
 
-function formatTimestamp(ms: number, decimalSep: "," | "."): string {
+function formatTimestamp(ms: number, decimalSep: ',' | '.'): string {
   const clamped = Math.max(0, Math.round(ms));
   const hours = Math.floor(clamped / 3600000);
   const minutes = Math.floor((clamped % 3600000) / 60000);
   const seconds = Math.floor((clamped % 60000) / 1000);
   const millis = clamped % 1000;
   return (
-    String(hours).padStart(2, "0") +
-    ":" +
-    String(minutes).padStart(2, "0") +
-    ":" +
-    String(seconds).padStart(2, "0") +
+    String(hours).padStart(2, '0') +
+    ':' +
+    String(minutes).padStart(2, '0') +
+    ':' +
+    String(seconds).padStart(2, '0') +
     decimalSep +
-    String(millis).padStart(3, "0")
+    String(millis).padStart(3, '0')
   );
 }
 
@@ -409,9 +331,9 @@ export function buildSrt(cues: NarrationCue[]): string {
     cues
       .map(
         (cue, idx) =>
-          `${idx + 1}\n${formatTimestamp(cue.startMs, ",")} --> ${formatTimestamp(cue.endMs, ",")}\n${cue.text}\n`,
+          `${String(idx + 1)}\n${formatTimestamp(cue.startMs, ',')} --> ${formatTimestamp(cue.endMs, ',')}\n${cue.text}\n`,
       )
-      .join("\n") + "\n"
+      .join('\n') + '\n'
   );
 }
 
@@ -419,9 +341,9 @@ export function buildVtt(cues: NarrationCue[]): string {
   const body = cues
     .map(
       (cue, idx) =>
-        `${idx + 1}\n${formatTimestamp(cue.startMs, ".")} --> ${formatTimestamp(cue.endMs, ".")}\n${cue.text}\n`,
+        `${String(idx + 1)}\n${formatTimestamp(cue.startMs, '.')} --> ${formatTimestamp(cue.endMs, '.')}\n${cue.text}\n`,
     )
-    .join("\n");
+    .join('\n');
   return `WEBVTT\n\n${body}\n`;
 }
 
@@ -459,39 +381,32 @@ export class DemoNarrator {
   private prerendered = new Map<string, CachedClip>();
 
   constructor(options?: NarratorOptions) {
-    this.enabled = options?.enabled ?? process.env.DEMO_VIDEO !== "0";
-    const envProvider = (process.env.DEMO_TTS_PROVIDER || "auto") as
-      | TtsProvider
-      | "auto";
-    this.provider = this.enabled
-      ? detectTtsProvider(options?.provider ?? envProvider)
-      : null;
+    this.enabled = options?.enabled ?? process.env.DEMO_VIDEO !== '0';
+    const envProvider = (process.env.DEMO_TTS_PROVIDER || 'auto') as TtsProvider | 'auto';
+    this.provider = this.enabled ? detectTtsProvider(options?.provider ?? envProvider) : null;
     this.voice = options?.voice ?? process.env.DEMO_TTS_VOICE;
     this.model = options?.model ?? process.env.DEMO_TTS_MODEL;
-    this.useCache = options?.useCache ?? process.env.DEMO_TTS_CACHE !== "0";
+    this.useCache = options?.useCache ?? process.env.DEMO_TTS_CACHE !== '0';
     this.cacheDir = this.useCache
       ? path.resolve(
-          options?.cacheDir ??
-            process.env.DEMO_TTS_CACHE_DIR ??
-            path.join(import.meta.dirname, ".tts-cache"),
+          options?.cacheDir ?? process.env.DEMO_TTS_CACHE_DIR ?? path.join(import.meta.dirname, '.tts-cache'),
         )
       : null;
-    this.burnSubtitles =
-      options?.burnSubtitles ?? process.env.DEMO_BURN_SUBTITLES === "1";
+    this.burnSubtitles = options?.burnSubtitles ?? process.env.DEMO_BURN_SUBTITLES === '1';
     this.padAfterCueMs = options?.padAfterCueMs ?? 450;
     this.minGapBetweenCuesMs = options?.minGapBetweenCuesMs ?? 250;
   }
 
   private ensureTempDir(): string {
     if (!this.tempDir) {
-      this.tempDir = mkdtempSync(path.join(os.tmpdir(), "demo-narrator-"));
+      this.tempDir = mkdtempSync(path.join(os.tmpdir(), 'demo-narrator-'));
     }
     return this.tempDir;
   }
 
   private cacheKeyFor(text: string): string {
     if (!this.provider) {
-      throw new Error("Narrator provider is not configured");
+      throw new Error('Narrator provider is not configured');
     }
     const payload = JSON.stringify({
       v: 1,
@@ -500,12 +415,12 @@ export class DemoNarrator {
       model: resolveEffectiveModel(this.provider, this.model),
       text,
     });
-    return createHash("sha256").update(payload).digest("hex").slice(0, 20);
+    return createHash('sha256').update(payload).digest('hex').slice(0, 20);
   }
 
   private async resolveClip(text: string): Promise<CachedClip> {
     if (!this.provider) {
-      throw new Error("Narrator provider is not configured");
+      throw new Error('Narrator provider is not configured');
     }
 
     const inMemory = this.prerendered.get(text);
@@ -519,23 +434,14 @@ export class DemoNarrator {
       mkdirSync(this.cacheDir, { recursive: true });
       const key = this.cacheKeyFor(text);
       const cachedWav = path.join(this.cacheDir, `${this.provider}-${key}.wav`);
-      const cachedMeta = path.join(
-        this.cacheDir,
-        `${this.provider}-${key}.json`,
-      );
+      const cachedMeta = path.join(this.cacheDir, `${this.provider}-${key}.json`);
 
       if (existsSync(cachedWav) && statSync(cachedWav).size > 0) {
         let durationMs: number | undefined;
         if (existsSync(cachedMeta)) {
           try {
-            const parsed = JSON.parse(
-              readFileSync(cachedMeta, "utf8"),
-            ) as Partial<CacheMetadata>;
-            if (
-              typeof parsed.durationMs === "number" &&
-              Number.isFinite(parsed.durationMs) &&
-              parsed.durationMs > 0
-            ) {
+            const parsed = JSON.parse(readFileSync(cachedMeta, 'utf8')) as Partial<CacheMetadata>;
+            if (typeof parsed.durationMs === 'number' && Number.isFinite(parsed.durationMs) && parsed.durationMs > 0) {
               durationMs = parsed.durationMs;
             }
           } catch {
@@ -554,18 +460,8 @@ export class DemoNarrator {
         return entry;
       }
 
-      const tmpWav = path.join(
-        this.cacheDir,
-        `.${this.provider}-${key}.${process.pid}.tmp.wav`,
-      );
-      const durationMs = await synthesizeClip(
-        text,
-        tmpWav,
-        this.provider,
-        this.voice,
-        tempDir,
-        this.model,
-      );
+      const tmpWav = path.join(this.cacheDir, `.${this.provider}-${key}.${String(process.pid)}.tmp.wav`);
+      const durationMs = await synthesizeClip(text, tmpWav, this.provider, this.voice, tempDir, this.model);
       renameSync(tmpWav, cachedWav);
       const meta: CacheMetadata = {
         v: 1,
@@ -576,7 +472,7 @@ export class DemoNarrator {
         durationMs,
         createdAt: new Date().toISOString(),
       };
-      writeFileSync(cachedMeta, JSON.stringify(meta, null, 2) + "\n", "utf8");
+      writeFileSync(cachedMeta, JSON.stringify(meta, null, 2) + '\n', 'utf8');
       const entry: CachedClip = {
         audioPath: cachedWav,
         durationMs,
@@ -586,18 +482,8 @@ export class DemoNarrator {
       return entry;
     }
 
-    const uncachedWav = path.join(
-      tempDir,
-      `clip-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.wav`,
-    );
-    const durationMs = await synthesizeClip(
-      text,
-      uncachedWav,
-      this.provider,
-      this.voice,
-      tempDir,
-      this.model,
-    );
+    const uncachedWav = path.join(tempDir, `clip-${String(Date.now())}-${Math.random().toString(36).slice(2, 8)}.wav`);
+    const durationMs = await synthesizeClip(text, uncachedWav, this.provider, this.voice, tempDir, this.model);
     const entry: CachedClip = {
       audioPath: uncachedWav,
       durationMs,
@@ -636,7 +522,7 @@ export class DemoNarrator {
       cacheDir: this.cacheDir,
     };
     console.log(
-      `[narrator] Prerendered ${summary.total} cue(s) via ${summary.provider} (${summary.cached} cached, ${summary.synthesized} synthesized)`,
+      `[narrator] Prerendered ${String(summary.total)} cue(s) via ${summary.provider} (${String(summary.cached)} cached, ${String(summary.synthesized)} synthesized)`,
     );
     return summary;
   }
@@ -702,11 +588,7 @@ export class DemoNarrator {
    * finishes before the narration clip completes, waits for the remainder of
    * the clip so the next beat never overlaps.
    */
-  async speakDuring<T>(
-    page: Page,
-    text: string,
-    action: () => Promise<T>,
-  ): Promise<T> {
+  async speakDuring<T>(page: Page, text: string, action: () => Promise<T>): Promise<T> {
     if (!this.enabled || !this.provider) {
       return action();
     }
@@ -750,11 +632,11 @@ export class DemoNarrator {
   composeVideo(
     rawVideoPath: string,
     outputDir: string,
-    baseName = "demo",
+    baseName = 'demo',
     pageAudioTracks: ReadonlyArray<{ audioPath: string; startMs: number }> = [],
   ): ComposedVideoResult {
     if (!this.enabled || !this.provider || !this.tempDir) {
-      throw new Error("Narrator is not enabled or was not started");
+      throw new Error('Narrator is not enabled or was not started');
     }
     if (!existsSync(rawVideoPath)) {
       throw new Error(`Recorded Playwright video not found: ${rawVideoPath}`);
@@ -765,75 +647,67 @@ export class DemoNarrator {
     const srtPath = path.join(outputDir, `${baseName}.srt`);
     const vttPath = path.join(outputDir, `${baseName}.vtt`);
 
-    writeFileSync(srtPath, buildSrt(this.cues), "utf8");
-    writeFileSync(vttPath, buildVtt(this.cues), "utf8");
+    writeFileSync(srtPath, buildSrt(this.cues), 'utf8');
+    writeFileSync(vttPath, buildVtt(this.cues), 'utf8');
 
     const rawVideoDurationMs = probeDurationMs(rawVideoPath);
-    const lastAudioEndMs = this.cues.reduce(
-      (max, c) => Math.max(max, c.endMs),
-      0,
-    );
-    const tailPadSec = Math.max(
-      0.5,
-      (lastAudioEndMs + 500 - rawVideoDurationMs) / 1000,
-    );
+    const lastAudioEndMs = this.cues.reduce((max, c) => Math.max(max, c.endMs), 0);
+    const tailPadSec = Math.max(0.5, (lastAudioEndMs + 500 - rawVideoDurationMs) / 1000);
 
-    const validPageTracks = pageAudioTracks.filter((t) =>
-      existsSync(t.audioPath),
-    );
-    const mixedAudioPath = path.join(this.tempDir, "narration-mixed.wav");
+    const validPageTracks = pageAudioTracks.filter((t) => existsSync(t.audioPath));
+    const mixedAudioPath = path.join(this.tempDir, 'narration-mixed.wav');
 
     if (this.cues.length === 0 && validPageTracks.length === 0) {
       execFileSync(
-        "ffmpeg",
+        'ffmpeg',
         [
-          "-y",
-          "-f",
-          "lavfi",
-          "-i",
-          "anullsrc=r=44100:cl=stereo",
-          "-t",
+          '-y',
+          '-f',
+          'lavfi',
+          '-i',
+          'anullsrc=r=44100:cl=stereo',
+          '-t',
           String(rawVideoDurationMs / 1000),
           mixedAudioPath,
         ],
-        { stdio: "ignore" },
+        { stdio: 'ignore' },
       );
     } else {
-      const audioArgs: string[] = ["-y"];
+      const audioArgs: string[] = ['-y'];
       const filterParts: string[] = [];
       let inputIdx = 0;
 
       const voiceLabels: string[] = [];
       for (const cue of this.cues) {
         const idx = inputIdx++;
-        audioArgs.push("-i", cue.audioPath);
+        audioArgs.push('-i', cue.audioPath);
         const delayMs = Math.max(0, Math.round(cue.startMs));
         filterParts.push(
-          `[${idx}:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,adelay=${delayMs}|${delayMs}[v${idx}]`,
+          `[${String(idx)}:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,adelay=${String(delayMs)}|${String(delayMs)}[v${String(idx)}]`,
         );
-        voiceLabels.push(`[v${idx}]`);
+        voiceLabels.push(`[v${String(idx)}]`);
       }
 
       const pageLabels: string[] = [];
       for (const track of validPageTracks) {
         const idx = inputIdx++;
-        audioArgs.push("-i", track.audioPath);
+        audioArgs.push('-i', track.audioPath);
         const delayMs = Math.max(0, Math.round(track.startMs));
         filterParts.push(
-          `[${idx}:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,adelay=${delayMs}|${delayMs}[p${idx}]`,
+          `[${String(idx)}:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,adelay=${String(delayMs)}|${String(delayMs)}[p${String(idx)}]`,
         );
-        pageLabels.push(`[p${idx}]`);
+        pageLabels.push(`[p${String(idx)}]`);
       }
 
       if (voiceLabels.length > 0 && pageLabels.length > 0) {
         const voiceMix =
           voiceLabels.length === 1
-            ? `${voiceLabels[0]}apad=pad_dur=0.5[vbus]`
-            : `${voiceLabels.join("")}amix=inputs=${voiceLabels.length}:duration=longest:normalize=0,apad=pad_dur=0.5[vbus]`;
+            ? `${voiceLabels[0] ?? ''}apad=pad_dur=0.5[vbus]`
+            : `${voiceLabels.join('')}amix=inputs=${String(voiceLabels.length)}:duration=longest:normalize=0,apad=pad_dur=0.5[vbus]`;
         const pageMix =
           pageLabels.length === 1
-            ? `${pageLabels[0]}volume=0.85,apad=pad_dur=0.5[pbus]`
-            : `${pageLabels.join("")}amix=inputs=${pageLabels.length}:duration=longest:normalize=0,volume=0.85,apad=pad_dur=0.5[pbus]`;
+            ? `${pageLabels[0] ?? ''}volume=0.85,apad=pad_dur=0.5[pbus]`
+            : `${pageLabels.join('')}amix=inputs=${String(pageLabels.length)}:duration=longest:normalize=0,volume=0.85,apad=pad_dur=0.5[pbus]`;
         filterParts.push(
           voiceMix,
           pageMix,
@@ -844,92 +718,65 @@ export class DemoNarrator {
       } else if (voiceLabels.length > 0) {
         filterParts.push(
           voiceLabels.length === 1
-            ? `${voiceLabels[0]}apad=pad_dur=0.5[aout]`
-            : `${voiceLabels.join("")}amix=inputs=${voiceLabels.length}:duration=longest:normalize=0,apad=pad_dur=0.5[aout]`,
+            ? `${voiceLabels[0] ?? ''}apad=pad_dur=0.5[aout]`
+            : `${voiceLabels.join('')}amix=inputs=${String(voiceLabels.length)}:duration=longest:normalize=0,apad=pad_dur=0.5[aout]`,
         );
       } else {
         filterParts.push(
           pageLabels.length === 1
-            ? `${pageLabels[0]}apad=pad_dur=0.5[aout]`
-            : `${pageLabels.join("")}amix=inputs=${pageLabels.length}:duration=longest:normalize=0,apad=pad_dur=0.5[aout]`,
+            ? `${pageLabels[0] ?? ''}apad=pad_dur=0.5[aout]`
+            : `${pageLabels.join('')}amix=inputs=${String(pageLabels.length)}:duration=longest:normalize=0,apad=pad_dur=0.5[aout]`,
         );
       }
 
       audioArgs.push(
-        "-filter_complex",
-        filterParts.join(";"),
-        "-map",
-        "[aout]",
-        "-ar",
-        "44100",
-        "-ac",
-        "2",
+        '-filter_complex',
+        filterParts.join(';'),
+        '-map',
+        '[aout]',
+        '-ar',
+        '44100',
+        '-ac',
+        '2',
         mixedAudioPath,
       );
-      execFileSync("ffmpeg", audioArgs, { stdio: "pipe" });
+      execFileSync('ffmpeg', audioArgs, { stdio: 'pipe' });
     }
 
-    const videoFilters: string[] = [
-      `tpad=stop_mode=clone:stop_duration=${tailPadSec.toFixed(2)}`,
-    ];
+    const videoFilters: string[] = [`tpad=stop_mode=clone:stop_duration=${tailPadSec.toFixed(2)}`];
     if (this.burnSubtitles && this.cues.length > 0) {
-      const escapedSrt = srtPath
-        .replace(/\\/g, "\\\\")
-        .replace(/:/g, "\\:")
-        .replace(/'/g, "\\'");
+      const escapedSrt = srtPath.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
       const forceStyle =
-        "FontName=DejaVu Sans,FontSize=18,PrimaryColour=&H00FFFFFF,BackColour=&H99000000,BorderStyle=4,Outline=0,Shadow=0,MarginV=24";
-      videoFilters.push(
-        `subtitles='${escapedSrt}':force_style='${forceStyle}'`,
-      );
+        'FontName=DejaVu Sans,FontSize=18,PrimaryColour=&H00FFFFFF,BackColour=&H99000000,BorderStyle=4,Outline=0,Shadow=0,MarginV=24';
+      videoFilters.push(`subtitles='${escapedSrt}':force_style='${forceStyle}'`);
     }
 
-    const muxArgs: string[] = [
-      "-y",
-      "-i",
-      rawVideoPath,
-      "-i",
-      mixedAudioPath,
-    ];
+    const muxArgs: string[] = ['-y', '-i', rawVideoPath, '-i', mixedAudioPath];
     if (this.cues.length > 0) {
-      muxArgs.push("-i", srtPath);
+      muxArgs.push('-i', srtPath);
+    }
+    muxArgs.push('-vf', videoFilters.join(','), '-map', '0:v:0', '-map', '1:a:0');
+    if (this.cues.length > 0) {
+      muxArgs.push('-map', '2:s:0', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');
     }
     muxArgs.push(
-      "-vf",
-      videoFilters.join(","),
-      "-map",
-      "0:v:0",
-      "-map",
-      "1:a:0",
-    );
-    if (this.cues.length > 0) {
-      muxArgs.push(
-        "-map",
-        "2:s:0",
-        "-c:s",
-        "mov_text",
-        "-metadata:s:s:0",
-        "language=eng",
-      );
-    }
-    muxArgs.push(
-      "-c:v",
-      "libx264",
-      "-pix_fmt",
-      "yuv420p",
-      "-preset",
-      "fast",
-      "-crf",
-      "22",
-      "-c:a",
-      "aac",
-      "-b:a",
-      "192k",
-      "-movflags",
-      "+faststart",
+      '-c:v',
+      'libx264',
+      '-pix_fmt',
+      'yuv420p',
+      '-preset',
+      'fast',
+      '-crf',
+      '22',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k',
+      '-movflags',
+      '+faststart',
       videoPath,
     );
-    execFileSync("ffmpeg", muxArgs, { stdio: "pipe" });
+    execFileSync('ffmpeg', muxArgs, { stdio: 'pipe' });
 
     const finalDurationSec = probeDurationMs(videoPath) / 1000;
     return {

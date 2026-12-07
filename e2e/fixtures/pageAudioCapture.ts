@@ -118,6 +118,7 @@ export class PageAudioCapture {
       interface TapState {
         ctxId: number;
         bus: GainNode;
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- ScriptProcessorNode is used intentionally for headless demo audio capture
         proc: ScriptProcessorNode;
         pending: Int16Array[];
         pendingFrames: number;
@@ -176,6 +177,7 @@ export class PageAudioCapture {
 
         const ctxId = nextCtxId++;
         const bus = ctx.createGain();
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- ScriptProcessorNode is used intentionally for headless demo audio capture
         const proc = ctx.createScriptProcessor(4096, 2, 2);
 
         state = {
@@ -198,12 +200,15 @@ export class PageAudioCapture {
         const tapRef = state;
         const flushThresholdFrames = Math.round(ctx.sampleRate * 0.4); // ~400ms batches
 
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- ScriptProcessorNode callback for demo capture
         proc.onaudioprocess = (ev: AudioProcessingEvent) => {
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- AudioProcessingEvent outputBuffer
           const out = ev.outputBuffer;
           for (let ch = 0; ch < out.numberOfChannels; ch++) {
             out.getChannelData(ch).fill(0);
           }
 
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- AudioProcessingEvent inputBuffer
           const inp = ev.inputBuffer;
           const frames = inp.length;
           const inL = inp.getChannelData(0);
@@ -325,7 +330,7 @@ export class PageAudioCapture {
 
     for (const buf of this.buffers.values()) {
       if (buf.totalSamples === 0 || buf.peakAbs < 1e-5) continue;
-      const wavPath = path.join(outputDir, `page-audio-${buf.ctxId}.wav`);
+      const wavPath = path.join(outputDir, `page-audio-${String(buf.ctxId)}.wav`);
       writeFileSync(wavPath, encodeStereoWav(buf.sampleRate, buf.chunks));
       const startMs = Math.max(0, buf.startEpochMs - narratorStartEpochMs);
       const durationSec = buf.totalSamples / buf.sampleRate;

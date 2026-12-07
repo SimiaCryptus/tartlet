@@ -31,7 +31,10 @@ const splash = createSplashHelpers({
   tokensCssPath: TOKENS_CSS_PATH,
 });
 
-export const { showIntroSplash, showOutroSplash } = splash;
+export const showIntroSplash: typeof splash.showIntroSplash = (...args) =>
+  splash.showIntroSplash(...args);
+export const showOutroSplash: typeof splash.showOutroSplash = (...args) =>
+  splash.showOutroSplash(...args);
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -113,17 +116,21 @@ async function startStaticAppServer(app: TartletApp): Promise<StaticServerHandle
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => resolve());
+    server.listen(0, "127.0.0.1", () => {
+      resolve();
+    });
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${String(addr.port)}/`;
 
   return {
     url,
     stop: async () => {
       await new Promise<void>((resolve) => {
-        server.close(() => resolve());
+        server.close(() => {
+          resolve();
+        });
       });
     },
   };
@@ -190,7 +197,7 @@ export async function setupEpisode(options: {
               )
               .join(", ");
             console.log(
-              `[audio] Captured ${pageTracks.length} page audio track(s): ${summary}`,
+              `[audio] Captured ${String(pageTracks.length)} page audio track(s): ${summary}`,
             );
           } else {
             console.warn(

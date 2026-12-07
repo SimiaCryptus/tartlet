@@ -1,5 +1,10 @@
 import type { Locator, Page } from "@playwright/test";
 
+interface DemoCursorWindow extends Window {
+  __demoCursorMove?: (x: number, y: number) => void;
+  __demoCursorClick?: (x: number, y: number) => void;
+}
+
 /**
  * Installs a visible pointer cursor and click-ripple overlay in the page
  * (surviving navigations & reloads via addInitScript) so viewers of recorded
@@ -16,7 +21,9 @@ export async function installDemoCursor(
     const LAYER_ID = "demo-cursor-layer";
 
     function mount() {
-      if (!document.head || !document.body) return;
+      const head = document.head as HTMLHeadElement | null;
+      const body = document.body as HTMLBodyElement | null;
+      if (!head || !body) return;
 
       if (!document.getElementById(STYLE_ID)) {
         const style = document.createElement("style");
@@ -73,24 +80,27 @@ export async function installDemoCursor(
       }
     }
 
-    (window as any).__demoCursorMove = (x: number, y: number) => {
+    const win = window as DemoCursorWindow;
+    win.__demoCursorMove = (x: number, y: number) => {
       mount();
       const ptr = document.getElementById("demo-cursor-pointer");
       if (ptr) {
-        ptr.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+        ptr.style.transform = `translate3d(${String(Math.round(x))}px, ${String(Math.round(y))}px, 0)`;
       }
     };
 
-    (window as any).__demoCursorClick = (x: number, y: number) => {
+    win.__demoCursorClick = (x: number, y: number) => {
       mount();
       const layer = document.getElementById(LAYER_ID);
       if (!layer) return;
       const ring = document.createElement("div");
       ring.className = "demo-click-ripple";
-      ring.style.left = `${Math.round(x)}px`;
-      ring.style.top = `${Math.round(y)}px`;
+      ring.style.left = `${String(Math.round(x))}px`;
+      ring.style.top = `${String(Math.round(y))}px`;
       layer.appendChild(ring);
-      window.setTimeout(() => ring.remove(), 560);
+      window.setTimeout(() => {
+        ring.remove();
+      }, 560);
     };
 
     if (document.readyState === "loading") {
@@ -112,7 +122,9 @@ async function glideToLocator(
   const y = box.y + box.height / 2;
   await page.evaluate(
     ([cx, cy]) => {
-      (window as any).__demoCursorMove?.(cx, cy);
+      if (cx !== undefined && cy !== undefined) {
+        (window as DemoCursorWindow).__demoCursorMove?.(cx, cy);
+      }
     },
     [x, y],
   );
@@ -140,7 +152,9 @@ export async function demoClick(
   if (pt) {
     await page.evaluate(
       ([cx, cy]) => {
-        (window as any).__demoCursorClick?.(cx, cy);
+        if (cx !== undefined && cy !== undefined) {
+          (window as DemoCursorWindow).__demoCursorClick?.(cx, cy);
+        }
       },
       [pt.x, pt.y],
     );

@@ -396,6 +396,59 @@ body.has-pulse .badge::before {
     0 8px 20px -12px var(--accent);
 }
 
+.docs-menu {
+  position: relative;
+}
+.docs-menu > summary {
+  list-style: none;
+}
+.docs-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.docs-menu[open] > summary {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+.docs-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1000;
+  min-width: 210px;
+  display: grid;
+  gap: 1px;
+  padding: 6px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--float-shadow);
+  animation: pop 0.18s var(--ease);
+  transform-origin: top right;
+}
+.docs-dropdown a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.docs-dropdown a:hover,
+.docs-dropdown a:focus-visible {
+  background: var(--grad-soft);
+  color: var(--accent);
+  outline: none;
+}
+.docs-dropdown hr {
+  margin: 4px 6px;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
 /* ============================================================================
    Desk and docks
    ========================================================================== */

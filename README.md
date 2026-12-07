@@ -111,6 +111,10 @@ To use it in a page:
 
 ## Documentation
 
+- [Onboarding reference (humans & AI agents)](docs/onboarding.md): zero-install standalone CLI
+  (`https://tartlet.cognotik.com/tartlet.mjs`), standalone browser runtime
+  (`https://tartlet.cognotik.com/tartlet-player.mjs`), composition repair loop, and hosted docs
+  (`https://tartlet.cognotik.com/onboarding.md`)
 - [Getting started](docs/getting-started.md): setup, scripts, the CLI, Deno and deployment
 - [Architecture](docs/architecture.md): pipeline, layer contracts, time, seeds and the
   dependency graph

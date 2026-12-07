@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
+import { getAllDocAssets, getDocAsset } from '../../scripts/docs-render';
+import { buildStandaloneCli, buildStandalonePlayer } from '../../scripts/standalone-bundles';
 // Mirror tsconfig.base.json `paths` so the build never depends on workspace linking.
 const pkgs = fileURLToPath(new URL('../../packages/', import.meta.url));
 const alias = Object.fromEntries(
@@ -333,6 +335,8 @@ function pwa(): Plugin {
         if (
           fileName.endsWith('.map') ||
           fileName === 'sw.js' ||
+          fileName === 'tartlet.mjs' ||
+          fileName === 'tartlet-player.mjs' ||
           fileName.startsWith('samples/') ||
           fileName.startsWith('clips/open/')
         )
@@ -365,9 +369,67 @@ function pwa(): Plugin {
 const CSP =
   "default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' blob: data: https:; object-src 'none'; base-uri 'none'";
 
+function docs(): Plugin {
+  return {
+    name: 'tartlet-docs',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url ?? '').split('?')[0] ?? '';
+        const name = /^\/([a-z0-9-]+\.(?:md|html))$/i.exec(path)?.[1];
+        const asset = name ? getDocAsset(name) : undefined;
+        if (!asset) {
+          next();
+          return;
+        }
+        res.setHeader('Content-Type', asset.contentType);
+        res.end(asset.source);
+      });
+    },
+    generateBundle() {
+      for (const asset of getAllDocAssets()) {
+        this.emitFile({ type: 'asset', fileName: asset.fileName, source: asset.source });
+      }
+    },
+  };
+}
+
+function standaloneBundles(): Plugin {
+  let cliCache: Promise<string> | undefined;
+  let playerCache: Promise<string> | undefined;
+  const getCli = (): Promise<string> => (cliCache ??= buildStandaloneCli());
+  const getPlayer = (): Promise<string> => (playerCache ??= buildStandalonePlayer());
+  return {
+    name: 'tartlet-standalone-bundles',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url ?? '').split('?')[0] ?? '';
+        if (path === '/tartlet.mjs' || path === '/tartlet-player.mjs') {
+          const loader = path === '/tartlet.mjs' ? getCli() : getPlayer();
+          void loader.then(
+            (code) => {
+              res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+              res.end(code);
+            },
+            (err: unknown) => {
+              next(err);
+            },
+          );
+          return;
+        }
+        next();
+      });
+    },
+    async generateBundle() {
+      const [cli, player] = await Promise.all([buildStandaloneCli(), buildStandalonePlayer()]);
+      this.emitFile({ type: 'asset', fileName: 'tartlet.mjs', source: cli });
+      this.emitFile({ type: 'asset', fileName: 'tartlet-player.mjs', source: player });
+    },
+  };
+}
+
 export default defineConfig({
   resolve: { alias },
-  plugins: [albums(), collection(), demoClips(), pwa()],
+  plugins: [albums(), collection(), demoClips(), docs(), standaloneBundles(), pwa()],
   preview: { headers: { 'Content-Security-Policy': CSP, 'Cross-Origin-Opener-Policy': 'same-origin' } },
   // Workers are created with { type: 'module' }, so build them as ES modules (IIFE cannot code-split).
   worker: { format: 'es' },
