@@ -17,23 +17,65 @@ function packageAliases(): Record<string, string> {
   );
 }
 
-interface RollupChunkLike {
+interface RollupOutputItemLike {
   readonly type: string;
+  readonly fileName?: string;
   readonly code?: string;
+  readonly source?: string | Uint8Array;
 }
 
 interface RollupOutputLike {
-  readonly output: readonly RollupChunkLike[];
+  readonly output: readonly RollupOutputItemLike[];
+}
+
+function collectOutputs(result: unknown): readonly RollupOutputItemLike[] {
+  const outputs = Array.isArray(result) ? (result as RollupOutputLike[]) : [result as RollupOutputLike];
+  return outputs.flatMap((out) => out.output);
 }
 
 function extractCode(result: unknown, label: string): string {
-  const outputs = Array.isArray(result) ? (result as RollupOutputLike[]) : [result as RollupOutputLike];
-  for (const out of outputs) {
-    for (const item of out.output) {
-      if (item.type === 'chunk' && typeof item.code === 'string') return item.code;
-    }
+  for (const item of collectOutputs(result)) {
+    if (item.type === 'chunk' && typeof item.code === 'string') return item.code;
   }
   throw new Error(`Failed to extract bundled code for ${label}`);
+}
+
+const WORKER_BLOB_HELPER = [
+  'const __tartletWorkerBlobUrls = new Map();',
+  'function __tartletWorkerBlobUrl(key, source) {',
+  '  let url = __tartletWorkerBlobUrls.get(key);',
+  '  if (!url) {',
+  '    url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));',
+  '    __tartletWorkerBlobUrls.set(key, url);',
+  '  }',
+  '  return url;',
+  '}',
+].join('\n');
+
+function inlineEmittedWorkers(result: unknown, code: string): string {
+  const assets = new Map<string, string>();
+  for (const item of collectOutputs(result)) {
+    if (item.type === 'asset' && typeof item.fileName === 'string' && item.source !== undefined) {
+      const text = typeof item.source === 'string' ? item.source : Buffer.from(item.source).toString('utf8');
+      assets.set(item.fileName, text);
+    }
+  }
+  if (assets.size === 0) return code;
+
+  const rewritten = code.replace(
+    /new URL\(\s*(?:\/\*[\s\S]*?\*\/\s*)?["']\/(assets\/[^"']+)["']\s*,\s*import\.meta\.url\s*\)/g,
+    (match, assetPath: string) => {
+      const source = assets.get(assetPath);
+      if (source === undefined) return match;
+      return `__tartletWorkerBlobUrl(${JSON.stringify(assetPath)}, ${JSON.stringify(source)})`;
+    },
+  );
+
+  if (/["']\/assets\/[^"']*worker[^"']*\.js["']/.test(rewritten)) {
+    throw new Error('Standalone tartlet-player.mjs still references an external /assets/ worker');
+  }
+
+  return rewritten !== code ? `${WORKER_BLOB_HELPER}\n${rewritten}` : rewritten;
 }
 
 export async function buildStandaloneCli(): Promise<string> {
@@ -83,5 +125,6 @@ export async function buildStandalonePlayer(): Promise<string> {
       },
     },
   });
-  return extractCode(result, 'tartlet-player.mjs');
+  const code = extractCode(result, 'tartlet-player.mjs');
+  return inlineEmittedWorkers(result, code);
 }
