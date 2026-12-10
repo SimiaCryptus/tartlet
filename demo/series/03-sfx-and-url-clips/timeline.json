@@ -3,54 +3,125 @@
   "slug": "03-sfx-and-url-clips",
   "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T09:12:36.229Z",
-  "clockOriginEpochMs": 1796893954937,
+  "generatedAt": "2026-12-10T12:12:45.217Z",
+  "clockOriginEpochMs": 1796904699474,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 1292
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 59160,
+    "rawVideoDurationMs": 58640
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 11,
+      "endMs": 2503,
+      "durationMs": 2492,
+      "label": "UI SFX & URL Clips"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 1292,
-      "durationMs": 1292,
+      "startMs": 2503,
+      "endMs": 54835,
+      "durationMs": 52332,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 54835,
+      "endMs": 58692,
+      "durationMs": 3857,
+      "label": "Explore Tartlet · Music Runtime"
+    },
     "sections": [
       {
         "title": "Episode 3: UI sound effects and runtime-calibrated URL clips",
         "status": "passed",
         "startMs": 0,
-        "endMs": 1275,
-        "durationMs": 1307
+        "endMs": 58693,
+        "durationMs": 58761
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "UI SFX & URL Clips",
+      "startMs": 11,
+      "endMs": 2503,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "UI SFX & URL Clips",
+        "subtitle": "Procedural web sound effects and automatic WAV resampling & concert-pitch retuning.",
+        "commands": [
+          "data-sfx",
+          "Stereo Click Pad",
+          "importClip()"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2492
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2599,
+      "endMs": 11239,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 1,
+        "text": "Because Tartlet compiles tiny text patterns into Web Audio, it is ideal for procedural UI sound effects and calibrated audio clips.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
       "kind": "screenshot",
       "label": "sfx-demo-overview",
-      "startMs": 94,
-      "endMs": 226,
+      "startMs": 11703,
+      "endMs": 11848,
       "data": {
         "slug": "sfx-demo-overview",
         "narrative": "Tartlet Sound Effects demo showing button triggers, click pad, form controls, and URL clip calibration.",
         "imageRelPath": "screenshots/01-sfx-demo-overview.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 132
+      "id": 3,
+      "durationMs": 145
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11848,
+      "endMs": 21688,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Each button declares a data-sfx attribute. Clicking Like, Success, or Notify compiles once and reveals the exact Tartlet source below.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "click",
       "label": "Like",
-      "startMs": 226,
-      "endMs": 309,
+      "startMs": 12485,
+      "endMs": 12905,
       "point": {
         "x": 287.6,
         "y": 302.8,
@@ -72,16 +143,17 @@
         "text": "Like"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 11848
       },
-      "id": 2,
-      "durationMs": 83
+      "id": 5,
+      "durationMs": 420
     },
     {
       "kind": "click",
       "label": "Success",
-      "startMs": 345,
-      "endMs": 377,
+      "startMs": 13561,
+      "endMs": 13975,
       "point": {
         "x": 442.6,
         "y": 302.8,
@@ -103,16 +175,17 @@
         "text": "Success"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 12911
       },
-      "id": 3,
-      "durationMs": 32
+      "id": 6,
+      "durationMs": 414
     },
     {
       "kind": "click",
       "label": "Notify",
-      "startMs": 381,
-      "endMs": 425,
+      "startMs": 14614,
+      "endMs": 15015,
       "point": {
         "x": 458.1,
         "y": 352.1,
@@ -134,30 +207,45 @@
         "text": "Notify"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 13984
       },
-      "id": 4,
-      "durationMs": 44
+      "id": 7,
+      "durationMs": 401
     },
     {
       "kind": "screenshot",
       "label": "sfx-buttons-source",
-      "startMs": 432,
-      "endMs": 579,
+      "startMs": 22146,
+      "endMs": 22297,
       "data": {
         "slug": "sfx-buttons-source",
         "narrative": "Triggered button SFX with its compiled Tartlet source displayed in the Last Sound panel.",
         "imageRelPath": "screenshots/02-sfx-buttons-source.png",
         "index": 2
       },
-      "id": 5,
-      "durationMs": 147
+      "id": 8,
+      "durationMs": 151
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22297,
+      "endMs": 30857,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 3,
+        "text": "The click pad maps vertical position to pitch and horizontal position to stereo pan, while form toggles and typing trigger tactile cues.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
     },
     {
       "kind": "click",
       "label": "toggle",
-      "startMs": 595,
-      "endMs": 647,
+      "startMs": 23211,
+      "endMs": 23612,
       "point": {
         "x": 920.7,
         "y": 242.9,
@@ -179,16 +267,49 @@
         "id": "toggle"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 22574
       },
-      "id": 6,
-      "durationMs": 52
+      "id": 10,
+      "durationMs": 401
+    },
+    {
+      "kind": "click",
+      "label": "typing",
+      "startMs": 24258,
+      "endMs": 24421,
+      "point": {
+        "x": 1045.3,
+        "y": 317.7,
+        "normX": 0.7259,
+        "normY": 0.3177
+      },
+      "box": {
+        "x": 907.7,
+        "y": 297.1,
+        "width": 275.3,
+        "height": 41.3,
+        "normX": 0.6303,
+        "normY": 0.2971,
+        "normWidth": 0.1912,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "input",
+        "id": "typing"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23632
+      },
+      "id": 11,
+      "durationMs": 163
     },
     {
       "kind": "type",
       "label": "typing",
-      "startMs": 647,
-      "endMs": 666,
+      "startMs": 24421,
+      "endMs": 25183,
       "point": {
         "x": 1045.3,
         "y": 317.7,
@@ -212,14 +333,28 @@
       "data": {
         "text": "Hello Tartlet!"
       },
-      "id": 7,
-      "durationMs": 19
+      "id": 12,
+      "durationMs": 762
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31312,
+      "endMs": 36192,
+      "durationMs": 4880,
+      "data": {
+        "cueIndex": 4,
+        "text": "You can also edit a custom sound effect inline and audition it with one click.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
     },
     {
       "kind": "click",
       "label": "custom-play",
-      "startMs": 672,
-      "endMs": 731,
+      "startMs": 31926,
+      "endMs": 32382,
       "point": {
         "x": 287.8,
         "y": 741.2,
@@ -243,21 +378,36 @@
         "text": "Play"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 31312
       },
-      "id": 8,
-      "durationMs": 59
+      "id": 14,
+      "durationMs": 456
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 36646,
+      "endMs": 46806,
+      "durationMs": 10160,
+      "data": {
+        "cueIndex": 5,
+        "text": "Tartlet can import raw WAV clips by URL, automatically resampling and retuning detuned samples to concert pitch at A4 equals 440 Hertz.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
     },
     {
       "kind": "click",
       "label": "Load detuned chime (22 kHz, +35¢)",
-      "startMs": 735,
-      "endMs": 788,
+      "startMs": 37257,
+      "endMs": 37750,
       "point": {
         "x": 401.3,
-        "y": 997.9,
+        "y": 978.9,
         "normX": 0.2787,
-        "normY": 0.9979
+        "normY": 0.9789
       },
       "box": {
         "x": 257,
@@ -274,35 +424,50 @@
         "text": "Load detuned chime (22 kHz, +35¢)"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 36647
       },
-      "id": 9,
-      "durationMs": 53
+      "id": 16,
+      "durationMs": 493
     },
     {
       "kind": "screenshot",
       "label": "clip-calibrated",
-      "startMs": 836,
-      "endMs": 983,
+      "startMs": 47266,
+      "endMs": 47410,
       "data": {
         "slug": "clip-calibrated",
         "narrative": "Detuned 22 kHz WAV clip imported, resampled, and retuned to concert pitch.",
         "imageRelPath": "screenshots/03-clip-calibrated.png",
         "index": 3
       },
-      "id": 10,
-      "durationMs": 147
+      "id": 17,
+      "durationMs": 144
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 47410,
+      "endMs": 54130,
+      "durationMs": 6720,
+      "data": {
+        "cueIndex": 6,
+        "text": "Once calibrated, the detuned chime plays cleanly in tune across chords, scales, and arpeggios.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
     },
     {
       "kind": "click",
       "label": "clip-play-chord",
-      "startMs": 983,
-      "endMs": 1024,
+      "startMs": 48042,
+      "endMs": 48692,
       "point": {
         "x": 342.1,
-        "y": 1060.3,
+        "y": 500.3,
         "normX": 0.2376,
-        "normY": 1.0603
+        "normY": 0.5003
       },
       "box": {
         "x": 257,
@@ -320,16 +485,17 @@
         "text": "Play C major chord"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 47410
       },
-      "id": 11,
-      "durationMs": 41
+      "id": 19,
+      "durationMs": 650
     },
     {
       "kind": "click",
       "label": "clip-play-scale",
-      "startMs": 1024,
-      "endMs": 1076,
+      "startMs": 49913,
+      "endMs": 50563,
       "point": {
         "x": 517.7,
         "y": 500.3,
@@ -352,16 +518,17 @@
         "text": "Play C major scale"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 49297
       },
-      "id": 12,
-      "durationMs": 52
+      "id": 20,
+      "durationMs": 650
     },
     {
       "kind": "click",
       "label": "clip-play-arp",
-      "startMs": 1076,
-      "endMs": 1125,
+      "startMs": 51976,
+      "endMs": 52627,
       "point": {
         "x": 674.4,
         "y": 500.3,
@@ -384,24 +551,59 @@
         "text": "Play arpeggio"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 51367
       },
-      "id": 13,
-      "durationMs": 49
+      "id": 21,
+      "durationMs": 651
     },
     {
       "kind": "screenshot",
       "label": "clip-arpeggio-played",
-      "startMs": 1127,
-      "endMs": 1274,
+      "startMs": 54587,
+      "endMs": 54720,
       "data": {
         "slug": "clip-arpeggio-played",
         "narrative": "Calibrated URL clip played as a musical arpeggio via Tartlet source.",
         "imageRelPath": "screenshots/04-clip-arpeggio-played.png",
         "index": 4
       },
-      "id": 14,
-      "durationMs": 147
+      "id": 22,
+      "durationMs": 133
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tartlet · Music Runtime",
+      "startMs": 54835,
+      "endMs": 58692,
+      "box": {
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
+      },
+      "data": {
+        "heading": "Explore Tartlet · Music Runtime",
+        "repoUrl": "https://github.com/SimiaCryptus/tartlet",
+        "installCmd": "pnpm install && pnpm --filter playground dev",
+        "theme": "system",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 23,
+      "durationMs": 3857
     }
   ]
 }

@@ -1,0 +1,73 @@
+{
+  "projectName": "Tartlet",
+  "tagline": "A deterministic, sandbox-safe music runtime for Strudel-style mini-notation compositions — never evaluating JavaScript.",
+  "repoUrl": "tartlet.cognotik.com",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0e0a14",
+    "surface": "#1b1424",
+    "brand": "#ff4f6d",
+    "accent": "#8b5cf6",
+    "text": "#f6f0f3",
+    "textMuted": "#b2a3ad"
+  },
+  "intro": {
+    "durationSec": 3.4,
+    "eyebrow": "Cognotik Tools",
+    "title": "Tartlet",
+    "subtitle": "Sandbox-safe Strudel mini-notation music runtime for the browser.",
+    "badges": ["Sandbox-Safe", "Mini-Notation", "Web Audio", "Zero Eval"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "cta": "Open in Browser",
+    "heading": "Try Tartlet",
+    "subtitle": "Deterministic music runtime, playground, synth & theremin — Apache-2.0 open source.",
+    "url": "tartlet.cognotik.com"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 14,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-playground-overview",
+      "label": "Playground & Live Editing",
+      "offsetSec": 0.7,
+      "maxDurationSec": 18.0
+    },
+    {
+      "slug": "02-albums-queue-library",
+      "label": "Curated Albums & Search",
+      "offsetSec": 9.7,
+      "maxDurationSec": 13.5
+    },
+    {
+      "slug": "03-sfx-and-url-clips",
+      "label": "Procedural UI Sound Effects",
+      "offsetSec": 9.1,
+      "maxDurationSec": 10.6
+    },
+    {
+      "slug": "04-synth-keyboard",
+      "label": "Neon Poly Synth & Backing Beat",
+      "offsetSec": 30.1,
+      "maxDurationSec": 15.9
+    },
+    {
+      "slug": "05-theremin-expression",
+      "label": "Expressive Theremin & Jam",
+      "offsetSec": 27.7,
+      "maxDurationSec": 8.7
+    }
+  ]
+}

@@ -1,24 +1,24 @@
 1
-00:00:02,596 --> 00:00:11,236
+00:00:02,599 --> 00:00:11,239
 Because Tartlet compiles tiny text patterns into Web Audio, it is ideal for procedural UI sound effects and calibrated audio clips.
 
 2
-00:00:11,865 --> 00:00:21,945
+00:00:11,848 --> 00:00:21,688
 Each button declares a data-sfx attribute. Clicking Like, Success, or Notify compiles once and reveals the exact Tartlet source below.
 
 3
-00:00:22,564 --> 00:00:31,124
+00:00:22,297 --> 00:00:30,857
 The click pad maps vertical position to pitch and horizontal position to stereo pan, while form toggles and typing trigger tactile cues.
 
 4
-00:00:31,581 --> 00:00:36,381
+00:00:31,312 --> 00:00:36,192
 You can also edit a custom sound effect inline and audition it with one click.
 
 5
-00:00:36,836 --> 00:00:46,836
+00:00:36,646 --> 00:00:46,806
 Tartlet can import raw WAV clips by URL, automatically resampling and retuning detuned samples to concert pitch at A4 equals 440 Hertz.
 
 6
-00:00:47,446 --> 00:00:54,166
+00:00:47,410 --> 00:00:54,130
 Once calibrated, the detuned chime plays cleanly in tune across chords, scales, and arpeggios.
 

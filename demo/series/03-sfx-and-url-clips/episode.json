@@ -3,14 +3,23 @@
   "slug": "03-sfx-and-url-clips",
   "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T09:12:36.230Z",
+  "generatedAt": "2026-12-10T12:12:45.220Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 59.16,
+    "cueCount": 6
+  },
   "timelineRelPath": "timeline.json",
   "sections": [
     {
@@ -42,7 +51,7 @@
           "alt": "Calibrated URL clip played as a musical arpeggio via Tartlet source."
         }
       ],
-      "durationMs": 1307
+      "durationMs": 58761
     }
   ]
 }

@@ -3,68 +3,153 @@
   "slug": "05-theremin-expression",
   "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T09:12:46.206Z",
-  "clockOriginEpochMs": 1796893962772,
+  "generatedAt": "2026-12-10T12:14:57.698Z",
+  "clockOriginEpochMs": 1796904840219,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 3434
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 51440,
+    "rawVideoDurationMs": 50920
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 23,
+      "endMs": 2569,
+      "durationMs": 2546,
+      "label": "Expressive Theremin"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 3434,
-      "durationMs": 3434,
+      "startMs": 2569,
+      "endMs": 47143,
+      "durationMs": 44574,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 47143,
+      "endMs": 51000,
+      "durationMs": 3857,
+      "label": "Explore Tartlet · Music Runtime"
+    },
     "sections": [
       {
         "title": "Episode 5: Continuous-pitch theremin, scale snap, and accompaniment",
         "status": "passed",
         "startMs": 0,
-        "endMs": 3417,
-        "durationMs": 3448
+        "endMs": 51001,
+        "durationMs": 51113
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Expressive Theremin",
+      "startMs": 23,
+      "endMs": 2569,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 5",
+        "title": "Expressive Theremin",
+        "subtitle": "Continuous 2D voice modulation, pitch quantization, vocal timbres, and Tartlet accompaniment.",
+        "commands": [
+          "updateVoice()",
+          "Scale Snap",
+          "Hold + Jam"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2546
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2873,
+      "endMs": 11913,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 1,
+        "text": "Our final app is a continuous-pitch Theremin built on Tartlet's live updateVoice API, canvas aurora visuals, and tonal pitch quantization.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
       "kind": "screenshot",
       "label": "theremin-initial",
-      "startMs": 150,
-      "endMs": 645,
+      "startMs": 12384,
+      "endMs": 12994,
       "data": {
         "slug": "theremin-initial",
         "narrative": "Continuous-pitch Theremin stage ready for 2D pointer or touch input.",
         "imageRelPath": "screenshots/01-theremin-initial.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 495
+      "id": 3,
+      "durationMs": 610
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13041,
+      "endMs": 21441,
+      "durationMs": 8400,
+      "data": {
+        "cueIndex": 2,
+        "text": "Slide across the two-dimensional stage to bend pitch horizontally and swell volume vertically, watching the HUD readouts update in real time.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "screenshot",
       "label": "theremin-active-glide",
-      "startMs": 960,
-      "endMs": 1505,
+      "startMs": 21914,
+      "endMs": 22632,
       "data": {
         "slug": "theremin-active-glide",
         "narrative": "Active 2D glide sweeping frequency, note name, volume, and tone meters live.",
         "imageRelPath": "screenshots/02-theremin-active-glide.png",
         "index": 2
       },
-      "id": 2,
-      "durationMs": 545
+      "id": 5,
+      "durationMs": 718
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22646,
+      "endMs": 30166,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 3,
+        "text": "Enable Snap to quantize pitch to a musical scale, then open the Sound Lab drawer to switch to a vocal Aah timbre.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
     },
     {
       "kind": "click",
       "label": "snap-btn",
-      "startMs": 1508,
-      "endMs": 1614,
+      "startMs": 24005,
+      "endMs": 24542,
       "point": {
         "x": 582,
         "y": 955,
@@ -88,16 +173,17 @@
         "text": "SNAP"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 22646
       },
-      "id": 3,
-      "durationMs": 106
+      "id": 7,
+      "durationMs": 537
     },
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 1645,
-      "endMs": 1738,
+      "startMs": 26064,
+      "endMs": 26656,
       "point": {
         "x": 858,
         "y": 955,
@@ -121,28 +207,29 @@
         "text": "LAB"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 24596
       },
-      "id": 4,
-      "durationMs": 93
+      "id": 8,
+      "durationMs": 592
     },
     {
       "kind": "select",
       "label": "timbre",
-      "startMs": 1744,
-      "endMs": 1765,
+      "startMs": 26665,
+      "endMs": 28970,
       "point": {
-        "x": 1656,
+        "x": 1224,
         "y": 172.6,
-        "normX": 1.15,
+        "normX": 0.85,
         "normY": 0.1726
       },
       "box": {
-        "x": 1475,
+        "x": 1043,
         "y": 149.6,
         "width": 362,
         "height": 46,
-        "normX": 1.0243,
+        "normX": 0.7243,
         "normY": 0.1496,
         "normWidth": 0.2514,
         "normHeight": 0.046
@@ -155,28 +242,42 @@
       "data": {
         "value": "aah"
       },
-      "id": 5,
-      "durationMs": 21
+      "id": 9,
+      "durationMs": 2305
     },
     {
       "kind": "screenshot",
       "label": "theremin-sound-lab",
-      "startMs": 1769,
-      "endMs": 2263,
+      "startMs": 30647,
+      "endMs": 31330,
       "data": {
         "slug": "theremin-sound-lab",
         "narrative": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected.",
         "imageRelPath": "screenshots/03-theremin-sound-lab.png",
         "index": 3
       },
-      "id": 6,
-      "durationMs": 494
+      "id": 10,
+      "durationMs": 683
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31330,
+      "endMs": 38930,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 4,
+        "text": "Close the lab, toggle Hold to sustain an expressive drone, and hit Jam to layer Tartlet's live-coupled accompaniment.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
     },
     {
       "kind": "click",
       "label": "sheet-close",
-      "startMs": 2263,
-      "endMs": 2411,
+      "startMs": 33196,
+      "endMs": 33701,
       "point": {
         "x": 1389,
         "y": 43,
@@ -200,16 +301,17 @@
         "ariaLabel": "Close sound lab"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 31330
       },
-      "id": 7,
-      "durationMs": 148
+      "id": 12,
+      "durationMs": 505
     },
     {
       "kind": "click",
       "label": "hold-btn",
-      "startMs": 2417,
-      "endMs": 2480,
+      "startMs": 35017,
+      "endMs": 35567,
       "point": {
         "x": 444,
         "y": 955,
@@ -233,16 +335,17 @@
         "text": "HOLD"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 33722
       },
-      "id": 8,
-      "durationMs": 63
+      "id": 13,
+      "durationMs": 550
     },
     {
       "kind": "click",
       "label": "jam-btn",
-      "startMs": 2612,
-      "endMs": 2729,
+      "startMs": 37097,
+      "endMs": 37720,
       "point": {
         "x": 720,
         "y": 955,
@@ -266,30 +369,45 @@
         "text": "JAM"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 35698
       },
-      "id": 9,
-      "durationMs": 117
+      "id": 14,
+      "durationMs": 623
     },
     {
       "kind": "screenshot",
       "label": "theremin-hold-and-jam",
-      "startMs": 2764,
-      "endMs": 3270,
+      "startMs": 39554,
+      "endMs": 40174,
       "data": {
         "slug": "theremin-hold-and-jam",
         "narrative": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running.",
         "imageRelPath": "screenshots/04-theremin-hold-and-jam.png",
         "index": 4
       },
-      "id": 10,
-      "durationMs": 506
+      "id": 15,
+      "durationMs": 620
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 40174,
+      "endMs": 46574,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 5,
+        "text": "Press Stop to silence every voice cleanly. That wraps up our tour of the Tartlet music runtime!",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
     },
     {
       "kind": "click",
       "label": "panic-btn",
-      "startMs": 3270,
-      "endMs": 3378,
+      "startMs": 41288,
+      "endMs": 41763,
       "point": {
         "x": 996,
         "y": 955,
@@ -313,10 +431,45 @@
         "text": "STOP"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 40174
       },
-      "id": 11,
-      "durationMs": 108
+      "id": 17,
+      "durationMs": 475
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tartlet · Music Runtime",
+      "startMs": 47143,
+      "endMs": 51000,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Tartlet · Music Runtime",
+        "repoUrl": "https://github.com/SimiaCryptus/tartlet",
+        "installCmd": "pnpm install && pnpm --filter playground dev",
+        "theme": "system",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3857
     }
   ]
 }

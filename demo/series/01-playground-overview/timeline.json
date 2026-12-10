@@ -3,54 +3,125 @@
   "slug": "01-playground-overview",
   "title": "Episode 1 — Playground Overview & Live Editing",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T09:12:18.864Z",
-  "clockOriginEpochMs": 1796893928017,
+  "generatedAt": "2026-12-10T12:09:43.772Z",
+  "clockOriginEpochMs": 1796904512029,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 10847
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 64680,
+    "rawVideoDurationMs": 64160
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 26,
+      "endMs": 2540,
+      "durationMs": 2514,
+      "label": "Playground Overview"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 10847,
-      "durationMs": 10847,
+      "startMs": 2540,
+      "endMs": 60323,
+      "durationMs": 57783,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 60323,
+      "endMs": 64209,
+      "durationMs": 3886,
+      "label": "Explore Tartlet · Music Runtime"
+    },
     "sections": [
       {
         "title": "Episode 1: Playground overview, live editing, and graceful diagnostics",
         "status": "passed",
         "startMs": 0,
-        "endMs": 10823,
-        "durationMs": 10865
+        "endMs": 64211,
+        "durationMs": 64319
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Playground Overview",
+      "startMs": 26,
+      "endMs": 2540,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Playground Overview",
+        "subtitle": "Deterministic Strudel-style music in a sandboxed workspace with live editing and graceful diagnostics.",
+        "commands": [
+          "Live Editor",
+          "Exact Time",
+          "Safe Diagnostics"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2514
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3567,
+      "endMs": 11887,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Tartlet, a deterministic, sandbox-safe music runtime for Strudel-style compositions that never evaluates JavaScript.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
       "kind": "screenshot",
       "label": "playground-initial",
-      "startMs": 1003,
-      "endMs": 2629,
+      "startMs": 12422,
+      "endMs": 13483,
       "data": {
         "slug": "playground-initial",
         "narrative": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.",
         "imageRelPath": "screenshots/01-playground-initial.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 1626
+      "id": 3,
+      "durationMs": 1061
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13483,
+      "endMs": 20043,
+      "durationMs": 6560,
+      "data": {
+        "cueIndex": 2,
+        "text": "The playground opens with a three-track sketch ready to go. Press Play to hear the compiled pattern immediately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "click",
       "label": "Play",
-      "startMs": 2629,
-      "endMs": 2935,
+      "startMs": 18198,
+      "endMs": 19300,
       "point": {
         "x": 378,
         "y": 216.6,
@@ -74,30 +145,45 @@
         "text": "▶"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 13483
       },
-      "id": 2,
-      "durationMs": 306
+      "id": 5,
+      "durationMs": 1102
     },
     {
       "kind": "screenshot",
       "label": "playground-playing",
-      "startMs": 3072,
-      "endMs": 4516,
+      "startMs": 21218,
+      "endMs": 21872,
       "data": {
         "slug": "playground-playing",
         "narrative": "Active playback of the default three-track composition with zero issues.",
         "imageRelPath": "screenshots/02-playground-playing.png",
         "index": 2
       },
-      "id": 3,
-      "durationMs": 1444
+      "id": 6,
+      "durationMs": 654
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21872,
+      "endMs": 28112,
+      "durationMs": 6240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Edits apply live in the Monaco editor. Let's add a bright melodic arpeggio track and apply it on the fly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
     },
     {
       "kind": "click",
       "label": "apply-btn",
-      "startMs": 4557,
-      "endMs": 5100,
+      "startMs": 26466,
+      "endMs": 27559,
       "point": {
         "x": 392.4,
         "y": 493.3,
@@ -121,35 +207,50 @@
         "text": "Apply Ctrl ⏎"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 21923
       },
-      "id": 4,
-      "durationMs": 543
+      "id": 8,
+      "durationMs": 1093
     },
     {
       "kind": "screenshot",
       "label": "live-edit-applied",
-      "startMs": 5181,
-      "endMs": 6586,
+      "startMs": 29480,
+      "endMs": 30492,
       "data": {
         "slug": "live-edit-applied",
         "narrative": "Edited four-line sketch compiled and applied live with zero diagnostics.",
         "imageRelPath": "screenshots/03-live-edit-applied.png",
         "index": 3
       },
-      "id": 5,
-      "durationMs": 1405
+      "id": 9,
+      "durationMs": 1012
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30492,
+      "endMs": 37932,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 4,
+        "text": "If a track contains a typo, Tartlet reports a precise diagnostic without crashing the page, and other tracks keep running.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
     },
     {
       "kind": "click",
       "label": "apply-btn",
-      "startMs": 6625,
-      "endMs": 6858,
+      "startMs": 35370,
+      "endMs": 36470,
       "point": {
         "x": 392.4,
-        "y": 492.3,
+        "y": 536.6,
         "normX": 0.2725,
-        "normY": 0.4923
+        "normY": 0.5366
       },
       "box": {
         "x": 331,
@@ -168,30 +269,45 @@
         "text": "Apply Ctrl ⏎"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 30539
       },
-      "id": 6,
-      "durationMs": 233
+      "id": 11,
+      "durationMs": 1100
     },
     {
       "kind": "screenshot",
       "label": "graceful-diagnostic",
-      "startMs": 6968,
-      "endMs": 7978,
+      "startMs": 38460,
+      "endMs": 39947,
       "data": {
         "slug": "graceful-diagnostic",
         "narrative": "Broken track surfaced in the diagnostics badge while valid tracks remain playable.",
         "imageRelPath": "screenshots/04-graceful-diagnostic.png",
         "index": 4
       },
-      "id": 7,
-      "durationMs": 1010
+      "id": 12,
+      "durationMs": 1487
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 39947,
+      "endMs": 47787,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 5,
+        "text": "Click Reset to restore the clean sketch, then reroll the deterministic seed to explore reproducible rhythmic variations.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
     },
     {
       "kind": "click",
       "label": "reset-btn",
-      "startMs": 7978,
-      "endMs": 8598,
+      "startMs": 44076,
+      "endMs": 45047,
       "point": {
         "x": 491.5,
         "y": 537.6,
@@ -214,16 +330,17 @@
         "text": "Reset"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 39947
       },
-      "id": 8,
-      "durationMs": 620
+      "id": 14,
+      "durationMs": 971
     },
     {
       "kind": "click",
       "label": "reroll-btn",
-      "startMs": 8669,
-      "endMs": 9283,
+      "startMs": 49567,
+      "endMs": 50593,
       "point": {
         "x": 362.8,
         "y": 535.5,
@@ -246,24 +363,73 @@
         "text": "Reroll"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 45091
       },
-      "id": 9,
-      "durationMs": 614
+      "id": 15,
+      "durationMs": 1026
     },
     {
       "kind": "screenshot",
       "label": "reset-and-reroll",
-      "startMs": 9360,
-      "endMs": 10820,
+      "startMs": 50675,
+      "endMs": 52239,
       "data": {
         "slug": "reset-and-reroll",
         "narrative": "Restored clean sketch with a newly rerolled deterministic seed.",
         "imageRelPath": "screenshots/05-reset-and-reroll.png",
         "index": 5
       },
-      "id": 10,
-      "durationMs": 1460
+      "id": 16,
+      "durationMs": 1564
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 52239,
+      "endMs": 59599,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every change runs inside a strict CSP sandbox with exact rational time and a built-in master safety limiter.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tartlet · Music Runtime",
+      "startMs": 60323,
+      "endMs": 64209,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Tartlet · Music Runtime",
+        "repoUrl": "https://github.com/SimiaCryptus/tartlet",
+        "installCmd": "pnpm install && pnpm --filter playground dev",
+        "theme": "system",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3886
     }
   ]
 }
