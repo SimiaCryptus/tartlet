@@ -1,98 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-default-theme="system">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Episode 1 — Playground Overview &amp; Live Editing</title>
-    <meta name="demo-duration" content="63.0s" />
-    <meta name="demo-tts-provider" content="elevenlabs" />
-    <meta name="demo-cue-count" content="6" />
-    <link rel="stylesheet" href="../../themes.css" />
-    <link rel="stylesheet" href="../../demo.css" />
-    <script src="../../theme.js"></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="site-header-top">
-          <nav class="breadcrumbs">
-            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
-          </nav>
-          <label class="theme-picker"
-            >Theme
-            <select id="demo-theme-select" aria-label="Color theme"></select
-          ></label>
-        </div>
-        <h1>Episode 1 — Playground Overview &amp; Live Editing</h1>
-        <ul class="meta-list">
-          <li><strong>Generated:</strong> 2026-12-02T22:29:04.824Z</li>
-          <li><strong>Tests:</strong> 1/1 passed</li>
-          <li><strong>Screenshots:</strong> 5</li>
-          <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (63.0s, 6 cues via <code>elevenlabs</code>)</li>
-          <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-        </ul>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Episode 1 — Playground Overview &amp; Live Editing</title>
+  <meta name="demo-timeline" content="timeline.json" />
+  <link rel="stylesheet" href="../../themes.css" />
+  <link rel="stylesheet" href="../../demo.css" />
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-header-top">
+        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
+        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
       </div>
-    </header>
-    <main>
-      <section class="video-section">
-        <h2>Narrated Video</h2>
-        <video class="video-player" controls preload="metadata" src="video.mp4">
-          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-        </video>
-        <p class="video-links">
-          Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> /
-          <a href="video.vtt">video.vtt</a>
-        </p>
-      </section>
-      <section class="report-section">
-        <h2>
-          1. Episode 1: Playground overview, live editing, and graceful diagnostics
-          <span class="status-badge passed">PASS (62.7s)</span>
-        </h2>
+      <h1>Episode 1 — Playground Overview &amp; Live Editing</h1>
+      <ul class="meta-list">
+        <li><strong>Generated:</strong> 2026-12-10T09:12:18.865Z</li>
+        <li><strong>Tests:</strong> 1/1 passed</li>
+        <li><strong>Screenshots:</strong> 5</li>
+        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="report-section">
+      <h2>1. Episode 1: Playground overview, live editing, and graceful diagnostics <span class="status-badge passed">PASS (10.9s)</span></h2>
         <figure class="screenshot-card">
-          <figcaption>
-            Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.
-          </figcaption>
-          <img
-            src="screenshots/01-playground-initial.png"
-            alt="Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor."
-            loading="lazy"
-          />
+          <figcaption>Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.</figcaption>
+          <img src="screenshots/01-playground-initial.png" alt="Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Active playback of the default three-track composition with zero issues.</figcaption>
-          <img
-            src="screenshots/02-playground-playing.png"
-            alt="Active playback of the default three-track composition with zero issues."
-            loading="lazy"
-          />
+          <img src="screenshots/02-playground-playing.png" alt="Active playback of the default three-track composition with zero issues." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Edited four-line sketch compiled and applied live with zero diagnostics.</figcaption>
-          <img
-            src="screenshots/03-live-edit-applied.png"
-            alt="Edited four-line sketch compiled and applied live with zero diagnostics."
-            loading="lazy"
-          />
+          <img src="screenshots/03-live-edit-applied.png" alt="Edited four-line sketch compiled and applied live with zero diagnostics." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Broken track surfaced in the diagnostics badge while valid tracks remain playable.</figcaption>
-          <img
-            src="screenshots/04-graceful-diagnostic.png"
-            alt="Broken track surfaced in the diagnostics badge while valid tracks remain playable."
-            loading="lazy"
-          />
+          <img src="screenshots/04-graceful-diagnostic.png" alt="Broken track surfaced in the diagnostics badge while valid tracks remain playable." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Restored clean sketch with a newly rerolled deterministic seed.</figcaption>
-          <img
-            src="screenshots/05-reset-and-reroll.png"
-            alt="Restored clean sketch with a newly rerolled deterministic seed."
-            loading="lazy"
-          />
+          <img src="screenshots/05-reset-and-reroll.png" alt="Restored clean sketch with a newly rerolled deterministic seed." loading="lazy" />
         </figure>
-      </section>
-    </main>
-    <footer class="site-footer">Generated by <code>Tartlet</code> Playwright demo suite.</footer>
-  </body>
+    </section>
+  </main>
+  <footer class="site-footer">Generated by <code>Tartlet</code> Playwright demo suite.</footer>
+</body>
 </html>

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-synth-keyboard",
+  "title": "Episode 4 — Neon Poly Synth & Scale-Locked Pads",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:42.702Z",
+  "clockOriginEpochMs": 1796893956304,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 6398
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 6398,
+      "durationMs": 6398,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 4: Neon poly synth, scale-locked pads, presets, and backing beat",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 6381,
+        "durationMs": 6417
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "synth-welcome",
+      "startMs": 146,
+      "endMs": 867,
+      "data": {
+        "slug": "synth-welcome",
+        "narrative": "Neon Poly Synth launch screen ready to unlock Web Audio.",
+        "imageRelPath": "screenshots/01-synth-welcome.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 721
+    },
+    {
+      "kind": "click",
+      "label": "TAP TO PLAY",
+      "startMs": 867,
+      "endMs": 1108,
+      "point": {
+        "x": 720,
+        "y": 570.7,
+        "normX": 0.5,
+        "normY": 0.5707
+      },
+      "box": {
+        "x": 612.5,
+        "y": 542.1,
+        "width": 215,
+        "height": 57.3,
+        "normX": 0.4254,
+        "normY": 0.5421,
+        "normWidth": 0.1493,
+        "normHeight": 0.0573
+      },
+      "target": {
+        "tag": "button",
+        "className": "splash-play",
+        "text": "TAP TO PLAY"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 241
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-chord-active",
+      "startMs": 2075,
+      "endMs": 2772,
+      "data": {
+        "slug": "synth-chord-active",
+        "narrative": "Polyphonic C-major triad illuminated across the neon scale-locked pads.",
+        "imageRelPath": "screenshots/02-synth-chord-active.png",
+        "index": 2
+      },
+      "id": 3,
+      "durationMs": 697
+    },
+    {
+      "kind": "click",
+      "label": "triangle wave",
+      "startMs": 2795,
+      "endMs": 2900,
+      "point": {
+        "x": 146.2,
+        "y": 93,
+        "normX": 0.1015,
+        "normY": 0.093
+      },
+      "box": {
+        "x": 112.9,
+        "y": 76,
+        "width": 66.5,
+        "height": 34,
+        "normX": 0.0784,
+        "normY": 0.076,
+        "normWidth": 0.0462,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn",
+        "ariaLabel": "triangle wave",
+        "text": "Tri"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 105
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 2900,
+      "endMs": 2924,
+      "point": {
+        "x": 406.8,
+        "y": 93,
+        "normX": 0.2825,
+        "normY": 0.093
+      },
+      "box": {
+        "x": 381.8,
+        "y": 73,
+        "width": 50,
+        "height": 40,
+        "normX": 0.2652,
+        "normY": 0.073,
+        "normWidth": 0.0347,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "text": "C C♯ D E♭ E F F♯ G A♭ A B♭ B"
+      },
+      "data": {
+        "value": "A"
+      },
+      "id": 5,
+      "durationMs": 24
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 2924,
+      "endMs": 2958,
+      "point": {
+        "x": 580.9,
+        "y": 93,
+        "normX": 0.4034,
+        "normY": 0.093
+      },
+      "box": {
+        "x": 498.4,
+        "y": 73,
+        "width": 165,
+        "height": 40,
+        "normX": 0.3461,
+        "normY": 0.073,
+        "normWidth": 0.1146,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "text": "major ionian minor aeolian dorian phrygian lydian mixolydian locrian harmonic mi"
+      },
+      "data": {
+        "value": "minor pentatonic"
+      },
+      "id": 6,
+      "durationMs": 34
+    },
+    {
+      "kind": "click",
+      "label": "Octave up (])",
+      "startMs": 2959,
+      "endMs": 3056,
+      "point": {
+        "x": 800.5,
+        "y": 93,
+        "normX": 0.5559,
+        "normY": 0.093
+      },
+      "box": {
+        "x": 783.5,
+        "y": 76,
+        "width": 34,
+        "height": 34,
+        "normX": 0.5441,
+        "normY": 0.076,
+        "normWidth": 0.0236,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "className": "step-btn",
+        "ariaLabel": "Octave up (])",
+        "text": "+"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 7,
+      "durationMs": 97
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-scale-locked",
+      "startMs": 3061,
+      "endMs": 3782,
+      "data": {
+        "slug": "synth-scale-locked",
+        "narrative": "Grid dynamically relabeled to A minor pentatonic on Triangle waveform.",
+        "imageRelPath": "screenshots/03-synth-scale-locked.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 721
+    },
+    {
+      "kind": "click",
+      "label": "Sound settings",
+      "startMs": 3782,
+      "endMs": 3856,
+      "point": {
+        "x": 1386,
+        "y": 35,
+        "normX": 0.9625,
+        "normY": 0.035
+      },
+      "box": {
+        "x": 1364,
+        "y": 13,
+        "width": 44,
+        "height": 44,
+        "normX": 0.9472,
+        "normY": 0.013,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "icon-btn icon-btn--accent",
+        "ariaLabel": "Sound settings"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 74
+    },
+    {
+      "kind": "click",
+      "label": "Glass Pad Slow & dreamy",
+      "startMs": 3864,
+      "endMs": 4687,
+      "point": {
+        "x": 1786.3,
+        "y": 125.6,
+        "normX": 1.2405,
+        "normY": 0.1256
+      },
+      "box": {
+        "x": 1686.5,
+        "y": 96.4,
+        "width": 199.5,
+        "height": 58.4,
+        "normX": 1.1712,
+        "normY": 0.0964,
+        "normWidth": 0.1385,
+        "normHeight": 0.0584
+      },
+      "target": {
+        "tag": "button",
+        "className": "preset-btn",
+        "text": "Glass Pad Slow & dreamy"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 10,
+      "durationMs": 823
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-sound-settings",
+      "startMs": 4692,
+      "endMs": 5188,
+      "data": {
+        "slug": "synth-sound-settings",
+        "narrative": "Sound Settings drawer with curated presets and live Tone, Envelope, and Space sliders.",
+        "imageRelPath": "screenshots/04-synth-sound-settings.png",
+        "index": 4
+      },
+      "id": 11,
+      "durationMs": 496
+    },
+    {
+      "kind": "click",
+      "label": "Beat",
+      "startMs": 5195,
+      "endMs": 5441,
+      "point": {
+        "x": 881.6,
+        "y": 93,
+        "normX": 0.6122,
+        "normY": 0.093
+      },
+      "box": {
+        "x": 830.5,
+        "y": 72,
+        "width": 102.3,
+        "height": 42,
+        "normX": 0.5767,
+        "normY": 0.072,
+        "normWidth": 0.071,
+        "normHeight": 0.042
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip beat-btn",
+        "text": "Beat"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 12,
+      "durationMs": 246
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-beat-active",
+      "startMs": 5470,
+      "endMs": 6299,
+      "data": {
+        "slug": "synth-beat-active",
+        "narrative": "Looping Tartlet backing beat running alongside the live polyphonic synth.",
+        "imageRelPath": "screenshots/05-synth-beat-active.png",
+        "index": 5
+      },
+      "id": 13,
+      "durationMs": 829
+    },
+    {
+      "kind": "click",
+      "label": "All notes off (Esc)",
+      "startMs": 6299,
+      "endMs": 6381,
+      "point": {
+        "x": 1334,
+        "y": 35,
+        "normX": 0.9264,
+        "normY": 0.035
+      },
+      "box": {
+        "x": 1312,
+        "y": 13,
+        "width": 44,
+        "height": 44,
+        "normX": 0.9111,
+        "normY": 0.013,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "icon-btn icon-btn--danger",
+        "ariaLabel": "All notes off (Esc)"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 14,
+      "durationMs": 82
+    }
+  ]
+}

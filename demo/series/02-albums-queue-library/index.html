@@ -1,96 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-default-theme="system">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Episode 2 — Albums, Play Queue, Library &amp; Themes</title>
-    <meta name="demo-duration" content="98.3s" />
-    <meta name="demo-tts-provider" content="elevenlabs" />
-    <meta name="demo-cue-count" content="6" />
-    <link rel="stylesheet" href="../../themes.css" />
-    <link rel="stylesheet" href="../../demo.css" />
-    <script src="../../theme.js"></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="site-header-top">
-          <nav class="breadcrumbs">
-            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
-          </nav>
-          <label class="theme-picker"
-            >Theme
-            <select id="demo-theme-select" aria-label="Color theme"></select
-          ></label>
-        </div>
-        <h1>Episode 2 — Albums, Play Queue, Library &amp; Themes</h1>
-        <ul class="meta-list">
-          <li><strong>Generated:</strong> 2026-12-02T22:31:04.963Z</li>
-          <li><strong>Tests:</strong> 1/1 passed</li>
-          <li><strong>Screenshots:</strong> 5</li>
-          <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (98.3s, 6 cues via <code>elevenlabs</code>)</li>
-          <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-        </ul>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Episode 2 — Albums, Play Queue, Library &amp; Themes</title>
+  <meta name="demo-timeline" content="timeline.json" />
+  <link rel="stylesheet" href="../../themes.css" />
+  <link rel="stylesheet" href="../../demo.css" />
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-header-top">
+        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
+        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
       </div>
-    </header>
-    <main>
-      <section class="video-section">
-        <h2>Narrated Video</h2>
-        <video class="video-player" controls preload="metadata" src="video.mp4">
-          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-        </video>
-        <p class="video-links">
-          Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> /
-          <a href="video.vtt">video.vtt</a>
-        </p>
-      </section>
-      <section class="report-section">
-        <h2>
-          1. Episode 2: Albums, play queue, library, QR sharing, and themes
-          <span class="status-badge passed">PASS (97.9s)</span>
-        </h2>
+      <h1>Episode 2 — Albums, Play Queue, Library &amp; Themes</h1>
+      <ul class="meta-list">
+        <li><strong>Generated:</strong> 2026-12-10T09:12:34.866Z</li>
+        <li><strong>Tests:</strong> 1/1 passed</li>
+        <li><strong>Screenshots:</strong> 5</li>
+        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="report-section">
+      <h2>1. Episode 2: Albums, play queue, library, QR sharing, and themes <span class="status-badge passed">PASS (15.9s)</span></h2>
         <figure class="screenshot-card">
           <figcaption>Filtered Albums catalog with a binaural sketch loaded into the player and editor.</figcaption>
-          <img
-            src="screenshots/01-catalog-search-loaded.png"
-            alt="Filtered Albums catalog with a binaural sketch loaded into the player and editor."
-            loading="lazy"
-          />
+          <img src="screenshots/01-catalog-search-loaded.png" alt="Filtered Albums catalog with a binaural sketch loaded into the player and editor." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Sketch added to the Play Queue alongside saved personal rating notes.</figcaption>
-          <img
-            src="screenshots/02-queue-and-notes.png"
-            alt="Sketch added to the Play Queue alongside saved personal rating notes."
-            loading="lazy"
-          />
+          <img src="screenshots/02-queue-and-notes.png" alt="Sketch added to the Play Queue alongside saved personal rating notes." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Custom sketch saved to My Library with tags and album export controls.</figcaption>
-          <img
-            src="screenshots/03-library-saved.png"
-            alt="Custom sketch saved to My Library with tags and album export controls."
-            loading="lazy"
-          />
+          <img src="screenshots/03-library-saved.png" alt="Custom sketch saved to My Library with tags and album export controls." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Serverless Share dialog encoding the entire sketch in a link and QR code.</figcaption>
-          <img
-            src="screenshots/04-share-qr-dialog.png"
-            alt="Serverless Share dialog encoding the entire sketch in a link and QR code."
-            loading="lazy"
-          />
+          <img src="screenshots/04-share-qr-dialog.png" alt="Serverless Share dialog encoding the entire sketch in a link and QR code." loading="lazy" />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open.</figcaption>
-          <img
-            src="screenshots/05-synthwave-and-cheatsheet.png"
-            alt="Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open."
-            loading="lazy"
-          />
+          <img src="screenshots/05-synthwave-and-cheatsheet.png" alt="Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open." loading="lazy" />
         </figure>
-      </section>
-    </main>
-    <footer class="site-footer">Generated by <code>Tartlet</code> Playwright demo suite.</footer>
-  </body>
+    </section>
+  </main>
+  <footer class="site-footer">Generated by <code>Tartlet</code> Playwright demo suite.</footer>
+</body>
 </html>

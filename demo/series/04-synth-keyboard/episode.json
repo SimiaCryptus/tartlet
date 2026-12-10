@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-synth-keyboard",
+  "title": "Episode 4 — Neon Poly Synth & Scale-Locked Pads",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:42.704Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: Neon poly synth, scale-locked pads, presets, and backing beat",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Neon Poly Synth launch screen ready to unlock Web Audio.",
+          "imageRelPath": "screenshots/01-synth-welcome.png",
+          "alt": "Neon Poly Synth launch screen ready to unlock Web Audio."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Polyphonic C-major triad illuminated across the neon scale-locked pads.",
+          "imageRelPath": "screenshots/02-synth-chord-active.png",
+          "alt": "Polyphonic C-major triad illuminated across the neon scale-locked pads."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Grid dynamically relabeled to A minor pentatonic on Triangle waveform.",
+          "imageRelPath": "screenshots/03-synth-scale-locked.png",
+          "alt": "Grid dynamically relabeled to A minor pentatonic on Triangle waveform."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sound Settings drawer with curated presets and live Tone, Envelope, and Space sliders.",
+          "imageRelPath": "screenshots/04-synth-sound-settings.png",
+          "alt": "Sound Settings drawer with curated presets and live Tone, Envelope, and Space sliders."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Looping Tartlet backing beat running alongside the live polyphonic synth.",
+          "imageRelPath": "screenshots/05-synth-beat-active.png",
+          "alt": "Looping Tartlet backing beat running alongside the live polyphonic synth."
+        }
+      ],
+      "durationMs": 6417
+    }
+  ]
+}

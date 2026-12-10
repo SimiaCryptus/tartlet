@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-sfx-and-url-clips",
+  "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:36.229Z",
+  "clockOriginEpochMs": 1796893954937,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 1292
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 1292,
+      "durationMs": 1292,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 3: UI sound effects and runtime-calibrated URL clips",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 1275,
+        "durationMs": 1307
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "sfx-demo-overview",
+      "startMs": 94,
+      "endMs": 226,
+      "data": {
+        "slug": "sfx-demo-overview",
+        "narrative": "Tartlet Sound Effects demo showing button triggers, click pad, form controls, and URL clip calibration.",
+        "imageRelPath": "screenshots/01-sfx-demo-overview.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 132
+    },
+    {
+      "kind": "click",
+      "label": "Like",
+      "startMs": 226,
+      "endMs": 309,
+      "point": {
+        "x": 287.6,
+        "y": 302.8,
+        "normX": 0.1997,
+        "normY": 0.3028
+      },
+      "box": {
+        "x": 257,
+        "y": 282.2,
+        "width": 61.2,
+        "height": 41.3,
+        "normX": 0.1785,
+        "normY": 0.2822,
+        "normWidth": 0.0425,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "text": "Like"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 83
+    },
+    {
+      "kind": "click",
+      "label": "Success",
+      "startMs": 345,
+      "endMs": 377,
+      "point": {
+        "x": 442.6,
+        "y": 302.8,
+        "normX": 0.3074,
+        "normY": 0.3028
+      },
+      "box": {
+        "x": 399,
+        "y": 282.2,
+        "width": 87.3,
+        "height": 41.3,
+        "normX": 0.2771,
+        "normY": 0.2822,
+        "normWidth": 0.0606,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "text": "Success"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 32
+    },
+    {
+      "kind": "click",
+      "label": "Notify",
+      "startMs": 381,
+      "endMs": 425,
+      "point": {
+        "x": 458.1,
+        "y": 352.1,
+        "normX": 0.3181,
+        "normY": 0.3521
+      },
+      "box": {
+        "x": 419.6,
+        "y": 331.5,
+        "width": 76.9,
+        "height": 41.3,
+        "normX": 0.2914,
+        "normY": 0.3315,
+        "normWidth": 0.0534,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "text": "Notify"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 44
+    },
+    {
+      "kind": "screenshot",
+      "label": "sfx-buttons-source",
+      "startMs": 432,
+      "endMs": 579,
+      "data": {
+        "slug": "sfx-buttons-source",
+        "narrative": "Triggered button SFX with its compiled Tartlet source displayed in the Last Sound panel.",
+        "imageRelPath": "screenshots/02-sfx-buttons-source.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 147
+    },
+    {
+      "kind": "click",
+      "label": "toggle",
+      "startMs": 595,
+      "endMs": 647,
+      "point": {
+        "x": 920.7,
+        "y": 242.9,
+        "normX": 0.6393,
+        "normY": 0.2429
+      },
+      "box": {
+        "x": 911.7,
+        "y": 233.9,
+        "width": 18,
+        "height": 18,
+        "normX": 0.6331,
+        "normY": 0.2339,
+        "normWidth": 0.0125,
+        "normHeight": 0.018
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 52
+    },
+    {
+      "kind": "type",
+      "label": "typing",
+      "startMs": 647,
+      "endMs": 666,
+      "point": {
+        "x": 1045.3,
+        "y": 317.7,
+        "normX": 0.7259,
+        "normY": 0.3177
+      },
+      "box": {
+        "x": 907.7,
+        "y": 297.1,
+        "width": 275.3,
+        "height": 41.3,
+        "normX": 0.6303,
+        "normY": 0.2971,
+        "normWidth": 0.1912,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "input",
+        "id": "typing"
+      },
+      "data": {
+        "text": "Hello Tartlet!"
+      },
+      "id": 7,
+      "durationMs": 19
+    },
+    {
+      "kind": "click",
+      "label": "custom-play",
+      "startMs": 672,
+      "endMs": 731,
+      "point": {
+        "x": 287.8,
+        "y": 741.2,
+        "normX": 0.1999,
+        "normY": 0.7412
+      },
+      "box": {
+        "x": 257,
+        "y": 720.5,
+        "width": 61.6,
+        "height": 41.3,
+        "normX": 0.1785,
+        "normY": 0.7205,
+        "normWidth": 0.0428,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "id": "custom-play",
+        "className": "primary",
+        "text": "Play"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 59
+    },
+    {
+      "kind": "click",
+      "label": "Load detuned chime (22 kHz, +35¢)",
+      "startMs": 735,
+      "endMs": 788,
+      "point": {
+        "x": 401.3,
+        "y": 997.9,
+        "normX": 0.2787,
+        "normY": 0.9979
+      },
+      "box": {
+        "x": 257,
+        "y": 977.3,
+        "width": 288.5,
+        "height": 41.3,
+        "normX": 0.1785,
+        "normY": 0.9773,
+        "normWidth": 0.2004,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "text": "Load detuned chime (22 kHz, +35¢)"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 53
+    },
+    {
+      "kind": "screenshot",
+      "label": "clip-calibrated",
+      "startMs": 836,
+      "endMs": 983,
+      "data": {
+        "slug": "clip-calibrated",
+        "narrative": "Detuned 22 kHz WAV clip imported, resampled, and retuned to concert pitch.",
+        "imageRelPath": "screenshots/03-clip-calibrated.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 147
+    },
+    {
+      "kind": "click",
+      "label": "clip-play-chord",
+      "startMs": 983,
+      "endMs": 1024,
+      "point": {
+        "x": 342.1,
+        "y": 1060.3,
+        "normX": 0.2376,
+        "normY": 1.0603
+      },
+      "box": {
+        "x": 257,
+        "y": 1039.7,
+        "width": 170.2,
+        "height": 41.3,
+        "normX": 0.1785,
+        "normY": 1.0397,
+        "normWidth": 0.1182,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "id": "clip-play-chord",
+        "text": "Play C major chord"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 41
+    },
+    {
+      "kind": "click",
+      "label": "clip-play-scale",
+      "startMs": 1024,
+      "endMs": 1076,
+      "point": {
+        "x": 517.7,
+        "y": 500.3,
+        "normX": 0.3595,
+        "normY": 0.5003
+      },
+      "box": {
+        "x": 435.2,
+        "y": 479.7,
+        "width": 165,
+        "height": 41.3,
+        "normX": 0.3022,
+        "normY": 0.4797,
+        "normWidth": 0.1146,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "id": "clip-play-scale",
+        "text": "Play C major scale"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 12,
+      "durationMs": 52
+    },
+    {
+      "kind": "click",
+      "label": "clip-play-arp",
+      "startMs": 1076,
+      "endMs": 1125,
+      "point": {
+        "x": 674.4,
+        "y": 500.3,
+        "normX": 0.4684,
+        "normY": 0.5003
+      },
+      "box": {
+        "x": 608.2,
+        "y": 479.7,
+        "width": 132.6,
+        "height": 41.3,
+        "normX": 0.4223,
+        "normY": 0.4797,
+        "normWidth": 0.0921,
+        "normHeight": 0.0413
+      },
+      "target": {
+        "tag": "button",
+        "id": "clip-play-arp",
+        "text": "Play arpeggio"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 13,
+      "durationMs": 49
+    },
+    {
+      "kind": "screenshot",
+      "label": "clip-arpeggio-played",
+      "startMs": 1127,
+      "endMs": 1274,
+      "data": {
+        "slug": "clip-arpeggio-played",
+        "narrative": "Calibrated URL clip played as a musical arpeggio via Tartlet source.",
+        "imageRelPath": "screenshots/04-clip-arpeggio-played.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 147
+    }
+  ]
+}

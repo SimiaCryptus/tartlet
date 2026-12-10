@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tartlet logo">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e142c" />
+      <stop offset="55%" stop-color="#120b1a" />
+      <stop offset="100%" stop-color="#0b0710" />
+    </linearGradient>
+    <radialGradient id="core-glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ff4f6d" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#0e0a12" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="aurora" gradientUnits="userSpaceOnUse" x1="96" y1="96" x2="416" y2="416">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="48%" stop-color="#ff4f6d" />
+      <stop offset="100%" stop-color="#ffa45b" />
+    </linearGradient>
+    <linearGradient id="inner-arc" gradientUnits="userSpaceOnUse" x1="144" y1="368" x2="368" y2="144">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ff6b8b" />
+    </linearGradient>
+    <linearGradient id="bracket-grad" gradientUnits="userSpaceOnUse" x1="56" y1="156" x2="456" y2="356">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#c06c9d" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#ffa45b" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="rim-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8d66b5" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#4c3566" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#ff5c7a" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="play-grad" x1="0.15" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#fffaf7" />
+      <stop offset="100%" stop-color="#ffdac6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg-grad)" stroke="url(#rim-grad)" stroke-width="4" />
+  <circle cx="256" cy="256" r="208" fill="url(#core-glow)" />
+
+  <!-- Mini-notation grouping brackets [ ... ] -->
+  <g fill="none" stroke="url(#bracket-grad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 86 156 L 60 156 L 60 356 L 86 356" />
+    <path d="M 426 156 L 452 156 L 452 356 L 426 356" />
+  </g>
+
+  <!-- Outer rhythmic cycle track -->
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#2a1c3c" stroke-width="24" />
+
+  <!-- Outer rhythmic cycle arcs (rational pattern hits) -->
+  <g fill="none" stroke="url(#aurora)" stroke-width="24" stroke-linecap="round">
+    <path d="M 290.6 105.9 A 154 154 0 0 1 408.5 234.6" />
+    <path d="M 405.4 293.3 A 154 154 0 0 1 366.8 363.0" />
+    <path d="M 313.7 398.8 A 154 154 0 0 1 113.2 313.7" />
+    <path d="M 102.8 239.9 A 154 154 0 0 1 183.7 120.0" />
+  </g>
+
+  <!-- Inner Euclidean polyrhythm track -->
+  <circle cx="256" cy="256" r="108" fill="none" stroke="#221732" stroke-width="16" />
+
+  <!-- Inner polyrhythm arcs -->
+  <g fill="none" stroke="url(#inner-arc)" stroke-width="16" stroke-linecap="round">
+    <path d="M 310.0 162.5 A 108 108 0 0 1 360.3 284.0" />
+    <path d="M 310.0 349.5 A 108 108 0 0 1 179.6 332.4" />
+    <path d="M 148.0 256.0 A 108 108 0 0 1 228.0 151.7" />
+  </g>
+
+  <!-- 12 o'clock cycle-start playhead beam -->
+  <line x1="256" y1="102" x2="256" y2="188" stroke="#ffb3c1" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+  <circle cx="256" cy="102" r="11" fill="#ff4f6d" opacity="0.32" />
+  <circle cx="256" cy="102" r="6.5" fill="#fff7f9" />
+
+  <!-- Center core disc -->
+  <circle cx="256" cy="256" r="68" fill="#170f24" stroke="#533970" stroke-width="4" />
+
+  <!-- Optically centered play emblem -->
+  <path
+    d="M 237 221.2 C 237 214.7 244.1 210.7 249.7 214.0 L 297.2 241.8 C 302.7 245.1 302.7 253.1 297.2 256.4 L 249.7 284.2 C 244.1 287.5 237 283.5 237 277.0 Z"
+    transform="translate(0 7)"
+    fill="url(#play-grad)"
+  />
+</svg>

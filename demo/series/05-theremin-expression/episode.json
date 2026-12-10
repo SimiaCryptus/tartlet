@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-theremin-expression",
+  "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:46.207Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 5: Continuous-pitch theremin, scale snap, and accompaniment",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Continuous-pitch Theremin stage ready for 2D pointer or touch input.",
+          "imageRelPath": "screenshots/01-theremin-initial.png",
+          "alt": "Continuous-pitch Theremin stage ready for 2D pointer or touch input."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Active 2D glide sweeping frequency, note name, volume, and tone meters live.",
+          "imageRelPath": "screenshots/02-theremin-active-glide.png",
+          "alt": "Active 2D glide sweeping frequency, note name, volume, and tone meters live."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected.",
+          "imageRelPath": "screenshots/03-theremin-sound-lab.png",
+          "alt": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running.",
+          "imageRelPath": "screenshots/04-theremin-hold-and-jam.png",
+          "alt": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running."
+        }
+      ],
+      "durationMs": 3448
+    }
+  ]
+}

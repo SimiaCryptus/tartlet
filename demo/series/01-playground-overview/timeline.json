@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-playground-overview",
+  "title": "Episode 1 — Playground Overview & Live Editing",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:18.864Z",
+  "clockOriginEpochMs": 1796893928017,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 10847
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 10847,
+      "durationMs": 10847,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 1: Playground overview, live editing, and graceful diagnostics",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 10823,
+        "durationMs": 10865
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "playground-initial",
+      "startMs": 1003,
+      "endMs": 2629,
+      "data": {
+        "slug": "playground-initial",
+        "narrative": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.",
+        "imageRelPath": "screenshots/01-playground-initial.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 1626
+    },
+    {
+      "kind": "click",
+      "label": "Play",
+      "startMs": 2629,
+      "endMs": 2935,
+      "point": {
+        "x": 378,
+        "y": 216.6,
+        "normX": 0.2625,
+        "normY": 0.2166
+      },
+      "box": {
+        "x": 352,
+        "y": 190.6,
+        "width": 52,
+        "height": 52,
+        "normX": 0.2444,
+        "normY": 0.1906,
+        "normWidth": 0.0361,
+        "normHeight": 0.052
+      },
+      "target": {
+        "tag": "button",
+        "className": "play",
+        "ariaLabel": "Play",
+        "text": "▶"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 306
+    },
+    {
+      "kind": "screenshot",
+      "label": "playground-playing",
+      "startMs": 3072,
+      "endMs": 4516,
+      "data": {
+        "slug": "playground-playing",
+        "narrative": "Active playback of the default three-track composition with zero issues.",
+        "imageRelPath": "screenshots/02-playground-playing.png",
+        "index": 2
+      },
+      "id": 3,
+      "durationMs": 1444
+    },
+    {
+      "kind": "click",
+      "label": "apply-btn",
+      "startMs": 4557,
+      "endMs": 5100,
+      "point": {
+        "x": 392.4,
+        "y": 493.3,
+        "normX": 0.2725,
+        "normY": 0.4933
+      },
+      "box": {
+        "x": 331,
+        "y": 475.3,
+        "width": 122.8,
+        "height": 36.1,
+        "normX": 0.2299,
+        "normY": 0.4753,
+        "normWidth": 0.0853,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "apply-btn",
+        "className": "primary",
+        "text": "Apply Ctrl ⏎"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 543
+    },
+    {
+      "kind": "screenshot",
+      "label": "live-edit-applied",
+      "startMs": 5181,
+      "endMs": 6586,
+      "data": {
+        "slug": "live-edit-applied",
+        "narrative": "Edited four-line sketch compiled and applied live with zero diagnostics.",
+        "imageRelPath": "screenshots/03-live-edit-applied.png",
+        "index": 3
+      },
+      "id": 5,
+      "durationMs": 1405
+    },
+    {
+      "kind": "click",
+      "label": "apply-btn",
+      "startMs": 6625,
+      "endMs": 6858,
+      "point": {
+        "x": 392.4,
+        "y": 492.3,
+        "normX": 0.2725,
+        "normY": 0.4923
+      },
+      "box": {
+        "x": 331,
+        "y": 474.3,
+        "width": 122.8,
+        "height": 36.1,
+        "normX": 0.2299,
+        "normY": 0.4743,
+        "normWidth": 0.0853,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "apply-btn",
+        "className": "primary",
+        "text": "Apply Ctrl ⏎"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 233
+    },
+    {
+      "kind": "screenshot",
+      "label": "graceful-diagnostic",
+      "startMs": 6968,
+      "endMs": 7978,
+      "data": {
+        "slug": "graceful-diagnostic",
+        "narrative": "Broken track surfaced in the diagnostics badge while valid tracks remain playable.",
+        "imageRelPath": "screenshots/04-graceful-diagnostic.png",
+        "index": 4
+      },
+      "id": 7,
+      "durationMs": 1010
+    },
+    {
+      "kind": "click",
+      "label": "reset-btn",
+      "startMs": 7978,
+      "endMs": 8598,
+      "point": {
+        "x": 491.5,
+        "y": 537.6,
+        "normX": 0.3413,
+        "normY": 0.5376
+      },
+      "box": {
+        "x": 459.8,
+        "y": 519.5,
+        "width": 63.4,
+        "height": 36.1,
+        "normX": 0.3193,
+        "normY": 0.5195,
+        "normWidth": 0.044,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "reset-btn",
+        "text": "Reset"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 620
+    },
+    {
+      "kind": "click",
+      "label": "reroll-btn",
+      "startMs": 8669,
+      "endMs": 9283,
+      "point": {
+        "x": 362.8,
+        "y": 535.5,
+        "normX": 0.2519,
+        "normY": 0.5355
+      },
+      "box": {
+        "x": 331,
+        "y": 517.4,
+        "width": 63.6,
+        "height": 36.1,
+        "normX": 0.2299,
+        "normY": 0.5174,
+        "normWidth": 0.0442,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "reroll-btn",
+        "text": "Reroll"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 614
+    },
+    {
+      "kind": "screenshot",
+      "label": "reset-and-reroll",
+      "startMs": 9360,
+      "endMs": 10820,
+      "data": {
+        "slug": "reset-and-reroll",
+        "narrative": "Restored clean sketch with a newly rerolled deterministic seed.",
+        "imageRelPath": "screenshots/05-reset-and-reroll.png",
+        "index": 5
+      },
+      "id": 10,
+      "durationMs": 1460
+    }
+  ]
+}

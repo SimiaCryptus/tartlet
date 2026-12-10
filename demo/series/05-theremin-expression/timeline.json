@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-theremin-expression",
+  "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:46.206Z",
+  "clockOriginEpochMs": 1796893962772,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 3434
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 3434,
+      "durationMs": 3434,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 5: Continuous-pitch theremin, scale snap, and accompaniment",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 3417,
+        "durationMs": 3448
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "theremin-initial",
+      "startMs": 150,
+      "endMs": 645,
+      "data": {
+        "slug": "theremin-initial",
+        "narrative": "Continuous-pitch Theremin stage ready for 2D pointer or touch input.",
+        "imageRelPath": "screenshots/01-theremin-initial.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 495
+    },
+    {
+      "kind": "screenshot",
+      "label": "theremin-active-glide",
+      "startMs": 960,
+      "endMs": 1505,
+      "data": {
+        "slug": "theremin-active-glide",
+        "narrative": "Active 2D glide sweeping frequency, note name, volume, and tone meters live.",
+        "imageRelPath": "screenshots/02-theremin-active-glide.png",
+        "index": 2
+      },
+      "id": 2,
+      "durationMs": 545
+    },
+    {
+      "kind": "click",
+      "label": "snap-btn",
+      "startMs": 1508,
+      "endMs": 1614,
+      "point": {
+        "x": 582,
+        "y": 955,
+        "normX": 0.4042,
+        "normY": 0.955
+      },
+      "box": {
+        "x": 520,
+        "y": 920,
+        "width": 124,
+        "height": 70,
+        "normX": 0.3611,
+        "normY": 0.92,
+        "normWidth": 0.0861,
+        "normHeight": 0.07
+      },
+      "target": {
+        "tag": "button",
+        "id": "snap-btn",
+        "className": "dock-btn",
+        "text": "SNAP"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 106
+    },
+    {
+      "kind": "click",
+      "label": "settings-btn",
+      "startMs": 1645,
+      "endMs": 1738,
+      "point": {
+        "x": 858,
+        "y": 955,
+        "normX": 0.5958,
+        "normY": 0.955
+      },
+      "box": {
+        "x": 796,
+        "y": 920,
+        "width": 124,
+        "height": 70,
+        "normX": 0.5528,
+        "normY": 0.92,
+        "normWidth": 0.0861,
+        "normHeight": 0.07
+      },
+      "target": {
+        "tag": "button",
+        "id": "settings-btn",
+        "className": "dock-btn",
+        "text": "LAB"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 93
+    },
+    {
+      "kind": "select",
+      "label": "timbre",
+      "startMs": 1744,
+      "endMs": 1765,
+      "point": {
+        "x": 1656,
+        "y": 172.6,
+        "normX": 1.15,
+        "normY": 0.1726
+      },
+      "box": {
+        "x": 1475,
+        "y": 149.6,
+        "width": 362,
+        "height": 46,
+        "normX": 1.0243,
+        "normY": 0.1496,
+        "normWidth": 0.2514,
+        "normHeight": 0.046
+      },
+      "target": {
+        "tag": "select",
+        "id": "timbre",
+        "text": "Sine Triangle Sawtooth Square Voice — Aah Voice — Ooh"
+      },
+      "data": {
+        "value": "aah"
+      },
+      "id": 5,
+      "durationMs": 21
+    },
+    {
+      "kind": "screenshot",
+      "label": "theremin-sound-lab",
+      "startMs": 1769,
+      "endMs": 2263,
+      "data": {
+        "slug": "theremin-sound-lab",
+        "narrative": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected.",
+        "imageRelPath": "screenshots/03-theremin-sound-lab.png",
+        "index": 3
+      },
+      "id": 6,
+      "durationMs": 494
+    },
+    {
+      "kind": "click",
+      "label": "sheet-close",
+      "startMs": 2263,
+      "endMs": 2411,
+      "point": {
+        "x": 1389,
+        "y": 43,
+        "normX": 0.9646,
+        "normY": 0.043
+      },
+      "box": {
+        "x": 1369,
+        "y": 23,
+        "width": 40,
+        "height": 40,
+        "normX": 0.9507,
+        "normY": 0.023,
+        "normWidth": 0.0278,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "sheet-close",
+        "className": "icon-btn",
+        "ariaLabel": "Close sound lab"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 7,
+      "durationMs": 148
+    },
+    {
+      "kind": "click",
+      "label": "hold-btn",
+      "startMs": 2417,
+      "endMs": 2480,
+      "point": {
+        "x": 444,
+        "y": 955,
+        "normX": 0.3083,
+        "normY": 0.955
+      },
+      "box": {
+        "x": 382,
+        "y": 920,
+        "width": 124,
+        "height": 70,
+        "normX": 0.2653,
+        "normY": 0.92,
+        "normWidth": 0.0861,
+        "normHeight": 0.07
+      },
+      "target": {
+        "tag": "button",
+        "id": "hold-btn",
+        "className": "dock-btn",
+        "text": "HOLD"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 63
+    },
+    {
+      "kind": "click",
+      "label": "jam-btn",
+      "startMs": 2612,
+      "endMs": 2729,
+      "point": {
+        "x": 720,
+        "y": 955,
+        "normX": 0.5,
+        "normY": 0.955
+      },
+      "box": {
+        "x": 658,
+        "y": 920,
+        "width": 124,
+        "height": 70,
+        "normX": 0.4569,
+        "normY": 0.92,
+        "normWidth": 0.0861,
+        "normHeight": 0.07
+      },
+      "target": {
+        "tag": "button",
+        "id": "jam-btn",
+        "className": "dock-btn",
+        "text": "JAM"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 117
+    },
+    {
+      "kind": "screenshot",
+      "label": "theremin-hold-and-jam",
+      "startMs": 2764,
+      "endMs": 3270,
+      "data": {
+        "slug": "theremin-hold-and-jam",
+        "narrative": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running.",
+        "imageRelPath": "screenshots/04-theremin-hold-and-jam.png",
+        "index": 4
+      },
+      "id": 10,
+      "durationMs": 506
+    },
+    {
+      "kind": "click",
+      "label": "panic-btn",
+      "startMs": 3270,
+      "endMs": 3378,
+      "point": {
+        "x": 996,
+        "y": 955,
+        "normX": 0.6917,
+        "normY": 0.955
+      },
+      "box": {
+        "x": 934,
+        "y": 920,
+        "width": 124,
+        "height": 70,
+        "normX": 0.6486,
+        "normY": 0.92,
+        "normWidth": 0.0861,
+        "normHeight": 0.07
+      },
+      "target": {
+        "tag": "button",
+        "id": "panic-btn",
+        "className": "dock-btn dock-btn-danger",
+        "text": "STOP"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 108
+    }
+  ]
+}

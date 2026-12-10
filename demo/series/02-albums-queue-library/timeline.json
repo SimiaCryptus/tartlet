@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-albums-queue-library",
+  "title": "Episode 2 — Albums, Play Queue, Library & Themes",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:34.865Z",
+  "clockOriginEpochMs": 1796893938942,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 15923
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 15923,
+      "durationMs": 15923,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 2: Albums, play queue, library, QR sharing, and themes",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 15903,
+        "durationMs": 15935
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "type",
+      "label": "cat-search",
+      "startMs": 1017,
+      "endMs": 1227,
+      "point": {
+        "x": 156,
+        "y": 284.6,
+        "normX": 0.1083,
+        "normY": 0.2846
+      },
+      "box": {
+        "x": 29,
+        "y": 265.1,
+        "width": 254,
+        "height": 38.9,
+        "normX": 0.0201,
+        "normY": 0.2651,
+        "normWidth": 0.1764,
+        "normHeight": 0.0389
+      },
+      "target": {
+        "tag": "input",
+        "id": "cat-search",
+        "ariaLabel": "Search sketches"
+      },
+      "data": {
+        "text": "binaural"
+      },
+      "id": 1,
+      "durationMs": 210
+    },
+    {
+      "kind": "click",
+      "label": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. P",
+      "startMs": 1249,
+      "endMs": 1809,
+      "point": {
+        "x": 156,
+        "y": 735.3,
+        "normX": 0.1083,
+        "normY": 0.7353
+      },
+      "box": {
+        "x": 29,
+        "y": 681.3,
+        "width": 254,
+        "height": 108,
+        "normX": 0.0201,
+        "normY": 0.6813,
+        "normWidth": 0.1764,
+        "normHeight": 0.108
+      },
+      "target": {
+        "tag": "button",
+        "className": "preset",
+        "text": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. P"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 560
+    },
+    {
+      "kind": "screenshot",
+      "label": "catalog-search-loaded",
+      "startMs": 1826,
+      "endMs": 2792,
+      "data": {
+        "slug": "catalog-search-loaded",
+        "narrative": "Filtered Albums catalog with a binaural sketch loaded into the player and editor.",
+        "imageRelPath": "screenshots/01-catalog-search-loaded.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 966
+    },
+    {
+      "kind": "click",
+      "label": "q-add-current",
+      "startMs": 2792,
+      "endMs": 3274,
+      "point": {
+        "x": 1148.3,
+        "y": 1361.2,
+        "normX": 0.7975,
+        "normY": 1.3612
+      },
+      "box": {
+        "x": 1097,
+        "y": 1343.1,
+        "width": 102.7,
+        "height": 36.1,
+        "normX": 0.7618,
+        "normY": 1.3431,
+        "normWidth": 0.0713,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "q-add-current",
+        "text": "Add current"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 482
+    },
+    {
+      "kind": "click",
+      "label": "Play",
+      "startMs": 3297,
+      "endMs": 3875,
+      "point": {
+        "x": 378,
+        "y": 216.6,
+        "normX": 0.2625,
+        "normY": 0.2166
+      },
+      "box": {
+        "x": 352,
+        "y": 190.6,
+        "width": 52,
+        "height": 52,
+        "normX": 0.2444,
+        "normY": 0.1906,
+        "normWidth": 0.0361,
+        "normHeight": 0.052
+      },
+      "target": {
+        "tag": "button",
+        "className": "play",
+        "ariaLabel": "Play",
+        "text": "▶"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 5,
+      "durationMs": 578
+    },
+    {
+      "kind": "click",
+      "label": "pulse-play",
+      "startMs": 3896,
+      "endMs": 4445,
+      "point": {
+        "x": 494.4,
+        "y": 576.2,
+        "normX": 0.3433,
+        "normY": 0.5762
+      },
+      "box": {
+        "x": 441.6,
+        "y": 558.7,
+        "width": 105.5,
+        "height": 35.1,
+        "normX": 0.3067,
+        "normY": 0.5587,
+        "normWidth": 0.0733,
+        "normHeight": 0.0351
+      },
+      "target": {
+        "tag": "button",
+        "id": "pulse-play",
+        "className": "primary",
+        "text": "Play anyway"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 549
+    },
+    {
+      "kind": "type",
+      "label": "rating-comment",
+      "startMs": 4445,
+      "endMs": 4559,
+      "point": {
+        "x": 690,
+        "y": 487.9,
+        "normX": 0.4792,
+        "normY": 0.4879
+      },
+      "box": {
+        "x": 335,
+        "y": 458.8,
+        "width": 710,
+        "height": 58.3,
+        "normX": 0.2326,
+        "normY": 0.4588,
+        "normWidth": 0.4931,
+        "normHeight": 0.0583
+      },
+      "target": {
+        "tag": "textarea",
+        "id": "rating-comment",
+        "className": "rating-comment",
+        "ariaLabel": "Your comment on this sketch"
+      },
+      "data": {
+        "text": "Great focus groove for coding sessions."
+      },
+      "id": 7,
+      "durationMs": 114
+    },
+    {
+      "kind": "screenshot",
+      "label": "queue-and-notes",
+      "startMs": 4578,
+      "endMs": 6195,
+      "data": {
+        "slug": "queue-and-notes",
+        "narrative": "Sketch added to the Play Queue alongside saved personal rating notes.",
+        "imageRelPath": "screenshots/02-queue-and-notes.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 1617
+    },
+    {
+      "kind": "type",
+      "label": "lib-name",
+      "startMs": 6196,
+      "endMs": 6272,
+      "point": {
+        "x": 1254,
+        "y": 786.5,
+        "normX": 0.8708,
+        "normY": 0.7865
+      },
+      "box": {
+        "x": 1097,
+        "y": 767.1,
+        "width": 314,
+        "height": 38.9,
+        "normX": 0.7618,
+        "normY": 0.7671,
+        "normWidth": 0.2181,
+        "normHeight": 0.0389
+      },
+      "target": {
+        "tag": "input",
+        "id": "lib-name"
+      },
+      "data": {
+        "text": "Focus Pulse"
+      },
+      "id": 9,
+      "durationMs": 76
+    },
+    {
+      "kind": "type",
+      "label": "lib-tags",
+      "startMs": 6272,
+      "endMs": 6346,
+      "point": {
+        "x": 1194.6,
+        "y": 857.5,
+        "normX": 0.8296,
+        "normY": 0.8575
+      },
+      "box": {
+        "x": 1097,
+        "y": 838,
+        "width": 195.2,
+        "height": 38.9,
+        "normX": 0.7618,
+        "normY": 0.838,
+        "normWidth": 0.1355,
+        "normHeight": 0.0389
+      },
+      "target": {
+        "tag": "input",
+        "id": "lib-tags"
+      },
+      "data": {
+        "text": "binaural, focus"
+      },
+      "id": 10,
+      "durationMs": 74
+    },
+    {
+      "kind": "click",
+      "label": "lib-save",
+      "startMs": 6346,
+      "endMs": 7292,
+      "point": {
+        "x": 1356.6,
+        "y": 858.9,
+        "normX": 0.9421,
+        "normY": 0.8589
+      },
+      "box": {
+        "x": 1302.2,
+        "y": 840.8,
+        "width": 108.8,
+        "height": 36.1,
+        "normX": 0.9043,
+        "normY": 0.8408,
+        "normWidth": 0.0756,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "lib-save",
+        "className": "primary",
+        "text": "Save current"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 946
+    },
+    {
+      "kind": "screenshot",
+      "label": "library-saved",
+      "startMs": 7331,
+      "endMs": 8612,
+      "data": {
+        "slug": "library-saved",
+        "narrative": "Custom sketch saved to My Library with tags and album export controls.",
+        "imageRelPath": "screenshots/03-library-saved.png",
+        "index": 3
+      },
+      "id": 12,
+      "durationMs": 1281
+    },
+    {
+      "kind": "click",
+      "label": "share-btn",
+      "startMs": 8612,
+      "endMs": 9143,
+      "point": {
+        "x": 643.8,
+        "y": 652.5,
+        "normX": 0.4471,
+        "normY": 0.6525
+      },
+      "box": {
+        "x": 596.2,
+        "y": 634.4,
+        "width": 95.1,
+        "height": 36.1,
+        "normX": 0.414,
+        "normY": 0.6344,
+        "normWidth": 0.066,
+        "normHeight": 0.0361
+      },
+      "target": {
+        "tag": "button",
+        "id": "share-btn",
+        "text": "Share / QR"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 13,
+      "durationMs": 531
+    },
+    {
+      "kind": "screenshot",
+      "label": "share-qr-dialog",
+      "startMs": 9183,
+      "endMs": 11437,
+      "data": {
+        "slug": "share-qr-dialog",
+        "narrative": "Serverless Share dialog encoding the entire sketch in a link and QR code.",
+        "imageRelPath": "screenshots/04-share-qr-dialog.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 2254
+    },
+    {
+      "kind": "click",
+      "label": "Close",
+      "startMs": 11437,
+      "endMs": 12182,
+      "point": {
+        "x": 988.3,
+        "y": 354.9,
+        "normX": 0.6863,
+        "normY": 0.3549
+      },
+      "box": {
+        "x": 969.5,
+        "y": 339.9,
+        "width": 37.5,
+        "height": 30,
+        "normX": 0.6733,
+        "normY": 0.3399,
+        "normWidth": 0.026,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "dialog-close",
+        "ariaLabel": "Close",
+        "text": "×"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 15,
+      "durationMs": 745
+    },
+    {
+      "kind": "click",
+      "label": "theme-btn",
+      "startMs": 12203,
+      "endMs": 13303,
+      "point": {
+        "x": 1156.2,
+        "y": 28.5,
+        "normX": 0.8029,
+        "normY": 0.0285
+      },
+      "box": {
+        "x": 1110.3,
+        "y": 10.5,
+        "width": 91.6,
+        "height": 36,
+        "normX": 0.7711,
+        "normY": 0.0105,
+        "normWidth": 0.0636,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "theme-btn",
+        "className": "top-btn",
+        "text": "◐ Theme"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 16,
+      "durationMs": 1100
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 13303,
+      "endMs": 14014,
+      "point": {
+        "x": 1105,
+        "y": 371.2,
+        "normX": 0.7674,
+        "normY": 0.3712
+      },
+      "box": {
+        "x": 1014.8,
+        "y": 353.7,
+        "width": 180.4,
+        "height": 35.1,
+        "normX": 0.7047,
+        "normY": 0.3537,
+        "normWidth": 0.1253,
+        "normHeight": 0.0351
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitemradio",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 17,
+      "durationMs": 711
+    },
+    {
+      "kind": "click",
+      "label": "help-btn",
+      "startMs": 14033,
+      "endMs": 14587,
+      "point": {
+        "x": 953.1,
+        "y": 28.5,
+        "normX": 0.6619,
+        "normY": 0.0285
+      },
+      "box": {
+        "x": 893,
+        "y": 10.5,
+        "width": 120.4,
+        "height": 36,
+        "normX": 0.6201,
+        "normY": 0.0105,
+        "normWidth": 0.0836,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "help-btn",
+        "className": "top-btn",
+        "text": "? Cheat sheet"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 18,
+      "durationMs": 554
+    },
+    {
+      "kind": "screenshot",
+      "label": "synthwave-and-cheatsheet",
+      "startMs": 14624,
+      "endMs": 15902,
+      "data": {
+        "slug": "synthwave-and-cheatsheet",
+        "narrative": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open.",
+        "imageRelPath": "screenshots/05-synthwave-and-cheatsheet.png",
+        "index": 5
+      },
+      "id": 19,
+      "durationMs": 1278
+    }
+  ]
+}

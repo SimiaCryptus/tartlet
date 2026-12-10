@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:13:33.749Z",
+  "episodes": [
+    {
+      "slug": "01-playground-overview",
+      "title": "Episode 1 — Playground Overview & Live Editing",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-albums-queue-library",
+      "title": "Episode 2 — Albums, Play Queue, Library & Themes",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-sfx-and-url-clips",
+      "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-synth-keyboard",
+      "title": "Episode 4 — Neon Poly Synth & Scale-Locked Pads",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "05-theremin-expression",
+      "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

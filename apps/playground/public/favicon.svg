@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tartlet">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221533" />
+      <stop offset="100%" stop-color="#0d0814" />
+    </linearGradient>
+    <linearGradient id="aurora" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56">
+      <stop offset="0%" stop-color="#9668ff" />
+      <stop offset="50%" stop-color="#ff4f6d" />
+      <stop offset="100%" stop-color="#ffab61" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#bg)" stroke="#75529c" stroke-width="2" />
+
+  <g fill="none" stroke="url(#aurora)" stroke-width="7" stroke-linecap="round">
+    <path d="M 37.6 11.2 A 21.5 21.5 0 0 1 52.2 39.4" />
+    <path d="M 43.4 50.2 A 21.5 21.5 0 0 1 13.0 42.1" />
+    <path d="M 10.8 28.3 A 21.5 21.5 0 0 1 23.9 12.1" />
+  </g>
+
+  <path
+    d="M 26.5 23.1 C 26.5 21.4 28.4 20.4 29.8 21.3 L 42.5 30.2 C 43.7 31.1 43.7 32.9 42.5 33.8 L 29.8 42.7 C 28.4 43.6 26.5 42.6 26.5 40.9 Z"
+    fill="#fffaf7"
+  />
+</svg>

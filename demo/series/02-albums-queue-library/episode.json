@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-albums-queue-library",
+  "title": "Episode 2 — Albums, Play Queue, Library & Themes",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-10T09:12:34.866Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Albums, play queue, library, QR sharing, and themes",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Filtered Albums catalog with a binaural sketch loaded into the player and editor.",
+          "imageRelPath": "screenshots/01-catalog-search-loaded.png",
+          "alt": "Filtered Albums catalog with a binaural sketch loaded into the player and editor."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sketch added to the Play Queue alongside saved personal rating notes.",
+          "imageRelPath": "screenshots/02-queue-and-notes.png",
+          "alt": "Sketch added to the Play Queue alongside saved personal rating notes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Custom sketch saved to My Library with tags and album export controls.",
+          "imageRelPath": "screenshots/03-library-saved.png",
+          "alt": "Custom sketch saved to My Library with tags and album export controls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Serverless Share dialog encoding the entire sketch in a link and QR code.",
+          "imageRelPath": "screenshots/04-share-qr-dialog.png",
+          "alt": "Serverless Share dialog encoding the entire sketch in a link and QR code."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open.",
+          "imageRelPath": "screenshots/05-synthwave-and-cheatsheet.png",
+          "alt": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open."
+        }
+      ],
+      "durationMs": 15935
+    }
+  ]
+}
