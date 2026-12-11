@@ -3,8 +3,8 @@
   "slug": "03-sfx-and-url-clips",
   "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T12:12:45.217Z",
-  "clockOriginEpochMs": 1796904699474,
+  "generatedAt": "2026-12-10T14:49:58.399Z",
+  "clockOriginEpochMs": 1796914132514,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 59160,
-    "rawVideoDurationMs": 58640
+    "durationMs": 59240,
+    "rawVideoDurationMs": 58720
   },
   "segments": {
     "introSplash": {
-      "startMs": 11,
+      "startMs": 13,
       "endMs": 2503,
-      "durationMs": 2492,
+      "durationMs": 2490,
       "label": "UI SFX & URL Clips"
     },
     "gameplay": {
       "startMs": 2503,
-      "endMs": 54835,
-      "durationMs": 52332,
+      "endMs": 54900,
+      "durationMs": 52397,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 54835,
-      "endMs": 58692,
-      "durationMs": 3857,
+      "startMs": 54900,
+      "endMs": 58760,
+      "durationMs": 3860,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: UI sound effects and runtime-calibrated URL clips",
         "status": "passed",
         "startMs": 0,
-        "endMs": 58693,
-        "durationMs": 58761
+        "endMs": 58762,
+        "durationMs": 58834
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "UI SFX & URL Clips",
-      "startMs": 11,
+      "startMs": 13,
       "endMs": 2503,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 3",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2492
+      "durationMs": 2490
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2599,
-      "endMs": 11239,
+      "startMs": 2597,
+      "endMs": 11237,
       "durationMs": 8640,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "sfx-demo-overview",
-      "startMs": 11703,
-      "endMs": 11848,
+      "startMs": 11707,
+      "endMs": 11883,
       "data": {
         "slug": "sfx-demo-overview",
         "narrative": "Tartlet Sound Effects demo showing button triggers, click pad, form controls, and URL clip calibration.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 145
+      "durationMs": 176
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11848,
-      "endMs": 21688,
+      "startMs": 11883,
+      "endMs": 21723,
       "durationMs": 9840,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "Like",
-      "startMs": 12485,
-      "endMs": 12905,
+      "startMs": 12535,
+      "endMs": 12957,
       "point": {
         "x": 287.6,
         "y": 302.8,
@@ -144,16 +144,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11848
+        "glideStartMs": 11883
       },
       "id": 5,
-      "durationMs": 420
+      "durationMs": 422
     },
     {
       "kind": "click",
       "label": "Success",
-      "startMs": 13561,
-      "endMs": 13975,
+      "startMs": 13608,
+      "endMs": 14022,
       "point": {
         "x": 442.6,
         "y": 302.8,
@@ -176,7 +176,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12911
+        "glideStartMs": 12965
       },
       "id": 6,
       "durationMs": 414
@@ -184,8 +184,8 @@
     {
       "kind": "click",
       "label": "Notify",
-      "startMs": 14614,
-      "endMs": 15015,
+      "startMs": 14673,
+      "endMs": 15077,
       "point": {
         "x": 458.1,
         "y": 352.1,
@@ -208,16 +208,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13984
+        "glideStartMs": 14027
       },
       "id": 7,
-      "durationMs": 401
+      "durationMs": 404
     },
     {
       "kind": "screenshot",
       "label": "sfx-buttons-source",
-      "startMs": 22146,
-      "endMs": 22297,
+      "startMs": 22192,
+      "endMs": 22335,
       "data": {
         "slug": "sfx-buttons-source",
         "narrative": "Triggered button SFX with its compiled Tartlet source displayed in the Last Sound panel.",
@@ -225,13 +225,13 @@
         "index": 2
       },
       "id": 8,
-      "durationMs": 151
+      "durationMs": 143
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22297,
-      "endMs": 30857,
+      "startMs": 22335,
+      "endMs": 30895,
       "durationMs": 8560,
       "data": {
         "cueIndex": 3,
@@ -244,8 +244,8 @@
     {
       "kind": "click",
       "label": "toggle",
-      "startMs": 23211,
-      "endMs": 23612,
+      "startMs": 23285,
+      "endMs": 23681,
       "point": {
         "x": 920.7,
         "y": 242.9,
@@ -268,16 +268,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22574
+        "glideStartMs": 22617
       },
       "id": 10,
-      "durationMs": 401
+      "durationMs": 396
     },
     {
       "kind": "click",
       "label": "typing",
-      "startMs": 24258,
-      "endMs": 24421,
+      "startMs": 24335,
+      "endMs": 24518,
       "point": {
         "x": 1045.3,
         "y": 317.7,
@@ -300,16 +300,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23632
+        "glideStartMs": 23700
       },
       "id": 11,
-      "durationMs": 163
+      "durationMs": 183
     },
     {
       "kind": "type",
       "label": "typing",
-      "startMs": 24421,
-      "endMs": 25183,
+      "startMs": 24518,
+      "endMs": 25291,
       "point": {
         "x": 1045.3,
         "y": 317.7,
@@ -334,13 +334,13 @@
         "text": "Hello Tartlet!"
       },
       "id": 12,
-      "durationMs": 762
+      "durationMs": 773
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 31312,
-      "endMs": 36192,
+      "startMs": 31348,
+      "endMs": 36228,
       "durationMs": 4880,
       "data": {
         "cueIndex": 4,
@@ -353,8 +353,8 @@
     {
       "kind": "click",
       "label": "custom-play",
-      "startMs": 31926,
-      "endMs": 32382,
+      "startMs": 31985,
+      "endMs": 32443,
       "point": {
         "x": 287.8,
         "y": 741.2,
@@ -379,16 +379,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31312
+        "glideStartMs": 31348
       },
       "id": 14,
-      "durationMs": 456
+      "durationMs": 458
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 36646,
-      "endMs": 46806,
+      "startMs": 36684,
+      "endMs": 46844,
       "durationMs": 10160,
       "data": {
         "cueIndex": 5,
@@ -401,8 +401,8 @@
     {
       "kind": "click",
       "label": "Load detuned chime (22 kHz, +35¢)",
-      "startMs": 37257,
-      "endMs": 37750,
+      "startMs": 37309,
+      "endMs": 37818,
       "point": {
         "x": 401.3,
         "y": 978.9,
@@ -425,16 +425,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36647
+        "glideStartMs": 36684
       },
       "id": 16,
-      "durationMs": 493
+      "durationMs": 509
     },
     {
       "kind": "screenshot",
       "label": "clip-calibrated",
-      "startMs": 47266,
-      "endMs": 47410,
+      "startMs": 47305,
+      "endMs": 47449,
       "data": {
         "slug": "clip-calibrated",
         "narrative": "Detuned 22 kHz WAV clip imported, resampled, and retuned to concert pitch.",
@@ -447,8 +447,8 @@
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47410,
-      "endMs": 54130,
+      "startMs": 47449,
+      "endMs": 54169,
       "durationMs": 6720,
       "data": {
         "cueIndex": 6,
@@ -461,8 +461,8 @@
     {
       "kind": "click",
       "label": "clip-play-chord",
-      "startMs": 48042,
-      "endMs": 48692,
+      "startMs": 48092,
+      "endMs": 48753,
       "point": {
         "x": 342.1,
         "y": 500.3,
@@ -486,16 +486,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47410
+        "glideStartMs": 47449
       },
       "id": 19,
-      "durationMs": 650
+      "durationMs": 661
     },
     {
       "kind": "click",
       "label": "clip-play-scale",
-      "startMs": 49913,
-      "endMs": 50563,
+      "startMs": 49977,
+      "endMs": 50630,
       "point": {
         "x": 517.7,
         "y": 500.3,
@@ -519,16 +519,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49297
+        "glideStartMs": 49357
       },
       "id": 20,
-      "durationMs": 650
+      "durationMs": 653
     },
     {
       "kind": "click",
       "label": "clip-play-arp",
-      "startMs": 51976,
-      "endMs": 52627,
+      "startMs": 52059,
+      "endMs": 52714,
       "point": {
         "x": 674.4,
         "y": 500.3,
@@ -552,16 +552,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 51367
+        "glideStartMs": 51437
       },
       "id": 21,
-      "durationMs": 651
+      "durationMs": 655
     },
     {
       "kind": "screenshot",
       "label": "clip-arpeggio-played",
-      "startMs": 54587,
-      "endMs": 54720,
+      "startMs": 54626,
+      "endMs": 54786,
       "data": {
         "slug": "clip-arpeggio-played",
         "narrative": "Calibrated URL clip played as a musical arpeggio via Tartlet source.",
@@ -569,13 +569,13 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 133
+      "durationMs": 160
     },
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 54835,
-      "endMs": 58692,
+      "startMs": 54900,
+      "endMs": 58760,
       "box": {
         "x": 167.2,
         "y": 242.8,
@@ -603,7 +603,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3857
+      "durationMs": 3860
     }
   ]
 }

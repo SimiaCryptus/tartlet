@@ -3,7 +3,7 @@
   "slug": "05-theremin-expression",
   "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T12:14:57.700Z",
+  "generatedAt": "2026-12-10T14:52:01.227Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 51.44,
+    "durationSec": 50.2,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running."
         }
       ],
-      "durationMs": 51113
+      "durationMs": 49793
     }
   ]
 }

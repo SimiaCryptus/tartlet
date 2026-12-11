@@ -3,7 +3,7 @@
   "slug": "02-albums-queue-library",
   "title": "Episode 2 — Albums, Play Queue, Library & Themes",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T12:11:39.361Z",
+  "generatedAt": "2026-12-10T14:48:52.394Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 105.56,
+    "durationSec": 104.2,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open."
         }
       ],
-      "durationMs": 105162
+      "durationMs": 103851
     }
   ]
 }

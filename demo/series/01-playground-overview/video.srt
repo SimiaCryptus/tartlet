@@ -1,24 +1,24 @@
 1
-00:00:03,567 --> 00:00:11,887
+00:00:03,583 --> 00:00:11,903
 Welcome to Tartlet, a deterministic, sandbox-safe music runtime for Strudel-style compositions that never evaluates JavaScript.
 
 2
-00:00:13,483 --> 00:00:20,043
+00:00:13,582 --> 00:00:20,142
 The playground opens with a three-track sketch ready to go. Press Play to hear the compiled pattern immediately.
 
 3
-00:00:21,872 --> 00:00:28,112
+00:00:22,997 --> 00:00:29,237
 Edits apply live in the Monaco editor. Let's add a bright melodic arpeggio track and apply it on the fly.
 
 4
-00:00:30,492 --> 00:00:37,932
+00:00:31,951 --> 00:00:39,391
 If a track contains a typo, Tartlet reports a precise diagnostic without crashing the page, and other tracks keep running.
 
 5
-00:00:39,947 --> 00:00:47,787
+00:00:41,483 --> 00:00:49,323
 Click Reset to restore the clean sketch, then reroll the deterministic seed to explore reproducible rhythmic variations.
 
 6
-00:00:52,239 --> 00:00:59,599
+00:00:54,034 --> 00:01:01,394
 Every change runs inside a strict CSP sandbox with exact rational time and a built-in master safety limiter.
 

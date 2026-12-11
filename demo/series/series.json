@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T12:14:57.941Z",
+  "generatedAt": "2026-12-10T14:52:01.460Z",
   "episodes": [
     {
       "slug": "01-playground-overview",
       "title": "Episode 1 — Playground Overview & Live Editing",
-      "duration": "64.7s",
-      "durationSec": 64.68,
+      "duration": "66.4s",
+      "durationSec": 66.4,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-albums-queue-library",
       "title": "Episode 2 — Albums, Play Queue, Library & Themes",
-      "duration": "105.6s",
-      "durationSec": 105.56,
+      "duration": "104.2s",
+      "durationSec": 104.2,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -35,7 +35,7 @@
       "slug": "03-sfx-and-url-clips",
       "title": "Episode 3 — UI Sound Effects & Calibrated URL Clips",
       "duration": "59.2s",
-      "durationSec": 59.16,
+      "durationSec": 59.24,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-synth-keyboard",
       "title": "Episode 4 — Neon Poly Synth & Scale-Locked Pads",
-      "duration": "60.4s",
-      "durationSec": 60.36,
+      "duration": "60.0s",
+      "durationSec": 59.96,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -62,8 +62,8 @@
     {
       "slug": "05-theremin-expression",
       "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
-      "duration": "51.4s",
-      "durationSec": 51.44,
+      "duration": "50.2s",
+      "durationSec": 50.2,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
