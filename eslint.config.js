@@ -2,10 +2,10 @@
 import tseslint from 'typescript-eslint';
 import security from 'eslint-plugin-security';
 
-const CORE = ['packages/{time,mini,syntax,ir,registry,check,random,core}/src/**/*.ts'];
+const CORE = ['packages/{time,mini,syntax,ir,registry,check,random,core,score,abc,exchange}/src/**/*.ts'];
 // Packages that carry musical time. `mini` and `syntax` deal only in source offsets (UTF-16
 // indices), which are plain numbers by design: the parser knows nothing about time (idea.md §6.2).
-const TIME_PKGS = ['packages/{time,ir,registry,check,random,core}/src/**/*.ts'];
+const TIME_PKGS = ['packages/{time,ir,registry,check,random,core,score,abc,exchange}/src/**/*.ts'];
 
 const BASE_SYNTAX = [
   { selector: "ImportExpression[source.type!='Literal']", message: 'Dynamic import() needs a literal specifier.' },
@@ -123,8 +123,12 @@ export default tseslint.config(
   deps('ir', ['time', 'mini']),
   deps('registry', ['ir', 'time']),
   deps('random', ['time']),
-  deps('check', ['syntax', 'mini', 'ir', 'registry', 'random', 'time']),
+  deps('check', ['syntax', 'mini', 'ir', 'registry', 'random', 'time', 'score', 'abc']),
   deps('core', ['time', 'mini', 'ir', 'registry', 'random']),
+  deps('score', ['time', 'ir', 'registry']),
+  deps('abc', ['time', 'score', 'ir']),
+  deps('exchange', ['time', 'score', 'core', 'ir']),
+  deps('score-editor', ['score', 'abc', 'exchange', 'time', 'registry', 'element', 'ir', 'core']),
   deps('resources', ['ir']),
   deps('samples', ['ir']),
   deps('schedule', ['core', 'time']),

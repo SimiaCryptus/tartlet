@@ -53,9 +53,21 @@ importers:
 
   apps/playground:
     dependencies:
+      '@tartlet/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@tartlet/element':
         specifier: workspace:*
         version: link:../../packages/element
+      '@tartlet/score':
+        specifier: workspace:*
+        version: link:../../packages/score
+      '@tartlet/score-editor':
+        specifier: workspace:*
+        version: link:../../packages/score-editor
+      '@tartlet/time':
+        specifier: workspace:*
+        version: link:../../packages/time
       monaco-editor:
         specifier: ^0.52.2
         version: 0.52.2
@@ -142,8 +154,23 @@ importers:
         specifier: ^6.0.0
         version: 6.4.5(@types/node@22.20.5)
 
+  packages/abc:
+    dependencies:
+      '@tartlet/ir':
+        specifier: workspace:*
+        version: link:../ir
+      '@tartlet/score':
+        specifier: workspace:*
+        version: link:../score
+      '@tartlet/time':
+        specifier: workspace:*
+        version: link:../time
+
   packages/check:
     dependencies:
+      '@tartlet/abc':
+        specifier: workspace:*
+        version: link:../abc
       '@tartlet/ir':
         specifier: workspace:*
         version: link:../ir
@@ -156,6 +183,9 @@ importers:
       '@tartlet/registry':
         specifier: workspace:*
         version: link:../registry
+      '@tartlet/score':
+        specifier: workspace:*
+        version: link:../score
       '@tartlet/syntax':
         specifier: workspace:*
         version: link:../syntax
@@ -250,6 +280,21 @@ importers:
         specifier: workspace:*
         version: link:../worker
 
+  packages/exchange:
+    dependencies:
+      '@tartlet/core':
+        specifier: workspace:*
+        version: link:../core
+      '@tartlet/ir':
+        specifier: workspace:*
+        version: link:../ir
+      '@tartlet/score':
+        specifier: workspace:*
+        version: link:../score
+      '@tartlet/time':
+        specifier: workspace:*
+        version: link:../time
+
   packages/ir:
     dependencies:
       '@tartlet/mini':
@@ -293,6 +338,45 @@ importers:
       '@tartlet/core':
         specifier: workspace:*
         version: link:../core
+      '@tartlet/time':
+        specifier: workspace:*
+        version: link:../time
+
+  packages/score:
+    dependencies:
+      '@tartlet/ir':
+        specifier: workspace:*
+        version: link:../ir
+      '@tartlet/registry':
+        specifier: workspace:*
+        version: link:../registry
+      '@tartlet/time':
+        specifier: workspace:*
+        version: link:../time
+
+  packages/score-editor:
+    dependencies:
+      '@tartlet/abc':
+        specifier: workspace:*
+        version: link:../abc
+      '@tartlet/core':
+        specifier: workspace:*
+        version: link:../core
+      '@tartlet/element':
+        specifier: workspace:*
+        version: link:../element
+      '@tartlet/exchange':
+        specifier: workspace:*
+        version: link:../exchange
+      '@tartlet/ir':
+        specifier: workspace:*
+        version: link:../ir
+      '@tartlet/registry':
+        specifier: workspace:*
+        version: link:../registry
+      '@tartlet/score':
+        specifier: workspace:*
+        version: link:../score
       '@tartlet/time':
         specifier: workspace:*
         version: link:../time

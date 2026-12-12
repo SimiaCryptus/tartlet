@@ -8,7 +8,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Tartlet: a deterministic, sandbox-safe music runtime for Strudel-compatible source."
+      content="Tartlet: a deterministic, sandbox-safe music composition and synthesis runtime with an interactive sheet-music editor, piano roll, ABC notation, and Strudel pattern expressions."
     />
     <title>Tartlet playground</title>
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -197,6 +197,18 @@
               Keep playing in the background and on the lock screen
             </label>
           </div>
+        </section>
+
+        <section
+          id="panel-score"
+          class="panel"
+          data-panel="score"
+          data-title="Sheet Music"
+          data-short="Score"
+          data-icon="𝄞"
+          data-grow
+        >
+          <div id="score-editor-host" class="panel-body flush"></div>
         </section>
 
         <section
@@ -751,10 +763,11 @@
 
         <section id="panel-about" class="panel about" data-panel="about" data-title="About" data-icon="i" data-hidden>
           <div class="panel-body">
-            <h3 class="about-title">Music from a few lines of text.</h3>
+            <h3 class="about-title">Deterministic music composition in the browser.</h3>
             <p>
-              Tartlet runs Strudel-style patterns without ever evaluating code. It is deterministic, sandbox-safe and
-              built for documents. Pick a preset, press play, then start editing.
+              Tartlet is a deterministic, sandbox-safe music composition and synthesis runtime. Design melodies in the
+              interactive Sheet Music editor, Piano Roll, ABC notation, or Strudel pattern expressions — all compiled to
+              exact rational time and rendered locally with Web Audio synthesis, vocals, and room acoustics.
             </p>
             <p class="about-privacy">
               <strong>Privacy &amp; Local-First:</strong> Runs 100% locally in your browser using Web Audio synthesis;

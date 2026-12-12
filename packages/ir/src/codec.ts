@@ -16,6 +16,7 @@ import type {
   PatternType,
   Program,
   ResourceDecl,
+  ScoreEventIR,
   SongSettings,
   SourceRange,
   SourceRef,
@@ -175,6 +176,7 @@ class Decoder {
       'transform',
       'control',
       'signal',
+      'score',
       'error',
     ] as const);
     const base = {
@@ -241,6 +243,39 @@ class Decoder {
         };
       case 'signal':
         return { ...base, kind, fn: this.str(o.fn, `${p}.fn`) };
+      case 'score': {
+        const totalCycles = this.rational(o.totalCycles, `${p}.totalCycles`);
+        if (lte(totalCycles, ZERO)) fail(`${p}.totalCycles`, 'totalCycles must be positive');
+        if (typeof o.loop !== 'boolean') fail(`${p}.loop`, 'expected a boolean');
+        const rawEvents = this.arr(o.events, `${p}.events`);
+        if (rawEvents.length > 32_768) fail(`${p}.events`, 'too many score events');
+        const events: ScoreEventIR[] = rawEvents.map((ev, i) => {
+          const ep = `${p}.events[${String(i)}]`;
+          const eo = this.obj(ev, ep);
+          const begin = this.rational(eo.begin, `${ep}.begin`);
+          const end = this.rational(eo.end, `${ep}.end`);
+          if (lt(begin, ZERO) || lte(end, begin)) fail(ep, 'event must satisfy 0 <= begin < end');
+          let controls: Record<string, number | string> | undefined;
+          if (eo.controls !== undefined) {
+            const co = this.obj(eo.controls, `${ep}.controls`);
+            controls = Object.create(null) as Record<string, number | string>;
+            for (const [k, val] of Object.entries(co)) {
+              if (typeof val === 'number' && Number.isFinite(val)) controls[k] = val;
+              else if (typeof val === 'string') controls[k] = val;
+              else fail(`${ep}.controls.${k}`, 'expected finite number or string');
+            }
+          }
+          return {
+            begin,
+            end,
+            ...(eo.midi !== undefined ? { midi: this.finite(eo.midi, `${ep}.midi`) } : undefined),
+            ...(eo.sound !== undefined ? { sound: this.str(eo.sound, `${ep}.sound`) } : undefined),
+            ...(controls !== undefined ? { controls } : undefined),
+            ...(eo.itemId !== undefined ? { itemId: this.str(eo.itemId, `${ep}.itemId`) } : undefined),
+          };
+        });
+        return { ...base, kind, totalCycles, loop: o.loop, events };
+      }
       case 'error':
         return {
           ...base,
@@ -401,7 +436,8 @@ class Decoder {
   }
   program(v: unknown): Program {
     const o = this.obj(v, '$');
-    if (o.irVersion !== 'tartlet/1') fail('$.irVersion', 'unsupported IR version');
+    if (o.irVersion !== 'tartlet/1' && o.irVersion !== 'tartlet/2') fail('$.irVersion', 'unsupported IR version');
+    const irVersion = o.irVersion;
     const s = this.obj(o.settings, '$.settings');
     const metaIn = this.obj(s.meta, '$.settings.meta');
     const meta = Object.create(null) as Record<string, string>;
@@ -486,7 +522,7 @@ class Decoder {
       source = { hash: this.str(so.hash, '$.source.hash'), length: this.int(so.length, '$.source.length', 0, BIG) };
     }
     return {
-      irVersion: 'tartlet/1',
+      irVersion,
       ...(source ? { source } : undefined),
       settings,
       ...(params ? { params } : undefined),

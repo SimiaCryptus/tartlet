@@ -91,6 +91,27 @@ export interface SignalNode extends NodeBase {
   readonly kind: 'signal';
   readonly fn: RegistryId;
 }
+export interface ScoreEventIR {
+  readonly begin: Rational;
+  readonly end: Rational;
+  /** Optional MIDI pitch (may be fractional when microtonal cents are present). */
+  readonly midi?: number;
+  /** Optional sound name override (e.g. percussion kit hit). */
+  readonly sound?: string;
+  /** Optional per-event control overrides (velocity, legato, syl, pan, nudge, etc.). */
+  readonly controls?: Readonly<Record<string, number | string>>;
+  /** Stable ScoreItem id for UI provenance highlighting. */
+  readonly itemId?: string;
+}
+export interface ScoreNode extends NodeBase {
+  readonly kind: 'score';
+  /** Total rational length in cycles (1 whole-note = 1 cycle). Must be > 0. */
+  readonly totalCycles: Rational;
+  /** Whether the score loops every `totalCycles` (default true) or plays once. */
+  readonly loop: boolean;
+  /** Sorted by `begin` ascending (and then `end`, `midi`). */
+  readonly events: readonly ScoreEventIR[];
+}
 export interface ErrorNode extends NodeBase {
   readonly kind: 'error';
   readonly diagnostic: DiagnosticId;
@@ -106,6 +127,7 @@ export type PatternNode =
   | TransformNode
   | ControlNode
   | SignalNode
+  | ScoreNode
   | ErrorNode;
 
 export type Arg =
@@ -175,7 +197,7 @@ export interface Advisory {
   readonly pulse?: readonly [number, number];
 }
 export interface Program {
-  readonly irVersion: 'tartlet/1';
+  readonly irVersion: 'tartlet/1' | 'tartlet/2';
   readonly source?: SourceRef;
   readonly settings: Settings;
   readonly bindings: readonly Binding[];
@@ -215,6 +237,10 @@ export interface LimitsConfig {
   readonly maxDenominator: bigint;
   /** Pattern nodes one statement may produce by expanding function calls (TS-52). */
   readonly maxExpandedNodes: number;
+  readonly maxMeasures?: number;
+  readonly maxParts?: number;
+  readonly maxVoicesPerStaff?: number;
+  readonly maxScoreEvents?: number;
 }
 export const DEFAULT_LIMITS: LimitsConfig = {
   maxSourceBytes: 65_536,
@@ -225,6 +251,10 @@ export const DEFAULT_LIMITS: LimitsConfig = {
   maxEventsPerWindow: 2_048,
   maxDenominator: 10n ** 9n,
   maxExpandedNodes: 10_000,
+  maxMeasures: 1024,
+  maxParts: 32,
+  maxVoicesPerStaff: 4,
+  maxScoreEvents: 32_768,
 };
 export interface QueryBudget {
   steps: number;

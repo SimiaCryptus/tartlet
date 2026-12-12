@@ -39,10 +39,13 @@ import type {
   PatternNode,
   Program,
   ResourceDecl,
+  ScoreNode,
   SourceRange,
   PatternType,
 } from '@tartlet/ir';
 import { DEFAULT_LIMITS, isBankPath, isClipUrl, isSoundName, isWavPath } from '@tartlet/ir';
+import { lowerPartToScoreNode } from '@tartlet/score';
+import { parseAbc } from '@tartlet/abc';
 import {
   BODY_NAMES,
   CAB_NAMES,
@@ -1956,6 +1959,10 @@ class Lowerer {
         const b = this.bindingExprs.get(n.binding);
         return b ? this.hasControl(b, ids, depth + 1) : false;
       }
+      case 'score':
+        if (ids.has('note') && n.events.some((e) => e.midi !== undefined)) return true;
+        if (ids.has('s') && n.events.some((e) => e.sound !== undefined)) return true;
+        return false;
       case 'error':
         return n.recovered ? this.hasControl(n.recovered, ids, depth + 1) : false;
       default:
@@ -2849,6 +2856,7 @@ class Lowerer {
     }
     if (entry.id === 'form') return this.formCall(args, range, anchor, id);
     if (entry.id === 'row') return this.rowCall(entry, args, range, anchor, id);
+    if (entry.id === 'abc') return this.abcCall(entry, name, args, range, anchor, id);
     const lowered = this.lowerArgs(entry, args, range, anchor, name);
     if (!lowered) return this.errorNode('E-ARG-TYPE', range);
     const str = (i: number): StrExpr | undefined => {
@@ -2916,6 +2924,53 @@ class Lowerer {
     };
     return { kind: 'transform', id, range: this.sr(range), type, fn: entry.id, target, args: lowered };
   }
+  /** Lower `abc(notation, part?)` directly into a ScoreNode. */
+  private abcCall(
+    entry: RegistryEntry,
+    name: string,
+    args: readonly Expr[],
+    range: Range,
+    anchor: NodeId,
+    id: NodeId,
+  ): PatternNode {
+    const lowered = this.lowerArgs(entry, args, range, anchor, name);
+    if (!lowered) return this.errorNode('E-ARG-TYPE', range);
+    const notationArg = lowered[0];
+    if (notationArg?.kind !== 'const' || notationArg.value.t !== 'str') {
+      return this.errorNode('E-ARG-TYPE', range);
+    }
+    const partArg = lowered[1];
+    const partIndex =
+      partArg?.kind === 'const' && partArg.value.t === 'num'
+        ? Math.max(0, Math.floor(toNumber(partArg.value.v)) - 1)
+        : 0;
+
+    const parsed = parseAbc(notationArg.value.v);
+    let hasError = false;
+    for (const d of parsed.diagnostics) {
+      if (d.severity === 'error') hasError = true;
+      this.diag(d.id, d.severity, d.message, range, d.severity === 'error' ? 'output-muted' : 'none');
+    }
+    if (hasError) return this.errorNode('E-ABC-SYNTAX', range);
+
+    const part = parsed.score.parts[partIndex] ?? parsed.score.parts[0];
+    if (!part) return this.errorNode('E-ABC-SYNTAX', range);
+
+    const loweredScore = lowerPartToScoreNode(parsed.score, part, { loop: true, limits: this.limits });
+    for (const d of loweredScore.diagnostics) {
+      if (d.severity === 'error') hasError = true;
+      this.diag(d.id, d.severity, d.message, range, d.severity === 'error' ? 'output-muted' : 'none');
+    }
+    if (hasError) return this.errorNode('E-SCORE-LIMIT', range);
+
+    const scoreNode: ScoreNode = {
+      ...loweredScore.node,
+      id,
+      range: this.sr(range),
+    };
+    return scoreNode;
+  }
+
   /** A malformed embedded grammar, reported inside its string like mini-notation errors. */
   private grammarError(s: StrExpr, err: GrammarError, range: Range): PatternNode {
     this.diag(

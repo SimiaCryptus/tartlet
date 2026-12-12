@@ -1,11 +1,13 @@
 # Tartlet
 
-**A deterministic, sandbox-safe music runtime for documents.**
+**A deterministic, sandbox-safe music composition and synthesis runtime.**
 
-Tartlet plays compositions written in the Strudel language family: mini-notation strings such as
-`"bd*2 [~ bd] sd ~"` plus a chain of methods such as `.gain(.8).room(.3)`. It never evaluates
-the source as JavaScript. Text is parsed into a closed expression language, lowered to a typed
-Music IR and compiled into pure pattern queries over exact rational time.
+Tartlet compiles multiple forms of musical expression—an interactive **Sheet-Music Editor** and
+**Piano Roll** (`@tartlet/score-editor`), **ABC notation** (`@tartlet/abc`, `abc(...)`),
+canonical **Score JSON** (`@tartlet/score`), **MIDI / MusicXML** (`@tartlet/exchange`), and
+**Strudel-compatible pattern expressions** (`@tartlet/syntax` / `@tartlet/mini`)—into a single
+typed Music IR (`@tartlet/ir`) and pure pattern queries over exact rational time. It never
+evaluates source text as JavaScript.
 
 It was built so that compositions written by language models can live safely inside documents.
 The first host is the Markdown2 renderer. Tartlet does not depend on it.
@@ -136,6 +138,7 @@ To use it in a page:
   [binaural](docs/binaural.md), [DSP](docs/dsp.md), [acoustic rendering](docs/acoustic_rendering.md),
   [symphonic](docs/symphonic.md), [noise](docs/noise.md),
   [samples](docs/samples.md), [language extensions](docs/language_extensions.md),
+  [sheet-music editor & multi-expression architecture](docs/score_editor_and_expressions.md),
   [genetics](docs/genetics.md) and [more ideas](docs/claudes_ideas.md)
 - [Design document](idea.md) and [project plan](plan.md)
 - [ADRs](docs/adr/) and [traceability](docs/traceability.md)

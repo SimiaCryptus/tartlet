@@ -12,6 +12,8 @@
     "@tartlet/syntax": "workspace:*",
     "@tartlet/ir": "workspace:*",
     "@tartlet/registry": "workspace:*",
-    "@tartlet/random": "workspace:*"
+    "@tartlet/random": "workspace:*",
+    "@tartlet/score": "workspace:*",
+    "@tartlet/abc": "workspace:*"
   }
 }

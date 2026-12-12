@@ -11,9 +11,11 @@ import {
   isZero,
   lt,
   lte,
+  max,
   mul,
   parseDecimal,
   rat,
+  sect,
   sub,
   toNumber,
   toString as ratStr,
@@ -30,6 +32,7 @@ import type {
   PatternNode,
   Program,
   Provenance,
+  ScoreNode,
 } from '@tartlet/ir';
 import { DEFAULT_LIMITS } from '@tartlet/ir';
 import {
@@ -348,6 +351,86 @@ function ratText(s: string): Rational | null {
   return n && d && !isZero(d) ? div(n, d) : null;
 }
 
+function compileScoreNode(n: ScoreNode, loopOverride?: boolean): Pattern<ControlMap> {
+  const events = [...n.events].sort((a, b) =>
+    lt(a.begin, b.begin) ? -1 : lt(b.begin, a.begin) ? 1 : lt(a.end, b.end) ? -1 : lt(b.end, a.end) ? 1 : 0,
+  );
+  if (events.length === 0 || lte(n.totalCycles, ZERO)) return silence();
+  const prefixMaxEnd: Rational[] = [];
+  let runningMax = ZERO;
+  for (const ev of events) {
+    if (lt(runningMax, ev.end)) runningMax = ev.end;
+    prefixMaxEnd.push(runningMax);
+  }
+  const period = n.totalCycles;
+  const looping = loopOverride ?? n.loop;
+
+  const queryLocal = (iterStart: Rational, win: TimeSpan, st: QueryState, out: Event<ControlMap>[]): void => {
+    const localBegin = sub(win.begin, iterStart);
+    const localEnd = sub(win.end, iterStart);
+    // Binary search for the first index with ev.begin >= localEnd
+    let lo = 0;
+    let hi = events.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      const ev = events[mid];
+      if (ev && lt(ev.begin, localEnd)) lo = mid + 1;
+      else hi = mid;
+    }
+    const upper = lo;
+    // Scan backwards from upper - 1 while prefixMaxEnd[i] > localBegin
+    const matched: number[] = [];
+    for (let i = upper - 1; i >= 0; i--) {
+      if (--st.budget.steps < 0) throw new BudgetExceeded('steps');
+      const maxEnd = prefixMaxEnd[i];
+      if (!maxEnd || lte(maxEnd, localBegin)) break;
+      const ev = events[i];
+      if (ev && lt(localBegin, ev.end)) matched.push(i);
+    }
+    matched.reverse();
+    for (const idx of matched) {
+      const ev = events[idx];
+      if (!ev) continue;
+      if (--st.budget.events < 0) throw new BudgetExceeded('events');
+      const whole: TimeSpan = { begin: add(iterStart, ev.begin), end: add(iterStart, ev.end) };
+      const part = sect(whole, win);
+      if (!part) continue;
+      const val = Object.create(null) as Record<string, unknown>;
+      if (ev.controls) {
+        for (const [k, v] of Object.entries(ev.controls)) val[k] = v;
+      }
+      if (ev.midi !== undefined) val.note = { kind: 'midi', value: ev.midi };
+      if (ev.sound !== undefined) val.s = ev.sound;
+      const prov: readonly Provenance[] = st.provenance
+        ? [{ node: ev.itemId ?? n.id, range: n.range, role: 'origin' }]
+        : NONE;
+      out.push({ whole, part, value: val, provenance: prov });
+    }
+  };
+
+  return pattern<ControlMap>((st) => {
+    if (--st.budget.steps < 0) throw new BudgetExceeded('steps');
+    if (lte(st.span.end, st.span.begin)) return [];
+    const out: Event<ControlMap>[] = [];
+    if (!looping) {
+      const spanEnd = max(period, runningMax);
+      const win = sect(st.span, { begin: ZERO, end: spanEnd });
+      if (win) queryLocal(ZERO, win, st, out);
+      return out;
+    }
+    let k = floor(div(st.span.begin, period));
+    while (lt(mul(k, period), st.span.end)) {
+      if (--st.budget.steps < 0) throw new BudgetExceeded('steps');
+      const iterStart = mul(k, period);
+      const iterEnd = add(iterStart, period);
+      const win = sect(st.span, { begin: iterStart, end: iterEnd });
+      if (win) queryLocal(iterStart, win, st, out);
+      k = add(k, ONE);
+    }
+    return out;
+  });
+}
+
 export function compile(program: Program, opts?: CompileOptions): CompiledProgram {
   const locate = opts?.locate ?? ((i: number): Offset => ({ line: 0, col: i, byte: i }));
   const bindings = new Map(program.bindings.map((b) => [b.id, b] as const));
@@ -414,6 +497,11 @@ export function compile(program: Program, opts?: CompileOptions): CompiledProgra
           if (n.max !== undefined && v > n.max) v = n.max;
           return v;
         });
+      case 'score': {
+        const p = compileScoreNode(n);
+        if (n.loop) onceOf.set(p, compileScoreNode(n, false));
+        return p;
+      }
       case 'silence':
       case 'error':
         return silence();

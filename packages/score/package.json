@@ -1,0 +1,14 @@
+{
+  "name": "@tartlet/score",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tartlet/ir": "workspace:*",
+    "@tartlet/registry": "workspace:*",
+    "@tartlet/time": "workspace:*"
+  }
+}

@@ -11,6 +11,9 @@
     "packages/check/src",
     "packages/random/src",
     "packages/core/src",
-    "packages/resources/src"
+    "packages/resources/src",
+    "packages/score/src",
+    "packages/abc/src",
+    "packages/exchange/src"
   ]
 }

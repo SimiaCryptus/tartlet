@@ -1,0 +1,381 @@
+/* @tartlet/score-editor — theme-aware Sheet Music & Piano Roll styles */
+
+.ts-editor-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+  background: var(--surface, #16121c);
+  color: var(--text, #f2edf7);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  outline: none;
+}
+
+.ts-toolbar,
+.ts-subbar,
+.ts-parts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--surface-alt, rgba(255, 255, 255, 0.03));
+}
+
+.ts-seg,
+.ts-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ts-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  border-radius: 5px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: var(--surface, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.ts-btn:hover:not(:disabled) {
+  border-color: var(--accent, #e07a5f);
+}
+
+.ts-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ts-btn-active {
+  background: var(--accent, #e07a5f);
+  color: var(--accent-contrast, #0e0a12);
+  border-color: var(--accent, #e07a5f);
+  font-weight: 600;
+}
+
+.ts-btn-primary {
+  background: var(--accent, #e07a5f);
+  color: var(--accent-contrast, #0e0a12);
+  border-color: var(--accent, #e07a5f);
+  font-weight: 600;
+}
+
+.ts-btn-warn {
+  background: #c94a4a;
+  color: #fff;
+  border-color: #c94a4a;
+}
+
+.ts-select,
+.ts-input {
+  padding: 3px 6px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: var(--surface, #1d1826);
+  color: inherit;
+}
+
+.ts-tempo-input {
+  width: 56px;
+}
+
+.ts-lyric-input {
+  width: 96px;
+}
+
+.ts-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.ts-part-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  background: var(--surface, rgba(255, 255, 255, 0.02));
+}
+
+.ts-part-active {
+  border-color: var(--accent, #e07a5f);
+  box-shadow: 0 0 0 1px var(--accent, #e07a5f);
+}
+
+.ts-part-select {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+}
+
+.ts-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 10px;
+  background: var(--sheet-bg, #fdfaf5);
+  color: var(--sheet-ink, #1c1917);
+}
+
+.ts-status-bar {
+  padding: 4px 10px;
+  font-size: 11px;
+  opacity: 0.8;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+}
+
+/* ---- Sheet Music SVG Typography & Geometry ---- */
+
+.ts-sheet-svg {
+  display: block;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.ts-title {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--sheet-ink, #1c1917);
+}
+
+.ts-tempo,
+.ts-part-name,
+.ts-meas-num {
+  font-size: 11px;
+  fill: var(--sheet-muted, #57534e);
+}
+
+.ts-staff-line {
+  stroke: var(--sheet-line, #78716c);
+  stroke-width: 1;
+}
+
+.ts-barline,
+.ts-sys-bar {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1.2;
+}
+
+.ts-barline-final {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 3;
+}
+
+.ts-clef,
+.ts-keysig,
+.ts-accidental,
+.ts-rest-glyph {
+  fill: var(--sheet-ink, #1c1917);
+  font-family: 'Bravura', 'Noto Music', 'Apple Symbols', 'Segoe UI Symbol', serif;
+}
+
+.ts-keysig {
+  font-size: 18px;
+}
+
+.ts-accidental {
+  font-size: 16px;
+}
+
+.ts-rest-glyph {
+  font-size: 24px;
+}
+
+.ts-rest-bar {
+  fill: var(--sheet-ink, #1c1917);
+}
+
+.ts-timesig {
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--sheet-ink, #1c1917);
+  font-family: Georgia, serif;
+}
+
+.ts-notehead.ts-filled {
+  fill: var(--sheet-ink, #1c1917);
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1;
+}
+
+.ts-notehead.ts-hollow {
+  fill: var(--sheet-bg, #fdfaf5);
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 2;
+}
+
+.ts-notehead.ts-selected {
+  fill: var(--accent, #d95d39);
+  stroke: var(--accent, #d95d39);
+}
+
+.ts-notehead.ts-active {
+  fill: #2a9d8f;
+  stroke: #2a9d8f;
+}
+
+.ts-notehead.ts-ghost {
+  fill: rgba(217, 93, 57, 0.35);
+  stroke: rgba(217, 93, 57, 0.7);
+  pointer-events: none;
+}
+
+.ts-ledger {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1.2;
+}
+
+.ts-stem {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1.3;
+}
+
+.ts-beam {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+
+.ts-flag,
+.ts-tie,
+.ts-hairpin {
+  fill: none;
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1.4;
+}
+
+.ts-dot,
+.ts-art {
+  fill: var(--sheet-ink, #1c1917);
+}
+
+.ts-art-line {
+  stroke: var(--sheet-ink, #1c1917);
+  stroke-width: 1.8;
+}
+
+.ts-art-text {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--sheet-ink, #1c1917);
+}
+
+.ts-dynamic {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 700;
+  fill: var(--sheet-ink, #1c1917);
+  font-family: Georgia, serif;
+}
+
+.ts-lyric {
+  font-size: 12px;
+  fill: var(--sheet-ink, #1c1917);
+}
+
+.ts-playhead {
+  stroke: var(--accent, #d95d39);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* ---- Piano Roll SVG ---- */
+
+.ts-roll-svg {
+  display: block;
+  user-select: none;
+  background: #1b1724;
+}
+
+.ts-roll-row-white {
+  fill: #241f2e;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 0.5;
+}
+
+.ts-roll-row-black {
+  fill: #1a1622;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 0.5;
+}
+
+.ts-roll-key-white {
+  fill: #f4f1ea;
+  stroke: #b8b2a6;
+  stroke-width: 0.5;
+  cursor: pointer;
+}
+
+.ts-roll-key-black {
+  fill: #2a2433;
+  stroke: #120f17;
+  stroke-width: 0.5;
+  cursor: pointer;
+}
+
+.ts-roll-key-label {
+  font-size: 9px;
+  fill: #444;
+  pointer-events: none;
+}
+
+.ts-roll-bar {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.2;
+}
+
+.ts-roll-beat {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 0.8;
+}
+
+.ts-roll-note {
+  fill: #e07a5f;
+  stroke: #fff3eb;
+  stroke-width: 0.6;
+  cursor: pointer;
+}
+
+.ts-roll-note-selected {
+  fill: #f4a261;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+/* ---- ABC & JSON Views ---- */
+
+.ts-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.ts-code-area {
+  flex: 1 1 auto;
+  min-height: 260px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 13px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.2));
+  background: var(--surface, #16121c);
+  color: var(--text, #f2edf7);
+  resize: vertical;
+}
+
+.ts-diag-box {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: var(--sheet-ink, #1c1917);
+}

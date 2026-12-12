@@ -1135,6 +1135,12 @@ export const ENTRIES: readonly RegistryEntry[] = [
     { kind: 'pattern', of: 'controls' },
     'A twelve-tone row of pitch classes from 0 to 11, played like n.',
   ),
+  gen(
+    'abc',
+    [CONST_STR('notation'), CONST_IN('part', 1, 32, true)],
+    { kind: 'pattern', of: 'controls' },
+    'Parses an ABC notation melody string (with explicit durations, key/time signatures, ties, dynamics, and lyrics) into a deterministic score pattern.',
+  ),
   {
     ...gen(
       'arrange',

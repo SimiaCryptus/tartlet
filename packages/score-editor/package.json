@@ -1,0 +1,19 @@
+{
+  "name": "@tartlet/score-editor",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tartlet/abc": "workspace:*",
+    "@tartlet/core": "workspace:*",
+    "@tartlet/element": "workspace:*",
+    "@tartlet/exchange": "workspace:*",
+    "@tartlet/ir": "workspace:*",
+    "@tartlet/registry": "workspace:*",
+    "@tartlet/score": "workspace:*",
+    "@tartlet/time": "workspace:*"
+  }
+}

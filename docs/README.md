@@ -26,6 +26,7 @@ Extension design notes. Each says at the top which parts are implemented:
 - [Noise theory](noise.md)
 - [WAV samples and interpreters](samples.md)
 - [User functions and the standard library](language_extensions.md)
+- [Sheet-music editor & multi-expression architecture](score_editor_and_expressions.md)
 - [Genetic algorithms](genetics.md)
 - [More ideas](claudes_ideas.md)
 

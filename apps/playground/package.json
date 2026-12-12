@@ -11,7 +11,11 @@
     "theme:solve": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   },
   "dependencies": {
+    "@tartlet/core": "workspace:*",
     "@tartlet/element": "workspace:*",
+    "@tartlet/score": "workspace:*",
+    "@tartlet/score-editor": "workspace:*",
+    "@tartlet/time": "workspace:*",
     "monaco-editor": "^0.52.2"
   },
   "devDependencies": {

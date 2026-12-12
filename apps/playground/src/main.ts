@@ -1,10 +1,15 @@
 import './tokens.css';
 import './style.css';
+import '../../../packages/score-editor/src/style.css';
 import { initTheme, initThemeMenu, onThemeChange } from './theme';
 import { installCaptureTap } from './audio-capture';
 import { initBackgroundAudio } from './background-audio';
 import { initPwa } from './pwa';
 import { defineTartletPlayer, type TartletPlayerElement } from '@tartlet/element';
+import { compile } from '@tartlet/core';
+import { ZERO, rat } from '@tartlet/time';
+import { freezeEventsToScore } from '@tartlet/score';
+import { mountScoreEditor, scoreToTartletSource } from '@tartlet/score-editor';
 import type { AlbumTrack, Problem, Reference } from './assistant';
 import type { CodeEditorHandle } from './code-editor';
 import { initShare } from './share';
@@ -764,6 +769,41 @@ function downloadAlbum(album: CatalogAlbum): void {
   );
   flash(rated > 0 ? `Saved "${album.name}" with ${String(rated)} rated` : `Saved "${album.name}" (no ratings yet)`);
 }
+
+// ---- Sheet-Music Editor & Piano Roll panel
+let auditionTimer: ReturnType<typeof setTimeout> | undefined;
+mountScoreEditor(el('score-editor-host'), {
+  onAudition: (midi, sound) => {
+    clearTimeout(auditionTimer);
+    void player.noteOn('score-audition', { note: midi, s: sound, gain: 0.55 });
+    auditionTimer = setTimeout(() => {
+      player.noteOff('score-audition');
+    }, 260);
+  },
+  onPlayScore: (score) => {
+    const src = scoreToTartletSource(score);
+    editor.value = src;
+    apply();
+    if (player.playing) player.stop();
+    else void player.play();
+  },
+  onSendToCode: (src) => {
+    editor.value = src;
+    apply();
+    flash('Loaded score as abc(...) in Editor');
+  },
+  onRequestFreeze: () => {
+    const prog = player.program;
+    if (!prog) return null;
+    const compiled = compile(prog);
+    const { events } = compiled.query({ begin: ZERO, end: rat(4) }, { provenance: false });
+    if (events.length === 0) return null;
+    return freezeEventsToScore(events, {
+      title: `${presetTitle.textContent || 'Pattern'} (Frozen)`,
+      measures: 4,
+    });
+  },
+});
 
 // ---- URL clip import & calibration panel
 initClips({
