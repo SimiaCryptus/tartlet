@@ -22,11 +22,22 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./">
-        <span class="logo" aria-hidden="true">TT</span>
-        <span class="brand-name">Tartlet</span>
-        <span class="brand-tag">playground</span>
-      </a>
+      <div class="topbar-left">
+        <a class="brand" href="./">
+          <span class="logo" aria-hidden="true">TT</span>
+          <span class="brand-name">Tartlet</span>
+          <span class="brand-tag">playground</span>
+        </a>
+        <a
+          class="portal-link"
+          href="https://tools.cognotik.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="All Cognotik Tools"
+          title="Browse all Cognotik Tools"
+          >Cognotik Tools <span aria-hidden="true">↗</span></a
+        >
+      </div>
       <nav class="topnav" aria-label="Site">
         <button id="install-btn" class="top-btn" type="button" title="Install as an app" hidden>
           <span aria-hidden="true">⤓</span><span class="top-label">Install</span>
@@ -42,6 +53,8 @@
             <a href="./onboarding.html" title="Agent &amp; human onboarding, standalone CLI &amp; browser runtime">
               Agent Onboarding
             </a>
+            <a href="./model.html" title="Synthesis, rational timing, determinism &amp; DSP model">Model &amp; DSP</a>
+            <a href="./format.html" title="Composition DSL, Music IR, album &amp; sample formats">File Format</a>
             <a href="./language.html" title="Complete Tartlet language reference">Language Reference</a>
             <a href="./embedding.html" title="Embedding &lt;tartlet-player&gt;, samples &amp; CSP">Embedding Guide</a>
             <a href="./diagnostics.html" title="Diagnostic codes &amp; recovery rules">Diagnostics</a>
@@ -743,16 +756,71 @@
               Tartlet runs Strudel-style patterns without ever evaluating code. It is deterministic, sandbox-safe and
               built for documents. Pick a preset, press play, then start editing.
             </p>
-            <p class="about-links">
-              <a
-                class="button-link"
-                href="https://github.com/SimiaCryptus/tartlet"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Tartlet on GitHub</a
-              >
-              <span>Apache-2.0</span>
+            <p class="about-privacy">
+              <strong>Privacy &amp; Local-First:</strong> Runs 100% locally in your browser using Web Audio synthesis;
+              sketches and audio are never uploaded unless you explicitly mount a remote album URL or configure the
+              optional AI assistant.
             </p>
+            <div class="about-section">
+              <h4 class="about-heading">Links &amp; Resources</h4>
+              <p class="about-links">
+                <a class="button-link" href="https://tools.cognotik.com" target="_blank" rel="noopener noreferrer"
+                  >Cognotik Tools Portal ↗</a
+                >
+                <a
+                  class="button-link"
+                  href="https://tools.cognotik.com/companion/tartlet/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Companion Page ↗</a
+                >
+                <a
+                  class="button-link"
+                  href="https://github.com/SimiaCryptus/tartlet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub Source ↗</a
+                >
+                <a
+                  class="button-link"
+                  href="https://github.com/SimiaCryptus/tartlet/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Report an Issue ↗</a
+                >
+                <a class="button-link" href="./onboarding.html">Documentation</a>
+                <a
+                  class="button-link"
+                  href="https://tools.cognotik.com/tools/tartlet/demo/series/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Demo Series ↗</a
+                >
+                <span class="about-license">License: Apache-2.0</span>
+              </p>
+            </div>
+            <div class="about-section">
+              <h4 class="about-heading">Runtime &amp; Diagnostics</h4>
+              <div class="about-diag-row">
+                <label class="field">
+                  <span>Console log level</span>
+                  <select id="about-log-level" aria-label="Console log level">
+                    <option value="debug">debug (verbose)</option>
+                    <option value="info">info (default)</option>
+                    <option value="warn">warn</option>
+                    <option value="error">error</option>
+                    <option value="silent">silent</option>
+                  </select>
+                </label>
+                <button id="about-copy-diagnostics" type="button" class="catalog-action">Copy Diagnostics</button>
+              </div>
+              <p class="about-note">
+                <small>
+                  Tip: append <code>?debug</code> or <code>?log=debug</code> to the URL to start with verbose logging
+                  enabled.
+                </small>
+              </p>
+            </div>
             <p class="about-note">
               <small>
                 "Strudel" is named only to describe language compatibility. Tartlet is not affiliated with or endorsed

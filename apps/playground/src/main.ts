@@ -25,8 +25,20 @@ import {
   type CatalogSketch,
 } from './catalog';
 import { initPanels } from './panels';
+import {
+  buildDiagnosticsReport,
+  createLogger,
+  getLogHistory,
+  getLogLevel,
+  installGlobalErrorHandlers,
+  isLogLevel,
+  onLogEntry,
+  setLogLevel,
+} from './logger';
 // Must run before the player builds its audio graph so ringtone recording can hear it.
 installCaptureTap();
+installGlobalErrorHandlers('playground');
+const log = createLogger('playground');
 
 function el(id: string): HTMLElement {
   const e = document.getElementById(id);
@@ -767,11 +779,53 @@ initClips({
   },
 });
 
+// ---- about panel diagnostics & log level
+const aboutLogLevel = el('about-log-level') as HTMLSelectElement;
+const aboutCopyDiag = el('about-copy-diagnostics') as HTMLButtonElement;
+aboutLogLevel.value = getLogLevel();
+const updateDiagLabel = (): void => {
+  const count = getLogHistory().length;
+  aboutCopyDiag.textContent = count > 0 ? `Copy Diagnostics (${String(count)} logs)` : 'Copy Diagnostics';
+};
+updateDiagLabel();
+onLogEntry(updateDiagLabel);
+aboutLogLevel.addEventListener('change', () => {
+  const next = aboutLogLevel.value;
+  if (isLogLevel(next)) {
+    setLogLevel(next);
+    log.info('Log level changed', { level: next });
+    flash(`Console log level: ${next}`);
+  }
+});
+aboutCopyDiag.addEventListener('click', () => {
+  const report = buildDiagnosticsReport({
+    theme: document.documentElement.dataset.theme ?? 'system',
+    sketch: presetTitle.textContent || 'Untitled',
+    playing: player.playing,
+    diagnosticsCount: player.diagnostics.length,
+    catalogAlbums: catalog.albums.length,
+  });
+  navigator.clipboard.writeText(report).then(
+    () => {
+      log.info('Diagnostics copied to clipboard');
+      flash('Diagnostics copied to clipboard');
+    },
+    () => {
+      console.info('[tartlet:diagnostics]\n' + report);
+      flash('Clipboard unavailable — diagnostics written to console');
+    },
+  );
+});
+
 // ---- startup: discover albums, then load the sketch from the URL or the first album sketch
 
 async function start(): Promise<void> {
+  log.info('Starting Tartlet playground');
   const errors = await refreshCatalog();
-  if (errors.length > 0) flash('Some albums could not be loaded');
+  if (errors.length > 0) {
+    log.warn('Some albums failed to load', { count: errors.length });
+    flash('Some albums could not be loaded');
+  }
   // A shared album link opens that album.
   const linked = mounted.map((u) => catalog.albums.find((a) => a.url === u)).find((a) => a !== undefined);
   if (linked) browser.selectAlbum(linked.id);

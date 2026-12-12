@@ -145,6 +145,14 @@ The playground's production CSP (in `apps/playground/vite.config.ts`) adds more 
 features: `style-src 'unsafe-inline'` for the Monaco editor, `media-src blob:` for ringtone
 previews, and `connect-src` entries for the optional AI assistant and mounted albums.
 
+## Standalone embedding demo
+
+See [`examples/embed.html`](../examples/embed.html) for a minimal, zero-framework HTML page that
+mounts two independent `<tartlet-player>` instances using the standalone browser bundle
+(`https://tartlet.cognotik.com/tartlet-player.mjs`), binds a host slider to a live `param(...)`
+control, logs `diagnostics`/`statechange`/`beforeplay` events, and toggles light/dark theming via
+`--tt-*` CSS custom properties.
+
 ## Sandboxed iframes (Markdown2)
 
 The planned `@tartlet/embed` package and its `postMessage` protocol are specified in `plan.md`

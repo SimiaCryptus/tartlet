@@ -12,3 +12,9 @@ test/**/*.md
 test/**/*.html
 apps/playground/albums/
 docs/
+demo/
+e2e/demos/
+e2e/fixtures/
+e2e/buildSeriesIndex.ts
+e2e/playwright.config.ts
+entry.json

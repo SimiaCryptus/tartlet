@@ -111,10 +111,16 @@ To use it in a page:
 
 ## Documentation
 
+- [End-user overview (portal README)](COGNOTIK.md): non-technical introduction, playground walkthrough,
+  use cases, and offline/privacy summary
 - [Onboarding reference (humans & AI agents)](docs/onboarding.md): zero-install standalone CLI
   (`https://tartlet.cognotik.com/tartlet.mjs`), standalone browser runtime
   (`https://tartlet.cognotik.com/tartlet-player.mjs`), composition repair loop, and hosted docs
   (`https://tartlet.cognotik.com/onboarding.md`)
+- [Model & synthesis specification](docs/model.md): exact rational time, determinism, budgets,
+  DSP, and acoustic rendering model
+- [Data & file format specification](docs/format.md): composition DSL, mini-notation, Music IR,
+  albums, and WAV sample manifests
 - [Getting started](docs/getting-started.md): setup, scripts, the CLI, Deno and deployment
 - [Architecture](docs/architecture.md): pipeline, layer contracts, time, seeds and the
   dependency graph
@@ -122,11 +128,13 @@ To use it in a page:
 - [Language reference](docs/language.md): mini-notation and every supported function and control
 - [Diagnostics](docs/diagnostics.md): every diagnostic id and the recovery policy
 - [Testing](docs/testing.md): test kinds, fixtures, property tests and the corpus harness
-- [Embedding](docs/embedding.md): `<tartlet-player>`, samples, evaluators, theming and CSP
+- [Embedding](docs/embedding.md): `<tartlet-player>`, samples, evaluators, theming, CSP, and
+  [standalone embed demo](examples/embed.html)
 - [Contributing](CONTRIBUTING.md): the clean-room rules, adding functions and DCO sign-off
 - [Instructions for AI agents](AGENTS.md): the rules and conventions in one checklist
 - Extension design notes: [instruments](docs/instruments.md), [vocals](docs/vocals.md),
-  [binaural](docs/binaural.md), [DSP](docs/dsp.md), [noise](docs/noise.md),
+  [binaural](docs/binaural.md), [DSP](docs/dsp.md), [acoustic rendering](docs/acoustic_rendering.md),
+  [symphonic](docs/symphonic.md), [noise](docs/noise.md),
   [samples](docs/samples.md), [language extensions](docs/language_extensions.md),
   [genetics](docs/genetics.md) and [more ideas](docs/claudes_ideas.md)
 - [Design document](idea.md) and [project plan](plan.md)
@@ -140,6 +148,15 @@ To use it in a page:
   `albums/` holds the bundled album catalog
 - `apps/sfx-demo/`: a compact page that adds Tartlet sound effects to button presses, mouse
   clicks and typing (`pnpm --filter sfx-demo dev`)
+- `apps/synth-keyboard/`: an interactive polyphonic synth keyboard demo using `<tartlet-player>`
+  live `noteOn`/`noteOff` voice control and `param(...)` variables (`pnpm --filter synth-keyboard dev`)
+- `apps/theremin/`: a continuous-pitch theremin demo using live voice modulation (`updateVoice` /
+  `VoiceHandle`), tonal pitch helpers (`freqToMidi`, `quantizeMidi`) and `param(...)` controls
+  (`pnpm --filter theremin dev`)
+- `examples/embed.html`: minimal standalone HTML page demonstrating multi-instance `<tartlet-player>`
+  embedding, live parameters, events, and theme switching
+- `collection/`: the optional shared sample collection, served as `/samples/` next to the
+  playground (see [docs/samples.md](docs/samples.md))
 - `corpus/`: prompt generation and model-output collection for coverage measurement
 - `oracle/`: neutral behavioural specifications written by the oracle analyst (empty so far)
 - `clean-room-log/`: one provenance entry per implementation session
@@ -154,11 +171,3 @@ Licensed under Apache-2.0. Every commit carries a DCO sign-off (`git commit -s`)
 "Strudel" is named only to describe language compatibility. Tartlet is not affiliated with or
 endorsed by the Strudel project. Tartlet contains no Strudel, TidalCycles or SuperDirt code.
 Source and issues: https://github.com/SimiaCryptus/tartlet
-
-- `apps/synth-keyboard/`: an interactive polyphonic synth keyboard demo using `<tartlet-player>`
-  live `noteOn`/`noteOff` voice control and `param(...)` variables (`pnpm --filter synth-keyboard dev`)
-- `apps/theremin/`: a continuous-pitch theremin demo using live voice modulation (`updateVoice` /
-  `VoiceHandle`), tonal pitch helpers (`freqToMidi`, `quantizeMidi`) and `param(...)` controls
-  (`pnpm --filter theremin dev`)
-- `collection/`: the optional shared sample collection, served as `/samples/` next to the
-  playground (see [docs/samples.md](docs/samples.md))

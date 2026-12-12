@@ -23,6 +23,22 @@ export const DOCS: readonly DocSpec[] = [
     navLabel: 'Agent Onboarding',
   },
   {
+    slug: 'model',
+    sourceFile: 'model.md',
+    title: 'Tartlet — Synthesis, Timing & Determinism Model',
+    description:
+      'Conceptual model of Tartlet: exact rational musical time, pure pattern queries, hierarchical seed determinism, budgets, DSP, and acoustic rendering.',
+    navLabel: 'Model & DSP',
+  },
+  {
+    slug: 'format',
+    sourceFile: 'format.md',
+    title: 'Tartlet — Data & File Format Specification',
+    description:
+      'Specification of Tartlet composition syntax, mini-notation, Music IR JSON, album catalogs, and WAV sample bank manifests.',
+    navLabel: 'File Format',
+  },
+  {
     slug: 'language',
     sourceFile: 'language.md',
     title: 'Tartlet — Language Reference',

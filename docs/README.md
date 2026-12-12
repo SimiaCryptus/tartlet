@@ -4,7 +4,11 @@ Start with the [project README](../README.md). Then read these in roughly this o
 
 1. [Getting started](getting-started.md): install, scripts, the quality gate, the CLI and
    deployment.
-2. [Architecture](architecture.md): how source becomes sound, and the rules each layer follows.
+2. [Model & synthesis specification](model.md): exact rational time, determinism, budgets, DSP and
+   acoustic rendering model.
+3. [Data & file format specification](format.md): composition DSL, mini-notation, Music IR, albums
+   and sample manifests.
+4. [Architecture](architecture.md): how source becomes sound, and the rules each layer follows.
 3. [Package reference](packages.md): the public surface of every package.
 4. [Language reference](language.md): what Tartlet accepts today.
 5. [Diagnostics](diagnostics.md): the diagnostic catalogue and recovery policy.

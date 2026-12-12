@@ -6,7 +6,7 @@
     "packages/*/test",
     "apps/*/src",
     "apps/*/vite.config.ts",
-    "e2e",
+    "e2e/*.spec.ts",
     "scripts/*.ts",
     "vitest.config.ts",
     "playwright.config.ts"
