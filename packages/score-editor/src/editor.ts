@@ -418,7 +418,11 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           teachMode = !teachMode;
           if (!teachMode) hideTooltip();
           renderToolbar();
-          setStatus(teachMode ? 'Notation tooltips ON — hover over any symbol to learn what it means.' : 'Notation tooltips OFF.');
+          setStatus(
+            teachMode
+              ? 'Notation tooltips ON — hover over any symbol to learn what it means.'
+              : 'Notation tooltips OFF.',
+          );
         },
         teachMode ? 'ts-btn-active' : '',
       ),

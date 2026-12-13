@@ -68,8 +68,7 @@ export function tipForClef(clef: ClefKind): NotationTip {
 export function tipForKeySignature(key: KeySignature): NotationTip {
   const f = Math.max(-7, Math.min(7, Math.trunc(key.fifths)));
   const idx = f + 7;
-  const keyName =
-    key.mode === 'minor' ? `${MINOR_NAMES[idx] ?? 'A'} minor` : `${MAJOR_NAMES[idx] ?? 'C'} ${key.mode}`;
+  const keyName = key.mode === 'minor' ? `${MINOR_NAMES[idx] ?? 'A'} minor` : `${MAJOR_NAMES[idx] ?? 'C'} ${key.mode}`;
   if (f === 0) {
     return {
       title: `Key Signature — ${keyName}`,
@@ -133,8 +132,7 @@ export function tipForNote(note: NoteItem, pitchIndex: number, voiceIndex: numbe
   const pitchName = p ? formatPitch(p) : 'Note';
   const midi = p ? Math.round(spelledToMidi(p)) : 60;
   const durName = durationLabel(note.baseDuration, note.dots);
-  const chordInfo =
-    note.pitches.length > 1 ? `Part of chord [${note.pitches.map(formatPitch).join(', ')}]. ` : '';
+  const chordInfo = note.pitches.length > 1 ? `Part of chord [${note.pitches.map(formatPitch).join(', ')}]. ` : '';
   return {
     title: `${pitchName} — ${durName} Note`,
     meta: `MIDI ${String(midi)} · Voice ${String(voiceIndex + 1)}`,
