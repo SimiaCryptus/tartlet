@@ -2529,6 +2529,7 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
     for (const hEl of harmonicOnlyEls) hEl.hidden = !isHarmonic;
     studioModeHost.hidden = isHarmonic;
     for (const [m, view] of modeViews) view.hidden = m !== mode;
+    saveBtn.hidden = !isHarmonic;
     saveBtn.disabled = !isHarmonic;
     saveBtn.title = isHarmonic
       ? 'Save to your browser library and make available in Sheet Music'

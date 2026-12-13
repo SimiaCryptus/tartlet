@@ -3126,6 +3126,12 @@ body.is-mobile .toast {
   gap: 6px;
 }
 
+.instrument [hidden],
+.rendering [hidden],
+.choreo-host [hidden] {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
