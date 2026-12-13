@@ -80,6 +80,11 @@
   color: inherit;
 }
 
+.ts-library-sel {
+  max-width: 195px;
+  text-overflow: ellipsis;
+}
+
 .ts-tempo-input {
   width: 56px;
 }

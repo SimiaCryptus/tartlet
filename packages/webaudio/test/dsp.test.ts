@@ -13,6 +13,7 @@ import {
   envelope,
   fillNoise,
   formantBank,
+  formatTimbreWave,
   glottalWave,
   grainSchedule,
   microEvents,
@@ -29,6 +30,7 @@ import {
   spaceSeconds,
   splitWaves,
   swellCurve,
+  timbrePartials,
   timbreWave,
   unisonOffsets,
 } from '../src/dsp';
@@ -130,6 +132,29 @@ describe('dsp helpers', () => {
     expect(timbreWave('organ')?.imag[1]).toBe(1);
     expect([...TIMBRES.keys()]).toEqual(['organ', 'hollow', 'bright', 'soft', 'reed', 'glass']);
     for (const v of ['a', 'e', 'i', 'o', 'u']) expect(FORMANTS.get(v)).toHaveLength(3);
+  });
+  it('custom harmonic and complex Fourier timbre specs', () => {
+    const h = timbreWave('h1_0.5_-0.25');
+    expect(h).not.toBeNull();
+    expect(h!.imag[1]).toBeCloseTo(1, 5);
+    expect(h!.imag[2]).toBeCloseTo(0.5, 5);
+    expect(h!.imag[3]).toBeCloseTo(-0.25, 5);
+    expect(h!.real[1]).toBe(0);
+
+    const w = timbreWave('w0.3_0.8_-0.2_0.4');
+    expect(w).not.toBeNull();
+    expect(w!.real[1]).toBeCloseTo(0.3, 5);
+    expect(w!.imag[1]).toBeCloseTo(0.8, 5);
+    expect(w!.real[2]).toBeCloseTo(-0.2, 5);
+    expect(w!.imag[2]).toBeCloseTo(0.4, 5);
+
+    expect(timbreWave('h0_0')).toBeNull();
+    expect(timbreWave('w0.5')).toBeNull();
+    expect(timbreWave('h1_bad')).toBeNull();
+
+    expect(timbrePartials('h1_0.5_0')).toEqual([1, 0.5, 0]);
+    expect(formatTimbreWave([1, 0.5, 0, 0])).toBe('h1_.5');
+    expect(formatTimbreWave([0.8, 0.25], [0.3, 0])).toBe('w.3_.8_0_.25');
   });
   it('every vowel and consonant of the singing alphabet has a rendering table (TS-45)', () => {
     expect(new Set(FORMANTS.keys())).toEqual(new Set(VOWELS));

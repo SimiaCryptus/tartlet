@@ -26,7 +26,7 @@ import {
   spaceSeconds,
   splitWaves,
   swellCurve,
-  TIMBRES,
+  timbrePartials,
   timbreWave,
   unisonOffsets,
   voiceTypeScale,
@@ -1754,14 +1754,18 @@ export class AudioEngine {
     let w = this.waves.get(key);
     if (!w) {
       w = this.ctx.createPeriodicWave(wave.real, wave.imag);
+      if (this.waves.size >= 256) {
+        const oldest = this.waves.keys().next().value;
+        if (oldest !== undefined) this.waves.delete(oldest);
+      }
       this.waves.set(key, w);
     }
     return w;
   }
   /** The two halves of a voice's partial table for `earsplit("harmonics")` (TS-65). */
   private splitPair(type: string, c: ControlMap): readonly [PeriodicWave, PeriodicWave] | undefined {
-    const timbre = typeof c.timbre === 'string' ? c.timbre.toLowerCase() : '';
-    const named = timbre ? TIMBRES.get(timbre) : undefined;
+    const timbre = typeof c.timbre === 'string' ? c.timbre.trim().toLowerCase() : '';
+    const named = timbre ? timbrePartials(timbre) : null;
     const amps = named ?? partialTable(type);
     if (!amps) return undefined;
     const key = named ? `timbre:${timbre}` : type;
@@ -1770,6 +1774,10 @@ export class AudioEngine {
       const s = splitWaves(amps);
       const mk = (w: Wave): PeriodicWave => this.ctx.createPeriodicWave(w.real, w.imag, { disableNormalization: true });
       hit = [mk(s.left), mk(s.right)];
+      if (this.splits.size >= 128) {
+        const oldest = this.splits.keys().next().value;
+        if (oldest !== undefined) this.splits.delete(oldest);
+      }
       this.splits.set(key, hit);
     }
     return hit;

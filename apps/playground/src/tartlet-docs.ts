@@ -193,7 +193,10 @@ const CURATED: Partial<Record<string, Curated>> = {
   pdecay: ['.pdecay(seconds)', 'Pitch envelope decay.'],
   mono: ['.mono(1)', 'Monophonic: each note cuts the previous one.'],
   glide: ['.glide(seconds)', 'Portamento between notes in mono mode.'],
-  timbre: ['.timbre("organ")', 'Named waveform: soft, bright, glass, hollow, reed, organ…'],
+  timbre: [
+    '.timbre("organ")',
+    'Named waveform (soft, bright, glass, hollow, reed, organ) or custom harmonics (h1_.5_.25) / Fourier pairs (w0_1_.3_.5)',
+  ],
   pw: ['.pw(width)', 'Pulse width of a square wave, 0 to 1.'],
   vib: ['.vib(hz)', 'Vibrato rate.'],
   vibdepth: ['.vibdepth(semitones)', 'Vibrato depth.'],

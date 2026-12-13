@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { rat, ZERO, ONE, eq } from '@tartlet/time';
+import { rat, ZERO, ONE, add, eq } from '@tartlet/time';
 import { encodeProgram, decodeProgram } from '@tartlet/ir';
 import { compile } from '@tartlet/core';
 import {
+  SCORE_LIBRARY,
   ScoreHistory,
   addMeasure,
   addPart,
@@ -16,6 +17,7 @@ import {
   ensureVoiceCount,
   freezeEventsToScore,
   getItemOnset,
+  getScoreLibraryEntry,
   insertNote,
   lowerPartToScoreNode,
   midiToSpelled,
@@ -215,5 +217,40 @@ describe('@tartlet/score commands, undo/redo, codec & freeze', () => {
     // 2 notes from V1 chord at [0, 1/2) + 1 note from V2 at [1/4, 1/2)
     expect(node.events.length).toBe(3);
     expect(node.events.some((e) => eq(e.begin, rat(1, 4)) && e.midi === 71)).toBe(true);
+  });
+
+  it('ships a valid, rhythmically exact pre-shipped sheet music library', () => {
+    expect(SCORE_LIBRARY.length).toBeGreaterThanOrEqual(8);
+    const ids = new Set<string>();
+    for (const entry of SCORE_LIBRARY) {
+      expect(ids.has(entry.id)).toBe(false);
+      ids.add(entry.id);
+      expect(getScoreLibraryEntry(entry.id)).toBe(entry);
+
+      const doc = entry.create();
+      expect(doc.title).toBe(entry.title);
+      expect(doc.parts.length).toBe(entry.parts);
+      // Schema validation + JSON codec round-trip
+      const roundTripped = decodeScore(encodeScore(doc));
+      expect(roundTripped.title).toBe(entry.title);
+
+      // Every voice in every measure must sum to the exact rational time signature duration
+      for (const part of doc.parts) {
+        const { node } = lowerPartToScoreNode(doc, part);
+        expect(node.events.length).toBeGreaterThan(0);
+        for (const staff of part.staves) {
+          let ts = { beats: 4, beatUnit: 4 };
+          for (const m of staff.measures) {
+            if (m.timeSignature) ts = m.timeSignature;
+            const expectedDur = rat(ts.beats, ts.beatUnit);
+            for (const voice of m.voices) {
+              let sum = ZERO;
+              for (const item of voice.items) sum = add(sum, item.duration);
+              expect(eq(sum, expectedDur)).toBe(true);
+            }
+          }
+        }
+      }
+    }
   });
 });

@@ -9,13 +9,22 @@ Start with the [project README](../README.md). Then read these in roughly this o
 3. [Data & file format specification](format.md): composition DSL, mini-notation, Music IR, albums
    and sample manifests.
 4. [Architecture](architecture.md): how source becomes sound, and the rules each layer follows.
-3. [Package reference](packages.md): the public surface of every package.
-4. [Language reference](language.md): what Tartlet accepts today.
-5. [Diagnostics](diagnostics.md): the diagnostic catalogue and recovery policy.
-6. [Testing](testing.md): how to write and run each kind of test.
-7. [Embedding](embedding.md): hosting the player, loading samples and using the evaluators.
-8. [Contributing](../CONTRIBUTING.md): process, clean-room rules and recipes for common changes.
-9. [Instructions for AI agents](../AGENTS.md): the same rules condensed into one checklist.
+5. [Layered strategy architecture](layered-strategy-architecture.md): overarching standards for
+   documenting and engineering the three strategy layers across DSL, tests, and UI:
+   - [Instrument strategies](instrument-strategies.md): parametric synthesis, drums, vocals/choir,
+     textures, per-voice resonators, WAV samples, and the Multi-Mode Instrument Studio.
+   - [Choreography strategies](choreography-strategies.md): explicit scores (`@tartlet/score`,
+     `abc`, MIDI/MusicXML), pattern algebra, procedural construction, song form, and preview/bake UI.
+   - [Rendering strategies](rendering-strategies.md): headset 3D spatial audio, binaural
+     psychoacoustics, modeled listening chambers, orbit echo/buses, and the Rendering & Space Studio.
+6. [Package reference](packages.md): the public surface of every package.
+7. [Language reference](language.md): what Tartlet accepts today.
+8. [Diagnostics](diagnostics.md): the diagnostic catalogue and recovery policy.
+9. [Testing](testing.md): how to write and run each kind of test.
+10. [Embedding](embedding.md): hosting the player, loading samples and using the evaluators.
+11. [Google Drive integration](drive.md): separate Google Cloud app setup, OAuth, Picker, and autosave.
+12. [Contributing](../CONTRIBUTING.md): process, clean-room rules and recipes for common changes.
+13. [Instructions for AI agents](../AGENTS.md): the same rules condensed into one checklist.
 
 Extension design notes. Each says at the top which parts are implemented:
 

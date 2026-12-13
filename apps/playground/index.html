@@ -42,6 +42,21 @@
         <button id="install-btn" class="top-btn" type="button" title="Install as an app" hidden>
           <span aria-hidden="true">⤓</span><span class="top-label">Install</span>
         </button>
+        <details class="docs-menu drive-menu" id="drive-menu" hidden>
+          <summary class="top-btn" title="Open and save sketches or albums in Google Drive">
+            <span aria-hidden="true">☁</span><span class="top-label">Drive</span
+            ><span id="drive-dot" class="drive-dot" aria-hidden="true" hidden></span>
+          </summary>
+          <div class="docs-dropdown drive-dropdown" role="menu" aria-label="Google Drive">
+            <button id="drive-open" type="button" role="menuitem">Open from Google Drive…</button>
+            <button id="drive-save" type="button" role="menuitem">Save sketch to Google Drive</button>
+            <button id="drive-new" type="button" role="menuitem">New sketch in Google Drive</button>
+            <hr />
+            <button id="drive-save-album" type="button" role="menuitem">Save library album to Drive</button>
+            <button id="drive-unlink" type="button" role="menuitem" hidden>Unlink Drive file</button>
+            <button id="drive-signout" type="button" role="menuitem" disabled>Sign out of Google Drive</button>
+          </div>
+        </details>
         <button id="help-btn" class="top-btn" type="button" title="Cheat sheet">
           <span aria-hidden="true">?</span><span class="top-label">Cheat sheet</span>
         </button>
@@ -93,6 +108,12 @@
         </a>
       </nav>
     </header>
+
+    <div id="drive-banner" class="drive-banner" role="status" aria-live="polite" hidden>
+      <span id="drive-banner-msg"></span>
+      <button id="drive-banner-action" class="primary" type="button">Connect Google Drive</button>
+      <button id="drive-banner-dismiss" class="drive-dismiss" type="button" aria-label="Dismiss" hidden>×</button>
+    </div>
 
     <main id="desk" class="desk" aria-label="Workspace">
       <!-- ---- left dock -->
@@ -246,6 +267,7 @@
             ></textarea>
             <div class="statusbar">
               <span id="counts"></span>
+              <button id="drive-status" class="drive-status" type="button" hidden></button>
               <span class="hint"
                 ><kbd>Space</kbd> start or stop · <kbd>Ctrl Space</kbd> suggestions · hover a name for its docs · edits
                 apply live</span
@@ -265,6 +287,183 @@
 
       <!-- ---- right dock -->
       <div class="dock" data-dock="right">
+        <section
+          id="panel-instrument"
+          class="panel instrument"
+          data-panel="instrument"
+          data-title="Instrument"
+          data-short="Synth"
+          data-icon="∿"
+        >
+          <div class="panel-body">
+            <div class="inst-header-row">
+              <label class="field">
+                <span>Patch name</span>
+                <input
+                  id="inst-name"
+                  type="text"
+                  value="mySynth"
+                  maxlength="40"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+              <label class="field">
+                <span>Pattern</span>
+                <select id="inst-mode" aria-label="Waveform pattern mode">
+                  <option value="cycle">Per step (w1 w2)</option>
+                  <option value="alternate">Per cycle (&lt;w1 w2&gt;)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="inst-section">
+              <div class="inst-section-head">
+                <span class="inst-label">Waveform Pattern Steps</span>
+                <div class="inst-step-controls">
+                  <button id="inst-step-add" type="button" title="Add a new waveform step">+ Step</button>
+                  <button id="inst-step-dup" type="button" title="Duplicate active step">Dup</button>
+                  <button id="inst-step-morph" type="button" title="Insert interpolated morph step">Morph</button>
+                  <button id="inst-step-del" type="button" title="Remove active step" aria-label="Remove active step">
+                    ×
+                  </button>
+                </div>
+              </div>
+              <div id="inst-steps" class="inst-steps" role="group" aria-label="Waveform pattern steps"></div>
+            </div>
+
+            <div class="inst-section">
+              <div class="inst-section-head">
+                <span class="inst-label">Source Waveform</span>
+                <span class="inst-hint">Drag to draw cycle</span>
+              </div>
+              <canvas
+                id="inst-wave"
+                class="inst-canvas inst-wave"
+                aria-label="Interactive source waveform oscilloscope"
+              ></canvas>
+              <div class="inst-presets" role="group" aria-label="Waveform presets">
+                <button type="button" data-inst-preset="sine">Sine</button>
+                <button type="button" data-inst-preset="triangle">Tri</button>
+                <button type="button" data-inst-preset="sawtooth">Saw</button>
+                <button type="button" data-inst-preset="square">Square</button>
+                <button type="button" data-inst-preset="organ">Organ</button>
+                <button type="button" data-inst-preset="hollow">Hollow</button>
+                <button type="button" data-inst-preset="reed">Reed</button>
+                <button type="button" data-inst-preset="glass">Glass</button>
+                <button type="button" data-inst-preset="random">Random</button>
+                <button type="button" data-inst-preset="smooth">Smooth</button>
+              </div>
+            </div>
+
+            <div class="inst-section">
+              <div class="inst-section-head">
+                <span class="inst-label">Harmonics (H1–H16)</span>
+                <span class="inst-hint">Drag bars · dbl-click zero</span>
+              </div>
+              <canvas
+                id="inst-harmonics"
+                class="inst-canvas inst-harmonics"
+                aria-label="Interactive 16-harmonic drawbar editor"
+              ></canvas>
+            </div>
+
+            <div class="inst-section">
+              <div class="inst-section-head">
+                <span class="inst-label">Audition</span>
+                <div class="inst-audition-btns">
+                  <button id="inst-play-note" type="button">Note</button>
+                  <button id="inst-play-arp" type="button">Arp</button>
+                  <button id="inst-play-pattern" type="button" class="primary">Pattern</button>
+                </div>
+              </div>
+              <div id="inst-keyboard" class="inst-keyboard" role="group" aria-label="Audition keyboard"></div>
+            </div>
+
+            <details class="inst-params" open>
+              <summary class="inst-label">Envelope, Filter &amp; Synth</summary>
+              <div class="inst-sliders">
+                <label class="inst-slider">
+                  <span>Attack <output id="inst-attack-val"></output></span>
+                  <input id="inst-attack" type="range" min="0.001" max="1" step="0.005" />
+                </label>
+                <label class="inst-slider">
+                  <span>Decay <output id="inst-decay-val"></output></span>
+                  <input id="inst-decay" type="range" min="0.02" max="3" step="0.02" />
+                </label>
+                <label class="inst-slider">
+                  <span>Sustain <output id="inst-sustain-val"></output></span>
+                  <input id="inst-sustain" type="range" min="0" max="1" step="0.02" />
+                </label>
+                <label class="inst-slider">
+                  <span>Release <output id="inst-release-val"></output></span>
+                  <input id="inst-release" type="range" min="0.02" max="3" step="0.02" />
+                </label>
+                <label class="inst-slider">
+                  <span>Cutoff <output id="inst-lpf-val"></output></span>
+                  <input id="inst-lpf" type="range" min="150" max="18000" step="50" />
+                </label>
+                <label class="inst-slider">
+                  <span>Resonance <output id="inst-lpq-val"></output></span>
+                  <input id="inst-lpq" type="range" min="0.5" max="18" step="0.5" />
+                </label>
+                <label class="inst-slider">
+                  <span>FM <output id="inst-fm-val"></output></span>
+                  <input id="inst-fm" type="range" min="0" max="10" step="0.1" />
+                </label>
+                <label class="inst-slider">
+                  <span>FM ratio <output id="inst-fmh-val"></output></span>
+                  <input id="inst-fmh" type="range" min="0.5" max="8" step="0.25" />
+                </label>
+                <label class="inst-slider">
+                  <span>Unison <output id="inst-unison-val"></output></span>
+                  <input id="inst-unison" type="range" min="1" max="6" step="1" />
+                </label>
+                <label class="inst-slider">
+                  <span>Detune <output id="inst-detune-val"></output></span>
+                  <input id="inst-detune" type="range" min="0" max="60" step="1" />
+                </label>
+                <label class="inst-slider">
+                  <span>Drive <output id="inst-shape-val"></output></span>
+                  <input id="inst-shape" type="range" min="0" max="1" step="0.05" />
+                </label>
+                <label class="inst-slider">
+                  <span>Room <output id="inst-room-val"></output></span>
+                  <input id="inst-room" type="range" min="0" max="1" step="0.05" />
+                </label>
+              </div>
+            </details>
+
+            <div class="inst-code-wrap">
+              <pre class="inst-code"><code id="inst-code"></code></pre>
+              <div class="inst-actions">
+                <button
+                  id="inst-save"
+                  type="button"
+                  class="primary"
+                  title="Save to your browser library and make available in Sheet Music"
+                >
+                  Save instrument
+                </button>
+                <button id="inst-insert" type="button">Insert patch</button>
+                <button id="inst-sketch" type="button">New sketch</button>
+                <button id="inst-copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <div class="inst-section inst-library">
+              <div class="inst-section-head">
+                <span class="inst-label">My Instruments</span>
+                <span id="inst-lib-count" class="brand-tag">0 saved</span>
+              </div>
+              <ul id="inst-lib-list" class="inst-lib-list" aria-label="Saved custom instruments"></ul>
+              <p id="inst-lib-empty" class="library-empty">
+                No saved instruments yet. Save a patch above to reuse it here and in the Sheet Music composer.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section
           id="panel-clips"
           class="panel library clips"
@@ -443,6 +642,8 @@
               </label>
               <button id="lib-export" type="button">Export album</button>
               <button id="lib-import" type="button">Import album…</button>
+              <button id="lib-drive-save" type="button" hidden>Save to Drive</button>
+              <button id="lib-drive-open" type="button" hidden>Open from Drive…</button>
               <input id="lib-file" type="file" accept=".json,application/json" hidden />
               <button id="lib-clear" type="button" class="library-delete">Clear library</button>
             </div>
@@ -710,7 +911,7 @@
                   <dt><code>.fm(3)</code> <code>.lpenv(2)</code> <code>.unison(3)</code></dt>
                   <dd>FM, filter sweep, thick detuned copies</dd>
                   <dt><code>.penv(12)</code> <code>.timbre("organ")</code></dt>
-                  <dd>pitch drop; named waveform</dd>
+                  <dd>pitch drop; named or custom waveform (<code>h1_.5_.2</code>)</dd>
                   <dt><code>.mono(1).glide(.1)</code></dt>
                   <dd>a sliding monophonic line</dd>
                   <dt><code>s("voice").syl("la li _")</code></dt>
@@ -771,12 +972,14 @@
             </p>
             <p class="about-privacy">
               <strong>Privacy &amp; Local-First:</strong> Runs 100% locally in your browser using Web Audio synthesis;
-              sketches and audio are never uploaded unless you explicitly mount a remote album URL or configure the
-              optional AI assistant.
+              sketches and audio are never uploaded unless you explicitly connect Google Drive, mount a remote album
+              URL, or configure the optional AI assistant.
             </p>
             <div class="about-section">
               <h4 class="about-heading">Links &amp; Resources</h4>
               <p class="about-links">
+                <a class="button-link" href="./privacy.html">Privacy Policy</a>
+                <a class="button-link" href="./terms.html">Terms of Service</a>
                 <a class="button-link" href="https://tools.cognotik.com" target="_blank" rel="noopener noreferrer"
                   >Cognotik Tools Portal ↗</a
                 >

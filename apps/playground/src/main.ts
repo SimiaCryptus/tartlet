@@ -15,7 +15,15 @@ import type { CodeEditorHandle } from './code-editor';
 import { initShare } from './share';
 import { initRingtone } from './ringtone';
 import { initLibrary } from './library';
+import { initDrive, type DriveHandle } from './drive';
 import { initClips } from './clips';
+import {
+  initInstrument,
+  patchToAuditionControls,
+  savedToCustomInstrument,
+  upsertPatchInSource,
+  type InstrumentHandle,
+} from './instrument';
 import { initQueue, type QueueEntry } from './queue';
 import { parseAlbum, slugify, toAlbum, type SketchData, type SketchMeta } from './album-schema';
 import { PRESETS } from './presets';
@@ -52,10 +60,12 @@ function el(id: string): HTMLElement {
 }
 
 // Apply saved ThemeCAD color theme and wire the top-bar Theme switcher.
+let instrument: InstrumentHandle | null = null;
 initTheme();
 initThemeMenu(el('theme-btn') as HTMLButtonElement);
 onThemeChange(() => {
   codeEditor?.syncTheme();
+  instrument?.redraw();
 });
 
 // Restore the window layout before the player is defined, so it is not moved after it connects.
@@ -101,6 +111,9 @@ let origin: CatalogSketch | null = null;
 let fileStem = 'sketch';
 /** Monaco, once loaded (desktop only); null while the plain textarea is in use. */
 let codeEditor: CodeEditorHandle | null = null;
+let drive: DriveHandle | null = null;
+/** True while Drive is loading a file into the editor, so apply() doesn't mark it dirty. */
+let loadingFromDrive = false;
 
 // ---- feedback
 
@@ -128,6 +141,7 @@ function apply(): void {
   updateCounts();
   syncUrl();
   ratingPanel.refresh();
+  if (!loadingFromDrive) drive?.markDirty();
 }
 function scheduleApply(): void {
   clearTimeout(timer);
@@ -136,6 +150,7 @@ function scheduleApply(): void {
 }
 
 function loadSketch(s: CatalogSketch): void {
+  drive?.detach();
   current = s;
   origin = s;
   fileStem = s.id;
@@ -374,6 +389,7 @@ function loadFromHash(): boolean {
     origin = null;
     browser.markActive(undefined);
     library.forget();
+    drive?.detach();
     apply();
     return true;
   } catch {
@@ -451,6 +467,7 @@ const library = initLibrary(el('library'), {
   suggestName: () => presetTitle.textContent || '',
   suggestMeta: originMeta,
   load(sketch) {
+    drive?.detach();
     editor.value = sketch.source;
     presetTitle.textContent = sketch.name;
     fileStem = slugify(sketch.name) || 'sketch';
@@ -474,6 +491,7 @@ ratings.onChange(() => {
 });
 // ---- play queue
 function loadQueueEntry(entry: QueueEntry): void {
+  drive?.detach();
   const known = catalog.bySource(entry.source);
   editor.value = entry.source;
   presetTitle.textContent = entry.name;
@@ -540,6 +558,96 @@ new MutationObserver(() => {
 }).observe(presetTitle, { childList: true, characterData: true, subtree: true });
 background.sync();
 initPwa({ installButton: el('install-btn') as HTMLButtonElement, flash });
+
+// ---- Google Drive integration (Picker, Open with / New, autosave)
+const driveMenu = el('drive-menu') as HTMLDetailsElement;
+const driveHandle = initDrive(
+  {
+    banner: el('drive-banner'),
+    bannerMsg: el('drive-banner-msg'),
+    bannerAction: el('drive-banner-action') as HTMLButtonElement,
+    bannerDismiss: el('drive-banner-dismiss') as HTMLButtonElement,
+    statusEl: el('drive-status'),
+    menuEl: driveMenu,
+    unlinkBtn: el('drive-unlink') as HTMLButtonElement,
+    signOutBtn: el('drive-signout') as HTMLButtonElement,
+    statusDot: el('drive-dot'),
+  },
+  {
+    getSource: () => editor.value,
+    getTitle: () => presetTitle.textContent || 'Untitled',
+    loadSketch(source, title) {
+      loadingFromDrive = true;
+      try {
+        editor.value = source;
+        presetTitle.textContent = title;
+        fileStem = slugify(title) || 'sketch';
+        origin = null;
+        current = null;
+        browser.markActive(undefined);
+        library.forget();
+        apply();
+      } finally {
+        loadingFromDrive = false;
+      }
+    },
+    exportLibraryAlbum: () => library.exportAlbumJson(),
+    importLibraryAlbum: (album) => {
+      library.importAlbum(album);
+    },
+    flash,
+  },
+);
+drive = driveHandle;
+
+const closeDriveMenu = (): void => {
+  driveMenu.open = false;
+};
+el('drive-open').addEventListener('click', () => {
+  closeDriveMenu();
+  void driveHandle.openFromDrive();
+});
+el('drive-save').addEventListener('click', () => {
+  closeDriveMenu();
+  void driveHandle.saveToDrive({ manual: true });
+});
+el('drive-new').addEventListener('click', () => {
+  closeDriveMenu();
+  void driveHandle.createInDrive(null, { fresh: true });
+});
+el('drive-save-album').addEventListener('click', () => {
+  closeDriveMenu();
+  void driveHandle.saveAlbumToDrive();
+});
+el('drive-unlink').addEventListener('click', () => {
+  closeDriveMenu();
+  driveHandle.detach();
+  flash('Unlinked from Google Drive.');
+});
+el('drive-signout').addEventListener('click', () => {
+  closeDriveMenu();
+  driveHandle.signOutDrive();
+});
+document.addEventListener('click', (e) => {
+  if (driveMenu.open && e.target instanceof Node && !driveMenu.contains(e.target)) {
+    driveMenu.open = false;
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && driveMenu.open) driveMenu.open = false;
+});
+if (driveHandle.available) {
+  const libDriveSave = el('lib-drive-save') as HTMLButtonElement;
+  const libDriveOpen = el('lib-drive-open') as HTMLButtonElement;
+  libDriveSave.hidden = false;
+  libDriveOpen.hidden = false;
+  libDriveSave.addEventListener('click', () => {
+    void driveHandle.saveAlbumToDrive();
+  });
+  libDriveOpen.addEventListener('click', () => {
+    void driveHandle.openFromDrive({ albumsOnly: true });
+  });
+}
 // ---- optional AI assistant (loaded the first time its window is shown)
 function describeDiagnostic(d: object): string {
   const r = d as Record<string, unknown>;
@@ -770,18 +878,51 @@ function downloadAlbum(album: CatalogAlbum): void {
   flash(rated > 0 ? `Saved "${album.name}" with ${String(rated)} rated` : `Saved "${album.name}" (no ratings yet)`);
 }
 
+// ---- Instrument & source waveform pattern designer panel
+let scoreEditor: ReturnType<typeof mountScoreEditor> | null = null;
+const instrumentHandle = initInstrument({
+  flash,
+  onInsertPatch: (patchCode, patchName) => {
+    editor.value = upsertPatchInSource(editor.value, patchCode, patchName);
+    apply();
+    flash(`Inserted .${patchName}() patch`);
+  },
+  onLoadSketch: (source, title) => {
+    drive.detach();
+    current = null;
+    origin = null;
+    fileStem = slugify(title) || 'instrument';
+    editor.value = source;
+    presetTitle.textContent = title;
+    browser.markActive(undefined);
+    library.forget();
+    apply();
+    flash(`Loaded "${title}"`);
+  },
+  onLibraryChange: (saved) => {
+    scoreEditor?.setCustomInstruments(saved.map(savedToCustomInstrument));
+  },
+});
+instrument = instrumentHandle;
+
 // ---- Sheet-Music Editor & Piano Roll panel
 let auditionTimer: ReturnType<typeof setTimeout> | undefined;
-mountScoreEditor(el('score-editor-host'), {
+scoreEditor = mountScoreEditor(el('score-editor-host'), {
+  customInstruments: instrumentHandle.savedInstruments().map(savedToCustomInstrument),
   onAudition: (midi, sound) => {
     clearTimeout(auditionTimer);
-    void player.noteOn('score-audition', { note: midi, s: sound, gain: 0.55 });
+    const saved = instrumentHandle.findSaved(sound);
+    const controls = saved
+      ? { ...patchToAuditionControls(saved.patch, midi), note: midi, gain: 0.55 }
+      : { note: midi, s: sound, gain: 0.55 };
+    void player.noteOn('score-audition', controls);
     auditionTimer = setTimeout(() => {
       player.noteOff('score-audition');
     }, 260);
   },
   onPlayScore: (score) => {
-    const src = scoreToTartletSource(score);
+    const custom = instrumentHandle.savedInstruments().map(savedToCustomInstrument);
+    const src = scoreToTartletSource(score, custom);
     editor.value = src;
     apply();
     if (player.playing) player.stop();

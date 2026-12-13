@@ -480,7 +480,7 @@ export const ENTRIES: readonly RegistryEntry[] = [
     'timbre',
     ['timbre'],
     'string',
-    'A named waveform for oscillator voices: organ, hollow, bright, soft, reed or glass.',
+    'A named waveform (organ, hollow, bright, soft, reed, glass) or custom harmonic/Fourier table (h1_0.5_0.25 or w0_1_0.3_0.5).',
     { since: SINCE_T3 },
   ),
   control('glide', ['glide'], 'number', 'Seconds to slide from the previous note of the same mono line.', {

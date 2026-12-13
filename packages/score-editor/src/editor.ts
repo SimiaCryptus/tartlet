@@ -9,6 +9,7 @@ import {
   type ScoreId,
   type SpelledPitch,
   type TimeSignature,
+  SCORE_LIBRARY,
   ScoreHistory,
   addChordPitch,
   addMeasure,
@@ -24,6 +25,7 @@ import {
   findItem,
   formatPitch,
   getItemOnset,
+  getScoreLibraryEntry,
   insertNote,
   insertRest,
   keySignatureAccidentals,
@@ -55,8 +57,21 @@ import { type PianoRollLayout, renderPianoRoll } from './pianoroll';
 
 export type ScoreViewMode = 'sheet' | 'pianoroll' | 'abc' | 'json';
 
+export interface CustomInstrumentOption {
+  /** Unique identifier stored in `part.instrument.sound` (e.g. `custom:mySynth`). */
+  readonly id: string;
+  /** Display name in the Sheet Music part instrument dropdown. */
+  readonly name: string;
+  /** Tartlet `const <fnName> = (x) => ...` definition emitted in `scoreToTartletSource`. */
+  readonly patchSource: string;
+  /** Tartlet function identifier called as `.<fnName>()` in `scoreToTartletSource`. */
+  readonly fnName: string;
+}
+
 export interface ScoreEditorOptions {
   readonly initialScore?: ScoreDocument;
+  /** Custom user-designed instruments available in the part instrument selector. */
+  readonly customInstruments?: readonly CustomInstrumentOption[];
   /** Called whenever the ScoreDocument changes (for live playback or persistence). */
   readonly onChange?: (score: ScoreDocument) => void;
   /** Called to audition a single MIDI note (e.g. wired to `player.noteOn` / `noteOff`). */
@@ -72,6 +87,7 @@ export interface ScoreEditorOptions {
 export interface ScoreEditorHandle {
   getScore(): ScoreDocument;
   setScore(doc: ScoreDocument, opts?: { resetHistory?: boolean }): void;
+  setCustomInstruments(instruments: readonly CustomInstrumentOption[]): void;
   setPlayheadCycle(cycle: number | null): void;
   setViewMode(mode: ScoreViewMode): void;
   destroy(): void;
@@ -126,12 +142,28 @@ const DURATION_PALETTE: readonly { key: string; label: string; glyph: string; ra
 ];
 
 /** Generate idiomatic Tartlet source embedding this ScoreDocument via `abc(...)`. */
-export function scoreToTartletSource(score: ScoreDocument): string {
+export function scoreToTartletSource(
+  score: ScoreDocument,
+  customInstruments: readonly CustomInstrumentOption[] = [],
+): string {
   const bpm = Math.round(toNumber(score.defaultTempoBpm));
+  const customById = new Map(customInstruments.map((c) => [c.id, c]));
   const lines: string[] = [];
   if (score.title) lines.push(`// ${score.title}`);
   lines.push(`setcpm(${String(bpm)} / 4);`);
   lines.push('');
+
+  const emittedPatches = new Set<string>();
+  for (const part of score.parts) {
+    if (part.muted) continue;
+    const custom = customById.get(part.instrument.sound);
+    if (custom && !emittedPatches.has(custom.fnName)) {
+      emittedPatches.add(custom.fnName);
+      lines.push(custom.patchSource);
+    }
+  }
+  if (emittedPatches.size > 0) lines.push('');
+
   for (let i = 0; i < score.parts.length; i++) {
     const part = score.parts[i];
     if (!part || part.muted) continue;
@@ -146,7 +178,10 @@ export function scoreToTartletSource(score: ScoreDocument): string {
       hairpins: score.hairpins.filter((h) => h.partId === part.id),
     };
     const partAbc = printAbc(singlePartDoc).replace(/`/g, "'");
-    let chain = `abc(\`\n${partAbc}\n\`).s('${part.instrument.sound}')`;
+    const custom = customById.get(part.instrument.sound);
+    let chain = custom
+      ? `abc(\`\n${partAbc}\n\`).${custom.fnName}()`
+      : `abc(\`\n${partAbc}\n\`).s('${part.instrument.sound}')`;
     if (part.instrument.controls) {
       for (const [k, v] of Object.entries(part.instrument.controls)) {
         chain += typeof v === 'string' ? `.${k}('${v}')` : `.${k}(${String(v)})`;
@@ -173,6 +208,7 @@ function downloadBlob(data: BlobPart, mime: string, filename: string): void {
 /** Mount the full interactive Sheet-Music Editor + Piano Roll + ABC + JSON workbench into `container`. */
 export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOptions = {}): ScoreEditorHandle {
   const history = new ScoreHistory(opts.initialScore ?? createSampleMelodyScore());
+  let customInstruments: readonly CustomInstrumentOption[] = opts.customInstruments ?? [];
 
   let viewMode: ScoreViewMode = 'sheet';
   let activePartIdx = 0;
@@ -337,7 +373,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     if (opts.onSendToCode) {
       actions.appendChild(
         btn('→ Tartlet Code', 'Send this score as abc(...) into the Tartlet code editor', () => {
-          opts.onSendToCode?.(scoreToTartletSource(history.doc));
+          opts.onSendToCode?.(scoreToTartletSource(history.doc, customInstruments));
           setStatus('Sent score as abc(...) into Tartlet Code editor.');
         }),
       );
@@ -375,14 +411,41 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
     io.appendChild(
       btn('New', 'Create blank 4-bar score', () => {
+        selectedItemId = null;
+        activePartIdx = 0;
         commit(createBlankScore(), 'Created blank score.');
       }),
     );
-    io.appendChild(
-      btn('Sample', 'Load Evening Nocturne sample score', () => {
-        commit(createSampleMelodyScore(), 'Loaded sample D minor score.');
-      }),
-    );
+    const libSel = document.createElement('select');
+    libSel.className = 'ts-select ts-library-sel';
+    libSel.setAttribute('aria-label', 'Sheet music library');
+    libSel.title = 'Load a pre-shipped score from the Sheet Music Library';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = `Library (${String(SCORE_LIBRARY.length)})…`;
+    libSel.appendChild(placeholder);
+    const categories = [...new Set(SCORE_LIBRARY.map((e) => e.category))];
+    for (const cat of categories) {
+      const group = document.createElement('optgroup');
+      group.label = cat;
+      for (const entry of SCORE_LIBRARY) {
+        if (entry.category !== cat) continue;
+        const opt = document.createElement('option');
+        opt.value = entry.id;
+        opt.textContent = `${entry.title} (${entry.meterLabel} · ${entry.keyLabel})`;
+        if (history.doc.title === entry.title) opt.selected = true;
+        group.appendChild(opt);
+      }
+      libSel.appendChild(group);
+    }
+    libSel.addEventListener('change', () => {
+      const entry = getScoreLibraryEntry(libSel.value);
+      if (!entry) return;
+      selectedItemId = null;
+      activePartIdx = 0;
+      commit(entry.create(), `Loaded "${entry.title}" (${entry.composer} · ${entry.meterLabel} · ${entry.keyLabel}).`);
+    });
+    io.appendChild(libSel);
     io.appendChild(
       btn('Import…', 'Import MIDI, MusicXML, ABC, or Score JSON', () => {
         fileInput.click();
@@ -669,17 +732,43 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       const soundSel = document.createElement('select');
       soundSel.className = 'ts-select ts-sound-sel';
       soundSel.title = 'Tartlet synthesis/vocal instrument';
-      for (const s of SOUND_OPTIONS) {
-        const o = document.createElement('option');
-        o.value = s;
-        o.textContent = s;
-        if (part.instrument.sound === s) o.selected = true;
-        soundSel.appendChild(o);
+      if (customInstruments.length > 0) {
+        const customGroup = document.createElement('optgroup');
+        customGroup.label = 'My Instruments';
+        for (const c of customInstruments) {
+          const o = document.createElement('option');
+          o.value = c.id;
+          o.textContent = c.name;
+          if (part.instrument.sound === c.id) o.selected = true;
+          customGroup.appendChild(o);
+        }
+        soundSel.appendChild(customGroup);
+
+        const builtinGroup = document.createElement('optgroup');
+        builtinGroup.label = 'Built-in';
+        for (const s of SOUND_OPTIONS) {
+          const o = document.createElement('option');
+          o.value = s;
+          o.textContent = s;
+          if (part.instrument.sound === s) o.selected = true;
+          builtinGroup.appendChild(o);
+        }
+        soundSel.appendChild(builtinGroup);
+      } else {
+        for (const s of SOUND_OPTIONS) {
+          const o = document.createElement('option');
+          o.value = s;
+          o.textContent = s;
+          if (part.instrument.sound === s) o.selected = true;
+          soundSel.appendChild(o);
+        }
       }
       soundSel.addEventListener('change', () => {
+        const chosenCustom = customInstruments.find((c) => c.id === soundSel.value);
+        const label = chosenCustom ? chosenCustom.name : soundSel.value;
         commit(
           updatePart(history.doc, i, { instrument: { ...part.instrument, sound: soundSel.value } }),
-          `Set ${part.name} sound to ${soundSel.value}.`,
+          `Set ${part.name} sound to ${label}.`,
         );
       });
       chip.appendChild(soundSel);
@@ -1347,6 +1436,10 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       selectedItemId = null;
       activePartIdx = 0;
       renderAll();
+    },
+    setCustomInstruments: (instruments) => {
+      customInstruments = [...instruments];
+      renderPartsBar();
     },
     setPlayheadCycle: (cycle) => {
       playheadCycle = cycle;

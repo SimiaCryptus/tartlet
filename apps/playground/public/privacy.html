@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ff4f6d" />
+    <title>Privacy Policy — Tartlet</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fff8f3;
+        --fg: #1c1420;
+        --muted: #5c5064;
+        --card: #ffffff;
+        --line: #e8dce4;
+        --acc: #e11d48;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0a12;
+          --fg: #f6eff8;
+          --muted: #a698b0;
+          --card: #181120;
+          --line: #2d2238;
+          --acc: #ff4f6d;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      header img {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+      }
+      header a {
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px 32px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 24px;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 18px;
+      }
+      p,
+      li {
+        margin: 0 0 12px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: color-mix(in oklab, var(--acc) 14%, transparent);
+      }
+      a {
+        color: var(--acc);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./favicon.svg" alt="Tartlet logo" />
+        <a href="./">Tartlet</a>
+      </header>
+      <article>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective date: December 13, 2026</p>
+
+        <p>
+          <strong>Short version:</strong> Tartlet is a static, client-side web application. There is no Tartlet backend
+          server, no user database, no analytics, no telemetry, and no advertising. We do not collect, store, sell, or
+          want your data.
+        </p>
+
+        <h2>1. Where Your Data Lives</h2>
+        <p>
+          All music compilation, audio synthesis, and sketch editing happen locally inside your web browser. Depending
+          on how you use Tartlet, your sketches and albums are stored only in places you control:
+        </p>
+        <ul>
+          <li>
+            <strong>Your browser:</strong> your personal library, ratings, comments, play queue, and window layout are
+            saved in your browser's <code>localStorage</code>.
+          </li>
+          <li>
+            <strong>Your local files:</strong> when you download <code>.tartlet</code> sketches, <code>.json</code>
+            albums, or recorded audio files to your device.
+          </li>
+          <li>
+            <strong>Your Google Drive (optional):</strong> if you explicitly connect your Google account to open or save
+            sketches and albums in Google Drive.
+          </li>
+        </ul>
+
+        <h2>2. Google Drive Integration &amp; Google User Data</h2>
+        <p>
+          If you choose to connect Google Drive, Tartlet communicates directly from your browser to Google's APIs using
+          Google Identity Services and the Google Picker. No Tartlet server sits in between.
+        </p>
+        <ul>
+          <li>
+            <strong>Scope requested:</strong> <code>https://www.googleapis.com/auth/drive.file</code> only. Tartlet can
+            access only the specific files you create with Tartlet, open via Google Drive's <em>Open with</em> menu, or
+            explicitly select in the Google Picker.
+          </li>
+          <li>
+            <strong>How data is used:</strong> solely to read the selected sketch or album into your browser and save
+            your edits back to that file in your Google Drive.
+          </li>
+          <li>
+            <strong>Token storage:</strong> your Google OAuth access token is kept strictly in browser memory for the
+            current tab session. It is never written to <code>localStorage</code>, cookies, or saved files, and is
+            revoked when you sign out.
+          </li>
+          <li>
+            <strong>No sharing or transfer:</strong> Tartlet does not transmit your Google Drive files or account data
+            to the developer or any third party.
+          </li>
+        </ul>
+        <p>
+          Tartlet's use and transfer of information received from Google APIs adheres to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer"
+            >Google API Services User Data Policy</a
+          >, including the Limited Use requirements.
+        </p>
+
+        <h2>3. Optional Third-Party Connections</h2>
+        <ul>
+          <li>
+            <strong>Optional AI Assistant (Cognotik):</strong> off by default. Nothing is sent unless you explicitly
+            connect an AI endpoint and ask the assistant to generate or refine sketches.
+          </li>
+          <li>
+            <strong>Mounted Albums &amp; URL Clips:</strong> if you explicitly mount a remote album URL
+            (<code>?album=</code>) or import an audio clip from a URL, your browser fetches that URL directly.
+          </li>
+          <li>
+            <strong>Static hosting:</strong> standard web infrastructure (CDN hosting for this static site) may receive
+            standard HTTP request metadata (IP address, User-Agent) when serving static files.
+          </li>
+        </ul>
+
+        <h2>4. Open Source &amp; Contact</h2>
+        <p>
+          Tartlet is open-source software licensed under the
+          <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer">Apache License, Version 2.0</a
+          >. You can inspect the complete source code or report privacy/security questions at
+          <a href="https://github.com/SimiaCryptus/tartlet" rel="noopener noreferrer">github.com/SimiaCryptus/tartlet</a
+          >.
+        </p>
+      </article>
+      <footer>
+        <a href="./">Back to Tartlet</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/SimiaCryptus/tartlet" rel="noopener noreferrer">Source Code</a>
+      </footer>
+    </main>
+  </body>
+</html>

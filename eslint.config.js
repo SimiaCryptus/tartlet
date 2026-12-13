@@ -114,7 +114,7 @@ export default tseslint.config(
   },
   {
     // In tests a wrong shape assumption fails the test anyway.
-    files: ['packages/*/test/**/*.ts', 'e2e/**/*.ts'],
+    files: ['packages/*/test/**/*.ts', 'apps/*/test/**/*.ts', 'e2e/**/*.ts'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
   },
   deps('time', []),

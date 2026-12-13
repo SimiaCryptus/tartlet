@@ -9,12 +9,24 @@
 #   ./deploy.sh --infra      # also run terraform before deploying
 #   SKIP_CHECK=1 ./deploy.sh # skip lint/typecheck/tests (not recommended)
 #
-# Overridable via environment:
-#   BUCKET           (default: tartlet.cognotik.com)
-#   DISTRIBUTION_ID  (default: E3DAOYLO65QUBQ)
+# Overridable via environment (or .env; public Drive defaults live in .env.defaults):
+#   BUCKET            (default: tartlet.cognotik.com)
+#   DISTRIBUTION_ID   (default: E3DAOYLO65QUBQ)
+#   GOOGLE_CLIENT_ID  (default from .env.defaults: enables Google Drive sign-in)
+#   GOOGLE_API_KEY    (default from .env.defaults: enables Google Picker)
+#   GOOGLE_APP_ID     (default from .env.defaults: enables Google Picker)
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
+
+for env_file in .env.defaults .env; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$env_file"
+    set +a
+  fi
+done
 
 BUCKET="${BUCKET:-tartlet.cognotik.com}"
 DISTRIBUTION_ID="${DISTRIBUTION_ID:-E3DAOYLO65QUBQ}"

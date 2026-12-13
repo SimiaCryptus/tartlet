@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slug": "07-instrument-waveform-designer",
+  "title": "Episode 7 — Instrument & Source Waveform Pattern Designer",
+  "projectName": "Tartlet",
+  "generatedAt": "2026-12-13T15:47:37.600Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 115.4,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 7: Instrument Waveform Designer, Persistent Library & Sheet Music Bridge",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock.",
+          "imageRelPath": "screenshots/01-instrument-panel-initial.png",
+          "alt": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch.",
+          "imageRelPath": "screenshots/02-waveform-sculpted.png",
+          "alt": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch."
+        },
+        {
+          "kind": "screenshot",
+          "text": "A 3-step morphed source waveform pattern ready for auditioning and live playback.",
+          "imageRelPath": "screenshots/03-waveform-pattern-steps.png",
+          "alt": "A 3-step morphed source waveform pattern ready for auditioning and live playback."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Custom instrument saved to the persistent My Instruments browser library.",
+          "imageRelPath": "screenshots/04-instrument-saved-library.png",
+          "alt": "Custom instrument saved to the persistent My Instruments browser library."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics.",
+          "imageRelPath": "screenshots/05-sheet-music-custom-instrument.png",
+          "alt": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics."
+        }
+      ],
+      "durationMs": 115037
+    }
+  ]
+}

@@ -4,6 +4,40 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { getAllDocAssets, getDocAsset } from '../../scripts/docs-render';
 import { buildStandaloneCli, buildStandalonePlayer } from '../../scripts/standalone-bundles';
+
+// Load Google Drive build configuration in priority order:
+//   1. process.env (CLI / CI environment variables)
+//   2. .env (optional gitignored local override at repo root)
+//   3. .env.defaults (committed public defaults for tartlet.cognotik.com)
+function loadEnvFile(filePath: string): Record<string, string> {
+  if (!existsSync(filePath)) return {};
+  const parsed: Record<string, string> = {};
+  for (const rawLine of readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    parsed[key] = val;
+  }
+  return parsed;
+}
+
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+const driveEnv: Record<string, string | undefined> = {
+  ...loadEnvFile(`${repoRoot}.env.defaults`),
+  ...loadEnvFile(`${repoRoot}.env`),
+  ...process.env,
+};
+const googleDefine = {
+  __GOOGLE_CLIENT_ID__: JSON.stringify(driveEnv.GOOGLE_CLIENT_ID ?? ''),
+  __GOOGLE_API_KEY__: JSON.stringify(driveEnv.GOOGLE_API_KEY ?? ''),
+  __GOOGLE_APP_ID__: JSON.stringify(driveEnv.GOOGLE_APP_ID ?? ''),
+};
 // Mirror tsconfig.base.json `paths` so the build never depends on workspace linking.
 const pkgs = fileURLToPath(new URL('../../packages/', import.meta.url));
 const alias = Object.fromEntries(
@@ -248,8 +282,19 @@ function pwa(): Plugin {
 // style-src allows 'unsafe-inline' (styles only, never scripts) because the Monaco code editor creates
 // <style> elements at runtime for its theme and decorations. Its worker and fonts are same-origin.
 // When Trusted Types are enforced, allow Monaco's policies (e.g. trusted-types tartlet editorViewLayer ...).
-const CSP =
-  "default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' blob: data: https:; object-src 'none'; base-uri 'none'";
+// Google Identity Services, Picker, and Drive v3 APIs are allowed for optional Drive integration.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' blob: https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
+  "img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com",
+  "media-src 'self' blob:",
+  "connect-src 'self' blob: data: https:",
+  'frame-src https://accounts.google.com/gsi/ https://docs.google.com https://drive.google.com https://content.googleapis.com',
+  "object-src 'none'",
+  "base-uri 'none'",
+].join('; ');
 
 function docs(): Plugin {
   return {
@@ -311,8 +356,14 @@ function standaloneBundles(): Plugin {
 
 export default defineConfig({
   resolve: { alias },
+  define: googleDefine,
   plugins: [albums(), collection(), demoClips(), docs(), standaloneBundles(), pwa()],
-  preview: { headers: { 'Content-Security-Policy': CSP, 'Cross-Origin-Opener-Policy': 'same-origin' } },
+  preview: {
+    headers: {
+      'Content-Security-Policy': CSP,
+      'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+    },
+  },
   // Workers are created with { type: 'module' }, so build them as ES modules (IIFE cannot code-split).
   worker: { format: 'es' },
   // Monaco is loaded lazily as its own large chunk.

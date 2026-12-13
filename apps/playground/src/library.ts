@@ -6,6 +6,7 @@ import {
   parseSketch,
   slugify,
   toAlbum,
+  type ParsedAlbum,
   type SketchData,
   type SketchMeta,
 } from './album-schema';
@@ -40,6 +41,10 @@ export interface LibraryHandle {
   entries(): readonly SavedSketch[];
   /** Adds sketches (for example an AI album). Returns the number added, or -1 if storage failed. */
   add(entries: readonly LibraryEntry[], albumName?: string): number;
+  /** Serializes the personal library as a Tartlet album JSON string, or null if empty. */
+  exportAlbumJson(): { readonly name: string; readonly json: string } | null;
+  /** Merges a parsed Tartlet album into the personal library. */
+  importAlbum(album: ParsedAlbum): void;
 }
 export interface LibraryEntry {
   readonly name: string;
@@ -372,34 +377,27 @@ export function initLibrary(root: HTMLElement, host: LibraryHost): LibraryHandle
     };
   }
 
-  function exportAlbum(): void {
+  function buildAlbumExport(): { readonly name: string; readonly json: string; readonly rated: number } | null {
     const n = store.sketches.length;
-    if (n === 0) return;
+    if (n === 0) return null;
     const albumName = cleanName(albumInput.value) || 'My Tartlet album';
     const sketches = sorted().map(withRating);
     const rated = sketches.filter((s) => s.rating || s.comment).length;
     const json = JSON.stringify(toAlbum(albumName, sketches), null, 2);
-    download(new Blob([json], { type: 'application/json' }), `${slugify(albumName) || 'tartlet-album'}.json`);
+    return { name: albumName, json, rated };
+  }
+
+  function exportAlbum(): void {
+    const built = buildAlbumExport();
+    if (!built) return;
+    const n = store.sketches.length;
+    download(new Blob([built.json], { type: 'application/json' }), `${slugify(built.name) || 'tartlet-album'}.json`);
     note(
-      `Exported ${plural(n, 'sketch')} as "${albumName}"${rated > 0 ? `, with ${plural(rated, 'rating')} and notes` : ''}.`,
+      `Exported ${plural(n, 'sketch')} as "${built.name}"${built.rated > 0 ? `, with ${plural(built.rated, 'rating')} and notes` : ''}.`,
     );
   }
 
-  async function importFile(file: File): Promise<void> {
-    if (file.size > MAX_IMPORT_BYTES) {
-      note('That file is too large to be a Tartlet album.', true);
-      return;
-    }
-    let album: { name: string; sketches: SketchData[] };
-    try {
-      album = parseAlbum(JSON.parse(await file.text()) as unknown);
-    } catch (e) {
-      note(
-        e instanceof SyntaxError ? 'That file is not valid JSON.' : e instanceof Error ? e.message : 'Import failed.',
-        true,
-      );
-      return;
-    }
+  function mergeAlbum(album: ParsedAlbum): void {
     const sketches = [...store.sketches];
     let added = 0;
     let renamed = 0;
@@ -433,6 +431,24 @@ export function initLibrary(root: HTMLElement, host: LibraryHost): LibraryHandle
     if (seeds.length > 0) parts.push(`${plural(seeds.length, 'rating')} read (yours are kept)`);
     note(`${parts.join(', ')}.`);
     host.flash(`Imported ${plural(added, 'sketch')}`);
+  }
+
+  async function importFile(file: File): Promise<void> {
+    if (file.size > MAX_IMPORT_BYTES) {
+      note('That file is too large to be a Tartlet album.', true);
+      return;
+    }
+    let album: ParsedAlbum;
+    try {
+      album = parseAlbum(JSON.parse(await file.text()) as unknown);
+    } catch (e) {
+      note(
+        e instanceof SyntaxError ? 'That file is not valid JSON.' : e instanceof Error ? e.message : 'Import failed.',
+        true,
+      );
+      return;
+    }
+    mergeAlbum(album);
   }
 
   saveBtn.addEventListener('click', save);
@@ -517,5 +533,10 @@ export function initLibrary(root: HTMLElement, host: LibraryHost): LibraryHandle
       note(`Added ${plural(added, 'sketch')}${albumName ? ` from "${albumName}"` : ''}.`);
       return added;
     },
+    exportAlbumJson() {
+      const built = buildAlbumExport();
+      return built ? { name: built.name, json: built.json } : null;
+    },
+    importAlbum: mergeAlbum,
   };
 }

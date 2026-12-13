@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-12T23:56:05.080Z",
+  "generatedAt": "2026-12-13T15:48:08.866Z",
   "episodes": [
     {
       "slug": "01-playground-overview",
@@ -76,8 +76,18 @@
     {
       "slug": "06-sheet-music-and-expressions",
       "title": "Episode 6 — Sheet-Music Editor & Multi-Expression Composition",
-      "duration": "98.6s",
-      "durationSec": 98.6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "07-instrument-waveform-designer",
+      "title": "Episode 7 — Instrument & Source Waveform Pattern Designer",
+      "duration": "115.4s",
+      "durationSec": 115.4,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,

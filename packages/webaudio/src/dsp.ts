@@ -200,15 +200,114 @@ export const TIMBRES: ReadonlyMap<string, readonly number[]> = new Map<string, r
   ['glass', [1, 0, 0, 0.5, 0, 0, 0, 0, 0.25]],
 ]);
 
+const MAX_CUSTOM_HARMONICS = 64;
+
+function parseWaveNumbers(raw: string, maxCount: number): number[] | null {
+  if (!raw) return null;
+  const parts = raw.split('_');
+  if (parts.length === 0 || parts.length > maxCount) return null;
+  const out: number[] = [];
+  for (const p of parts) {
+    if (!p) return null;
+    const v = Number(p);
+    if (!Number.isFinite(v)) return null;
+    out.push(clamp(v, -1, 1));
+  }
+  return out;
+}
+
+/**
+ * Resolves a `timbre` string to a Fourier `Wave`. Supports:
+ * - Named timbres in `TIMBRES` (`organ`, `hollow`, `bright`, `soft`, `reed`, `glass`)
+ * - Sine-series harmonic tables: `h<b1>_<b2>_...` (e.g. `h1_0.5_0.25`)
+ * - Full complex Fourier pairs: `w<a1>_<b1>_<a2>_<b2>_...` (cosine/sine pairs)
+ */
 export function timbreWave(name: string): Wave | null {
-  const amps = TIMBRES.get(name.toLowerCase());
-  if (!amps) return null;
-  const real = new Float32Array(amps.length + 1);
-  const imag = new Float32Array(amps.length + 1);
-  amps.forEach((a, i) => {
-    imag[i + 1] = a;
-  });
-  return { real, imag };
+  const key = name.trim().toLowerCase();
+  if (!key) return null;
+  const amps = TIMBRES.get(key);
+  if (amps) {
+    const real = new Float32Array(amps.length + 1);
+    const imag = new Float32Array(amps.length + 1);
+    amps.forEach((a, i) => {
+      imag[i + 1] = a;
+    });
+    return { real, imag };
+  }
+  if (key.startsWith('h')) {
+    const vals = parseWaveNumbers(key.slice(1), MAX_CUSTOM_HARMONICS);
+    if (!vals || vals.every((v) => v === 0)) return null;
+    const real = new Float32Array(vals.length + 1);
+    const imag = new Float32Array(vals.length + 1);
+    vals.forEach((v, i) => {
+      imag[i + 1] = v;
+    });
+    return { real, imag };
+  }
+  if (key.startsWith('w')) {
+    const vals = parseWaveNumbers(key.slice(1), MAX_CUSTOM_HARMONICS * 2);
+    if (!vals || vals.length < 2 || vals.length % 2 !== 0 || vals.every((v) => v === 0)) return null;
+    const n = vals.length / 2;
+    const real = new Float32Array(n + 1);
+    const imag = new Float32Array(n + 1);
+    for (let i = 0; i < n; i++) {
+      real[i + 1] = vals[i * 2] ?? 0;
+      imag[i + 1] = vals[i * 2 + 1] ?? 0;
+    }
+    return { real, imag };
+  }
+  return null;
+}
+
+/** Extracts a partial amplitude table from any named or custom `timbre` string (for `earsplit("harmonics")`). */
+export function timbrePartials(name: string): readonly number[] | null {
+  const key = name.trim().toLowerCase();
+  if (!key) return null;
+  const named = TIMBRES.get(key);
+  if (named) return named;
+  const wave = timbreWave(key);
+  if (!wave) return null;
+  const out: number[] = [];
+  for (let i = 1; i < wave.imag.length; i++) {
+    const r = wave.real[i] ?? 0;
+    const im = wave.imag[i] ?? 0;
+    out.push(r === 0 ? im : Math.hypot(r, im) * (im < 0 ? -1 : 1));
+  }
+  return out;
+}
+
+function fmtCoeff(v: number, digits: number): string {
+  const rounded = Number(clamp(v, -1, 1).toFixed(digits));
+  if (Object.is(rounded, -0) || rounded === 0) return '0';
+  return String(rounded).replace(/^(-?)0\./, '$1.');
+}
+
+/**
+ * Formats harmonic sine/cosine coefficients into a compact mini-notation-safe `timbre` atom
+ * (`h...` when cosine terms are zero, or `w...` for complex cosine/sine pairs).
+ */
+export function formatTimbreWave(imag: ArrayLike<number>, real?: ArrayLike<number>, digits = 2): string {
+  const len = Math.min(MAX_CUSTOM_HARMONICS, Math.max(imag.length, real?.length ?? 0));
+  const eps = 10 ** -(digits + 1);
+  let last = -1;
+  let hasReal = false;
+  for (let i = 0; i < len; i++) {
+    const im = imag[i] ?? 0;
+    const re = real?.[i] ?? 0;
+    if (Math.abs(re) > eps) hasReal = true;
+    if (Math.abs(im) > eps || Math.abs(re) > eps) last = i;
+  }
+  if (last < 0) return 'h1';
+  if (!hasReal) {
+    const parts: string[] = [];
+    for (let i = 0; i <= last; i++) parts.push(fmtCoeff(imag[i] ?? 0, digits));
+    return `h${parts.join('_')}`;
+  }
+  const parts: string[] = [];
+  for (let i = 0; i <= last; i++) {
+    parts.push(fmtCoeff(real?.[i] ?? 0, digits), fmtCoeff(imag[i] ?? 0, digits));
+  }
+  return `w${parts.join('_')}`;
 }
 /**
  * Signed sine-series amplitudes of the basic oscillator waveforms. Entry i is harmonic i + 1.

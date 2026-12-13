@@ -481,6 +481,109 @@ body.has-pulse .badge::before {
   border-top: 1px solid var(--border);
 }
 
+.drive-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.drive-dropdown button:hover:not(:disabled),
+.drive-dropdown button:focus-visible:not(:disabled) {
+  background: var(--grad-soft);
+  color: var(--accent);
+  outline: none;
+}
+.drive-dropdown button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.drive-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 4px;
+  background: var(--accent);
+}
+.drive-dot-ok {
+  background: var(--ok, #34d399);
+}
+.drive-dot-pending {
+  background: var(--warn, #f59e0b);
+}
+.drive-dot-warn {
+  background: var(--err, #f43f5e);
+}
+
+.drive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface, var(--bg)));
+  border-bottom: 1px solid var(--border-strong);
+}
+.drive-banner[hidden] {
+  display: none;
+}
+.drive-dismiss {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.drive-dismiss:hover {
+  color: var(--fg);
+  background: var(--grad-soft);
+}
+
+.drive-status {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  padding: 1px 10px;
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drive-status:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.drive-status-ok {
+  border-color: color-mix(in srgb, var(--ok, #34d399) 45%, transparent);
+}
+.drive-status-pending {
+  border-color: color-mix(in srgb, var(--warn, #f59e0b) 50%, transparent);
+  color: var(--fg);
+}
+.drive-status-warn {
+  border-color: color-mix(in srgb, var(--err, #f43f5e) 55%, transparent);
+  color: var(--err, #f43f5e);
+}
+
 /* ============================================================================
    Desk and docks
    ========================================================================== */
@@ -2401,6 +2504,288 @@ body.is-mobile .fab.is-playing {
 }
 body.is-mobile .toast {
   bottom: calc(160px + env(safe-area-inset-bottom));
+}
+
+/* ---- Instrument & source waveform designer panel */
+
+.instrument .panel-body {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.inst-header-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.inst-section {
+  display: grid;
+  gap: 6px;
+}
+.inst-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.inst-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.inst-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.inst-step-controls,
+.inst-audition-btns,
+.inst-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.inst-step-controls button,
+.inst-presets button,
+.inst-audition-btns button,
+.inst-actions button {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  border-radius: 8px;
+}
+.inst-steps {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.inst-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition:
+    border-color 0.15s var(--ease),
+    background 0.15s var(--ease),
+    transform 0.12s var(--ease);
+}
+.inst-step:hover {
+  border-color: var(--accent);
+}
+.inst-step.active {
+  border-color: var(--accent);
+  background: var(--grad-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.inst-step-num {
+  font: 700 10px/1 var(--font-mono);
+  color: var(--muted);
+}
+.inst-step.active .inst-step-num {
+  color: var(--accent);
+}
+.inst-step-thumb {
+  width: 52px;
+  height: 26px;
+  display: block;
+}
+.inst-canvas {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--code-bg) 8%, var(--card));
+  touch-action: none;
+  cursor: crosshair;
+}
+.inst-wave {
+  height: 116px;
+}
+.inst-harmonics {
+  height: 92px;
+  cursor: ns-resize;
+}
+.inst-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.inst-presets button {
+  font-size: 11px;
+  padding: 3px 7px;
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+}
+.inst-keyboard {
+  display: flex;
+  position: relative;
+  height: 44px;
+  gap: 2px;
+  user-select: none;
+}
+.inst-key {
+  border-radius: 0 0 6px 6px;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  font: 600 9.5px/1 var(--font-mono);
+  padding: 0 0 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition:
+    background 0.08s ease,
+    transform 0.08s ease;
+}
+.inst-key.white {
+  flex: 1 1 0;
+  height: 44px;
+  background: var(--card);
+  color: var(--muted);
+}
+.inst-key.black {
+  flex: 0.65 1 0;
+  height: 28px;
+  margin: 0 -7px;
+  z-index: 2;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-color: var(--code-bg-2);
+}
+.inst-key.pressed,
+.inst-key:active {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(1px);
+}
+.inst-params {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+}
+.inst-params summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.inst-params summary::after {
+  content: '▾';
+  font-size: 11px;
+  color: var(--muted);
+}
+.inst-params:not([open]) summary::after {
+  content: '▸';
+}
+.inst-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+.inst-slider {
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--fg);
+}
+.inst-slider > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.inst-slider output {
+  font: 600 11px/1 var(--font-mono);
+  color: var(--muted);
+}
+.inst-slider input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.inst-code-wrap {
+  display: grid;
+  gap: 8px;
+}
+.inst-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font: 11.5px/1.45 var(--font-mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 92px;
+}
+.inst-library {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.inst-lib-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.inst-lib-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+}
+.inst-lib-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+.inst-lib-meta {
+  display: grid;
+  min-width: 0;
+}
+.inst-lib-meta strong {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inst-lib-meta small {
+  font: 10.5px/1.2 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inst-lib-actions {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.inst-lib-actions button {
+  padding: 3px 7px;
+  font-size: 11.5px;
+  border-radius: 7px;
 }
 
 @media (prefers-reduced-motion: reduce) {
