@@ -593,6 +593,7 @@ class Lowerer {
   private readonly bindingIndex = new Map<string, { id: NodeId; errored: boolean }>();
   private readonly bindingExprs = new Map<string, PatternNode>();
   private readonly constBindings = new Map<string, Rational>();
+  private readonly constStrBindings = new Map<string, StrExpr>();
   private readonly liveParams = new Map<string, { decl: LiveParamDecl; hasExplicitDefault: boolean }>();
   private readonly labels = new Set<string>();
   /** User function definitions (TS-48). */
@@ -1122,7 +1123,24 @@ class Lowerer {
       this.defineFunction(st.name, st.expr, st.range);
       return;
     }
-    const expr = this.guarded(st.range, () => this.pattern(st.expr, hash64('bind', st.name)));
+    let expr: PatternNode;
+    if (st.expr.k === 'str') {
+      this.constStrBindings.set(st.name, st.expr);
+      const miniCheck = parseMini(st.expr.value);
+      if (miniCheck.diagnostics.length > 0) {
+        expr = {
+          kind: 'pure',
+          id: hash64('bind', st.name),
+          range: this.sr(st.expr.range),
+          type: { kind: 'pattern', of: 'string' },
+          value: { t: 'str', v: st.expr.value },
+        };
+      } else {
+        expr = this.guarded(st.range, () => this.pattern(st.expr, hash64('bind', st.name)));
+      }
+    } else {
+      expr = this.guarded(st.range, () => this.pattern(st.expr, hash64('bind', st.name)));
+    }
     const id = hash64('binding', st.name);
     this.bindings.push({ id, name: st.name, expr });
     this.bindingExprs.set(id, expr);
@@ -3456,6 +3474,10 @@ class Lowerer {
       return { kind: 'pattern', node: this.mini(e, kind, hash64(anchor, 'mini')) };
     }
     if (e.k === 'bool') return { kind: 'const', value: { t: 'bool', v: e.value } };
+    if (!p.patternable && e.k === 'ident' && p.type !== 'number') {
+      const boundStr = this.constStrBindings.get(e.name);
+      if (boundStr) return { kind: 'const', value: { t: 'str', v: boundStr.value } };
+    }
     if (!p.patternable) {
       this.diag('E-ARG-TYPE', 'error', `\`${p.name}\` must be a constant.`, e.range, 'subtree-muted');
       return null;

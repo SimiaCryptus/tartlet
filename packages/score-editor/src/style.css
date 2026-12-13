@@ -155,17 +155,20 @@
 .ts-staff-line {
   stroke: var(--sheet-line, #78716c);
   stroke-width: 1;
+  pointer-events: none;
 }
 
 .ts-barline,
 .ts-sys-bar {
   stroke: var(--sheet-ink, #1c1917);
   stroke-width: 1.2;
+  pointer-events: none;
 }
 
 .ts-barline-final {
   stroke: var(--sheet-ink, #1c1917);
   stroke-width: 3;
+  pointer-events: none;
 }
 
 .ts-clef,
@@ -219,6 +222,18 @@
 .ts-notehead.ts-active {
   fill: #2a9d8f;
   stroke: #2a9d8f;
+}
+
+.ts-voice-alt .ts-notehead.ts-filled,
+.ts-voice-alt .ts-stem,
+.ts-beam.ts-voice-alt,
+.ts-flag.ts-voice-alt {
+  fill: #2b5c8f;
+  stroke: #2b5c8f;
+}
+
+.ts-voice-alt .ts-notehead.ts-hollow {
+  stroke: #2b5c8f;
 }
 
 .ts-notehead.ts-ghost {
@@ -349,6 +364,10 @@
   stroke-width: 1.4;
 }
 
+.ts-roll-note-alt {
+  fill: #4e89ae;
+}
+
 /* ---- ABC & JSON Views ---- */
 
 .ts-text-wrap {
@@ -378,4 +397,65 @@
   font-size: 12px;
   white-space: pre-wrap;
   color: var(--sheet-ink, #1c1917);
+}
+
+/* ---- Educational Notation Tooltip ---- */
+
+.ts-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  max-width: 290px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.18));
+  background: var(--surface, #1a1523);
+  color: var(--text, #f5f0fa);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ts-tooltip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.ts-tooltip-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent, #f4a261);
+}
+
+.ts-tooltip-meta {
+  font-size: 10.5px;
+  font-family: var(--font-mono, monospace);
+  opacity: 0.78;
+}
+
+.ts-tooltip-body {
+  font-size: 11.5px;
+  opacity: 0.92;
+}
+
+.ts-clef,
+.ts-keysig,
+.ts-timesig,
+.ts-tempo,
+.ts-dynamic,
+.ts-art,
+.ts-art-line,
+.ts-art-text,
+.ts-accidental,
+.ts-dot,
+.ts-tie,
+.ts-hairpin,
+.ts-beam,
+.ts-flag,
+.ts-lyric {
+  cursor: help;
 }

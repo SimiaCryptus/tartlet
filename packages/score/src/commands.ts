@@ -1,6 +1,6 @@
-import { type Rational, ZERO, add, eq, gt, lt, rat, sub } from '@tartlet/time';
+import { type Rational, ZERO, add, eq, gt, gte, lt, lte, mul, rat, sub } from '@tartlet/time';
 import { computeDuration, measureLength } from './lower';
-import { diatonicStep, parseSpelledPitch, respellPitch, transposeSpelled } from './pitch';
+import { diatonicStep, parseSpelledPitch, respellPitch, spelledToMidi, transposeSpelled } from './pitch';
 import type {
   Articulation,
   ClefKind,
@@ -252,6 +252,317 @@ export function deleteItem(doc: ScoreDocument, itemId: ScoreId, toRest = true): 
     }
     return { ...voice, items };
   });
+}
+
+const STANDARD_REST_DURS: readonly Rational[] = [
+  rat(1),
+  rat(1, 2),
+  rat(1, 4),
+  rat(1, 8),
+  rat(1, 16),
+  rat(1, 32),
+  rat(1, 64),
+];
+
+function decomposeDurationSimple(dur: Rational): { baseDuration: Rational; dots: 0 | 1 | 2 } {
+  for (const b of STANDARD_REST_DURS) {
+    if (eq(dur, b)) return { baseDuration: b, dots: 0 };
+    if (eq(dur, mul(b, rat(3, 2)))) return { baseDuration: b, dots: 1 };
+    if (eq(dur, mul(b, rat(7, 4)))) return { baseDuration: b, dots: 2 };
+  }
+  return { baseDuration: dur, dots: 0 };
+}
+
+function buildRestsForGap(gap: Rational, wholeMeasureLen: Rational, isWholeMeasure: boolean): RestItem[] {
+  if (lte(gap, ZERO)) return [];
+  if (isWholeMeasure && eq(gap, wholeMeasureLen)) {
+    return [{ id: genScoreId('r'), kind: 'rest', duration: gap, baseDuration: gap, dots: 0, wholeMeasure: true }];
+  }
+  const out: RestItem[] = [];
+  let rem = gap;
+  while (gt(rem, ZERO)) {
+    let picked: Rational | undefined;
+    for (const d of STANDARD_REST_DURS) {
+      if (lte(d, rem)) {
+        picked = d;
+        break;
+      }
+    }
+    const chunk = picked ?? rem;
+    const { baseDuration, dots } = decomposeDurationSimple(chunk);
+    out.push({ id: genScoreId('r'), kind: 'rest', duration: chunk, baseDuration, dots });
+    rem = sub(rem, chunk);
+  }
+  return out;
+}
+
+function extractTimedNotes(voice: Voice): { onset: Rational; item: NoteItem }[] {
+  const out: { onset: Rational; item: NoteItem }[] = [];
+  let cur = ZERO;
+  for (const it of voice.items) {
+    if (it.kind === 'note') out.push({ onset: cur, item: it });
+    cur = add(cur, it.duration);
+  }
+  return out;
+}
+
+function rebuildVoiceFromTimedNotes(
+  notes: readonly { onset: Rational; item: NoteItem }[],
+  mLen: Rational,
+): VoiceItem[] {
+  if (notes.length === 0) return buildRestsForGap(mLen, mLen, true);
+  const sorted = [...notes].sort((a, b) => (lt(a.onset, b.onset) ? -1 : lt(b.onset, a.onset) ? 1 : 0));
+  const items: VoiceItem[] = [];
+  let cur = ZERO;
+  for (let i = 0; i < sorted.length; i++) {
+    const entry = sorted[i];
+    if (!entry) continue;
+    if (gte(entry.onset, mLen)) break;
+    if (gt(entry.onset, cur)) {
+      items.push(...buildRestsForGap(sub(entry.onset, cur), mLen, false));
+      cur = entry.onset;
+    }
+    const start = gt(entry.onset, cur) ? entry.onset : cur;
+    const nextOnset = sorted[i + 1]?.onset;
+    const limitEnd = nextOnset && lt(nextOnset, mLen) ? nextOnset : mLen;
+    const maxDur = sub(limitEnd, start);
+    if (lte(maxDur, ZERO)) continue;
+    let note = entry.item;
+    if (gt(note.duration, maxDur)) {
+      const { baseDuration, dots } = decomposeDurationSimple(maxDur);
+      note = { ...note, duration: maxDur, baseDuration, dots };
+    }
+    items.push(note);
+    cur = add(start, note.duration);
+  }
+  if (lt(cur, mLen)) {
+    items.push(...buildRestsForGap(sub(mLen, cur), mLen, false));
+  }
+  return items;
+}
+
+/** Return the exact rational onset offset of `itemId` within its measure, or null if not found. */
+export function getItemOnset(doc: ScoreDocument, itemId: ScoreId): Rational | null {
+  const loc = findItem(doc, itemId);
+  if (!loc) return null;
+  const voice = doc.parts[loc.partIndex]?.staves[loc.staffIndex]?.measures[loc.measureIndex]?.voices[loc.voiceIndex];
+  if (!voice) return null;
+  let cur = ZERO;
+  for (let i = 0; i < loc.itemIndex && i < voice.items.length; i++) {
+    const it = voice.items[i];
+    if (it) cur = add(cur, it.duration);
+  }
+  return cur;
+}
+
+/** Sort pitches low-to-high and deduplicate identical spelled pitches. */
+function mergeChordPitches(a: readonly SpelledPitch[], b: readonly SpelledPitch[]): SpelledPitch[] {
+  const out: SpelledPitch[] = [...a];
+  for (const p of b) {
+    const exists = out.some((q) => q.letter === p.letter && q.accidental === p.accidental && q.octave === p.octave);
+    if (!exists) out.push(p);
+  }
+  out.sort((x, y) => spelledToMidi(x) - spelledToMidi(y));
+  return out;
+}
+
+/**
+ * Ensure every measure in `(partIndex, staffIndex)` has at least `voiceCount` independent
+ * polyphonic voices (1..4), initializing new voices with whole-measure rests.
+ */
+export function ensureVoiceCount(
+  doc: ScoreDocument,
+  partIndex: number,
+  staffIndex: number,
+  voiceCount: number,
+): ScoreDocument {
+  const targetCount = Math.max(1, Math.min(4, Math.trunc(voiceCount)));
+  const parts = doc.parts.map((part, pi) => {
+    if (pi !== partIndex) return part;
+    const staves = part.staves.map((staff, si) => {
+      if (si !== staffIndex) return staff;
+      const measures = staff.measures.map((measure, mi) => {
+        if (measure.voices.length >= targetCount) return measure;
+        const mLen = measureLength(effectiveTimeAt(staff, mi));
+        const voices = [...measure.voices];
+        while (voices.length < targetCount) {
+          const vIdx = voices.length;
+          voices.push({
+            id: genScoreId('v'),
+            stemDirection: vIdx === 0 ? 'up' : 'down',
+            items: buildRestsForGap(mLen, mLen, true),
+          });
+        }
+        return { ...measure, voices };
+      });
+      return { ...staff, measures };
+    });
+    return { ...part, staves };
+  });
+  return { ...doc, parts };
+}
+
+/**
+ * Place a note at an exact rational `onset` within a measure, preserving the timing of all
+ * other notes in the voice and automatically filling gaps with clean rests.
+ * By default (`replace: false`), clicking at the same onset as an existing note **stacks**
+ * the new pitch(es) into a simultaneous chord instead of erasing the existing note.
+ */
+export function placeNoteAtTime(
+  doc: ScoreDocument,
+  target: { partIndex: number; staffIndex: number; measureIndex: number; voiceIndex: number },
+  spec: {
+    onset: Rational;
+    pitches: readonly SpelledPitch[];
+    baseDuration: Rational;
+    dots?: 0 | 1 | 2;
+    tuplet?: TupletSpec;
+    id?: ScoreId;
+    replace?: boolean;
+  },
+): { readonly doc: ScoreDocument; readonly itemId: ScoreId } {
+  const ensured = ensureVoiceCount(doc, target.partIndex, target.staffIndex, target.voiceIndex + 1);
+  const staff = ensured.parts[target.partIndex]?.staves[target.staffIndex];
+  const mLen = staff ? measureLength(effectiveTimeAt(staff, target.measureIndex)) : rat(1);
+  let resultItemId = spec.id ?? genScoreId('n');
+  const dots = spec.dots ?? 0;
+  const duration = computeDuration(spec.baseDuration, dots, spec.tuplet);
+  const clampedOnset = lt(spec.onset, ZERO) ? ZERO : spec.onset;
+  if (gte(clampedOnset, mLen)) return { doc: ensured, itemId: resultItemId };
+
+  const newNote: NoteItem = {
+    id: resultItemId,
+    kind: 'note',
+    pitches: mergeChordPitches([], spec.pitches),
+    duration,
+    baseDuration: spec.baseDuration,
+    dots,
+    ...(spec.tuplet ? { tuplet: spec.tuplet } : undefined),
+  };
+
+  const nextDoc = updateVoice(
+    ensured,
+    target.partIndex,
+    target.staffIndex,
+    target.measureIndex,
+    target.voiceIndex,
+    (voice) => {
+      const timed = extractTimedNotes(voice);
+      const sameOnset = timed.find((e) => eq(e.onset, clampedOnset));
+      if (sameOnset && !spec.replace) {
+        // Stack simultaneous pitch(es) onto the existing chord at this beat!
+        resultItemId = sameOnset.item.id;
+        const mergedPitches = mergeChordPitches(sameOnset.item.pitches, spec.pitches);
+        const updated = timed.map((e) =>
+          e.item.id === sameOnset.item.id ? { onset: e.onset, item: { ...e.item, pitches: mergedPitches } } : e,
+        );
+        return { ...voice, items: rebuildVoiceFromTimedNotes(updated, mLen) };
+      }
+
+      const existing = timed.filter((e) => !eq(e.onset, clampedOnset));
+      const adjusted = existing.map((e) => {
+        const end = add(e.onset, e.item.duration);
+        if (lt(e.onset, clampedOnset) && gt(end, clampedOnset)) {
+          const trimmed = sub(clampedOnset, e.onset);
+          const { baseDuration, dots: d } = decomposeDurationSimple(trimmed);
+          return { onset: e.onset, item: { ...e.item, duration: trimmed, baseDuration, dots: d } };
+        }
+        return e;
+      });
+      adjusted.push({ onset: clampedOnset, item: newNote });
+      return { ...voice, items: rebuildVoiceFromTimedNotes(adjusted, mLen) };
+    },
+  );
+  return { doc: nextDoc, itemId: resultItemId };
+}
+
+/** Remove a single pitch from a chord (or convert to a rest if it was the only pitch). */
+export function removePitchFromNote(doc: ScoreDocument, itemId: ScoreId, pitchIndex: number): ScoreDocument {
+  const loc = findItem(doc, itemId);
+  if (!loc || loc.item.kind !== 'note') return doc;
+  if (loc.item.pitches.length <= 1) return deleteItem(doc, itemId, true);
+  const nextPitches = loc.item.pitches.filter((_, i) => i !== pitchIndex);
+  if (nextPitches.length === 0) return deleteItem(doc, itemId, true);
+  return setNotePitches(doc, itemId, nextPitches);
+}
+
+/** Replace one pitch inside a chord while preserving all other simultaneous chord tones. */
+export function replaceChordPitch(
+  doc: ScoreDocument,
+  itemId: ScoreId,
+  pitchIndex: number,
+  newPitch: SpelledPitch,
+): ScoreDocument {
+  const loc = findItem(doc, itemId);
+  if (!loc || loc.item.kind !== 'note') return doc;
+  if (pitchIndex < 0 || pitchIndex >= loc.item.pitches.length) return setNotePitches(doc, itemId, [newPitch]);
+  const next = loc.item.pitches.map((p, i) => (i === pitchIndex ? newPitch : p));
+  return setNotePitches(doc, itemId, mergeChordPitches([], next));
+}
+
+/**
+ * Move an existing NoteItem to a new `(measureIndex, onset)` and optionally new `pitches`,
+ * preserving its `id` and expression metadata while reconstructing clean rests in both measures.
+ */
+export function moveNoteToTime(
+  doc: ScoreDocument,
+  itemId: ScoreId,
+  targetMeasureIndex: number,
+  newOnset: Rational,
+  newPitches?: readonly SpelledPitch[],
+): ScoreDocument {
+  const loc = findItem(doc, itemId);
+  if (!loc || loc.item.kind !== 'note') return doc;
+  const staff = doc.parts[loc.partIndex]?.staves[loc.staffIndex];
+  if (!staff || targetMeasureIndex < 0 || targetMeasureIndex >= staff.measures.length) return doc;
+
+  const targetLen = measureLength(effectiveTimeAt(staff, targetMeasureIndex));
+  const clampedOnset = lt(newOnset, ZERO) ? ZERO : newOnset;
+  if (gte(clampedOnset, targetLen)) return doc;
+
+  const movedNote: NoteItem = newPitches && newPitches.length > 0 ? { ...loc.item, pitches: newPitches } : loc.item;
+
+  // Same measure: remove old entry and re-insert at newOnset in one pass
+  if (targetMeasureIndex === loc.measureIndex) {
+    return updateVoice(doc, loc.partIndex, loc.staffIndex, loc.measureIndex, loc.voiceIndex, (voice) => {
+      const others = extractTimedNotes(voice).filter((e) => e.item.id !== itemId && !eq(e.onset, clampedOnset));
+      const adjusted = others.map((e) => {
+        const end = add(e.onset, e.item.duration);
+        if (lt(e.onset, clampedOnset) && gt(end, clampedOnset)) {
+          const trimmed = sub(clampedOnset, e.onset);
+          const { baseDuration, dots: d } = decomposeDurationSimple(trimmed);
+          return { onset: e.onset, item: { ...e.item, duration: trimmed, baseDuration, dots: d } };
+        }
+        return e;
+      });
+      adjusted.push({ onset: clampedOnset, item: movedNote });
+      return { ...voice, items: rebuildVoiceFromTimedNotes(adjusted, targetLen) };
+    });
+  }
+
+  // Cross-measure move: remove from old measure, place into target measure
+  const oldLen = measureLength(effectiveTimeAt(staff, loc.measureIndex));
+  let updated = updateVoice(doc, loc.partIndex, loc.staffIndex, loc.measureIndex, loc.voiceIndex, (voice) => {
+    const remaining = extractTimedNotes(voice).filter((e) => e.item.id !== itemId);
+    return { ...voice, items: rebuildVoiceFromTimedNotes(remaining, oldLen) };
+  });
+
+  updated = updateVoice(updated, loc.partIndex, loc.staffIndex, targetMeasureIndex, loc.voiceIndex, (voice) => {
+    const existing = extractTimedNotes(voice).filter((e) => !eq(e.onset, clampedOnset));
+    const adjusted = existing.map((e) => {
+      const end = add(e.onset, e.item.duration);
+      if (lt(e.onset, clampedOnset) && gt(end, clampedOnset)) {
+        const trimmed = sub(clampedOnset, e.onset);
+        const { baseDuration, dots: d } = decomposeDurationSimple(trimmed);
+        return { onset: e.onset, item: { ...e.item, duration: trimmed, baseDuration, dots: d } };
+      }
+      return e;
+    });
+    adjusted.push({ onset: clampedOnset, item: movedNote });
+    return { ...voice, items: rebuildVoiceFromTimedNotes(adjusted, targetLen) };
+  });
+
+  return updated;
 }
 
 /** Replace the pitches of a NoteItem. */

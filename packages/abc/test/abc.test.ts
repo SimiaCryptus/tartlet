@@ -47,4 +47,32 @@ w: Night falls soft-ly o-ver the hills
     expect(score.parts.length).toBe(2);
     expect(score.parts[0]!.staves[0]!.measures.length).toBe(4);
   });
+
+  it('parses and round-trips simultaneous polyphonic voices via ABC & voice overlay', () => {
+    const src = `
+X:1
+M:4/4
+L:1/8
+K:C
+| c2 d2 e2 f2 & C4 G4 |
+`;
+    const { score, diagnostics } = parseAbc(src);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const m = score.parts[0]!.staves[0]!.measures[0]!;
+    expect(m.voices.length).toBe(2);
+    expect(m.voices[0]!.items.length).toBe(4);
+    expect(m.voices[1]!.items.length).toBe(2);
+
+    // Lowering emits all 6 overlapping events
+    const { program } = scoreToProgram(score);
+    const compiled = compile(program);
+    const { events } = compiled.query({ begin: ZERO, end: rat(1) }, { provenance: false });
+    expect(events.length).toBe(6);
+
+    // Round-trip print preserves `&` overlay
+    const printed = printAbc(score);
+    expect(printed).toContain(' & ');
+    const reparsed = parseAbc(printed);
+    expect(reparsed.score.parts[0]!.staves[0]!.measures[0]!.voices.length).toBe(2);
+  });
 });

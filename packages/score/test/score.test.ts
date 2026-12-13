@@ -13,11 +13,16 @@ import {
   decodeScore,
   deleteItem,
   encodeScore,
+  ensureVoiceCount,
   freezeEventsToScore,
+  getItemOnset,
   insertNote,
   lowerPartToScoreNode,
   midiToSpelled,
+  moveNoteToTime,
   parseSpelledPitch,
+  placeNoteAtTime,
+  removePitchFromNote,
   respellPitch,
   scoreToProgram,
   setLyric,
@@ -137,5 +142,78 @@ describe('@tartlet/score commands, undo/redo, codec & freeze', () => {
     const items = frozen.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items;
     expect(items.length).toBe(3);
     expect(items[0]?.kind).toBe('note');
+  });
+
+  it('places notes at exact rational beat onsets with clean rest padding and moves notes across beats and measures', () => {
+    const blank = createBlankScore({ measures: 2 });
+    // Place a quarter note on beat 3 (onset = 1/2) of bar 1 -> should insert 1/2 rest before and 1/4 rest after!
+    const { doc: d1, itemId } = placeNoteAtTime(
+      blank,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: rat(1, 2), pitches: [parseSpelledPitch('G4')!], baseDuration: rat(1, 4) },
+    );
+    expect(getItemOnset(d1, itemId)).toEqual(rat(1, 2));
+    const items1 = d1.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items;
+    expect(items1[0]?.kind).toBe('rest');
+    expect(items1[0]?.duration).toEqual(rat(1, 2));
+    expect(items1[1]?.id).toBe(itemId);
+    expect(items1[2]?.kind).toBe('rest');
+    expect(items1[2]?.duration).toEqual(rat(1, 4));
+
+    // Move same note to beat 2 (onset = 1/4) of bar 2 with a new pitch (A4)
+    const d2 = moveNoteToTime(d1, itemId, 1, rat(1, 4), [parseSpelledPitch('A4')!]);
+    expect(getItemOnset(d2, itemId)).toEqual(rat(1, 4));
+    // Old measure 0 should now be restored to a single whole-measure rest
+    const oldM = d2.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items;
+    expect(oldM.length).toBe(1);
+    expect(oldM[0]?.kind).toBe('rest');
+    // New measure 1 should have the moved note at onset 1/4 with pitch A4
+    const newM = d2.parts[0]!.staves[0]!.measures[1]!.voices[0]!.items;
+    const moved = newM.find((x) => x.id === itemId);
+    expect(moved?.kind === 'note' && moved.pitches[0]?.letter).toBe('A');
+  });
+
+  it('stacks simultaneous chord tones at the same onset and supports independent polyphonic voices', () => {
+    const blank = createBlankScore({ measures: 1 });
+    // Stack C4 + E4 + G4 at beat 1 (onset 0)
+    const r1 = placeNoteAtTime(
+      blank,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: ZERO, pitches: [parseSpelledPitch('C4')!], baseDuration: rat(1, 2) },
+    );
+    const r2 = placeNoteAtTime(
+      r1.doc,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: ZERO, pitches: [parseSpelledPitch('G4')!], baseDuration: rat(1, 2) },
+    );
+    const r3 = placeNoteAtTime(
+      r2.doc,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: ZERO, pitches: [parseSpelledPitch('E4')!], baseDuration: rat(1, 2) },
+    );
+    expect(r3.itemId).toBe(r1.itemId);
+    const chord = r3.doc.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items[0];
+    expect(chord?.kind).toBe('note');
+    if (chord?.kind === 'note') {
+      // Sorted low-to-high: C4, E4, G4
+      expect(chord.pitches.map((p) => p.letter)).toEqual(['C', 'E', 'G']);
+    }
+
+    // Remove the middle pitch (E4) -> leaves [C4, G4]
+    const trimmed = removePitchFromNote(r3.doc, r3.itemId, 1);
+    const dyad = trimmed.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items[0];
+    expect(dyad?.kind === 'note' && dyad.pitches.map((p) => p.letter)).toEqual(['C', 'G']);
+
+    // Add an independent second voice (Voice 2) with a quarter note at beat 2 (onset 1/4) while Voice 1 holds [C4, G4]
+    const withV2 = ensureVoiceCount(trimmed, 0, 0, 2);
+    const r4 = placeNoteAtTime(
+      withV2,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 1 },
+      { onset: rat(1, 4), pitches: [parseSpelledPitch('B4')!], baseDuration: rat(1, 4) },
+    );
+    const { node } = lowerPartToScoreNode(r4.doc, r4.doc.parts[0]!);
+    // 2 notes from V1 chord at [0, 1/2) + 1 note from V2 at [1/4, 1/2)
+    expect(node.events.length).toBe(3);
+    expect(node.events.some((e) => eq(e.begin, rat(1, 4)) && e.midi === 71)).toBe(true);
   });
 });

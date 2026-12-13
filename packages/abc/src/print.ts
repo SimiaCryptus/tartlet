@@ -121,44 +121,60 @@ export function printAbc(doc: ScoreDocument): string {
     let hasLyrics = false;
 
     for (const m of staff.measures) {
-      const voice = m.voices[0];
-      if (!voice) {
+      if (m.voices.length === 0) {
         barStrings.push('Z');
         continue;
       }
-      const measureAcc = new Map<string, Accidental>();
-      const tokens: string[] = [];
-      for (const item of voice.items) {
-        if (item.kind === 'rest') {
-          if (item.wholeMeasure) tokens.push('Z');
-          else tokens.push(`z${formatDurationRatio(item.duration, unitLen)}`);
-        } else {
-          const note: NoteItem = item;
-          let prefix = '';
-          if (note.dynamic) prefix += `!${note.dynamic}!`;
-          if (note.articulations) {
-            for (const a of note.articulations) {
-              if (a === 'staccato') prefix += '.';
-              else prefix += `!${a}!`;
+      const voiceStrings: string[] = [];
+      for (let vi = 0; vi < m.voices.length; vi++) {
+        const voice = m.voices[vi];
+        if (!voice) continue;
+        // Skip extra voices that contain only a whole-measure rest
+        if (
+          vi > 0 &&
+          voice.items.length === 1 &&
+          voice.items[0]?.kind === 'rest' &&
+          voice.items[0].wholeMeasure === true
+        ) {
+          continue;
+        }
+        const measureAcc = new Map<string, Accidental>();
+        const tokens: string[] = [];
+        for (const item of voice.items) {
+          if (item.kind === 'rest') {
+            if (item.wholeMeasure) tokens.push('Z');
+            else tokens.push(`z${formatDurationRatio(item.duration, unitLen)}`);
+          } else {
+            const note: NoteItem = item;
+            let prefix = '';
+            if (note.dynamic) prefix += `!${note.dynamic}!`;
+            if (note.articulations) {
+              for (const a of note.articulations) {
+                if (a === 'staccato') prefix += '.';
+                else prefix += `!${a}!`;
+              }
+            }
+            const pitchText =
+              note.pitches.length === 1 && note.pitches[0]
+                ? formatAbcPitch(note.pitches[0], keyAcc, measureAcc)
+                : `[${note.pitches.map((p) => formatAbcPitch(p, keyAcc, measureAcc)).join('')}]`;
+            const durText = formatDurationRatio(note.duration, unitLen);
+            const tieText = note.tieStart ? '-' : '';
+            tokens.push(`${prefix}${pitchText}${durText}${tieText}`);
+
+            if (vi === 0) {
+              if (note.lyric) {
+                hasLyrics = true;
+                lyricTokens.push(note.lyric.melisma ? '_' : note.lyric.text);
+              } else {
+                lyricTokens.push('*');
+              }
             }
           }
-          const pitchText =
-            note.pitches.length === 1 && note.pitches[0]
-              ? formatAbcPitch(note.pitches[0], keyAcc, measureAcc)
-              : `[${note.pitches.map((p) => formatAbcPitch(p, keyAcc, measureAcc)).join('')}]`;
-          const durText = formatDurationRatio(note.duration, unitLen);
-          const tieText = note.tieStart ? '-' : '';
-          tokens.push(`${prefix}${pitchText}${durText}${tieText}`);
-
-          if (note.lyric) {
-            hasLyrics = true;
-            lyricTokens.push(note.lyric.melisma ? '_' : note.lyric.text);
-          } else {
-            lyricTokens.push('*');
-          }
         }
+        if (tokens.length > 0) voiceStrings.push(tokens.join(' '));
       }
-      barStrings.push(tokens.join(' '));
+      barStrings.push(voiceStrings.length > 0 ? voiceStrings.join(' & ') : 'Z');
     }
 
     // Wrap 4 bars per line for readability

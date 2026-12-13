@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-10T14:52:01.460Z",
+  "generatedAt": "2026-12-12T23:56:05.080Z",
   "episodes": [
     {
       "slug": "01-playground-overview",
@@ -66,6 +66,20 @@
       "durationSec": 50.2,
       "provider": "elevenlabs",
       "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "06-sheet-music-and-expressions",
+      "title": "Episode 6 — Sheet-Music Editor & Multi-Expression Composition",
+      "duration": "98.6s",
+      "durationSec": 98.6,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,

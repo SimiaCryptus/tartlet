@@ -1,4 +1,4 @@
-import { type Rational, rat, toNumber } from '@tartlet/time';
+import { type Rational, ZERO, eq, mul, rat, toNumber } from '@tartlet/time';
 import {
   type Articulation,
   type ClefKind,
@@ -7,6 +7,7 @@ import {
   type PitchLetter,
   type ScoreDocument,
   type ScoreId,
+  type SpelledPitch,
   type TimeSignature,
   ScoreHistory,
   addChordPitch,
@@ -19,19 +20,23 @@ import {
   deleteMeasure,
   effectiveKeyAt,
   encodeScore,
+  ensureVoiceCount,
   findItem,
   formatPitch,
+  getItemOnset,
   insertNote,
   insertRest,
   keySignatureAccidentals,
   midiToSpelled,
+  moveNoteToTime,
+  placeNoteAtTime,
   removePart,
+  removePitchFromNote,
   respellNote,
   setDynamic,
   setItemDuration,
   setKeySignature,
   setLyric,
-  setNotePitches,
   setStaffClef,
   setTempoBpm,
   setTimeSignature,
@@ -45,7 +50,7 @@ import {
 } from '@tartlet/score';
 import { parseAbc, printAbc } from '@tartlet/abc';
 import { exportScoreToMidi, exportScoreToMusicXml, importMidiToScore, importMusicXmlToScore } from '@tartlet/exchange';
-import { type LayoutIndex, type StaffGeometry, engraveScore, yToStaffStep } from './engraver';
+import { type LayoutIndex, type StaffGeometry, engraveScore, xToQuantizedBeat, yToStaffStep } from './engraver';
 import { type PianoRollLayout, renderPianoRoll } from './pianoroll';
 
 export type ScoreViewMode = 'sheet' | 'pianoroll' | 'abc' | 'json';
@@ -123,14 +128,9 @@ const DURATION_PALETTE: readonly { key: string; label: string; glyph: string; ra
 /** Generate idiomatic Tartlet source embedding this ScoreDocument via `abc(...)`. */
 export function scoreToTartletSource(score: ScoreDocument): string {
   const bpm = Math.round(toNumber(score.defaultTempoBpm));
-  const abcText = printAbc(score).replace(/`/g, "'");
   const lines: string[] = [];
   if (score.title) lines.push(`// ${score.title}`);
   lines.push(`setcpm(${String(bpm)} / 4);`);
-  lines.push('');
-  lines.push('const scoreAbc = `');
-  lines.push(abcText);
-  lines.push('`;');
   lines.push('');
   for (let i = 0; i < score.parts.length; i++) {
     const part = score.parts[i];
@@ -140,7 +140,13 @@ export function scoreToTartletSource(score: ScoreDocument): string {
         .toLowerCase()
         .replace(/[^a-z0-9_]+/g, '_')
         .replace(/^[^a-z]+/, '') || `part_${String(i + 1)}`;
-    let chain = `abc(scoreAbc, ${String(i + 1)}).s('${part.instrument.sound}')`;
+    const singlePartDoc: ScoreDocument = {
+      ...score,
+      parts: [part],
+      hairpins: score.hairpins.filter((h) => h.partId === part.id),
+    };
+    const partAbc = printAbc(singlePartDoc).replace(/`/g, "'");
+    let chain = `abc(\`\n${partAbc}\n\`).s('${part.instrument.sound}')`;
     if (part.instrument.controls) {
       for (const [k, v] of Object.entries(part.instrument.controls)) {
         chain += typeof v === 'string' ? `.${k}('${v}')` : `.${k}(${String(v)})`;
@@ -170,15 +176,36 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
   let viewMode: ScoreViewMode = 'sheet';
   let activePartIdx = 0;
+  let activeVoiceIdx = 0;
   let selectedItemId: ScoreId | null = null;
+  let selectedPitchIndex: number | undefined = undefined;
   let activeDuration: Rational = rat(1, 4);
   let activeDots: 0 | 1 | 2 = 0;
   let noteEntryMode = true;
+  let teachMode = true;
   let playheadCycle: number | null = null;
-  let ghost: { partIndex: number; staffIndex: number; measureIndex: number; x: number; step: number } | null = null;
-  let draggingItemId: ScoreId | null = null;
-  let draggingStaff: StaffGeometry | null = null;
-  let lastAuditionMidi: number | null = null;
+  let currentSheetSvg: SVGSVGElement | null = null;
+  let currentSheetLayout: LayoutIndex | null = null;
+  let dragState: {
+    readonly itemId: ScoreId;
+    readonly partIndex: number;
+    readonly pitchIndex: number;
+    readonly origDoc: ScoreDocument;
+    readonly origMeasureIndex: number;
+    readonly origOnset: Rational;
+    readonly origPitches: readonly SpelledPitch[];
+    lastMeasureIndex: number;
+    lastOnset: Rational;
+    lastMidi: number;
+    previewDoc: ScoreDocument;
+    moved: boolean;
+  } | null = null;
+
+  const snapGrid = (): Rational => (toNumber(activeDuration) <= 1 / 8 ? activeDuration : rat(1, 8));
+  const formatBeat = (onset: Rational, ts: TimeSignature): string => {
+    const beatNum = toNumber(onset) * ts.beatUnit + 1;
+    return Number.isInteger(beatNum) ? String(beatNum) : beatNum.toFixed(1);
+  };
 
   container.classList.add('ts-editor-root');
   container.tabIndex = 0;
@@ -204,7 +231,41 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
   fileInput.accept = '.mid,.midi,.xml,.musicxml,.abc,.json';
   fileInput.hidden = true;
 
-  container.replaceChildren(toolbar, subbar, partsBar, stage, statusBar, fileInput);
+  const tooltipEl = document.createElement('div');
+  tooltipEl.className = 'ts-tooltip';
+  tooltipEl.setAttribute('role', 'tooltip');
+  tooltipEl.hidden = true;
+  const tipHeader = document.createElement('div');
+  tipHeader.className = 'ts-tooltip-head';
+  const tipTitle = document.createElement('strong');
+  tipTitle.className = 'ts-tooltip-title';
+  const tipMeta = document.createElement('span');
+  tipMeta.className = 'ts-tooltip-meta';
+  tipHeader.append(tipTitle, tipMeta);
+  const tipBody = document.createElement('div');
+  tipBody.className = 'ts-tooltip-body';
+  tooltipEl.append(tipHeader, tipBody);
+
+  const showTooltip = (title: string, body: string, meta: string | null, clientX: number, clientY: number): void => {
+    tipTitle.textContent = title;
+    tipMeta.textContent = meta ?? '';
+    tipMeta.hidden = !meta;
+    tipBody.textContent = body;
+    tooltipEl.hidden = false;
+    const pad = 14;
+    const w = tooltipEl.offsetWidth || 260;
+    const h = tooltipEl.offsetHeight || 72;
+    const left = Math.min(window.innerWidth - w - 10, Math.max(10, clientX + pad));
+    const top = clientY + pad + h > window.innerHeight ? Math.max(10, clientY - h - pad) : clientY + pad;
+    tooltipEl.style.left = `${String(left)}px`;
+    tooltipEl.style.top = `${String(top)}px`;
+  };
+
+  const hideTooltip = (): void => {
+    tooltipEl.hidden = true;
+  };
+
+  container.replaceChildren(toolbar, subbar, partsBar, stage, statusBar, fileInput, tooltipEl);
 
   const setStatus = (msg: string): void => {
     statusBar.textContent = msg;
@@ -349,6 +410,19 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         setStatus('Exported MusicXML 4.0.');
       }),
     );
+    io.appendChild(
+      btn(
+        '? Teach',
+        'Toggle interactive mouseover notation tooltips',
+        () => {
+          teachMode = !teachMode;
+          if (!teachMode) hideTooltip();
+          renderToolbar();
+          setStatus(teachMode ? 'Notation tooltips ON — hover over any symbol to learn what it means.' : 'Notation tooltips OFF.');
+        },
+        teachMode ? 'ts-btn-active' : '',
+      ),
+    );
     toolbar.appendChild(io);
   };
 
@@ -356,7 +430,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     subbar.replaceChildren();
     const doc = history.doc;
 
-    // Entry toggle & Duration palette
+    // Entry toggle, Voice selector & Duration palette
     const pal = document.createElement('div');
     pal.className = 'ts-group';
     pal.appendChild(
@@ -370,6 +444,36 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         noteEntryMode ? 'ts-btn-active' : '',
       ),
     );
+    const activePartVoices = doc.parts[activePartIdx]?.staves[0]?.measures[0]?.voices.length ?? 1;
+    const voiceCount = Math.max(activePartVoices, activeVoiceIdx + 1);
+    for (let vi = 0; vi < voiceCount; vi++) {
+      pal.appendChild(
+        btn(
+          `V${String(vi + 1)}`,
+          `Edit polyphonic Voice ${String(vi + 1)} on this staff (allows independent simultaneous rhythms)`,
+          () => {
+            activeVoiceIdx = vi;
+            renderSubbar();
+            setStatus(
+              `Editing Voice ${String(vi + 1)} — click same beat to stack chords, or switch voices for independent rhythms.`,
+            );
+          },
+          activeVoiceIdx === vi ? 'ts-btn-active' : '',
+        ),
+      );
+    }
+    if (voiceCount < 4) {
+      pal.appendChild(
+        btn('+V', 'Add an independent polyphonic voice to this staff', () => {
+          const nextV = voiceCount;
+          activeVoiceIdx = nextV;
+          commit(
+            ensureVoiceCount(history.doc, activePartIdx, 0, nextV + 1),
+            `Added Voice ${String(nextV + 1)} for simultaneous independent rhythms.`,
+          );
+        }),
+      );
+    }
     for (const d of DURATION_PALETTE) {
       const isCur = toNumber(activeDuration) === toNumber(d.rat);
       pal.appendChild(
@@ -652,82 +756,108 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
     if (viewMode === 'sheet') {
       const stageWidth = Math.max(680, stage.clientWidth - 20);
-      const { svg, layout } = engraveScore(doc, {
+      const { svg, layout } = engraveScore(dragState ? dragState.previewDoc : doc, {
         selectedItemId,
         playheadCycle,
-        ghost,
         width: stageWidth,
       });
+      currentSheetSvg = svg;
+      currentSheetLayout = layout;
 
-      const findStaffAt = (x: number, y: number): StaffGeometry | null => {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const ghostLayer = document.createElementNS(SVG_NS, 'g');
+      ghostLayer.setAttribute('class', 'ts-ghost-group');
+      ghostLayer.style.pointerEvents = 'none';
+      svg.appendChild(ghostLayer);
+
+      const drawGhost = (st: StaffGeometry | null, cx: number, step: number): void => {
+        ghostLayer.replaceChildren();
+        if (!st) return;
+        const gy = st.yBottom - step * (st.lineSpacing / 2);
+        // Draw ledger lines for above/below-staff preview
+        if (step <= -2) {
+          for (let s = -2; s >= step; s -= 2) {
+            const ly = st.yBottom - s * (st.lineSpacing / 2);
+            const l = document.createElementNS(SVG_NS, 'line');
+            l.setAttribute('x1', String(cx - 9));
+            l.setAttribute('x2', String(cx + 9));
+            l.setAttribute('y1', String(ly));
+            l.setAttribute('y2', String(ly));
+            l.setAttribute('class', 'ts-ledger');
+            ghostLayer.appendChild(l);
+          }
+        } else if (step >= 10) {
+          for (let s = 10; s <= step; s += 2) {
+            const ly = st.yBottom - s * (st.lineSpacing / 2);
+            const l = document.createElementNS(SVG_NS, 'line');
+            l.setAttribute('x1', String(cx - 9));
+            l.setAttribute('x2', String(cx + 9));
+            l.setAttribute('y1', String(ly));
+            l.setAttribute('y2', String(ly));
+            l.setAttribute('class', 'ts-ledger');
+            ghostLayer.appendChild(l);
+          }
+        }
+        const head = document.createElementNS(SVG_NS, 'ellipse');
+        head.setAttribute('cx', String(cx));
+        head.setAttribute('cy', String(gy));
+        head.setAttribute('rx', '5.6');
+        head.setAttribute('ry', '4.1');
+        head.setAttribute('transform', `rotate(-18 ${String(cx)} ${String(gy)})`);
+        head.setAttribute('class', 'ts-notehead ts-ghost');
+        ghostLayer.appendChild(head);
+      };
+
+      const findStaffAt = (x: number, y: number, partFilter?: number): StaffGeometry | null => {
         for (const s of layout.staves) {
+          if (partFilter !== undefined && s.partIndex !== partFilter) continue;
           if (x >= s.x && x <= s.x + s.width && y >= s.yTop - 32 && y <= s.yBottom + 32) return s;
         }
         return null;
       };
 
       svg.addEventListener('pointermove', (e) => {
-        const pt = clientToSvg(svg, e.clientX, e.clientY);
-        if (draggingItemId && draggingStaff) {
-          const step = yToStaffStep(pt.y, draggingStaff);
-          const pitch = staffPositionToPitch(step, draggingStaff.clef, draggingStaff.key);
-          const midi = Math.round(spelledToMidi(pitch));
-          if (midi !== lastAuditionMidi) {
-            lastAuditionMidi = midi;
-            audition(midi, draggingStaff.partIndex);
-            commit(setNotePitches(history.doc, draggingItemId, [pitch]), `Pitch: ${formatPitch(pitch)}`);
+        if (dragState) {
+          hideTooltip();
+          return; // handled by window pointermove during active drag
+        }
+        // Educational mouseover tooltip for any annotated musical symbol
+        if (teachMode) {
+          const tipTarget = (e.target as Element | null)?.closest('[data-tip-title]');
+          const tTitle = tipTarget?.getAttribute('data-tip-title');
+          const tBody = tipTarget?.getAttribute('data-tip-body');
+          if (tTitle && tBody) {
+            showTooltip(tTitle, tBody, tipTarget?.getAttribute('data-tip-meta') ?? null, e.clientX, e.clientY);
+          } else {
+            hideTooltip();
           }
-          return;
         }
         if (!noteEntryMode) {
-          if (ghost) {
-            ghost = null;
-            renderStage();
-          }
+          drawGhost(null, 0, 0);
           return;
         }
+        const pt = clientToSvg(svg, e.clientX, e.clientY);
         const st = findStaffAt(pt.x, pt.y);
         if (!st) {
-          if (ghost) {
-            ghost = null;
-            renderStage();
-          }
+          drawGhost(null, 0, 0);
           return;
         }
         const step = yToStaffStep(pt.y, st);
-        const clampedX = Math.max(st.x + 14, Math.min(st.x + st.width - 14, pt.x));
-        if (
-          !ghost ||
-          ghost.measureIndex !== st.measureIndex ||
-          ghost.partIndex !== st.partIndex ||
-          ghost.step !== step ||
-          Math.abs(ghost.x - clampedX) > 6
-        ) {
-          ghost = {
-            partIndex: st.partIndex,
-            staffIndex: st.staffIndex,
-            measureIndex: st.measureIndex,
-            x: clampedX,
-            step,
-          };
-          const previewPitch = staffPositionToPitch(step, st.clef, st.key);
-          setStatus(
-            `Insert ${formatPitch(previewPitch)} in bar ${String(st.measureIndex + 1)} (click to place, drag note to change pitch)`,
-          );
-          renderStage();
-        }
+        const { onset, snappedX } = xToQuantizedBeat(pt.x, st, snapGrid());
+        drawGhost(st, snappedX, step);
+        const previewPitch = staffPositionToPitch(step, st.clef, st.key);
+        setStatus(
+          `Insert ${formatPitch(previewPitch)} at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)} (click to place · drag note to move · Shift: lock time · Alt: lock pitch)`,
+        );
       });
 
       svg.addEventListener('pointerleave', () => {
-        draggingItemId = null;
-        draggingStaff = null;
-        if (ghost) {
-          ghost = null;
-          renderStage();
-        }
+        drawGhost(null, 0, 0);
+        hideTooltip();
       });
 
       svg.addEventListener('pointerdown', (e) => {
+        hideTooltip();
         container.focus();
         const pt = clientToSvg(svg, e.clientX, e.clientY);
 
@@ -737,42 +867,58 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         );
         if (hitItem) {
           selectedItemId = hitItem.itemId;
+          selectedPitchIndex = hitItem.pitchIndex;
           activePartIdx = hitItem.partIndex;
+          activeVoiceIdx = hitItem.voiceIndex;
           const loc = findItem(history.doc, hitItem.itemId);
           if (loc?.item.kind === 'note') {
-            const st = layout.staves.find(
-              (s) => s.partIndex === hitItem.partIndex && s.measureIndex === hitItem.measureIndex,
-            );
-            draggingItemId = hitItem.itemId;
-            draggingStaff = st ?? null;
-            const firstP = loc.item.pitches[0];
-            if (firstP) {
-              const midi = Math.round(spelledToMidi(firstP));
-              lastAuditionMidi = midi;
-              audition(midi, hitItem.partIndex);
-            }
+            const pIdx = hitItem.pitchIndex ?? 0;
+            const targetP = loc.item.pitches[pIdx] ?? loc.item.pitches[0];
+            const midi = targetP ? Math.round(spelledToMidi(targetP)) : 60;
+            const origOnset = getItemOnset(history.doc, hitItem.itemId) ?? ZERO;
+            audition(midi, hitItem.partIndex);
+            dragState = {
+              itemId: hitItem.itemId,
+              partIndex: hitItem.partIndex,
+              pitchIndex: pIdx,
+              origDoc: history.doc,
+              origMeasureIndex: hitItem.measureIndex,
+              origOnset,
+              origPitches: loc.item.pitches,
+              lastMeasureIndex: hitItem.measureIndex,
+              lastOnset: origOnset,
+              lastMidi: midi,
+              previewDoc: history.doc,
+              moved: false,
+            };
+            renderAll();
+            return;
           } else if (loc?.item.kind === 'rest' && noteEntryMode) {
-            // Clicking a rest in entry mode replaces it with a note at the clicked staff pitch!
+            // Clicking a rest in entry mode places the note at the exact clicked quantized beat!
             const st = layout.staves.find(
               (s) => s.partIndex === hitItem.partIndex && s.measureIndex === hitItem.measureIndex,
             );
             if (st) {
               const step = yToStaffStep(pt.y, st);
               const pitch = staffPositionToPitch(step, st.clef, st.key);
+              const { onset } = xToQuantizedBeat(pt.x, st, snapGrid());
               audition(Math.round(spelledToMidi(pitch)), st.partIndex);
-              const { doc: nextDoc, itemId } = insertNote(
+              const { doc: nextDoc, itemId } = placeNoteAtTime(
                 history.doc,
                 {
-                  partIndex: hitItem.partIndex,
-                  staffIndex: hitItem.staffIndex,
-                  measureIndex: hitItem.measureIndex,
-                  voiceIndex: hitItem.voiceIndex,
-                  itemIndex: hitItem.itemIndex,
+                  partIndex: st.partIndex,
+                  staffIndex: st.staffIndex,
+                  measureIndex: st.measureIndex,
+                  voiceIndex: activeVoiceIdx,
                 },
-                { pitches: [pitch], baseDuration: activeDuration, dots: activeDots, replaceAt: true },
+                { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
               );
               selectedItemId = itemId;
-              commit(nextDoc, `Inserted ${formatPitch(pitch)}.`);
+              selectedPitchIndex = undefined;
+              commit(
+                nextDoc,
+                `Placed ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}.`,
+              );
               return;
             }
           }
@@ -780,44 +926,39 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           return;
         }
 
-        // 2. Otherwise insert note into the clicked measure at the clicked staff pitch
+        // 2. Otherwise place (or stack onto chord at) the exact clicked quantized beat & staff pitch
         if (noteEntryMode) {
           const st = findStaffAt(pt.x, pt.y);
           if (st) {
             const step = yToStaffStep(pt.y, st);
             const pitch = staffPositionToPitch(step, st.clef, st.key);
+            const { onset } = xToQuantizedBeat(pt.x, st, snapGrid());
             audition(Math.round(spelledToMidi(pitch)), st.partIndex);
-            const voice = history.doc.parts[st.partIndex]?.staves[st.staffIndex]?.measures[st.measureIndex]?.voices[0];
-            const firstItem = voice?.items[0];
-            const replaceWholeRest =
-              voice?.items.length === 1 && firstItem?.kind === 'rest' && firstItem.wholeMeasure === true;
-            const insertIdx = replaceWholeRest ? 0 : (voice?.items.length ?? 0);
-            const { doc: nextDoc, itemId } = insertNote(
+            const { doc: nextDoc, itemId } = placeNoteAtTime(
               history.doc,
               {
                 partIndex: st.partIndex,
                 staffIndex: st.staffIndex,
                 measureIndex: st.measureIndex,
-                voiceIndex: 0,
-                itemIndex: insertIdx,
+                voiceIndex: activeVoiceIdx,
               },
-              { pitches: [pitch], baseDuration: activeDuration, dots: activeDots, replaceAt: replaceWholeRest },
+              { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
             );
             selectedItemId = itemId;
+            selectedPitchIndex = undefined;
             activePartIdx = st.partIndex;
-            commit(nextDoc, `Inserted ${formatPitch(pitch)} in bar ${String(st.measureIndex + 1)}.`);
+            commit(
+              nextDoc,
+              `Placed/stacked ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}.`,
+            );
           }
         }
       });
 
-      svg.addEventListener('pointerup', () => {
-        draggingItemId = null;
-        draggingStaff = null;
-        lastAuditionMidi = null;
-      });
-
       stage.appendChild(svg);
     } else if (viewMode === 'pianoroll') {
+      currentSheetSvg = null;
+      currentSheetLayout = null;
       const { svg, layout } = renderPianoRoll(doc, activePartIdx, {
         selectedItemId,
         playheadCycle,
@@ -844,33 +985,31 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           renderAll();
           return;
         }
-        // Click empty grid cell to append note in that measure
+        // Click empty grid cell to place note at exact quantized beat in that measure
         if (pt.x > layout.keyWidth && pt.y > 22) {
           const midi = layout.maxMidi - Math.floor((pt.y - 22) / layout.rowHeight);
-          const cycle = (pt.x - layout.keyWidth) / layout.pxPerCycle;
+          const cycle = Math.max(0, (pt.x - layout.keyWidth) / layout.pxPerCycle);
           const staff = history.doc.parts[activePartIdx]?.staves[0];
           if (!staff) return;
           const mIdx = Math.max(0, Math.min(staff.measures.length - 1, Math.floor(cycle)));
+          const localFrac = Math.max(0, cycle - mIdx);
+          const grid = snapGrid();
+          const stepNum = toNumber(grid);
+          const slot = Math.max(0, Math.floor(localFrac / stepNum));
+          const onset = mul(rat(slot), grid);
           const key = effectiveKeyAt(staff, mIdx);
           const pitch = midiToSpelled(midi, key);
           audition(midi, activePartIdx);
-          const voice = staff.measures[mIdx]?.voices[0];
-          const firstItem = voice?.items[0];
-          const replaceWholeRest =
-            voice?.items.length === 1 && firstItem?.kind === 'rest' && firstItem.wholeMeasure === true;
-          const { doc: nextDoc, itemId } = insertNote(
+          const { doc: nextDoc, itemId } = placeNoteAtTime(
             history.doc,
-            {
-              partIndex: activePartIdx,
-              staffIndex: 0,
-              measureIndex: mIdx,
-              voiceIndex: 0,
-              itemIndex: replaceWholeRest ? 0 : (voice?.items.length ?? 0),
-            },
-            { pitches: [pitch], baseDuration: activeDuration, dots: activeDots, replaceAt: replaceWholeRest },
+            { partIndex: activePartIdx, staffIndex: 0, measureIndex: mIdx, voiceIndex: activeVoiceIdx },
+            { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
           );
           selectedItemId = itemId;
-          commit(nextDoc, `Piano Roll: inserted ${formatPitch(pitch)} in bar ${String(mIdx + 1)}.`);
+          commit(
+            nextDoc,
+            `Piano Roll: placed/stacked ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) in bar ${String(mIdx + 1)}.`,
+          );
         }
       });
 
@@ -1037,10 +1176,17 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     }
     if ((e.key === 'Backspace' || e.key === 'Delete') && selectedItemId) {
       e.preventDefault();
-      commit(
-        deleteItem(history.doc, selectedItemId, !e.shiftKey),
-        e.shiftKey ? 'Removed item.' : 'Converted note to rest.',
-      );
+      if (!e.shiftKey && selectedPitchIndex !== undefined) {
+        const idx = selectedPitchIndex;
+        selectedPitchIndex = undefined;
+        commit(removePitchFromNote(history.doc, selectedItemId, idx), 'Removed pitch from chord.');
+      } else {
+        selectedPitchIndex = undefined;
+        commit(
+          deleteItem(history.doc, selectedItemId, !e.shiftKey),
+          e.shiftKey ? 'Removed item.' : 'Converted note to rest.',
+        );
+      }
       return;
     }
     // Pitch entry A-G or Rest R
@@ -1095,9 +1241,98 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
   };
   container.addEventListener('keydown', onKeyDown);
 
+  // Global drag listeners so moving a note across beats/measures never drops when the SVG re-engraves
+  const onWindowPointerMove = (e: PointerEvent): void => {
+    if (!dragState || !currentSheetSvg || !currentSheetLayout) return;
+    const pt = clientToSvg(currentSheetSvg, e.clientX, e.clientY);
+    const partStaves = currentSheetLayout.staves.filter((s) => s.partIndex === dragState?.partIndex);
+    if (partStaves.length === 0) return;
+
+    // Pick staff measure under pointer (or nearest measure of this part)
+    let targetStaff =
+      partStaves.find((s) => pt.x >= s.x && pt.x <= s.x + s.width && pt.y >= s.yTop - 60 && pt.y <= s.yBottom + 60) ??
+      partStaves.reduce((best, s) => {
+        const bx = best.x + best.width / 2;
+        const by = (best.yTop + best.yBottom) / 2;
+        const sx = s.x + s.width / 2;
+        const sy = (s.yTop + s.yBottom) / 2;
+        const db = Math.hypot(pt.x - bx, (pt.y - by) * 2);
+        const ds = Math.hypot(pt.x - sx, (pt.y - sy) * 2);
+        return ds < db ? s : best;
+      });
+
+    const lockTime = e.shiftKey; // Shift-drag: time-locked (pitch only)
+    const lockPitch = e.altKey; // Alt-drag: note/pitch-locked (time only)
+
+    const origStaff = partStaves.find((s) => s.measureIndex === dragState?.origMeasureIndex) ?? targetStaff;
+    if (lockTime) targetStaff = origStaff;
+
+    const targetMeasure = lockTime ? dragState.origMeasureIndex : targetStaff.measureIndex;
+    const targetOnset = lockTime ? dragState.origOnset : xToQuantizedBeat(pt.x, targetStaff, snapGrid()).onset;
+
+    let targetPitches = dragState.origPitches;
+    const origGrabbed = dragState.origPitches[dragState.pitchIndex] ?? dragState.origPitches[0];
+    let targetMidi = origGrabbed ? Math.round(spelledToMidi(origGrabbed)) : 60;
+    if (!lockPitch) {
+      const step = yToStaffStep(pt.y, targetStaff);
+      const pitch = staffPositionToPitch(step, targetStaff.clef, targetStaff.key);
+      if (dragState.origPitches.length > 1) {
+        targetPitches = dragState.origPitches.map((p, idx) => (idx === dragState?.pitchIndex ? pitch : p));
+      } else {
+        targetPitches = [pitch];
+      }
+      targetMidi = Math.round(spelledToMidi(pitch));
+    }
+
+    const sameMeasure = targetMeasure === dragState.lastMeasureIndex;
+    const sameOnset = eq(targetOnset, dragState.lastOnset);
+    const sameMidi = targetMidi === dragState.lastMidi;
+    if (sameMeasure && sameOnset && sameMidi) return;
+
+    if (!sameMidi) audition(targetMidi, dragState.partIndex);
+
+    dragState.lastMeasureIndex = targetMeasure;
+    dragState.lastOnset = targetOnset;
+    dragState.lastMidi = targetMidi;
+    dragState.previewDoc = moveNoteToTime(
+      dragState.origDoc,
+      dragState.itemId,
+      targetMeasure,
+      targetOnset,
+      targetPitches,
+    );
+    dragState.moved = true;
+
+    const modeTag =
+      lockTime && lockPitch
+        ? '[Time & Pitch locked]'
+        : lockTime
+          ? '[Shift: Time locked]'
+          : lockPitch
+            ? '[Alt: Pitch locked]'
+            : 'Shift: lock time · Alt: lock pitch';
+    const pitchLabel = targetPitches[0] ? formatPitch(targetPitches[0]) : '';
+    setStatus(
+      `Move ${pitchLabel} → bar ${String(targetMeasure + 1)}, beat ${formatBeat(targetOnset, targetStaff.timeSignature)} (${modeTag})`,
+    );
+    renderStage();
+  };
+
+  const onWindowPointerUp = (): void => {
+    if (!dragState) return;
+    const finished = dragState;
+    dragState = null;
+    if (finished.moved) {
+      commit(finished.previewDoc);
+    }
+  };
+
+  window.addEventListener('pointermove', onWindowPointerMove);
+  window.addEventListener('pointerup', onWindowPointerUp);
+
   renderAll();
   setStatus(
-    'Sheet-Music Editor ready — click staff to place notes, drag vertically to change pitch, or press A–G / 1–6 / R / T.',
+    'Sheet-Music Editor ready — click staff to place notes at exact beat, drag notes to move pitch/time (Shift: lock time · Alt: lock pitch), or press A–G / 1–6 / R / T.',
   );
 
   return {
@@ -1119,6 +1354,8 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     },
     destroy: () => {
       container.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
       container.replaceChildren();
     },
   };

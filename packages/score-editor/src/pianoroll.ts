@@ -126,42 +126,46 @@ export function renderPianoRoll(
     }
   }
 
-  // Note bars
+  // Note bars (all polyphonic voices)
   const notes: PianoRollNoteBox[] = [];
   if (staff) {
     for (let mi = 0; mi < staff.measures.length; mi++) {
       const m = staff.measures[mi];
       if (!m) continue;
       const mStart = mStarts[mi] ?? mi;
-      const voice = m.voices[0];
-      if (!voice) continue;
-      let offset = 0;
-      for (const item of voice.items) {
-        const dur = toNumber(item.duration);
-        if (item.kind === 'note') {
-          const selected = opts?.selectedItemId === item.id;
-          for (const p of item.pitches) {
-            const midi = Math.round(spelledToMidi(p));
-            if (midi < minMidi || midi > maxMidi) continue;
-            const x = keyWidth + (mStart + offset) * pxPerCycle + 1;
-            const y = headerHeight + (maxMidi - midi) * rowHeight + 1;
-            const w = Math.max(6, dur * pxPerCycle - 2);
-            const h = rowHeight - 2;
-            svg.appendChild(
-              svgEl('rect', {
-                x,
-                y,
-                width: w,
-                height: h,
-                rx: 2,
-                class: selected ? 'ts-roll-note ts-roll-note-selected' : 'ts-roll-note',
-                'data-item-id': item.id,
-              }),
-            );
-            notes.push({ itemId: item.id, partIndex, measureIndex: mi, midi, x, y, width: w, height: h });
+      for (let vi = 0; vi < m.voices.length; vi++) {
+        const voice = m.voices[vi];
+        if (!voice) continue;
+        let offset = 0;
+        for (const item of voice.items) {
+          const dur = toNumber(item.duration);
+          if (item.kind === 'note') {
+            const selected = opts?.selectedItemId === item.id;
+            for (const p of item.pitches) {
+              const midi = Math.round(spelledToMidi(p));
+              if (midi < minMidi || midi > maxMidi) continue;
+              const x = keyWidth + (mStart + offset) * pxPerCycle + 1;
+              const y = headerHeight + (maxMidi - midi) * rowHeight + 1;
+              const w = Math.max(6, dur * pxPerCycle - 2);
+              const h = rowHeight - 2;
+              const voiceCls = vi > 0 ? ' ts-roll-note-alt' : '';
+              svg.appendChild(
+                svgEl('rect', {
+                  x,
+                  y,
+                  width: w,
+                  height: h,
+                  rx: 2,
+                  class: selected ? `ts-roll-note ts-roll-note-selected${voiceCls}` : `ts-roll-note${voiceCls}`,
+                  'data-item-id': item.id,
+                  'data-voice-index': vi,
+                }),
+              );
+              notes.push({ itemId: item.id, partIndex, measureIndex: mi, midi, x, y, width: w, height: h });
+            }
           }
+          offset += dur;
         }
-        offset += dur;
       }
     }
   }

@@ -138,6 +138,7 @@ interface VoiceBuilder {
   clef: ClefKind;
   sound: string;
   measures: Measure[];
+  curVoices: VoiceItem[][];
   curItems: VoiceItem[];
   lastLineNotes: NoteItem[];
   pendingTie: boolean;
@@ -168,6 +169,7 @@ export function parseAbc(source: string): AbcParseResult {
         clef: defaultClef,
         sound: 'triangle',
         measures: [],
+        curVoices: [],
         curItems: [],
         lastLineNotes: [],
         pendingTie: false,
@@ -181,14 +183,23 @@ export function parseAbc(source: string): AbcParseResult {
   const nextId = (p: string): string => `abc_${p}_${String(itemSeq++)}`;
 
   const flushMeasure = (vb: VoiceBuilder): void => {
-    if (vb.curItems.length === 0) return;
+    if (vb.curItems.length > 0) {
+      vb.curVoices.push(vb.curItems);
+      vb.curItems = [];
+    }
+    if (vb.curVoices.length === 0) return;
     const isFirst = vb.measures.length === 0;
+    const multiVoice = vb.curVoices.length > 1;
     vb.measures.push({
       id: nextId('m'),
       ...(isFirst ? { timeSignature: meter, keySignature: key } : undefined),
-      voices: [{ id: nextId('v'), items: vb.curItems }],
+      voices: vb.curVoices.map((items, idx) => ({
+        id: nextId('v'),
+        ...(multiVoice ? { stemDirection: idx === 0 ? ('up' as const) : ('down' as const) } : undefined),
+        items,
+      })),
     });
-    vb.curItems = [];
+    vb.curVoices = [];
   };
 
   const applyLyrics = (vb: VoiceBuilder, lyricText: string): void => {
@@ -415,6 +426,19 @@ export function parseAbc(source: string): AbcParseResult {
       // Staccato dot prefix
       if (ch === '.') {
         pendingArts.push('staccato');
+        i++;
+        continue;
+      }
+      // Voice overlay within a measure: `&` starts a simultaneous independent voice on the same staff
+      if (ch === '&') {
+        if (vb.curItems.length > 0) {
+          vb.curVoices.push(vb.curItems);
+          vb.curItems = [];
+        }
+        measureAcc = new Map();
+        pendingDynamic = undefined;
+        pendingArts = [];
+        vb.pendingTie = false;
         i++;
         continue;
       }
