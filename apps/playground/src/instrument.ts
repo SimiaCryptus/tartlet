@@ -2,7 +2,45 @@
 // sculpt harmonics or draw freehand cycles, tweak synth patch parameters, audition live,
 // and insert idiomatic Tartlet patch definitions into the editor.
 import type { CustomInstrumentOption } from '@tartlet/score-editor';
+import { midiToNoteName, type SampleEntry, type SampleLibrary } from '@tartlet/samples';
 import { AudioEngine, TIMBRES, formatTimbreWave, partialTable } from '@tartlet/webaudio';
+import {
+  AMBIENCE_SOUNDS,
+  BODY_NAMES,
+  CAVITY_NAMES,
+  CREATURE_SOUNDS,
+  CURVE_NAMES,
+  DRUM_SOUNDS,
+  FOLEY_SOUNDS,
+  MATERIAL_NAMES,
+  SPECTRAL_MODES,
+  STUDIO_VOICE_BUDGET,
+  SUBTRACTIVE_SOURCES,
+  VOICE_TYPES,
+  VOWELS,
+  buildDrumPatchSource,
+  buildModeReferenceSketch,
+  buildSamplePatchSource,
+  buildSubtractivePatchSource,
+  buildTexturePatchSource,
+  buildVocalPatchSource,
+  defaultDrumPatch,
+  defaultSamplePatch,
+  defaultSubtractivePatch,
+  defaultTexturePatch,
+  defaultVocalPatch,
+  estimateVoiceCost,
+  modeToAuditionControls,
+  validateSyllables,
+  type DrumPatch,
+  type InstrumentStudioMode,
+  type ResonatorFxConfig,
+  type SamplePatch,
+  type SubtractivePatch,
+  type SubtractiveSource,
+  type TexturePatch,
+  type VocalPatch,
+} from './instrument-modes';
 
 export const HARMONIC_COUNT = 16;
 export const CYCLE_SAMPLES = 128;
@@ -54,6 +92,8 @@ export interface InstrumentOptions {
   readonly onInsertPatch: (patchCode: string, patchName: string) => void;
   readonly onLoadSketch: (source: string, title: string) => void;
   readonly onLibraryChange?: (instruments: readonly SavedInstrument[]) => void;
+  readonly getSampleLibrary?: () => SampleLibrary | undefined;
+  readonly onOpenClips?: () => void;
   readonly flash: (msg: string) => void;
 }
 
@@ -488,6 +528,13 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
   const state: InstrumentPatch = defaultPatch();
   let activeStep = 0;
 
+  let activeMode: InstrumentStudioMode = 'harmonic';
+  const subState: SubtractivePatch = defaultSubtractivePatch();
+  const drumState: DrumPatch = defaultDrumPatch();
+  const vocalState: VocalPatch = defaultVocalPatch();
+  const textureState: TexturePatch = defaultTexturePatch();
+  const sampleState: SamplePatch = defaultSamplePatch();
+
   const waveCanvas = el('inst-wave') as HTMLCanvasElement;
   const harmCanvas = el('inst-harmonics') as HTMLCanvasElement;
   const stepsEl = el('inst-steps');
@@ -736,14 +783,148 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
     modeSelect.disabled = state.steps.length <= 1;
   }
 
+  function activePatchName(): string {
+    switch (activeMode) {
+      case 'harmonic':
+        return state.name;
+      case 'subtractive':
+        return subState.name;
+      case 'drums':
+        return drumState.name;
+      case 'vocal':
+        return vocalState.name;
+      case 'texture':
+        return textureState.name;
+      case 'samples':
+        return sampleState.name;
+    }
+  }
+
+  function setActivePatchName(val: string): void {
+    switch (activeMode) {
+      case 'harmonic':
+        state.name = val;
+        break;
+      case 'subtractive':
+        subState.name = val;
+        break;
+      case 'drums':
+        drumState.name = val;
+        break;
+      case 'vocal':
+        vocalState.name = val;
+        break;
+      case 'texture':
+        textureState.name = val;
+        break;
+      case 'samples':
+        sampleState.name = val;
+        break;
+    }
+  }
+
+  function activeFx(): ResonatorFxConfig | undefined {
+    switch (activeMode) {
+      case 'harmonic':
+        return undefined;
+      case 'subtractive':
+        return subState.fx;
+      case 'drums':
+        return drumState.fx;
+      case 'vocal':
+        return vocalState.fx;
+      case 'texture':
+        return textureState.fx;
+      case 'samples':
+        return sampleState.fx;
+    }
+  }
+
+  function activePatchSource(): string {
+    switch (activeMode) {
+      case 'harmonic':
+        return buildPatchSource(state);
+      case 'subtractive':
+        return buildSubtractivePatchSource(subState);
+      case 'drums':
+        return buildDrumPatchSource(drumState);
+      case 'vocal':
+        return buildVocalPatchSource(vocalState);
+      case 'texture':
+        return buildTexturePatchSource(textureState);
+      case 'samples':
+        return buildSamplePatchSource(sampleState);
+    }
+  }
+
+  function activeReferenceSketch(): string {
+    switch (activeMode) {
+      case 'harmonic':
+        return buildReferenceSketch(state);
+      case 'subtractive':
+        return buildModeReferenceSketch('subtractive', subState);
+      case 'drums':
+        return buildModeReferenceSketch('drums', drumState);
+      case 'vocal':
+        return buildModeReferenceSketch('vocal', vocalState);
+      case 'texture':
+        return buildModeReferenceSketch('texture', textureState);
+      case 'samples':
+        return buildModeReferenceSketch('samples', sampleState);
+    }
+  }
+
+  function activeVoiceCost(): number {
+    switch (activeMode) {
+      case 'harmonic':
+        return estimateVoiceCost('harmonic', { unison: state.unison });
+      case 'subtractive':
+        return estimateVoiceCost('subtractive', {
+          unison: subState.unison,
+          vib: subState.vib,
+          trem: subState.trem,
+          fx: subState.fx,
+        });
+      case 'drums':
+        return estimateVoiceCost('drums', { fx: drumState.fx });
+      case 'vocal':
+        return estimateVoiceCost('vocal', {
+          sound: vocalState.sound,
+          vib: vocalState.vib,
+          fx: vocalState.fx,
+        });
+      case 'texture':
+        return estimateVoiceCost('texture', { fx: textureState.fx });
+      case 'samples':
+        return estimateVoiceCost('samples', { fx: sampleState.fx });
+    }
+  }
+
+  const voiceCostBadge = document.createElement('span');
+  voiceCostBadge.id = 'inst-voice-cost';
+  voiceCostBadge.className = 'brand-tag';
+
+  function updateVoiceCostBadge(): void {
+    const cost = activeVoiceCost();
+    voiceCostBadge.textContent = `Cost: ${String(cost)} / ${String(STUDIO_VOICE_BUDGET)}`;
+    voiceCostBadge.title =
+      cost >= 8
+        ? 'High per-voice polyphony cost (tip: spectral STFT adds +8; consider shared ssend bus)'
+        : 'Estimated per-voice polyphony units against the 64-unit AudioEngine budget';
+    voiceCostBadge.style.borderColor = cost >= 12 ? 'var(--accent, #e8505b)' : '';
+  }
+
   function updateCodePreview(): void {
-    codeEl.textContent = buildPatchSource(state);
+    codeEl.textContent = activePatchSource();
+    updateVoiceCostBadge();
   }
 
   function syncAll(): void {
-    drawWaveform();
-    drawHarmonics();
-    renderSteps();
+    if (activeMode === 'harmonic') {
+      drawWaveform();
+      drawHarmonics();
+      renderSteps();
+    }
     updateCodePreview();
   }
 
@@ -898,9 +1079,9 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
     updateCodePreview();
   });
 
-  nameInput.value = state.name;
+  nameInput.value = activePatchName();
   nameInput.addEventListener('input', () => {
-    state.name = nameInput.value;
+    setActivePatchName(nameInput.value);
     updateCodePreview();
   });
 
@@ -940,6 +1121,7 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
   });
 
   function loadPatchIntoDesigner(patch: InstrumentPatch): void {
+    setStudioMode('harmonic');
     const cloned = clonePatch(patch);
     state.name = cloned.name;
     state.mode = cloned.mode;
@@ -973,6 +1155,8 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
   async function ensureEngine(): Promise<AudioEngine> {
     auditionEngine ??= await AudioEngine.create();
     if (auditionEngine.ctx.state === 'suspended') await auditionEngine.ctx.resume();
+    const lib = opts.getSampleLibrary?.();
+    if (lib) auditionEngine.setLibrary(lib);
     return auditionEngine;
   }
 
@@ -1002,11 +1186,29 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
     return c;
   }
 
+  function controlsForActiveMode(midi: number, slot: WaveformSlot = currentSlot()): Record<string, unknown> {
+    switch (activeMode) {
+      case 'harmonic':
+        return controlsForSlot(slot, midi);
+      case 'subtractive':
+        return modeToAuditionControls('subtractive', subState, midi);
+      case 'drums':
+        return modeToAuditionControls('drums', drumState, midi);
+      case 'vocal':
+        return modeToAuditionControls('vocal', vocalState, midi);
+      case 'texture':
+        return modeToAuditionControls('texture', textureState, midi);
+      case 'samples':
+        return modeToAuditionControls('samples', sampleState, midi);
+    }
+  }
+
   async function auditionNote(midi: number, slot: WaveformSlot = currentSlot(), dur = 0.45): Promise<void> {
     try {
       const engine = await ensureEngine();
       const t0 = engine.ctx.currentTime + 0.015;
-      engine.play(controlsForSlot(slot, midi), t0, dur);
+      const playDur = activeMode === 'texture' ? Math.max(dur, 1.1) : dur;
+      engine.play(controlsForActiveMode(midi, slot), t0, playDur);
     } catch (e) {
       console.warn(e);
       opts.flash('Audio is unavailable here');
@@ -1019,7 +1221,7 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
       const t0 = engine.ctx.currentTime + 0.02;
       notes.forEach((midi, i) => {
         const slot = (usePatternSteps ? state.steps[i % state.steps.length] : undefined) ?? currentSlot();
-        engine.play(controlsForSlot(slot, midi), t0 + i * stepGap, stepGap * 0.9);
+        engine.play(controlsForActiveMode(midi, slot), t0 + i * stepGap, stepGap * 0.9);
       });
     } catch (e) {
       console.warn(e);
@@ -1156,17 +1358,17 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
   // ---- editor integration buttons
 
   insertBtn.addEventListener('click', () => {
-    const cleanName = sanitizePatchName(state.name);
-    opts.onInsertPatch(buildPatchSource(state), cleanName);
+    const cleanName = sanitizePatchName(activePatchName());
+    opts.onInsertPatch(activePatchSource(), cleanName);
   });
 
   sketchBtn.addEventListener('click', () => {
-    const cleanName = sanitizePatchName(state.name);
-    opts.onLoadSketch(buildReferenceSketch(state), `${cleanName} sketch`);
+    const cleanName = sanitizePatchName(activePatchName());
+    opts.onLoadSketch(activeReferenceSketch(), `${cleanName} sketch`);
   });
 
   copyBtn.addEventListener('click', () => {
-    const code = buildPatchSource(state);
+    const code = activePatchSource();
     navigator.clipboard.writeText(code).then(
       () => {
         opts.flash('Instrument patch copied');
@@ -1177,21 +1379,1184 @@ export function initInstrument(opts: InstrumentOptions): InstrumentHandle {
     );
   });
 
+  // ---- Multi-Mode Instrument Studio UI (dynamically injected into #panel-instrument .panel-body)
+
+  const panelBody =
+    document.querySelector<HTMLElement>('#panel-instrument .panel-body') ??
+    waveCanvas.closest<HTMLElement>('.panel-body');
+  const harmonicOnlyEls: HTMLElement[] = [
+    modeSelect.closest<HTMLElement>('.field'),
+    stepsEl.closest<HTMLElement>('.inst-section'),
+    waveCanvas.closest<HTMLElement>('.inst-section'),
+    harmCanvas.closest<HTMLElement>('.inst-section'),
+    el('inst-attack').closest<HTMLElement>('details.inst-params'),
+  ].filter((x): x is HTMLElement => x !== null);
+
+  interface SliderCtrl {
+    readonly el: HTMLLabelElement;
+    readonly input: HTMLInputElement;
+    set(v: number): void;
+  }
+
+  function makeSlider(
+    label: string,
+    min: number,
+    max: number,
+    step: number,
+    initial: number,
+    format: (v: number) => string,
+    onChange: (v: number) => void,
+  ): SliderCtrl {
+    const wrap = document.createElement('label');
+    wrap.className = 'inst-slider';
+    const head = document.createElement('span');
+    head.textContent = `${label} `;
+    const out = document.createElement('output');
+    out.textContent = format(initial);
+    head.append(out);
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = String(min);
+    input.max = String(max);
+    input.step = String(step);
+    input.value = String(initial);
+    input.addEventListener('input', () => {
+      const v = Number(input.value);
+      if (!Number.isFinite(v)) return;
+      out.textContent = format(v);
+      onChange(v);
+      updateCodePreview();
+    });
+    wrap.append(head, input);
+    return {
+      el: wrap,
+      input,
+      set(v: number) {
+        input.value = String(v);
+        out.textContent = format(v);
+      },
+    };
+  }
+
+  interface SelectCtrl {
+    readonly el: HTMLLabelElement;
+    readonly select: HTMLSelectElement;
+    set(v: string): void;
+  }
+
+  function makeSelect(
+    label: string,
+    options: readonly string[],
+    initial: string,
+    onChange: (v: string) => void,
+  ): SelectCtrl {
+    const wrap = document.createElement('label');
+    wrap.className = 'field';
+    const span = document.createElement('span');
+    span.textContent = label;
+    const select = document.createElement('select');
+    for (const opt of options) {
+      const o = document.createElement('option');
+      o.value = opt;
+      o.textContent = opt;
+      select.append(o);
+    }
+    select.value = initial;
+    select.addEventListener('change', () => {
+      onChange(select.value);
+      updateCodePreview();
+    });
+    wrap.append(span, select);
+    return {
+      el: wrap,
+      select,
+      set(v: string) {
+        select.value = v;
+      },
+    };
+  }
+
+  function makePillGroup(
+    items: readonly string[],
+    initial: string,
+    onSelect: (v: string) => void,
+  ): { el: HTMLDivElement; setActive: (v: string) => void } {
+    const wrap = document.createElement('div');
+    wrap.className = 'inst-presets';
+    const buttons = new Map<string, HTMLButtonElement>();
+    const setActive = (val: string): void => {
+      for (const [k, btn] of buttons) {
+        const active = k === val;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('primary', active);
+      }
+    };
+    for (const item of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = item;
+      btn.addEventListener('click', () => {
+        setActive(item);
+        onSelect(item);
+        updateCodePreview();
+      });
+      buttons.set(item, btn);
+      wrap.append(btn);
+    }
+    setActive(initial);
+    return { el: wrap, setActive };
+  }
+
+  function formatSampleCalibration(entry: SampleEntry): string {
+    const c = entry.calibration;
+    if (!c) return `${entry.kind} · ${String(entry.takes.length)} take${entry.takes.length === 1 ? '' : 's'}`;
+    const rate = `${String(c.sourceSampleRate)}→${String(c.sampleRate)} Hz`;
+    if (c.detectedHz !== null && c.root !== null) {
+      const sign = c.retuneCents >= 0 ? '+' : '';
+      return `${rate} · ${c.detectedHz.toFixed(1)} Hz → ${midiToNoteName(c.root)} (${sign}${c.retuneCents.toFixed(1)}¢)`;
+    }
+    return `${rate} · unpitched (${c.kind})`;
+  }
+
+  // ---- Mode panels
+  const modeViews = new Map<InstrumentStudioMode, HTMLElement>();
+
+  // 1) Subtractive / FM / Noise panel
+  const subPanel = document.createElement('div');
+  subPanel.className = 'inst-section';
+  subPanel.dataset.studioView = 'subtractive';
+  const subHead = document.createElement('div');
+  subHead.className = 'inst-section-head';
+  const subTitle = document.createElement('span');
+  subTitle.className = 'inst-label';
+  subTitle.textContent = 'Source & Subtractive Synth';
+  subHead.append(subTitle);
+  const subSourcePills = makePillGroup(SUBTRACTIVE_SOURCES, subState.source, (v) => {
+    subState.source = v as SubtractiveSource;
+  });
+  const subCurveSelect = makeSelect('Curve', CURVE_NAMES, subState.curve, (v) => {
+    subState.curve = v;
+  });
+  const subSliders = document.createElement('div');
+  subSliders.className = 'inst-sliders';
+  subSliders.append(
+    makeSlider(
+      'Pulse Width',
+      0.05,
+      0.95,
+      0.01,
+      subState.pw,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.pw = v;
+      },
+    ).el,
+    makeSlider(
+      'Attack',
+      0.001,
+      1,
+      0.005,
+      subState.attack,
+      (v) => `${fmtNum(v, 3)}s`,
+      (v) => {
+        subState.attack = v;
+      },
+    ).el,
+    makeSlider(
+      'Decay',
+      0.02,
+      3,
+      0.02,
+      subState.decay,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        subState.decay = v;
+      },
+    ).el,
+    makeSlider(
+      'Sustain',
+      0,
+      1,
+      0.02,
+      subState.sustain,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.sustain = v;
+      },
+    ).el,
+    makeSlider(
+      'Release',
+      0.02,
+      3,
+      0.02,
+      subState.release,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        subState.release = v;
+      },
+    ).el,
+    makeSlider(
+      'LPF',
+      80,
+      18000,
+      40,
+      subState.lpf,
+      (v) => (v >= 18000 ? 'Open' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        subState.lpf = v;
+      },
+    ).el,
+    makeSlider(
+      'LPQ',
+      0.5,
+      18,
+      0.5,
+      subState.lpq,
+      (v) => fmtNum(v, 1),
+      (v) => {
+        subState.lpq = v;
+      },
+    ).el,
+    makeSlider(
+      'LP Env',
+      -6,
+      6,
+      0.25,
+      subState.lpenv,
+      (v) => `${fmtNum(v, 2)} oct`,
+      (v) => {
+        subState.lpenv = v;
+      },
+    ).el,
+    makeSlider(
+      'LP Decay',
+      0.02,
+      2,
+      0.02,
+      subState.lpdecay,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        subState.lpdecay = v;
+      },
+    ).el,
+    makeSlider(
+      'HPF',
+      20,
+      4000,
+      20,
+      subState.hpf,
+      (v) => (v <= 20 ? 'Off' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        subState.hpf = v;
+      },
+    ).el,
+    makeSlider(
+      'FM',
+      0,
+      12,
+      0.1,
+      subState.fm,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.fm = v;
+      },
+    ).el,
+    makeSlider(
+      'FM Ratio',
+      0.5,
+      8,
+      0.25,
+      subState.fmh,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.fmh = v;
+      },
+    ).el,
+    makeSlider(
+      'Pitch Env',
+      -24,
+      24,
+      1,
+      subState.penv,
+      (v) => `${String(Math.round(v))} st`,
+      (v) => {
+        subState.penv = v;
+      },
+    ).el,
+    makeSlider(
+      'Pitch Decay',
+      0.01,
+      1,
+      0.01,
+      subState.pdecay,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        subState.pdecay = v;
+      },
+    ).el,
+    makeSlider(
+      'Vibrato',
+      0,
+      14,
+      0.2,
+      subState.vib,
+      (v) => `${fmtNum(v, 1)} Hz`,
+      (v) => {
+        subState.vib = v;
+      },
+    ).el,
+    makeSlider(
+      'Vib Depth',
+      0,
+      2,
+      0.05,
+      subState.vibdepth,
+      (v) => `${fmtNum(v, 2)} st`,
+      (v) => {
+        subState.vibdepth = v;
+      },
+    ).el,
+    makeSlider(
+      'Tremolo',
+      0,
+      16,
+      0.2,
+      subState.trem,
+      (v) => `${fmtNum(v, 1)} Hz`,
+      (v) => {
+        subState.trem = v;
+      },
+    ).el,
+    makeSlider(
+      'Trem Depth',
+      0,
+      1,
+      0.05,
+      subState.tremdepth,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.tremdepth = v;
+      },
+    ).el,
+    makeSlider(
+      'Unison',
+      1,
+      8,
+      1,
+      subState.unison,
+      (v) => String(Math.round(v)),
+      (v) => {
+        subState.unison = v;
+      },
+    ).el,
+    makeSlider(
+      'Detune',
+      0,
+      60,
+      1,
+      subState.detune,
+      (v) => `${String(Math.round(v))}¢`,
+      (v) => {
+        subState.detune = v;
+      },
+    ).el,
+    makeSlider(
+      'Mono',
+      0,
+      8,
+      1,
+      subState.mono,
+      (v) => (v <= 0 ? 'Poly' : `#${String(Math.round(v))}`),
+      (v) => {
+        subState.mono = v;
+      },
+    ).el,
+    makeSlider(
+      'Glide',
+      0,
+      0.5,
+      0.01,
+      subState.glide,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        subState.glide = v;
+      },
+    ).el,
+    makeSlider(
+      'Drive',
+      0,
+      24,
+      0.5,
+      subState.drive,
+      (v) => `${fmtNum(v, 1)} dB`,
+      (v) => {
+        subState.drive = v;
+      },
+    ).el,
+    makeSlider(
+      'Room',
+      0,
+      1,
+      0.05,
+      subState.room,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        subState.room = v;
+      },
+    ).el,
+  );
+  subPanel.append(subHead, subSourcePills.el, subCurveSelect.el, subSliders);
+  modeViews.set('subtractive', subPanel);
+
+  // 2) Drums panel
+  const drumPanel = document.createElement('div');
+  drumPanel.className = 'inst-section';
+  drumPanel.dataset.studioView = 'drums';
+  const drumHead = document.createElement('div');
+  drumHead.className = 'inst-section-head';
+  const drumTitle = document.createElement('span');
+  drumTitle.className = 'inst-label';
+  drumTitle.textContent = 'Drum & Percussion Pads';
+  const drumHint = document.createElement('span');
+  drumHint.className = 'inst-hint';
+  drumHint.textContent = 'Click pad to trigger & select';
+  drumHead.append(drumTitle, drumHint);
+  const drumPads = makePillGroup(DRUM_SOUNDS, drumState.sound, (v) => {
+    drumState.sound = v;
+    void auditionNote(60, currentSlot(), 0.35);
+  });
+  const drumSliders = document.createElement('div');
+  drumSliders.className = 'inst-sliders';
+  drumSliders.append(
+    makeSlider(
+      'Speed',
+      0.25,
+      3,
+      0.05,
+      drumState.speed,
+      (v) => `${fmtNum(v, 2)}×`,
+      (v) => {
+        drumState.speed = v;
+      },
+    ).el,
+    makeSlider(
+      'Pitch Env',
+      -24,
+      36,
+      1,
+      drumState.penv,
+      (v) => `${String(Math.round(v))} st`,
+      (v) => {
+        drumState.penv = v;
+      },
+    ).el,
+    makeSlider(
+      'Pitch Decay',
+      0.01,
+      0.5,
+      0.01,
+      drumState.pdecay,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        drumState.pdecay = v;
+      },
+    ).el,
+    makeSlider(
+      'Decay',
+      0.02,
+      2,
+      0.02,
+      drumState.decay,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        drumState.decay = v;
+      },
+    ).el,
+    makeSlider(
+      'LPF',
+      200,
+      18000,
+      100,
+      drumState.lpf,
+      (v) => (v >= 18000 ? 'Open' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        drumState.lpf = v;
+      },
+    ).el,
+    makeSlider(
+      'HPF',
+      20,
+      8000,
+      40,
+      drumState.hpf,
+      (v) => (v <= 20 ? 'Off' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        drumState.hpf = v;
+      },
+    ).el,
+    makeSlider(
+      'Shape',
+      0,
+      1,
+      0.05,
+      drumState.shape,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        drumState.shape = v;
+      },
+    ).el,
+    makeSlider(
+      'Crush',
+      2,
+      16,
+      1,
+      drumState.crush,
+      (v) => (v >= 16 ? 'Off' : `${String(Math.round(v))} bit`),
+      (v) => {
+        drumState.crush = v;
+      },
+    ).el,
+    makeSlider(
+      'Mono Choke',
+      0,
+      8,
+      1,
+      drumState.mono,
+      (v) => (v <= 0 ? 'Off' : `#${String(Math.round(v))}`),
+      (v) => {
+        drumState.mono = v;
+      },
+    ).el,
+    makeSlider(
+      'Room',
+      0,
+      1,
+      0.05,
+      drumState.room,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        drumState.room = v;
+      },
+    ).el,
+  );
+  drumPanel.append(drumHead, drumPads.el, drumSliders);
+  modeViews.set('drums', drumPanel);
+
+  // 3) Vocal & Choir panel
+  const vocalPanel = document.createElement('div');
+  vocalPanel.className = 'inst-section';
+  vocalPanel.dataset.studioView = 'vocal';
+  const vocalHead = document.createElement('div');
+  vocalHead.className = 'inst-section-head';
+  const vocalTitle = document.createElement('span');
+  vocalTitle.className = 'inst-label';
+  vocalTitle.textContent = 'Vocal & Choir Phonemes';
+  vocalHead.append(vocalTitle);
+  const vocalSoundPills = makePillGroup(['voice', 'choir'], vocalState.sound, (v) => {
+    vocalState.sound = v === 'choir' ? 'choir' : 'voice';
+  });
+  const vocalTypeSelect = makeSelect('Voice type', VOICE_TYPES, vocalState.voicetype, (v) => {
+    vocalState.voicetype = v;
+  });
+  const vocalVowelPills = makePillGroup(VOWELS, vocalState.vowel, (v) => {
+    vocalState.vowel = v;
+  });
+  const sylField = document.createElement('label');
+  sylField.className = 'field';
+  const sylLabelRow = document.createElement('span');
+  sylLabelRow.style.display = 'flex';
+  sylLabelRow.style.justifyContent = 'space-between';
+  const sylTitle = document.createElement('span');
+  sylTitle.textContent = 'Syllables (optional syl)';
+  const sylStatus = document.createElement('span');
+  sylStatus.className = 'inst-hint';
+  sylLabelRow.append(sylTitle, sylStatus);
+  const sylInput = document.createElement('input');
+  sylInput.type = 'text';
+  sylInput.placeholder = 'e.g. la lu mi_a _';
+  sylInput.autocomplete = 'off';
+  sylInput.spellcheck = false;
+  sylInput.value = vocalState.syl;
+  sylInput.addEventListener('input', () => {
+    vocalState.syl = sylInput.value;
+    const res = validateSyllables(vocalState.syl);
+    sylStatus.textContent = !res.cleaned
+      ? ''
+      : res.valid
+        ? 'Valid phonemes'
+        : `Invalid: ${res.invalidTokens.join(', ')}`;
+    updateCodePreview();
+  });
+  sylField.append(sylLabelRow, sylInput);
+  const vocalSliders = document.createElement('div');
+  vocalSliders.className = 'inst-sliders';
+  vocalSliders.append(
+    makeSlider(
+      'Formant',
+      -12,
+      12,
+      0.5,
+      vocalState.formant,
+      (v) => `${fmtNum(v, 1)} st`,
+      (v) => {
+        vocalState.formant = v;
+      },
+    ).el,
+    makeSlider(
+      'Ring',
+      0,
+      1,
+      0.05,
+      vocalState.ring,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        vocalState.ring = v;
+      },
+    ).el,
+    makeSlider(
+      'V-Glide',
+      0,
+      1,
+      0.02,
+      vocalState.vglide,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        vocalState.vglide = v;
+      },
+    ).el,
+    makeSlider(
+      'Vibrato',
+      0,
+      10,
+      0.2,
+      vocalState.vib,
+      (v) => `${fmtNum(v, 1)} Hz`,
+      (v) => {
+        vocalState.vib = v;
+      },
+    ).el,
+    makeSlider(
+      'Vib Depth',
+      0,
+      1,
+      0.02,
+      vocalState.vibdepth,
+      (v) => `${fmtNum(v, 2)} st`,
+      (v) => {
+        vocalState.vibdepth = v;
+      },
+    ).el,
+    makeSlider(
+      'Attack',
+      0.005,
+      1,
+      0.01,
+      vocalState.attack,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        vocalState.attack = v;
+      },
+    ).el,
+    makeSlider(
+      'Release',
+      0.02,
+      2,
+      0.02,
+      vocalState.release,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        vocalState.release = v;
+      },
+    ).el,
+    makeSlider(
+      'Room',
+      0,
+      1,
+      0.05,
+      vocalState.room,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        vocalState.room = v;
+      },
+    ).el,
+  );
+  vocalPanel.append(vocalHead, vocalSoundPills.el, vocalTypeSelect.el, vocalVowelPills.el, sylField, vocalSliders);
+  modeViews.set('vocal', vocalPanel);
+
+  // 4) Texture & Granular panel
+  const texturePanel = document.createElement('div');
+  texturePanel.className = 'inst-section';
+  texturePanel.dataset.studioView = 'texture';
+  const texHead = document.createElement('div');
+  texHead.className = 'inst-section-head';
+  const texTitle = document.createElement('span');
+  texTitle.className = 'inst-label';
+  texTitle.textContent = 'Procedural Textures, Foley & Granular';
+  texHead.append(texTitle);
+  const allTextureSounds = [...AMBIENCE_SOUNDS, ...FOLEY_SOUNDS, ...CREATURE_SOUNDS];
+  const texPills = makePillGroup(allTextureSounds, textureState.sound, (v) => {
+    textureState.sound = v;
+  });
+  const texSliders = document.createElement('div');
+  texSliders.className = 'inst-sliders';
+  texSliders.append(
+    makeSlider(
+      'Grain',
+      0,
+      400,
+      5,
+      textureState.grain,
+      (v) => (v < 5 ? 'Off' : `${String(Math.round(v))} ms`),
+      (v) => {
+        textureState.grain = v;
+      },
+    ).el,
+    makeSlider(
+      'Tilt',
+      -6,
+      6,
+      0.5,
+      textureState.tilt,
+      (v) => `${fmtNum(v, 1)} dB`,
+      (v) => {
+        textureState.tilt = v;
+      },
+    ).el,
+    makeSlider(
+      'LPF',
+      200,
+      18000,
+      100,
+      textureState.lpf,
+      (v) => (v >= 18000 ? 'Open' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        textureState.lpf = v;
+      },
+    ).el,
+    makeSlider(
+      'HPF',
+      20,
+      6000,
+      40,
+      textureState.hpf,
+      (v) => (v <= 20 ? 'Off' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        textureState.hpf = v;
+      },
+    ).el,
+    makeSlider(
+      'Attack',
+      0.005,
+      2,
+      0.02,
+      textureState.attack,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        textureState.attack = v;
+      },
+    ).el,
+    makeSlider(
+      'Release',
+      0.02,
+      3,
+      0.05,
+      textureState.release,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        textureState.release = v;
+      },
+    ).el,
+    makeSlider(
+      'Room',
+      0,
+      1,
+      0.05,
+      textureState.room,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        textureState.room = v;
+      },
+    ).el,
+  );
+  texturePanel.append(texHead, texPills.el, texSliders);
+  modeViews.set('texture', texturePanel);
+
+  // 5) Samples & Banks panel
+  const samplePanel = document.createElement('div');
+  samplePanel.className = 'inst-section';
+  samplePanel.dataset.studioView = 'samples';
+  const sampleHead = document.createElement('div');
+  sampleHead.className = 'inst-section-head';
+  const sampleTitle = document.createElement('span');
+  sampleTitle.className = 'inst-label';
+  sampleTitle.textContent = 'Loaded Samples & Clips';
+  const sampleHeadBtns = document.createElement('div');
+  sampleHeadBtns.className = 'inst-step-controls';
+  const sampleRefreshBtn = document.createElement('button');
+  sampleRefreshBtn.type = 'button';
+  sampleRefreshBtn.textContent = 'Refresh';
+  const openClipsBtn = document.createElement('button');
+  openClipsBtn.type = 'button';
+  openClipsBtn.textContent = 'Open Clips';
+  openClipsBtn.addEventListener('click', () => {
+    if (opts.onOpenClips) opts.onOpenClips();
+    else opts.flash('Open the Clips panel to import URL audio clips');
+  });
+  sampleHeadBtns.append(sampleRefreshBtn, openClipsBtn);
+  sampleHead.append(sampleTitle, sampleHeadBtns);
+
+  const sampleListEl = document.createElement('ul');
+  sampleListEl.className = 'inst-lib-list';
+  sampleListEl.setAttribute('aria-label', 'Loaded sample library entries');
+  const sampleEmptyEl = document.createElement('p');
+  sampleEmptyEl.className = 'library-empty';
+  sampleEmptyEl.textContent = 'No samples loaded yet. Import a clip in the Clips panel or load a bank in your sketch.';
+
+  const sampleNameField = document.createElement('label');
+  sampleNameField.className = 'field';
+  const sampleNameLbl = document.createElement('span');
+  sampleNameLbl.textContent = 'Sample name';
+  const sampleNameInput = document.createElement('input');
+  sampleNameInput.type = 'text';
+  sampleNameInput.value = sampleState.sampleName;
+  sampleNameInput.autocomplete = 'off';
+  sampleNameInput.spellcheck = false;
+  sampleNameInput.addEventListener('input', () => {
+    sampleState.sampleName = sampleNameInput.value;
+    updateCodePreview();
+  });
+  sampleNameField.append(sampleNameLbl, sampleNameInput);
+
+  const sampleSliders = document.createElement('div');
+  sampleSliders.className = 'inst-sliders';
+  sampleSliders.append(
+    makeSlider(
+      'Speed',
+      0.25,
+      3,
+      0.05,
+      sampleState.speed,
+      (v) => `${fmtNum(v, 2)}×`,
+      (v) => {
+        sampleState.speed = v;
+      },
+    ).el,
+    makeSlider(
+      'Attack',
+      0.001,
+      1,
+      0.005,
+      sampleState.attack,
+      (v) => `${fmtNum(v, 3)}s`,
+      (v) => {
+        sampleState.attack = v;
+      },
+    ).el,
+    makeSlider(
+      'Release',
+      0.02,
+      2,
+      0.02,
+      sampleState.release,
+      (v) => `${fmtNum(v, 2)}s`,
+      (v) => {
+        sampleState.release = v;
+      },
+    ).el,
+    makeSlider(
+      'LPF',
+      200,
+      18000,
+      100,
+      sampleState.lpf,
+      (v) => (v >= 18000 ? 'Open' : `${String(Math.round(v))} Hz`),
+      (v) => {
+        sampleState.lpf = v;
+      },
+    ).el,
+    makeSlider(
+      'Room',
+      0,
+      1,
+      0.05,
+      sampleState.room,
+      (v) => fmtNum(v, 2),
+      (v) => {
+        sampleState.room = v;
+      },
+    ).el,
+  );
+  samplePanel.append(sampleHead, sampleListEl, sampleEmptyEl, sampleNameField, sampleSliders);
+  modeViews.set('samples', samplePanel);
+
+  function renderSampleLibrary(): void {
+    const lib = opts.getSampleLibrary?.();
+    const entries = lib
+      ? lib
+          .names()
+          .map((n) => lib.get(n))
+          .filter((e): e is SampleEntry => e !== undefined)
+      : [];
+    sampleEmptyEl.hidden = entries.length > 0;
+    sampleListEl.replaceChildren(
+      ...entries.map((entry) => {
+        const li = document.createElement('li');
+        li.className = 'inst-lib-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'inst-lib-meta';
+        meta.style.padding = '4px 6px';
+        meta.style.flex = '1';
+        const title = document.createElement('strong');
+        title.textContent = `${entry.name} (${entry.kind})`;
+        const sub = document.createElement('small');
+        sub.textContent = formatSampleCalibration(entry);
+        meta.append(title, sub);
+
+        const actions = document.createElement('div');
+        actions.className = 'inst-lib-actions';
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.textContent = '▶';
+        playBtn.title = `Audition "${entry.name}"`;
+        playBtn.addEventListener('click', () => {
+          void (async () => {
+            try {
+              const engine = await ensureEngine();
+              const t0 = engine.ctx.currentTime + 0.02;
+              if (entry.kind === 'note') {
+                [60, 64, 67, 72].forEach((midi, i) => {
+                  engine.play({ s: entry.name, note: { kind: 'midi', value: midi }, gain: 0.7 }, t0 + i * 0.16, 0.3);
+                });
+              } else {
+                engine.play({ s: entry.name, gain: 0.8 }, t0, 0.35);
+              }
+            } catch (e) {
+              console.warn(e);
+              opts.flash('Audio is unavailable here');
+            }
+          })();
+        });
+
+        const useBtn = document.createElement('button');
+        useBtn.type = 'button';
+        useBtn.textContent = 'Use';
+        useBtn.title = `Use "${entry.name}" in patch`;
+        useBtn.addEventListener('click', () => {
+          sampleState.sampleName = entry.name;
+          sampleNameInput.value = entry.name;
+          updateCodePreview();
+          opts.flash(`Selected sample "${entry.name}"`);
+        });
+
+        actions.append(playBtn, useBtn);
+        li.append(meta, actions);
+        return li;
+      }),
+    );
+  }
+
+  sampleRefreshBtn.addEventListener('click', () => {
+    renderSampleLibrary();
+  });
+
+  // ---- Shared Collapsible Resonator & Spectral FX strip
+  const fxDetails = document.createElement('details');
+  fxDetails.className = 'inst-params';
+  fxDetails.dataset.studioFx = 'true';
+  const fxSummary = document.createElement('summary');
+  fxSummary.className = 'inst-label';
+  fxSummary.textContent = 'Resonator & Spectral FX';
+  const fxControls = document.createElement('div');
+  fxControls.className = 'inst-sliders';
+
+  const fxBodySel = makeSelect('Body (+3)', BODY_NAMES, 'none', (v) => {
+    const fx = activeFx();
+    if (fx) fx.body = v;
+  });
+  const fxCavitySel = makeSelect('Cavity (+3)', CAVITY_NAMES, 'none', (v) => {
+    const fx = activeFx();
+    if (fx) fx.cavity = v;
+  });
+  const fxMatSel = makeSelect('Material', MATERIAL_NAMES, 'spruce', (v) => {
+    const fx = activeFx();
+    if (fx) fx.material = v;
+  });
+  const fxSpecSel = makeSelect('Spectral (+8)', SPECTRAL_MODES, 'none', (v) => {
+    const fx = activeFx();
+    if (fx) fx.spectral = v;
+  });
+  const fxCavSize = makeSlider(
+    'Cav Size',
+    0.05,
+    2,
+    0.05,
+    0.4,
+    (v) => `${fmtNum(v, 2)}m`,
+    (v) => {
+      const fx = activeFx();
+      if (fx) fx.cavsize = v;
+    },
+  );
+  const fxCavHole = makeSlider(
+    'Cav Hole',
+    0,
+    1,
+    0.05,
+    0,
+    (v) => fmtNum(v, 2),
+    (v) => {
+      const fx = activeFx();
+      if (fx) fx.cavhole = v;
+    },
+  );
+  const fxFshift = makeSlider(
+    'Freq Shift',
+    -1000,
+    1000,
+    5,
+    0,
+    (v) => `${String(Math.round(v))} Hz`,
+    (v) => {
+      const fx = activeFx();
+      if (fx) fx.fshift = v;
+    },
+  );
+  const fxRingMod = makeSlider(
+    'Ring Mod',
+    0,
+    2000,
+    10,
+    0,
+    (v) => (v <= 0 ? 'Off' : `${String(Math.round(v))} Hz`),
+    (v) => {
+      const fx = activeFx();
+      if (fx) fx.ringmod = v;
+    },
+  );
+
+  fxControls.append(
+    fxBodySel.el,
+    fxCavitySel.el,
+    fxMatSel.el,
+    fxSpecSel.el,
+    fxCavSize.el,
+    fxCavHole.el,
+    fxFshift.el,
+    fxRingMod.el,
+  );
+  fxDetails.append(fxSummary, fxControls);
+
+  function syncFxControls(): void {
+    const fx = activeFx();
+    fxDetails.hidden = !fx;
+    if (!fx) return;
+    fxBodySel.set(fx.body);
+    fxCavitySel.set(fx.cavity);
+    fxMatSel.set(fx.material);
+    fxSpecSel.set(fx.spectral);
+    fxCavSize.set(fx.cavsize);
+    fxCavHole.set(fx.cavhole);
+    fxFshift.set(fx.fshift);
+    fxRingMod.set(fx.ringmod);
+  }
+
+  // ---- Mode Tab Bar + Voice Cost Badge
+  const STUDIO_TABS: readonly { mode: InstrumentStudioMode; label: string }[] = [
+    { mode: 'harmonic', label: 'Harmonic' },
+    { mode: 'subtractive', label: 'Synth' },
+    { mode: 'drums', label: 'Drums' },
+    { mode: 'vocal', label: 'Vocal' },
+    { mode: 'texture', label: 'Texture' },
+    { mode: 'samples', label: 'Samples' },
+  ];
+
+  const studioBar = document.createElement('div');
+  studioBar.className = 'inst-section-head';
+  studioBar.style.flexWrap = 'wrap';
+  studioBar.style.gap = '6px';
+
+  const tabList = document.createElement('div');
+  tabList.className = 'inst-presets';
+  tabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('aria-label', 'Instrument studio mode');
+
+  const tabButtons = new Map<InstrumentStudioMode, HTMLButtonElement>();
+  for (const t of STUDIO_TABS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.dataset.studioMode = t.mode;
+    btn.textContent = t.label;
+    btn.addEventListener('click', () => {
+      setStudioMode(t.mode);
+    });
+    tabButtons.set(t.mode, btn);
+    tabList.append(btn);
+  }
+
+  studioBar.append(tabList, voiceCostBadge);
+
+  const studioModeHost = document.createElement('div');
+  studioModeHost.dataset.studioHost = 'true';
+  for (const view of modeViews.values()) studioModeHost.append(view);
+
+  if (panelBody) {
+    panelBody.prepend(studioBar);
+    const auditionSection = keyboardEl.closest<HTMLElement>('.inst-section');
+    if (auditionSection && auditionSection.parentElement === panelBody) {
+      panelBody.insertBefore(studioModeHost, auditionSection);
+    } else {
+      panelBody.append(studioModeHost);
+    }
+    const codeWrap = codeEl.closest<HTMLElement>('.inst-code-wrap');
+    if (codeWrap && codeWrap.parentElement === panelBody) {
+      panelBody.insertBefore(fxDetails, codeWrap);
+    } else {
+      panelBody.append(fxDetails);
+    }
+  }
+
+  function setStudioMode(mode: InstrumentStudioMode): void {
+    activeMode = mode;
+    for (const [m, btn] of tabButtons) {
+      const selected = m === mode;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.classList.toggle('primary', selected);
+    }
+    const isHarmonic = mode === 'harmonic';
+    for (const hEl of harmonicOnlyEls) hEl.hidden = !isHarmonic;
+    studioModeHost.hidden = isHarmonic;
+    for (const [m, view] of modeViews) view.hidden = m !== mode;
+    saveBtn.disabled = !isHarmonic;
+    saveBtn.title = isHarmonic
+      ? 'Save to your browser library and make available in Sheet Music'
+      : 'Save to library is currently available in Harmonic mode';
+    nameInput.value = activePatchName();
+    syncFxControls();
+    if (mode === 'samples') renderSampleLibrary();
+    syncAll();
+  }
+
   // Redraw canvases on resize so HiDPI stays crisp when panels are docked/resized
   const ro = new ResizeObserver(() => {
-    drawWaveform();
-    drawHarmonics();
+    if (activeMode === 'harmonic') {
+      drawWaveform();
+      drawHarmonics();
+    }
   });
   ro.observe(waveCanvas);
   ro.observe(harmCanvas);
 
-  syncAll();
+  setStudioMode('harmonic');
   renderLibrary();
 
   return {
     redraw: () => {
       syncAll();
       renderLibrary();
+      if (activeMode === 'samples') renderSampleLibrary();
     },
     savedInstruments: () => store.list(),
     findSaved: (id) => store.get(id),

@@ -24,6 +24,8 @@ import {
   upsertPatchInSource,
   type InstrumentHandle,
 } from './instrument';
+import { initRendering, upsertStageInSource, type RenderingHandle } from './rendering';
+import { initChoreography, type ChoreographyHandle } from './choreography';
 import { initQueue, type QueueEntry } from './queue';
 import { parseAlbum, slugify, toAlbum, type SketchData, type SketchMeta } from './album-schema';
 import { PRESETS } from './presets';
@@ -61,11 +63,14 @@ function el(id: string): HTMLElement {
 
 // Apply saved ThemeCAD color theme and wire the top-bar Theme switcher.
 let instrument: InstrumentHandle | null = null;
+let rendering: RenderingHandle | null = null;
+let choreography: ChoreographyHandle | null = null;
 initTheme();
 initThemeMenu(el('theme-btn') as HTMLButtonElement);
 onThemeChange(() => {
   codeEditor?.syncTheme();
   instrument?.redraw();
+  rendering?.redraw();
 });
 
 // Restore the window layout before the player is defined, so it is not moved after it connects.
@@ -206,6 +211,8 @@ player.addEventListener('diagnostics', () => {
     'has-pulse',
     ds.some((d) => d.id === 'I-EXT-PULSE'),
   );
+  rendering?.syncProgram(player.program ?? null, ds);
+  choreography?.sync();
 });
 
 // ---- transport state (logo pulse and the phone play button)
@@ -902,8 +909,54 @@ const instrumentHandle = initInstrument({
   onLibraryChange: (saved) => {
     scoreEditor?.setCustomInstruments(saved.map(savedToCustomInstrument));
   },
+  getSampleLibrary: () => player.library,
+  onOpenClips: () => {
+    panels.show('clips');
+  },
 });
 instrument = instrumentHandle;
+
+// ---- Rendering & Space Studio panel (Spatial, Binaural, Listening Chamber, Orbits)
+rendering = initRendering(el('rendering-host'), {
+  flash,
+  onInsertPatch: (patchCode, patchName) => {
+    editor.value = upsertStageInSource(editor.value, patchCode, patchName);
+    apply();
+    flash(`Inserted .${patchName}() stage`);
+  },
+  onInsertInline: (chain) => {
+    if (!chain) return;
+    const trimmed = editor.value.trimEnd();
+    editor.value = trimmed ? `${trimmed}${chain}\n` : `$: note('c3 e3 g3').s('triangle')${chain}\n`;
+    apply();
+    flash('Appended rendering chain');
+  },
+  onLoadSketch: (source, title) => {
+    drive.detach();
+    current = null;
+    origin = null;
+    fileStem = slugify(title) || 'space';
+    editor.value = source;
+    presetTitle.textContent = title;
+    browser.markActive(undefined);
+    library.forget();
+    apply();
+    flash(`Loaded "${title}"`);
+  },
+});
+
+// ---- Choreography Song Timeline & Live Procedural Preview / Bake bar
+choreography = initChoreography(el('choreography-host'), {
+  getSource: () => editor.value,
+  getProgram: () => player.program ?? null,
+  getSeed: () => seedInput.value.trim() || 'default',
+  onBakeToScore: (score, report, trackLabel) => {
+    scoreEditor?.setScore(score);
+    const ties = report.tiedCount > 0 ? `, ${String(report.tiedCount)} tied` : '';
+    flash(`Baked ${String(report.totalNotes)} notes from ${trackLabel}${ties}`);
+  },
+  flash,
+});
 
 // ---- Sheet-Music Editor & Piano Roll panel
 let auditionTimer: ReturnType<typeof setTimeout> | undefined;

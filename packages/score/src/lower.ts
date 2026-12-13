@@ -6,6 +6,7 @@ import {
   add,
   div,
   eq,
+  floor,
   gt,
   lt,
   lte,
@@ -429,31 +430,55 @@ export interface FreezeEventInput {
   readonly value: Readonly<Record<string, unknown>>;
 }
 
+export interface FreezeOptions {
+  readonly title?: string;
+  readonly partName?: string;
+  readonly sound?: string;
+  readonly measures?: number;
+  readonly startCycle?: Rational;
+  readonly quantizeDiv?: number;
+  /** Alias for `quantizeDiv` kept for backward compatibility. */
+  readonly quantizeDenom?: number;
+  readonly timeSignature?: TimeSignature;
+  readonly keySignature?: KeySignature;
+  readonly clef?: ClefKind;
+  readonly bpm?: number;
+  readonly tempoBpm?: Rational;
+}
+
+export interface FreezeReport {
+  readonly totalNotes: number;
+  readonly snappedCount: number;
+  readonly tiedCount: number;
+  readonly maxDriftCycles: number;
+}
+
 /**
- * Freeze a queried Tartlet event stream (e.g. from a Strudel pattern) into an editable ScoreDocument.
- * Quantizes onsets and durations onto a clean rational grid (default 1/16 whole-note).
+ * Freeze a queried Tartlet event stream into an editable ScoreDocument, returning both the
+ * score and quantization/tie metrics. Supports key-signature enharmonic spelling, start-cycle
+ * offsets, rational quantization drift tracking, and barline tie-splitting.
  */
-export function freezeEventsToScore(
+export function freezeEventsToScoreWithReport(
   events: readonly FreezeEventInput[],
-  opts?: {
-    title?: string;
-    partName?: string;
-    sound?: string;
-    measures?: number;
-    timeSignature?: TimeSignature;
-    keySignature?: KeySignature;
-    clef?: ClefKind;
-    tempoBpm?: Rational;
-    quantizeDenom?: number;
-  },
-): ScoreDocument {
+  opts?: FreezeOptions,
+): { readonly score: ScoreDocument; readonly report: FreezeReport } {
   const ts: TimeSignature = opts?.timeSignature ?? { beats: 4, beatUnit: 4 };
   const ks: KeySignature = opts?.keySignature ?? { fifths: 0, mode: 'major' };
   const clef: ClefKind = opts?.clef ?? 'treble';
   const mLen = measureLength(ts);
-  const qDen = opts?.quantizeDenom ?? 16;
-  const totalMeasures = Math.max(1, opts?.measures ?? 4);
+  const qDen = Math.max(1, Math.round(opts?.quantizeDiv ?? opts?.quantizeDenom ?? 16));
+  const totalMeasures = Math.max(1, Math.trunc(opts?.measures ?? 4));
+  const startCycle = opts?.startCycle ?? ZERO;
+  const totalSpan = mul(rat(totalMeasures), mLen);
   const quantize = (r: Rational): Rational => rat(Math.round(toNumber(r) * qDen), qDen);
+
+  const defaultTempoBpm: Rational =
+    opts?.tempoBpm ??
+    (opts?.bpm !== undefined && Number.isFinite(opts.bpm) && opts.bpm > 0
+      ? Number.isInteger(opts.bpm)
+        ? rat(opts.bpm)
+        : rat(Math.round(opts.bpm * 100), 100)
+      : rat(120));
 
   interface QNote {
     begin: Rational;
@@ -465,9 +490,15 @@ export function freezeEventsToScore(
 
   const pitched: QNote[] = [];
   let inferredSound = opts?.sound ?? 'triangle';
+  let snappedCount = 0;
+  let maxDriftCycles = 0;
 
   for (const ev of events) {
     if (!ev.whole) continue;
+    const relBegin = sub(ev.whole.begin, startCycle);
+    const relEnd = sub(ev.whole.end, startCycle);
+    if (lt(relBegin, ZERO) || !lt(relBegin, totalSpan)) continue;
+
     const v = ev.value;
     if (typeof v.s === 'string' && !opts?.sound) inferredSound = v.s;
     let midi: number | undefined;
@@ -476,9 +507,19 @@ export function freezeEventsToScore(
       midi = v.note.value;
     }
     if (midi === undefined) continue;
-    const b = quantize(ev.whole.begin);
-    let e = quantize(ev.whole.end);
+
+    const b = quantize(relBegin);
+    if (!lt(b, totalSpan)) continue;
+    const driftRat = lt(b, relBegin) ? sub(relBegin, b) : sub(b, relBegin);
+    if (!eq(driftRat, ZERO)) {
+      snappedCount++;
+      const driftNum = toNumber(driftRat);
+      if (driftNum > maxDriftCycles) maxDriftCycles = driftNum;
+    }
+
+    let e = quantize(relEnd);
     if (lte(e, b)) e = add(b, rat(1, qDen));
+    if (gt(e, totalSpan)) e = totalSpan;
     pitched.push({
       begin: b,
       end: e,
@@ -488,17 +529,70 @@ export function freezeEventsToScore(
     });
   }
 
+  const totalNotes = pitched.length;
   pitched.sort((a, b) => (lt(a.begin, b.begin) ? -1 : lt(b.begin, a.begin) ? 1 : a.midi - b.midi));
 
-  // Group simultaneous onsets into chords.
+  // Group simultaneous onsets into chords, deduplicating identical MIDI pitches.
   const grouped: { begin: Rational; end: Rational; notes: QNote[] }[] = [];
   for (const n of pitched) {
     const last = grouped[grouped.length - 1];
     if (last && eq(last.begin, n.begin)) {
-      last.notes.push(n);
+      const existing = last.notes.find((x) => x.midi === n.midi);
+      if (existing) {
+        if (gt(n.end, existing.end)) existing.end = n.end;
+      } else {
+        last.notes.push(n);
+      }
       if (gt(n.end, last.end)) last.end = n.end;
     } else {
       grouped.push({ begin: n.begin, end: n.end, notes: [n] });
+    }
+  }
+
+  // Prevent overlaps between consecutive homophonic groups before barline splitting.
+  for (let i = 0; i < grouped.length - 1; i++) {
+    const cur = grouped[i];
+    const next = grouped[i + 1];
+    if (cur && next && gt(cur.end, next.begin)) {
+      cur.end = next.begin;
+    }
+  }
+
+  interface MeasureSeg {
+    readonly begin: Rational;
+    readonly end: Rational;
+    readonly notes: readonly QNote[];
+    readonly tieStart: boolean;
+    readonly tieEnd: boolean;
+    readonly isFirst: boolean;
+  }
+
+  const measureSegs: MeasureSeg[][] = Array.from({ length: totalMeasures }, () => []);
+  let tiedCount = 0;
+
+  for (const g of grouped) {
+    if (lte(g.end, g.begin)) continue;
+    let segStart = g.begin;
+    while (lt(segStart, g.end)) {
+      const mIdx = toNumber(floor(div(segStart, mLen)));
+      if (mIdx < 0 || mIdx >= totalMeasures) break;
+      const mStart = mul(rat(mIdx), mLen);
+      const mEnd = add(mStart, mLen);
+      const segEnd = lt(g.end, mEnd) ? g.end : mEnd;
+      const isFirst = eq(segStart, g.begin);
+      const isLast = eq(segEnd, g.end);
+      const tieStart = !isLast;
+      const tieEnd = !isFirst;
+      if (tieStart) tiedCount++;
+      measureSegs[mIdx]?.push({
+        begin: segStart,
+        end: segEnd,
+        notes: g.notes,
+        tieStart,
+        tieEnd,
+        isFirst,
+      });
+      segStart = segEnd;
     }
   }
 
@@ -512,19 +606,18 @@ export function freezeEventsToScore(
     const items: VoiceItem[] = [];
     let cur = mStart;
 
-    const inMeasure = grouped.filter((g) => !lt(g.begin, mStart) && lt(g.begin, mEnd));
-    for (const g of inMeasure) {
-      if (gt(g.begin, cur)) {
-        const restDur = sub(g.begin, cur);
+    const segs = measureSegs[mIdx] ?? [];
+    for (const seg of segs) {
+      if (gt(seg.begin, cur)) {
+        const restDur = sub(seg.begin, cur);
         items.push(makeRest(nextId('r'), restDur));
-        cur = g.begin;
+        cur = seg.begin;
       }
-      if (lt(g.begin, cur)) continue;
-      const clippedEnd = gt(g.end, mEnd) ? mEnd : g.end;
-      const dur = sub(clippedEnd, cur);
+      if (lt(seg.begin, cur)) continue;
+      const dur = sub(seg.end, cur);
       if (lte(dur, ZERO)) continue;
-      const pitches = g.notes.map((x) => midiToSpelled(x.midi, ks));
-      const first = g.notes[0];
+      const pitches = seg.notes.map((x) => midiToSpelled(x.midi, ks));
+      const first = seg.notes[0];
       const noteItem: NoteItem = {
         id: nextId('n'),
         kind: 'note',
@@ -532,10 +625,12 @@ export function freezeEventsToScore(
         duration: dur,
         baseDuration: dur,
         dots: 0,
-        ...(first?.syl ? { lyric: { text: first.syl, phoneme: first.syl } } : undefined),
+        ...(seg.tieStart ? { tieStart: true } : undefined),
+        ...(seg.tieEnd ? { tieEnd: true } : undefined),
+        ...(seg.isFirst && first?.syl ? { lyric: { text: first.syl, phoneme: first.syl } } : undefined),
       };
       items.push(noteItem);
-      cur = clippedEnd;
+      cur = seg.end;
     }
 
     if (lt(cur, mEnd)) {
@@ -550,10 +645,10 @@ export function freezeEventsToScore(
     });
   }
 
-  return {
+  const score: ScoreDocument = {
     schemaVersion: 'tartlet-score/1',
     ...(opts?.title ? { title: opts.title } : undefined),
-    defaultTempoBpm: opts?.tempoBpm ?? rat(120),
+    defaultTempoBpm,
     parts: [
       {
         id: 'part_1',
@@ -564,6 +659,24 @@ export function freezeEventsToScore(
     ],
     hairpins: [],
   };
+
+  return {
+    score,
+    report: {
+      totalNotes,
+      snappedCount,
+      tiedCount,
+      maxDriftCycles,
+    },
+  };
+}
+
+/**
+ * Freeze a queried Tartlet event stream (e.g. from a Strudel pattern) into an editable ScoreDocument.
+ * Quantizes onsets and durations onto a clean rational grid (default 1/16 whole-note).
+ */
+export function freezeEventsToScore(events: readonly FreezeEventInput[], opts?: FreezeOptions): ScoreDocument {
+  return freezeEventsToScoreWithReport(events, opts).score;
 }
 
 function makeRest(id: ScoreId, duration: Rational, wholeMeasure = false): RestItem {

@@ -2788,6 +2788,344 @@ body.is-mobile .toast {
   border-radius: 7px;
 }
 
+/* ============================================================================
+   Choreography Bar (Song Timeline + Procedural Preview & Bake)
+   ========================================================================== */
+
+.choreo-host {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+}
+.choreo-bar {
+  display: grid;
+  gap: 6px;
+  padding: 6px 10px;
+}
+.choreo-song-strip {
+  display: grid;
+  gap: 4px;
+}
+.choreo-song-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.choreo-song-pills {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.choreo-section-pill {
+  flex: 1 0 auto;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.choreo-section-pill:hover {
+  border-color: var(--accent);
+}
+.choreo-drawer {
+  border-radius: 8px;
+}
+.choreo-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--fg);
+  list-style: none;
+}
+.choreo-summary::-webkit-details-marker {
+  display: none;
+}
+.choreo-summary-badge {
+  font: 600 11px/1.2 var(--font-mono);
+  color: var(--muted);
+}
+.choreo-body {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.choreo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+}
+.choreo-field {
+  display: grid;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.choreo-select,
+.choreo-num {
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--fg);
+  font-size: 12px;
+}
+.choreo-num {
+  width: 58px;
+}
+.choreo-bake-btn {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.choreo-preview {
+  display: grid;
+  gap: 4px;
+}
+.choreo-preview-meta {
+  font: 500 11px/1.2 var(--font-mono);
+  color: var(--muted);
+}
+.choreo-preview svg {
+  width: 100%;
+  height: 92px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+}
+
+/* ============================================================================
+   Rendering & Space Studio
+   ========================================================================== */
+
+.rnd-studio {
+  display: grid;
+  gap: 10px;
+}
+.rnd-advisory-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+}
+.rnd-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.rnd-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--fg);
+}
+.rnd-badge-warn {
+  border-color: color-mix(in srgb, var(--warn, #e69f00) 60%, transparent);
+  color: var(--warn, #e69f00);
+}
+.rnd-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.rnd-tab {
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.rnd-tab[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--fg);
+  background: var(--grad-soft), var(--glass-strong);
+}
+.rnd-tabpanel {
+  display: grid;
+  gap: 10px;
+}
+.rnd-tabpanel[hidden] {
+  display: none;
+}
+.rnd-radar,
+.rnd-ir-canvas {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  display: block;
+}
+.rnd-radar {
+  height: 180px;
+  cursor: crosshair;
+}
+.rnd-ir-canvas {
+  height: 88px;
+}
+.rnd-spatial-grid,
+.rnd-controls {
+  display: grid;
+  gap: 7px;
+}
+.rnd-control,
+.rnd-name-row {
+  display: grid;
+  gap: 3px;
+}
+.rnd-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.rnd-val,
+.rnd-readout {
+  font: 600 11px/1.2 var(--font-mono);
+  color: var(--fg);
+}
+.rnd-input,
+.rnd-select {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--fg);
+  font-size: 12.5px;
+}
+.rnd-seg {
+  display: flex;
+  gap: 4px;
+}
+.rnd-seg-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rnd-seg-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.rnd-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.rnd-preset-btn {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--fg);
+  font-size: 11px;
+  cursor: pointer;
+}
+.rnd-preset-btn:hover {
+  border-color: var(--accent);
+}
+.rnd-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.rnd-stat {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+  display: grid;
+  gap: 2px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.rnd-stat strong {
+  font: 700 12px/1.2 var(--font-mono);
+  color: var(--fg);
+}
+.rnd-zone-badge {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+.rnd-safety {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  display: grid;
+  gap: 3px;
+}
+.rnd-safety-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+.rnd-safety-detail {
+  font: 500 11px/1.35 var(--font-mono);
+  color: var(--muted);
+}
+.rnd-footer {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.rnd-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  font: 500 11.5px/1.4 var(--font-mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.rnd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
