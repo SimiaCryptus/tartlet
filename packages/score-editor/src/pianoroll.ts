@@ -1,5 +1,15 @@
 import { toNumber } from '@tartlet/time';
-import { type ScoreDocument, type ScoreId, effectiveTimeAt, measureLength, spelledToMidi } from '@tartlet/score';
+import {
+  type ScoreDocument,
+  type ScoreId,
+  classifyInstrumentKind,
+  clefStaffPosition,
+  effectiveTimeAt,
+  measureLength,
+  midiToSpelled,
+  percussionLaneForStep,
+  spelledToMidi,
+} from '@tartlet/score';
 
 export interface PianoRollNoteBox {
   readonly itemId: ScoreId;
@@ -44,10 +54,16 @@ function svgEl<K extends keyof SVGElementTagNameMap>(
 export function renderPianoRoll(
   doc: ScoreDocument,
   partIndex: number,
-  opts?: { selectedItemId?: ScoreId | null; playheadCycle?: number | null; width?: number },
+  opts?: {
+    selectedItemId?: ScoreId | null;
+    selectedItemIds?: ReadonlySet<ScoreId>;
+    playheadCycle?: number | null;
+    width?: number;
+  },
 ): { readonly svg: SVGSVGElement; readonly layout: PianoRollLayout } {
   const part = doc.parts[partIndex] ?? doc.parts[0];
   const staff = part?.staves[0];
+  const renderKind = part ? classifyInstrumentKind(part.instrument.sound, staff?.clef) : 'melodic';
   const minMidi = 36; // C2
   const maxMidi = 84; // C6
   const numRows = maxMidi - minMidi + 1;
@@ -103,7 +119,16 @@ export function renderPianoRoll(
         'data-midi': midi,
       }),
     );
-    if (pc === 0) {
+    if (renderKind === 'percussion') {
+      const sp = midiToSpelled(midi);
+      const step = clefStaffPosition(sp, 'percussion');
+      if (step >= 1 && step <= 10 && sp.accidental === 0) {
+        const lane = percussionLaneForStep(step);
+        svg.appendChild(
+          svgEl('text', { x: 4, y: y + rowHeight - 2, class: 'ts-roll-key-label' }, lane.code.toUpperCase()),
+        );
+      }
+    } else if (pc === 0) {
       const oct = Math.floor(midi / 12) - 1;
       svg.appendChild(svgEl('text', { x: 4, y: y + rowHeight - 2, class: 'ts-roll-key-label' }, `C${String(oct)}`));
     }
@@ -140,7 +165,7 @@ export function renderPianoRoll(
         for (const item of voice.items) {
           const dur = toNumber(item.duration);
           if (item.kind === 'note') {
-            const selected = opts?.selectedItemId === item.id;
+            const selected = opts?.selectedItemId === item.id || opts?.selectedItemIds?.has(item.id) === true;
             for (const p of item.pitches) {
               const midi = Math.round(spelledToMidi(p));
               if (midi < minMidi || midi > maxMidi) continue;

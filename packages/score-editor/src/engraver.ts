@@ -2,6 +2,7 @@ import { type Rational, mul, rat, toNumber } from '@tartlet/time';
 import {
   type Accidental,
   type ClefKind,
+  type InstrumentRenderKind,
   type KeySignature,
   type NoteItem,
   type ScoreDocument,
@@ -9,13 +10,27 @@ import {
   type SpelledPitch,
   type TimeSignature,
   type VoiceItem,
+  classifyInstrumentKind,
   clefStaffPosition,
   effectiveClefAt,
   effectiveKeyAt,
   effectiveTimeAt,
   keySignatureAccidentals,
   measureLength,
+  percussionLaneForStep,
 } from '@tartlet/score';
+
+export type SheetTool = 'cursor' | 'insert' | 'delete';
+
+export interface PartHeaderGeometry {
+  readonly partIndex: number;
+  readonly systemIndex: number;
+  readonly x: number;
+  readonly yTop: number;
+  readonly yBottom: number;
+  readonly width: number;
+  readonly renderKind: InstrumentRenderKind;
+}
 
 export interface StaffGeometry {
   readonly partIndex: number;
@@ -27,6 +42,7 @@ export interface StaffGeometry {
   readonly width: number;
   readonly lineSpacing: number;
   readonly clef: ClefKind;
+  readonly renderKind: InstrumentRenderKind;
   readonly key: KeySignature;
   readonly timeSignature: TimeSignature;
   readonly startCycle: number;
@@ -54,6 +70,7 @@ export interface LayoutIndex {
   readonly width: number;
   readonly height: number;
   readonly lineSpacing: number;
+  readonly partHeaders: readonly PartHeaderGeometry[];
   readonly staves: readonly StaffGeometry[];
   readonly items: readonly ItemLayoutBox[];
   readonly totalCycles: number;
@@ -61,6 +78,7 @@ export interface LayoutIndex {
 
 export interface EngraveOptions {
   readonly selectedItemId?: ScoreId | null;
+  readonly selectedItemIds?: ReadonlySet<ScoreId>;
   readonly activeItemIds?: ReadonlySet<ScoreId>;
   readonly playheadCycle?: number | null;
   readonly ghost?: {
@@ -70,6 +88,15 @@ export interface EngraveOptions {
     readonly x: number;
     readonly step: number;
   } | null;
+  readonly marquee?: {
+    readonly x: number;
+    readonly y: number;
+    readonly width: number;
+    readonly height: number;
+  } | null;
+  readonly tool?: SheetTool;
+  readonly hidePartLabels?: boolean;
+  readonly leftMargin?: number;
   readonly measuresPerSystem?: number;
   readonly width?: number;
 }
@@ -83,6 +110,7 @@ import {
   tipForDynamic,
   tipForKeySignature,
   tipForNote,
+  tipForPercussionNote,
   tipForRest,
   tipForTempo,
   tipForTimeSignature,
@@ -184,6 +212,7 @@ function drawNotehead(
   active: boolean,
   ghost = false,
   tip?: NotationTip,
+  shape: 'oval' | 'x' | 'x-circle' | 'diamond' = 'oval',
 ): void {
   const filled = baseDur < 0.49;
   const rx = baseDur >= 0.99 ? 6.5 : 5.6;
@@ -195,6 +224,35 @@ function drawNotehead(
       : selected
         ? 'ts-notehead ts-selected'
         : 'ts-notehead';
+
+  if (shape === 'x' || shape === 'x-circle') {
+    const g = svgEl('g', { class: `${cls} ts-perc-head` });
+    const r = 4.8;
+    g.appendChild(
+      svgEl('path', {
+        d: `M ${String(cx - r)} ${String(cy - r)} L ${String(cx + r)} ${String(cy + r)} M ${String(cx - r)} ${String(cy + r)} L ${String(cx + r)} ${String(cy - r)}`,
+        class: `${cls} ts-perc-x`,
+      }),
+    );
+    if (shape === 'x-circle') {
+      g.appendChild(svgEl('circle', { cx, cy, r: r + 2.2, class: `${cls} ts-perc-ring` }));
+    }
+    if (tip) withTip(g, tip);
+    parent.appendChild(g);
+    return;
+  }
+
+  if (shape === 'diamond') {
+    const r = 5.4;
+    const el = svgEl('polygon', {
+      points: `${String(cx)},${String(cy - r)} ${String(cx + r)},${String(cy)} ${String(cx)},${String(cy + r)} ${String(cx - r)},${String(cy)}`,
+      class: filled ? `${cls} ts-filled` : `${cls} ts-hollow`,
+    });
+    if (tip) withTip(el, tip);
+    parent.appendChild(el);
+    return;
+  }
+
   const el = svgEl('ellipse', {
     cx,
     cy,
@@ -256,22 +314,35 @@ export function engraveScore(
 ): { readonly svg: SVGSVGElement; readonly layout: LayoutIndex } {
   const lineSpacing = 10;
   const staffHeight = lineSpacing * 4; // 40px
-  const partGap = 78;
   const systemGap = 54;
-  const leftMargin = 54;
+  const leftMargin = opts.leftMargin ?? (opts.hidePartLabels ? 152 : 68);
   const rightMargin = 24;
   const topMargin = 48;
   const measuresPerSystem = opts.measuresPerSystem ?? 4;
   const totalWidth = Math.max(680, opts.width ?? 920);
   const usableWidth = totalWidth - leftMargin - rightMargin;
 
+  // Per-part render kind & vertical offset inside each system (voice parts get extra script lane space)
+  const partRenderKinds: InstrumentRenderKind[] = doc.parts.map((part) =>
+    classifyInstrumentKind(part.instrument.sound, part.staves[0]?.clef),
+  );
+  const partYOffsets: number[] = [];
+  let sysAcc = 0;
+  for (let pi = 0; pi < doc.parts.length; pi++) {
+    partYOffsets.push(sysAcc);
+    const kind = partRenderKinds[pi] ?? 'melodic';
+    const gap = kind === 'voice' ? 104 : 80;
+    sysAcc += staffHeight + gap;
+  }
+
   const measureCount = doc.parts[0]?.staves[0]?.measures.length ?? 1;
   const numSystems = Math.max(1, Math.ceil(measureCount / measuresPerSystem));
-  const systemHeight = doc.parts.length * (staffHeight + partGap);
+  const systemHeight = Math.max(staffHeight + 80, sysAcc);
   const totalHeight = topMargin + numSystems * (systemHeight + systemGap) + 32;
 
+  const toolCls = opts.tool ? ` ts-tool-${opts.tool}` : '';
   const svg = svgEl('svg', {
-    class: 'ts-sheet-svg',
+    class: `ts-sheet-svg${toolCls}`,
     viewBox: `0 0 ${String(totalWidth)} ${String(totalHeight)}`,
     width: totalWidth,
     height: totalHeight,
@@ -281,12 +352,19 @@ export function engraveScore(
 
   // Title header
   if (doc.title) {
-    svg.appendChild(svgEl('text', { x: totalWidth / 2, y: 24, 'text-anchor': 'middle', class: 'ts-title' }, doc.title));
+    svg.appendChild(
+      svgEl(
+        'text',
+        { x: totalWidth / 2, y: 24, 'text-anchor': 'middle', class: 'ts-title', 'data-title-header': '1' },
+        doc.title,
+      ),
+    );
   }
   const bpmVal = Math.round(toNumber(doc.defaultTempoBpm));
   const tempoText = `♩ = ${String(bpmVal)}`;
   svg.appendChild(withTip(svgEl('text', { x: leftMargin, y: 34, class: 'ts-tempo' }, tempoText), tipForTempo(bpmVal)));
 
+  const partHeaders: PartHeaderGeometry[] = [];
   const staves: StaffGeometry[] = [];
   const items: ItemLayoutBox[] = [];
   const itemPosMap = new Map<ScoreId, { x: number; y: number; staffIdx: number; partIdx: number }>();
@@ -315,8 +393,8 @@ export function engraveScore(
 
     // Draw system left barline connecting parts
     if (doc.parts.length > 1) {
-      const yFirst = sysTop;
-      const yLast = sysTop + (doc.parts.length - 1) * (staffHeight + partGap) + staffHeight;
+      const yFirst = sysTop + (partYOffsets[0] ?? 0);
+      const yLast = sysTop + (partYOffsets[doc.parts.length - 1] ?? 0) + staffHeight;
       svg.appendChild(svgEl('line', { x1: leftMargin, x2: leftMargin, y1: yFirst, y2: yLast, class: 'ts-sys-bar' }));
     }
 
@@ -325,12 +403,32 @@ export function engraveScore(
       if (!part) continue;
       const staff = part.staves[0];
       if (!staff) continue;
-      const yTop = sysTop + pi * (staffHeight + partGap);
+      const renderKind = partRenderKinds[pi] ?? 'melodic';
+      const yTop = sysTop + (partYOffsets[pi] ?? 0);
       const yBottom = yTop + staffHeight;
 
-      // Part name label on first system
-      if (sys === 0) {
-        svg.appendChild(svgEl('text', { x: 8, y: yTop + 24, class: 'ts-part-name' }, part.name.slice(0, 8)));
+      partHeaders.push({
+        partIndex: pi,
+        systemIndex: sys,
+        x: 6,
+        yTop,
+        yBottom,
+        width: Math.max(48, leftMargin - 12),
+        renderKind,
+      });
+
+      // Part name label on first system (skipped when editor mounts interactive aside-the-bar widgets)
+      if (sys === 0 && !opts.hidePartLabels) {
+        svg.appendChild(svgEl('text', { x: 8, y: yTop + 20, class: 'ts-part-name' }, part.name.slice(0, 10)));
+        if (renderKind === 'percussion' || renderKind === 'voice') {
+          svg.appendChild(
+            svgEl(
+              'text',
+              { x: 8, y: yTop + 33, class: 'ts-part-kind-tag' },
+              renderKind === 'percussion' ? 'PERC' : 'VOICE',
+            ),
+          );
+        }
       }
 
       // 5 staff lines across the entire system width
@@ -340,35 +438,77 @@ export function engraveScore(
         svg.appendChild(svgEl('line', { x1: leftMargin, x2: sysEndX, y1: ly, y2: ly, class: 'ts-staff-line' }));
       }
 
-      // Draw Clef & Key Signature at start of system
-      const firstClef = effectiveClefAt(staff, mStart);
-      const firstKey = effectiveKeyAt(staff, mStart);
-      const cg = clefGlyph(firstClef);
-      svg.appendChild(
-        withTip(
-          svgEl('text', { x: leftMargin + 4, y: yTop + cg.dy, 'font-size': cg.size, class: 'ts-clef' }, cg.text),
-          tipForClef(firstClef),
-        ),
-      );
+      // Vocal script guide lane beneath vocal parts
+      if (renderKind === 'voice') {
+        const scriptY = yBottom + 40;
+        svg.appendChild(
+          svgEl('line', {
+            x1: leftMargin + headerPad,
+            x2: sysEndX,
+            y1: scriptY + 4,
+            y2: scriptY + 4,
+            class: 'ts-voice-script-line',
+          }),
+        );
+        svg.appendChild(svgEl('text', { x: leftMargin + 4, y: scriptY + 2, class: 'ts-voice-script-tag' }, 'SCRIPT'));
+      }
 
-      // Key signature sharps/flats
+      // Draw Clef & Key Signature at start of system
+      const firstClef: ClefKind = renderKind === 'percussion' ? 'percussion' : effectiveClefAt(staff, mStart);
+      const firstKey = effectiveKeyAt(staff, mStart);
+      if (renderKind === 'percussion') {
+        // Crisp double-bar percussion clef drawn with SVG rects (never tofu)
+        const pcGroup = svgEl('g', { class: 'ts-clef ts-perc-clef' });
+        pcGroup.appendChild(
+          svgEl('rect', { x: leftMargin + 10, y: yTop + 10, width: 4, height: 20, class: 'ts-perc-clef-bar' }),
+        );
+        pcGroup.appendChild(
+          svgEl('rect', { x: leftMargin + 18, y: yTop + 10, width: 4, height: 20, class: 'ts-perc-clef-bar' }),
+        );
+        svg.appendChild(withTip(pcGroup, tipForClef('percussion')));
+
+        // Subtle drum kit lane legend on first system
+        if (sys === 0) {
+          const guides: readonly { step: number; tag: string }[] = [
+            { step: 1, tag: 'BD' },
+            { step: 4, tag: 'SD' },
+            { step: 7, tag: 'HH' },
+          ];
+          for (const g of guides) {
+            const gy = stepToY(yBottom, g.step, lineSpacing) + 3;
+            svg.appendChild(svgEl('text', { x: leftMargin + 27, y: gy, class: 'ts-perc-lane-tag' }, g.tag));
+          }
+        }
+      } else {
+        const cg = clefGlyph(firstClef);
+        svg.appendChild(
+          withTip(
+            svgEl('text', { x: leftMargin + 4, y: yTop + cg.dy, 'font-size': cg.size, class: 'ts-clef' }, cg.text),
+            tipForClef(firstClef),
+          ),
+        );
+      }
+
+      // Key signature sharps/flats (omitted for unpitched percussion)
       let sigX = leftMargin + 32;
-      const fifths = Math.max(-7, Math.min(7, Math.trunc(firstKey.fifths)));
-      const positions =
-        fifths > 0
-          ? firstClef === 'bass'
-            ? SHARP_POS_BASS
-            : SHARP_POS_TREBLE
-          : firstClef === 'bass'
-            ? FLAT_POS_BASS
-            : FLAT_POS_TREBLE;
-      const glyph = fifths > 0 ? '♯' : '♭';
-      const keyTip = tipForKeySignature(firstKey);
-      for (let k = 0; k < Math.abs(fifths); k++) {
-        const pos = positions[k] ?? 4;
-        const ky = stepToY(yBottom, pos, lineSpacing) + 5;
-        svg.appendChild(withTip(svgEl('text', { x: sigX, y: ky, class: 'ts-keysig' }, glyph), keyTip));
-        sigX += 8;
+      if (renderKind !== 'percussion') {
+        const fifths = Math.max(-7, Math.min(7, Math.trunc(firstKey.fifths)));
+        const positions =
+          fifths > 0
+            ? firstClef === 'bass'
+              ? SHARP_POS_BASS
+              : SHARP_POS_TREBLE
+            : firstClef === 'bass'
+              ? FLAT_POS_BASS
+              : FLAT_POS_TREBLE;
+        const glyph = fifths > 0 ? '♯' : '♭';
+        const keyTip = tipForKeySignature(firstKey);
+        for (let k = 0; k < Math.abs(fifths); k++) {
+          const pos = positions[k] ?? 4;
+          const ky = stepToY(yBottom, pos, lineSpacing) + 5;
+          svg.appendChild(withTip(svgEl('text', { x: sigX, y: ky, class: 'ts-keysig' }, glyph), keyTip));
+          sigX += 8;
+        }
       }
 
       // Time signature on first measure of piece (or when changed)
@@ -391,7 +531,7 @@ export function engraveScore(
         const measure = staff.measures[mIdx];
         if (!measure) continue;
         const mx = leftMargin + headerPad + col * mWidth;
-        const mClef = effectiveClefAt(staff, mIdx);
+        const mClef: ClefKind = renderKind === 'percussion' ? 'percussion' : effectiveClefAt(staff, mIdx);
         const mKey = effectiveKeyAt(staff, mIdx);
         const mTs = effectiveTimeAt(staff, mIdx);
         const mc = measureCycles[mIdx] ?? { start: mIdx, end: mIdx + 1 };
@@ -427,6 +567,7 @@ export function engraveScore(
           width: mWidth,
           lineSpacing,
           clef: mClef,
+          renderKind,
           key: mKey,
           timeSignature: mTs,
           startCycle: mc.start,
@@ -509,7 +650,7 @@ export function engraveScore(
             const durNum = toNumber(item.duration);
             const baseNum = toNumber(item.baseDuration);
             const ix = beatToX(beatOffset, staffGeo);
-            const selected = opts.selectedItemId === item.id;
+            const selected = opts.selectedItemId === item.id || opts.selectedItemIds?.has(item.id) === true;
             const active = opts.activeItemIds?.has(item.id) === true;
 
             const itemGroup = svgEl('g', {
@@ -591,24 +732,48 @@ export function engraveScore(
 
                 drawLedgerLines(itemGroup, headX, step, yBottom, lineSpacing);
 
-                // Accidental check
-                const accKey = `${pitch.letter}${String(pitch.octave)}`;
-                const activeAcc = measureAcc.get(accKey) ?? keyAcc.get(pitch.letter) ?? 0;
-                if (pitch.accidental !== activeAcc || pitch.showAccidental) {
-                  itemGroup.appendChild(
-                    withTip(
-                      svgEl(
-                        'text',
-                        { x: headX - 14, y: ny + 4, class: 'ts-accidental' },
-                        accidentalGlyph(pitch.accidental),
-                      ),
-                      tipForAccidental(pitch.accidental),
-                    ),
+                if (renderKind === 'percussion') {
+                  const lane = percussionLaneForStep(step);
+                  drawNotehead(
+                    itemGroup,
+                    headX,
+                    ny,
+                    baseNum,
+                    selected,
+                    active,
+                    false,
+                    tipForPercussionNote(note, lane.label, lane.code, vi),
+                    lane.notehead,
                   );
-                  measureAcc.set(accKey, pitch.accidental);
-                }
+                } else {
+                  // Accidental check
+                  const accKey = `${pitch.letter}${String(pitch.octave)}`;
+                  const activeAcc = measureAcc.get(accKey) ?? keyAcc.get(pitch.letter) ?? 0;
+                  if (pitch.accidental !== activeAcc || pitch.showAccidental) {
+                    itemGroup.appendChild(
+                      withTip(
+                        svgEl(
+                          'text',
+                          { x: headX - 14, y: ny + 4, class: 'ts-accidental' },
+                          accidentalGlyph(pitch.accidental),
+                        ),
+                        tipForAccidental(pitch.accidental),
+                      ),
+                    );
+                    measureAcc.set(accKey, pitch.accidental);
+                  }
 
-                drawNotehead(itemGroup, headX, ny, baseNum, selected, active, false, tipForNote(note, pitchIndex, vi));
+                  drawNotehead(
+                    itemGroup,
+                    headX,
+                    ny,
+                    baseNum,
+                    selected,
+                    active,
+                    false,
+                    tipForNote(note, pitchIndex, vi),
+                  );
+                }
 
                 // Tight per-notehead hit box so clicking a different pitch at the same beat stacks a chord!
                 items.push({
@@ -711,16 +876,64 @@ export function engraveScore(
                 );
               }
 
-              // Lyric / syllable
+              // Lyric / syllable / vocal script lane
               if (note.lyric) {
-                itemGroup.appendChild(
-                  withTip(
-                    svgEl(
-                      'text',
-                      { x: ix, y: yBottom + 36, 'text-anchor': 'middle', class: 'ts-lyric' },
-                      note.lyric.text,
+                const lyricY = renderKind === 'voice' ? yBottom + 38 : yBottom + 36;
+                if (note.lyric.melisma) {
+                  const extW = Math.max(16, (durNum / Math.max(0.001, mc.end - mc.start)) * (mWidth - 28));
+                  itemGroup.appendChild(
+                    withTip(
+                      svgEl('line', {
+                        x1: ix - 2,
+                        x2: ix + extW - 6,
+                        y1: lyricY - 2,
+                        y2: lyricY - 2,
+                        class: 'ts-lyric-melisma',
+                        'data-lyric-item-id': item.id,
+                      }),
+                      STATIC_TIPS.lyric,
                     ),
-                    STATIC_TIPS.lyric,
+                  );
+                } else {
+                  itemGroup.appendChild(
+                    withTip(
+                      svgEl(
+                        'text',
+                        {
+                          x: ix,
+                          y: lyricY,
+                          'text-anchor': 'middle',
+                          class: renderKind === 'voice' ? 'ts-lyric ts-lyric-vocal' : 'ts-lyric',
+                          'data-lyric-item-id': item.id,
+                        },
+                        note.lyric.text,
+                      ),
+                      STATIC_TIPS.lyric,
+                    ),
+                  );
+                  if (renderKind === 'voice' && note.lyric.phoneme) {
+                    itemGroup.appendChild(
+                      svgEl(
+                        'text',
+                        { x: ix, y: lyricY + 12, 'text-anchor': 'middle', class: 'ts-lyric-phoneme' },
+                        `/${note.lyric.phoneme}/`,
+                      ),
+                    );
+                  }
+                }
+              } else if (renderKind === 'voice' && vi === 0) {
+                // Subtle placeholder dot in vocal script lane so user sees where syllables align
+                itemGroup.appendChild(
+                  svgEl(
+                    'text',
+                    {
+                      x: ix,
+                      y: yBottom + 38,
+                      'text-anchor': 'middle',
+                      class: 'ts-lyric-placeholder',
+                      'data-lyric-item-id': item.id,
+                    },
+                    '·',
                   ),
                 );
               }
@@ -767,8 +980,21 @@ export function engraveScore(
     }
   }
 
+  // Draw marquee window selection rectangle if active
+  if (opts.marquee && opts.marquee.width > 1 && opts.marquee.height > 1) {
+    svg.appendChild(
+      svgEl('rect', {
+        x: opts.marquee.x,
+        y: opts.marquee.y,
+        width: opts.marquee.width,
+        height: opts.marquee.height,
+        class: 'ts-marquee-rect',
+      }),
+    );
+  }
+
   return {
     svg,
-    layout: { width: totalWidth, height: totalHeight, lineSpacing, staves, items, totalCycles },
+    layout: { width: totalWidth, height: totalHeight, lineSpacing, partHeaders, staves, items, totalCycles },
   };
 }

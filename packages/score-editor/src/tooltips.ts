@@ -140,19 +140,33 @@ export function tipForNote(note: NoteItem, pitchIndex: number, voiceIndex: numbe
   };
 }
 
+export function tipForPercussionNote(
+  note: NoteItem,
+  laneLabel: string,
+  laneCode: string,
+  voiceIndex: number,
+): NotationTip {
+  const durName = durationLabel(note.baseDuration, note.dots);
+  return {
+    title: `${laneLabel} — ${durName} Hit`,
+    meta: `Drum: ${laneCode} · Voice ${String(voiceIndex + 1)}`,
+    body: 'Unpitched percussion notation. Drag vertically to switch drum kit piece or horizontally to move beat.',
+  };
+}
+
 export function tipForRest(baseDur: Rational, dots: 0 | 1 | 2, wholeMeasure?: boolean): NotationTip {
   if (wholeMeasure) {
     return {
       title: 'Whole-Measure Rest',
       meta: 'Full bar silence',
-      body: 'Marks silence for the entire measure. Click anywhere on this measure in Entry mode to place a note at that beat.',
+      body: 'Marks silence for the entire measure. Use the Insert tool to place a note at any beat.',
     };
   }
   const name = durationLabel(baseDur, dots);
   return {
     title: `${name} Rest`,
     meta: `${String(baseDur.n)}/${String(baseDur.d)} whole note`,
-    body: `Measured silence lasting one ${name.toLowerCase()} duration. Click in Entry mode to place a note at this beat.`,
+    body: `Measured silence lasting one ${name.toLowerCase()} duration. Use the Insert tool to place a note at this beat.`,
   };
 }
 

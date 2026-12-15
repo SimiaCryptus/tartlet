@@ -981,6 +981,13 @@ scoreEditor = mountScoreEditor(el('score-editor-host'), {
     if (player.playing) player.stop();
     else void player.play();
   },
+  onPlaySelection: (selectionScore) => {
+    const custom = instrumentHandle.savedInstruments().map(savedToCustomInstrument);
+    const src = scoreToTartletSource(selectionScore, custom);
+    player.source = src;
+    if (player.playing) player.stop();
+    void player.play();
+  },
   onSendToCode: (src) => {
     editor.value = src;
     apply();

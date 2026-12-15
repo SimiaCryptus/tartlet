@@ -19,6 +19,8 @@ export interface SpelledPitch {
 
 export type ClefKind = 'treble' | 'bass' | 'alto' | 'tenor' | 'percussion' | 'treble-8vb';
 
+export type InstrumentRenderKind = 'melodic' | 'bass' | 'percussion' | 'voice';
+
 export interface TimeSignature {
   readonly beats: number;
   readonly beatUnit: number;

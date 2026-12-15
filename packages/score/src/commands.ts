@@ -6,6 +6,7 @@ import type {
   ClefKind,
   DynamicMark,
   Hairpin,
+  InstrumentRenderKind,
   KeySignature,
   LyricSpec,
   Measure,
@@ -876,6 +877,407 @@ export function updatePart(
         },
   );
   return { ...doc, parts };
+}
+
+/** Update the score/melody title. */
+export function setScoreTitle(doc: ScoreDocument, title: string): ScoreDocument {
+  const trimmed = title.trim();
+  if (!trimmed || trimmed === doc.title) return doc;
+  return { ...doc, title: trimmed };
+}
+
+const PERCUSSION_SOUNDS = new Set([
+  'drums',
+  'percussion',
+  'kit',
+  'bd',
+  'sd',
+  'hh',
+  'oh',
+  'cp',
+  'rim',
+  'lt',
+  'mt',
+  'ht',
+  'cr',
+  'rd',
+  'drip',
+  'click',
+  'tick',
+  'creak',
+  'step',
+]);
+
+const VOCAL_INSTRUMENT_SOUNDS = new Set(['voice', 'aah', 'ooh', 'hum', 'whisper', 'choir']);
+
+/** Classify a part's instrument sound + clef into a notation rendering kind. */
+export function classifyInstrumentKind(sound: string, clef?: ClefKind): InstrumentRenderKind {
+  const lower = sound.trim().toLowerCase();
+  if (clef === 'percussion' || PERCUSSION_SOUNDS.has(lower)) return 'percussion';
+  if (VOCAL_INSTRUMENT_SOUNDS.has(lower)) return 'voice';
+  if (clef === 'bass' || lower === 'bass') return 'bass';
+  return 'melodic';
+}
+
+export interface PercussionLaneSpec {
+  readonly step: number;
+  readonly code: string;
+  readonly label: string;
+  readonly notehead: 'oval' | 'x' | 'x-circle' | 'diamond';
+}
+
+/** Standard 5-line drum-kit staff mapping (step 0 = bottom line, step 8 = top line). */
+export const PERCUSSION_LANES: readonly PercussionLaneSpec[] = [
+  { step: 1, code: 'bd', label: 'Kick (bd)', notehead: 'oval' },
+  { step: 2, code: 'lt', label: 'Floor Tom (lt)', notehead: 'oval' },
+  { step: 3, code: 'mt', label: 'Mid Tom (mt)', notehead: 'oval' },
+  { step: 4, code: 'sd', label: 'Snare (sd)', notehead: 'oval' },
+  { step: 5, code: 'ht', label: 'High Tom (ht)', notehead: 'oval' },
+  { step: 6, code: 'rd', label: 'Ride (rd)', notehead: 'x' },
+  { step: 7, code: 'hh', label: 'Hi-Hat (hh)', notehead: 'x' },
+  { step: 8, code: 'oh', label: 'Open Hat (oh)', notehead: 'x-circle' },
+  { step: 9, code: 'cr', label: 'Crash (cr)', notehead: 'x-circle' },
+  { step: 10, code: 'cp', label: 'Clap (cp)', notehead: 'diamond' },
+];
+
+/** Resolve a percussion staff step to its drum-kit lane specification. */
+export function percussionLaneForStep(step: number): PercussionLaneSpec {
+  const exact = PERCUSSION_LANES.find((l) => l.step === step);
+  if (exact) return exact;
+  const first = PERCUSSION_LANES[0];
+  const last = PERCUSSION_LANES[PERCUSSION_LANES.length - 1];
+  if (step <= 1 && first) return first;
+  if (step >= 10 && last) return last;
+  return { step, code: 'rim', label: `Percussion (${String(step)})`, notehead: step >= 6 ? 'x' : 'oval' };
+}
+
+/** Extract a space-separated voice script from all notes in a part's primary voice. */
+export function getVoiceScript(doc: ScoreDocument, partIndex: number): string {
+  const staff = doc.parts[partIndex]?.staves[0];
+  if (!staff) return '';
+  const tokens: string[] = [];
+  for (const m of staff.measures) {
+    const v = m.voices[0];
+    if (!v) continue;
+    for (const it of v.items) {
+      if (it.kind !== 'note') continue;
+      if (it.lyric?.melisma) tokens.push('_');
+      else if (it.lyric?.text) {
+        tokens.push(it.lyric.phoneme ? `${it.lyric.text}/${it.lyric.phoneme}` : it.lyric.text);
+      }
+    }
+  }
+  return tokens.join(' ');
+}
+
+/**
+ * Apply a space-separated voice script (e.g. `"la la shee _ oh"`) sequentially across
+ * the notes of `partIndex` (primary voice). `_` marks a melisma hold; `word/phoneme`
+ * sets an explicit phoneme override.
+ */
+export function applyVoiceScript(doc: ScoreDocument, partIndex: number, script: string): ScoreDocument {
+  const part = doc.parts[partIndex];
+  if (!part) return doc;
+  const tokens = script
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length > 0);
+  let tokIdx = 0;
+
+  const parts = doc.parts.map((p, pi) => {
+    if (pi !== partIndex) return p;
+    const staves = p.staves.map((staff, si) => {
+      if (si !== 0) return staff;
+      const measures = staff.measures.map((m) => {
+        const voices = m.voices.map((v, vi) => {
+          if (vi !== 0) return v;
+          const items = v.items.map((it) => {
+            if (it.kind !== 'note') return it;
+            const tok = tokens[tokIdx++];
+            const copy: NoteItem = { ...it };
+            delete (copy as { lyric?: LyricSpec }).lyric;
+            if (!tok) return copy;
+            if (tok === '_') {
+              return { ...copy, lyric: { text: '_', melisma: true } };
+            }
+            const slash = tok.indexOf('/');
+            if (slash > 0 && slash < tok.length - 1) {
+              return { ...copy, lyric: { text: tok.slice(0, slash), phoneme: tok.slice(slash + 1) } };
+            }
+            return { ...copy, lyric: { text: tok } };
+          });
+          return { ...v, items };
+        });
+        return { ...m, voices };
+      });
+      return { ...staff, measures };
+    });
+    return { ...p, staves };
+  });
+  return { ...doc, parts };
+}
+
+/** Delete multiple selected items in a single atomic operation (converting notes to rests when `toRest` is true). */
+export function deleteItems(doc: ScoreDocument, itemIds: ReadonlySet<ScoreId>, toRest = true): ScoreDocument {
+  if (itemIds.size === 0) return doc;
+  const parts = doc.parts.map((part) => ({
+    ...part,
+    staves: part.staves.map((staff) => ({
+      ...staff,
+      measures: staff.measures.map((measure, mi) => {
+        const mLen = measureLength(effectiveTimeAt(staff, mi));
+        const voices = measure.voices.map((voice) => {
+          if (!voice.items.some((it) => itemIds.has(it.id))) return voice;
+          if (toRest) {
+            const remaining = extractTimedNotes(voice).filter((e) => !itemIds.has(e.item.id));
+            return { ...voice, items: rebuildVoiceFromTimedNotes(remaining, mLen) };
+          }
+          const filtered = voice.items.filter((it) => !itemIds.has(it.id));
+          return { ...voice, items: filtered.length > 0 ? filtered : buildRestsForGap(mLen, mLen, true) };
+        });
+        return { ...measure, voices };
+      }),
+    })),
+  }));
+  return {
+    ...doc,
+    parts,
+    hairpins: doc.hairpins.filter((h) => !itemIds.has(h.startItemId) && !itemIds.has(h.endItemId)),
+  };
+}
+
+/** Shift the pitch of all selected notes atomically. */
+export function shiftItemsPitch(
+  doc: ScoreDocument,
+  itemIds: ReadonlySet<ScoreId>,
+  delta: number,
+  mode: 'diatonic' | 'chromatic' = 'diatonic',
+): ScoreDocument {
+  if (itemIds.size === 0 || delta === 0) return doc;
+  const parts = doc.parts.map((part) => ({
+    ...part,
+    staves: part.staves.map((staff) => ({
+      ...staff,
+      measures: staff.measures.map((measure, mi) => {
+        const key = effectiveKeyAt(staff, mi);
+        const voices = measure.voices.map((voice) => {
+          if (!voice.items.some((it) => it.kind === 'note' && itemIds.has(it.id))) return voice;
+          const items = voice.items.map((it) => {
+            if (it.kind !== 'note' || !itemIds.has(it.id)) return it;
+            const pitches = it.pitches.map((p) =>
+              mode === 'diatonic' ? diatonicStep(p, delta, key) : transposeSpelled(p, delta, key),
+            );
+            return { ...it, pitches };
+          });
+          return { ...voice, items };
+        });
+        return { ...measure, voices };
+      }),
+    })),
+  }));
+  return { ...doc, parts };
+}
+
+/**
+ * Move all selected notes simultaneously in time (`deltaTime` in whole-note rational units)
+ * and optionally in pitch (`deltaPitchSteps`), preserving relative spacing and clean rests.
+ */
+export function shiftItemsTime(
+  doc: ScoreDocument,
+  itemIds: ReadonlySet<ScoreId>,
+  deltaTime: Rational,
+  deltaPitchSteps = 0,
+  pitchMode: 'diatonic' | 'chromatic' = 'diatonic',
+): ScoreDocument {
+  if (itemIds.size === 0) return doc;
+  if (eq(deltaTime, ZERO) && deltaPitchSteps === 0) return doc;
+  if (eq(deltaTime, ZERO)) return shiftItemsPitch(doc, itemIds, deltaPitchSteps, pitchMode);
+
+  const parts = doc.parts.map((part) => ({
+    ...part,
+    staves: part.staves.map((staff) => {
+      // Precompute measure start times and lengths for this staff
+      const mStarts: Rational[] = [];
+      const mLens: Rational[] = [];
+      let totalLen = ZERO;
+      for (let mi = 0; mi < staff.measures.length; mi++) {
+        mStarts.push(totalLen);
+        const mLen = measureLength(effectiveTimeAt(staff, mi));
+        mLens.push(mLen);
+        totalLen = add(totalLen, mLen);
+      }
+
+      // Check if this staff contains any selected notes
+      const maxVoices = staff.measures.reduce((m, meas) => Math.max(m, meas.voices.length), 1);
+      let staffHasSel = false;
+      for (const meas of staff.measures) {
+        for (const v of meas.voices) {
+          if (v.items.some((it) => it.kind === 'note' && itemIds.has(it.id))) {
+            staffHasSel = true;
+            break;
+          }
+        }
+        if (staffHasSel) break;
+      }
+      if (!staffHasSel) return staff;
+
+      // Process each voice track independently across all measures
+      const nextVoiceItemsByMeasure: VoiceItem[][][] = staff.measures.map((m) => m.voices.map((v) => [...v.items]));
+
+      for (let vi = 0; vi < maxVoices; vi++) {
+        const unselectedByMeasure: { onset: Rational; item: NoteItem }[][] = staff.measures.map(() => []);
+        const selectedGlobal: { globalOnset: Rational; item: NoteItem }[] = [];
+
+        for (let mi = 0; mi < staff.measures.length; mi++) {
+          const v = staff.measures[mi]?.voices[vi];
+          if (!v) continue;
+          const mStart = mStarts[mi] ?? ZERO;
+          for (const entry of extractTimedNotes(v)) {
+            if (itemIds.has(entry.item.id)) {
+              selectedGlobal.push({ globalOnset: add(mStart, entry.onset), item: entry.item });
+            } else {
+              unselectedByMeasure[mi]?.push(entry);
+            }
+          }
+        }
+
+        const firstSel = selectedGlobal[0];
+        if (!firstSel) continue;
+
+        // Clamp deltaTime so the earliest selected note stays >= 0 and latest stays < totalLen
+        let effectiveDelta = deltaTime;
+        let minOnset = firstSel.globalOnset;
+        let maxOnset = firstSel.globalOnset;
+        for (const s of selectedGlobal) {
+          if (lt(s.globalOnset, minOnset)) minOnset = s.globalOnset;
+          if (gt(s.globalOnset, maxOnset)) maxOnset = s.globalOnset;
+        }
+        if (lt(add(minOnset, effectiveDelta), ZERO)) {
+          effectiveDelta = sub(ZERO, minOnset);
+        }
+        if (gte(add(maxOnset, effectiveDelta), totalLen)) {
+          // Keep at least 1/64th inside totalLen
+          const maxAllowed = sub(sub(totalLen, rat(1, 64)), maxOnset);
+          if (lt(maxAllowed, effectiveDelta)) effectiveDelta = maxAllowed;
+        }
+
+        const movedByMeasure: { onset: Rational; item: NoteItem }[][] = staff.measures.map(() => []);
+        for (const s of selectedGlobal) {
+          const newGlobal = add(s.globalOnset, effectiveDelta);
+          // Find target measure
+          let targetMi = 0;
+          for (let mi = 0; mi < staff.measures.length; mi++) {
+            const ms = mStarts[mi] ?? ZERO;
+            const me = add(ms, mLens[mi] ?? rat(1));
+            if (gte(newGlobal, ms) && lt(newGlobal, me)) {
+              targetMi = mi;
+              break;
+            }
+          }
+          const localOnset = sub(newGlobal, mStarts[targetMi] ?? ZERO);
+          let movedItem = s.item;
+          if (deltaPitchSteps !== 0) {
+            const key = effectiveKeyAt(staff, targetMi);
+            const pitches = s.item.pitches.map((p) =>
+              pitchMode === 'diatonic'
+                ? diatonicStep(p, deltaPitchSteps, key)
+                : transposeSpelled(p, deltaPitchSteps, key),
+            );
+            movedItem = { ...movedItem, pitches };
+          }
+          movedByMeasure[targetMi]?.push({ onset: localOnset, item: movedItem });
+        }
+
+        // Rebuild each measure's voice merging unselected + moved selected notes
+        for (let mi = 0; mi < staff.measures.length; mi++) {
+          const v = staff.measures[mi]?.voices[vi];
+          if (!v) continue;
+          const mLen = mLens[mi] ?? rat(1);
+          const moved = movedByMeasure[mi] ?? [];
+          const unsel = (unselectedByMeasure[mi] ?? []).filter((u) => !moved.some((m) => eq(m.onset, u.onset)));
+          const merged = [...unsel, ...moved];
+          const measureRow = nextVoiceItemsByMeasure[mi];
+          if (measureRow) measureRow[vi] = rebuildVoiceFromTimedNotes(merged, mLen);
+        }
+      }
+
+      const measures = staff.measures.map((m, mi) => ({
+        ...m,
+        voices: m.voices.map((v, vi) => ({
+          ...v,
+          items: nextVoiceItemsByMeasure[mi]?.[vi] ?? v.items,
+        })),
+      }));
+      return { ...staff, measures };
+    }),
+  }));
+
+  return { ...doc, parts };
+}
+
+/**
+ * Extract a playable sub-score containing only the selected notes, trimmed to the
+ * measure range spanned by the selection. Returns `null` if no notes are selected.
+ */
+export function extractSelectionScore(doc: ScoreDocument, itemIds: ReadonlySet<ScoreId>): ScoreDocument | null {
+  if (itemIds.size === 0) return null;
+  let minMeasure = Infinity;
+  let maxMeasure = -1;
+
+  for (const part of doc.parts) {
+    for (const staff of part.staves) {
+      for (let mi = 0; mi < staff.measures.length; mi++) {
+        const m = staff.measures[mi];
+        if (!m) continue;
+        for (const v of m.voices) {
+          if (v.items.some((it) => it.kind === 'note' && itemIds.has(it.id))) {
+            if (mi < minMeasure) minMeasure = mi;
+            if (mi > maxMeasure) maxMeasure = mi;
+          }
+        }
+      }
+    }
+  }
+
+  if (maxMeasure < 0 || minMeasure === Infinity) return null;
+
+  const parts: Part[] = [];
+  for (const part of doc.parts) {
+    let keptCount = 0;
+    const staves: Staff[] = part.staves.map((staff) => {
+      const measures: Measure[] = [];
+      for (let mi = minMeasure; mi <= maxMeasure; mi++) {
+        const m = staff.measures[mi];
+        if (!m) continue;
+        const ts = effectiveTimeAt(staff, mi);
+        const ks = effectiveKeyAt(staff, mi);
+        const clef = effectiveClefAt(staff, mi);
+        const mLen = measureLength(ts);
+        const voices: Voice[] = m.voices.map((v) => {
+          const kept = extractTimedNotes(v).filter((e) => itemIds.has(e.item.id));
+          keptCount += kept.length;
+          return { ...v, items: rebuildVoiceFromTimedNotes(kept, mLen) };
+        });
+        measures.push({
+          ...m,
+          ...(mi === minMeasure ? { timeSignature: ts, keySignature: ks, clef } : undefined),
+          voices,
+        });
+      }
+      return { ...staff, measures };
+    });
+    if (keptCount > 0) {
+      parts.push({ ...part, muted: false, staves });
+    }
+  }
+
+  if (parts.length === 0) return null;
+  return {
+    ...doc,
+    title: `${doc.title ?? 'Score'} (Selection)`,
+    parts,
+    hairpins: doc.hairpins.filter((h) => itemIds.has(h.startItemId) && itemIds.has(h.endItemId)),
+  };
 }
 
 /** Add a crescendo/decrescendo hairpin between two items. */

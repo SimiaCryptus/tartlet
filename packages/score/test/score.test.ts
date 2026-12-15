@@ -7,33 +7,44 @@ import {
   ScoreHistory,
   addMeasure,
   addPart,
+  applyVoiceScript,
+  classifyInstrumentKind,
   clefStaffPosition,
   computeDuration,
   createBlankScore,
   createSampleMelodyScore,
   decodeScore,
   deleteItem,
+  deleteItems,
   encodeScore,
   ensureVoiceCount,
+  extractSelectionScore,
+  findItem,
   freezeEventsToScore,
   getItemOnset,
   getScoreLibraryEntry,
+  getVoiceScript,
   insertNote,
   lowerPartToScoreNode,
   midiToSpelled,
   moveNoteToTime,
   parseSpelledPitch,
+  percussionLaneForStep,
   placeNoteAtTime,
   removePitchFromNote,
   respellPitch,
   scoreToProgram,
   setLyric,
+  setScoreTitle,
+  shiftItemsPitch,
+  shiftItemsTime,
   shiftNotePitch,
   spelledToMidi,
   staffPositionToPitch,
   toggleArticulation,
   toggleDot,
   toggleTie,
+  updatePart,
 } from '../src';
 
 describe('@tartlet/score pitch theory', () => {
@@ -252,5 +263,83 @@ describe('@tartlet/score commands, undo/redo, codec & freeze', () => {
         }
       }
     }
+  });
+
+  it('renames score titles and parts and classifies instrument rendering kinds', () => {
+    const doc = createSampleMelodyScore();
+    const renamed = updatePart(setScoreTitle(doc, 'Midnight Sketch'), 0, { name: 'Flute Lead' });
+    expect(renamed.title).toBe('Midnight Sketch');
+    expect(renamed.parts[0]?.name).toBe('Flute Lead');
+
+    expect(classifyInstrumentKind('drums')).toBe('percussion');
+    expect(classifyInstrumentKind('bd')).toBe('percussion');
+    expect(classifyInstrumentKind('triangle', 'percussion')).toBe('percussion');
+    expect(classifyInstrumentKind('voice')).toBe('voice');
+    expect(classifyInstrumentKind('choir')).toBe('voice');
+    expect(classifyInstrumentKind('bass')).toBe('bass');
+    expect(classifyInstrumentKind('sawtooth', 'bass')).toBe('bass');
+    expect(classifyInstrumentKind('piano', 'treble')).toBe('melodic');
+
+    expect(percussionLaneForStep(1).code).toBe('bd');
+    expect(percussionLaneForStep(4).code).toBe('sd');
+    expect(percussionLaneForStep(7).notehead).toBe('x');
+    expect(percussionLaneForStep(9).notehead).toBe('x-circle');
+  });
+
+  it('applies and extracts voice scripts including melismas and phonemes', () => {
+    const doc = createSampleMelodyScore();
+    const scripted = applyVoiceScript(doc, 0, 'la _ shee/shi oh');
+    const items = scripted.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items;
+    expect(items[0]?.kind === 'note' && items[0].lyric?.text).toBe('la');
+    expect(items[1]?.kind === 'note' && items[1].lyric?.melisma).toBe(true);
+    expect(items[2]?.kind === 'note' && items[2].lyric?.text).toBe('shee');
+    expect(items[2]?.kind === 'note' && items[2].lyric?.phoneme).toBe('shi');
+    expect(items[3]?.kind === 'note' && items[3].lyric?.text).toBe('oh');
+    expect(getVoiceScript(scripted, 0)).toBe('la _ shee/shi oh');
+  });
+
+  it('moves, deletes, and extracts multi-note window selections in tone and time', () => {
+    const blank = createBlankScore({ measures: 2 });
+    const r1 = placeNoteAtTime(
+      blank,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: ZERO, pitches: [parseSpelledPitch('C4')!], baseDuration: rat(1, 4) },
+    );
+    const r2 = placeNoteAtTime(
+      r1.doc,
+      { partIndex: 0, staffIndex: 0, measureIndex: 0, voiceIndex: 0 },
+      { onset: rat(1, 4), pitches: [parseSpelledPitch('E4')!], baseDuration: rat(1, 4) },
+    );
+    const sel = new Set([r1.itemId, r2.itemId]);
+
+    // Shift selection in tone (+2 diatonic steps: C4->E4, E4->G4) and time (+3/4 bar: bar 1 beat 4 & bar 2 beat 1)
+    const moved = shiftItemsTime(r2.doc, sel, rat(3, 4), 2, 'diatonic');
+    const loc1 = findItem(moved, r1.itemId);
+    const loc2 = findItem(moved, r2.itemId);
+    expect(loc1?.measureIndex).toBe(0);
+    expect(getItemOnset(moved, r1.itemId)).toEqual(rat(3, 4));
+    expect(loc1?.item.kind === 'note' && loc1.item.pitches[0]?.letter).toBe('E');
+
+    expect(loc2?.measureIndex).toBe(1);
+    expect(getItemOnset(moved, r2.itemId)).toEqual(ZERO);
+    expect(loc2?.item.kind === 'note' && loc2.item.pitches[0]?.letter).toBe('G');
+
+    // Shift pitch only
+    const higher = shiftItemsPitch(moved, sel, 1, 'diatonic');
+    const hLoc1 = findItem(higher, r1.itemId);
+    expect(hLoc1?.item.kind === 'note' && hLoc1.item.pitches[0]?.letter).toBe('F');
+
+    // Extract playable selection sub-score
+    const subScore = extractSelectionScore(moved, sel);
+    expect(subScore).not.toBeNull();
+    expect(subScore!.parts.length).toBe(1);
+    expect(subScore!.parts[0]!.staves[0]!.measures.length).toBe(2);
+
+    // Delete selection atomically -> both measures become clean rests
+    const cleared = deleteItems(moved, sel, true);
+    expect(findItem(cleared, r1.itemId)).toBeNull();
+    expect(findItem(cleared, r2.itemId)).toBeNull();
+    expect(cleared.parts[0]!.staves[0]!.measures[0]!.voices[0]!.items[0]?.kind).toBe('rest');
+    expect(cleared.parts[0]!.staves[0]!.measures[1]!.voices[0]!.items[0]?.kind).toBe('rest');
   });
 });

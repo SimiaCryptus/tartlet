@@ -1,8 +1,9 @@
-import { type Rational, ZERO, eq, mul, rat, toNumber } from '@tartlet/time';
+import { type Rational, ZERO, eq, mul, rat, sub, toNumber } from '@tartlet/time';
 import {
   type Articulation,
   type ClefKind,
   type DynamicMark,
+  type InstrumentRenderKind,
   type KeySignature,
   type PitchLetter,
   type ScoreDocument,
@@ -14,23 +15,29 @@ import {
   addChordPitch,
   addMeasure,
   addPart,
+  applyVoiceScript,
+  classifyInstrumentKind,
   createBlankScore,
   createSampleMelodyScore,
   decodeScore,
   deleteItem,
+  deleteItems,
   deleteMeasure,
   effectiveKeyAt,
   encodeScore,
   ensureVoiceCount,
+  extractSelectionScore,
   findItem,
   formatPitch,
   getItemOnset,
   getScoreLibraryEntry,
+  getVoiceScript,
   insertNote,
   insertRest,
   keySignatureAccidentals,
   midiToSpelled,
   moveNoteToTime,
+  percussionLaneForStep,
   placeNoteAtTime,
   removePart,
   removePitchFromNote,
@@ -39,10 +46,12 @@ import {
   setItemDuration,
   setKeySignature,
   setLyric,
+  setScoreTitle,
   setStaffClef,
   setTempoBpm,
   setTimeSignature,
-  shiftNotePitch,
+  shiftItemsPitch,
+  shiftItemsTime,
   spelledToMidi,
   staffPositionToPitch,
   toggleArticulation,
@@ -52,7 +61,14 @@ import {
 } from '@tartlet/score';
 import { parseAbc, printAbc } from '@tartlet/abc';
 import { exportScoreToMidi, exportScoreToMusicXml, importMidiToScore, importMusicXmlToScore } from '@tartlet/exchange';
-import { type LayoutIndex, type StaffGeometry, engraveScore, xToQuantizedBeat, yToStaffStep } from './engraver';
+import {
+  type LayoutIndex,
+  type SheetTool,
+  type StaffGeometry,
+  engraveScore,
+  xToQuantizedBeat,
+  yToStaffStep,
+} from './engraver';
 import { type PianoRollLayout, renderPianoRoll } from './pianoroll';
 
 export type ScoreViewMode = 'sheet' | 'pianoroll' | 'abc' | 'json';
@@ -78,6 +94,8 @@ export interface ScoreEditorOptions {
   readonly onAudition?: (midi: number, sound: string) => void;
   /** Called when the user clicks "Play Score" / "Stop". */
   readonly onPlayScore?: (score: ScoreDocument) => void;
+  /** Called when the user plays the current window/cursor selection. */
+  readonly onPlaySelection?: (selectionScore: ScoreDocument) => void;
   /** Called when the user clicks "Send to Tartlet Code" to push generated `abc(...)` Tartlet source. */
   readonly onSendToCode?: (tartletSource: string) => void;
   /** Called when the user clicks "Freeze Pattern → Score" to capture current Strudel output. */
@@ -93,20 +111,39 @@ export interface ScoreEditorHandle {
   destroy(): void;
 }
 
-const SOUND_OPTIONS: readonly string[] = [
-  'triangle',
-  'sine',
-  'sawtooth',
-  'square',
-  'voice',
-  'choir',
-  'aah',
-  'ooh',
-  'hum',
-  'rhodes',
-  'piano',
-  'bass',
+const MELODIC_SOUND_OPTIONS: readonly string[] = ['triangle', 'sine', 'sawtooth', 'square', 'rhodes', 'piano', 'bass'];
+
+const VOCAL_SOUND_OPTIONS: readonly string[] = ['voice', 'choir', 'aah', 'ooh', 'hum', 'whisper'];
+
+const PERCUSSION_SOUND_OPTIONS: readonly string[] = [
+  'drums',
+  'bd',
+  'sd',
+  'hh',
+  'oh',
+  'cp',
+  'rim',
+  'lt',
+  'mt',
+  'ht',
+  'cr',
+  'rd',
 ];
+
+const ALL_CLEFS: readonly ClefKind[] = ['treble', 'bass', 'alto', 'tenor', 'treble-8vb', 'percussion'];
+
+function instrumentBadge(kind: InstrumentRenderKind): string {
+  switch (kind) {
+    case 'percussion':
+      return '🥁';
+    case 'voice':
+      return '🎤';
+    case 'bass':
+      return '🎸';
+    default:
+      return '🎹';
+  }
+}
 
 const KEY_PRESETS: readonly { label: string; key: KeySignature }[] = [
   { label: 'C major', key: { fifths: 0, mode: 'major' } },
@@ -213,34 +250,145 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
   let viewMode: ScoreViewMode = 'sheet';
   let activePartIdx = 0;
   let activeVoiceIdx = 0;
-  let selectedItemId: ScoreId | null = null;
+  let selectedItemIds = new Set<ScoreId>();
   let selectedPitchIndex: number | undefined = undefined;
   let activeDuration: Rational = rat(1, 4);
   let activeDots: 0 | 1 | 2 = 0;
-  let noteEntryMode = true;
+  let activeTool: SheetTool = 'cursor';
+  let openSettingsPartIdx: number | null = null;
   let teachMode = true;
   let playheadCycle: number | null = null;
   let currentSheetSvg: SVGSVGElement | null = null;
   let currentSheetLayout: LayoutIndex | null = null;
-  let dragState: {
-    readonly itemId: ScoreId;
-    readonly partIndex: number;
-    readonly pitchIndex: number;
+  let selectionPlayTimers: ReturnType<typeof setTimeout>[] = [];
+
+  const getPrimarySelectedId = (): ScoreId | null => {
+    for (const id of selectedItemIds) return id;
+    return null;
+  };
+  const setSingleSelection = (id: ScoreId | null, pitchIdx?: number): void => {
+    selectedItemIds = id ? new Set([id]) : new Set();
+    selectedPitchIndex = pitchIdx;
+  };
+  const clearSelection = (): void => {
+    selectedItemIds = new Set();
+    selectedPitchIndex = undefined;
+  };
+
+  let dragState:
+    | {
+        readonly mode: 'single';
+        readonly itemId: ScoreId;
+        readonly partIndex: number;
+        readonly pitchIndex: number;
+        readonly origDoc: ScoreDocument;
+        readonly origMeasureIndex: number;
+        readonly origOnset: Rational;
+        readonly origPitches: readonly SpelledPitch[];
+        lastMeasureIndex: number;
+        lastOnset: Rational;
+        lastMidi: number;
+        previewDoc: ScoreDocument;
+        moved: boolean;
+      }
+    | {
+        readonly mode: 'group';
+        readonly anchorItemId: ScoreId;
+        readonly partIndex: number;
+        readonly origDoc: ScoreDocument;
+        readonly itemIds: ReadonlySet<ScoreId>;
+        readonly origMeasureIndex: number;
+        readonly origOnset: Rational;
+        readonly origStep: number;
+        lastDeltaTime: Rational;
+        lastDeltaStep: number;
+        previewDoc: ScoreDocument;
+        moved: boolean;
+      }
+    | null = null;
+
+  let marqueeState: {
+    readonly startX: number;
+    readonly startY: number;
+    curX: number;
+    curY: number;
+    readonly additive: boolean;
+    readonly baseSelection: ReadonlySet<ScoreId>;
+  } | null = null;
+
+  let deleteSweepState: {
     readonly origDoc: ScoreDocument;
-    readonly origMeasureIndex: number;
-    readonly origOnset: Rational;
-    readonly origPitches: readonly SpelledPitch[];
-    lastMeasureIndex: number;
-    lastOnset: Rational;
-    lastMidi: number;
+    readonly hitIds: Set<ScoreId>;
     previewDoc: ScoreDocument;
-    moved: boolean;
   } | null = null;
 
   const snapGrid = (): Rational => (toNumber(activeDuration) <= 1 / 8 ? activeDuration : rat(1, 8));
   const formatBeat = (onset: Rational, ts: TimeSignature): string => {
     const beatNum = toNumber(onset) * ts.beatUnit + 1;
     return Number.isInteger(beatNum) ? String(beatNum) : beatNum.toFixed(1);
+  };
+
+  const stopSelectionAudition = (): void => {
+    for (const t of selectionPlayTimers) clearTimeout(t);
+    selectionPlayTimers = [];
+  };
+
+  const playCurrentSelection = (): void => {
+    if (selectedItemIds.size === 0) return;
+    const subScore = extractSelectionScore(history.doc, selectedItemIds);
+    if (!subScore) {
+      setStatus('Select one or more notes to play selection.');
+      return;
+    }
+    if (opts.onPlaySelection) {
+      opts.onPlaySelection(subScore);
+      setStatus(`Playing selection (${String(selectedItemIds.size)} note${selectedItemIds.size === 1 ? '' : 's'}).`);
+      return;
+    }
+    if (opts.onAudition) {
+      stopSelectionAudition();
+      const bpm = Math.max(20, toNumber(subScore.defaultTempoBpm));
+      const secPerWhole = 240 / bpm;
+      const scheduled: { delayMs: number; midi: number; sound: string }[] = [];
+      for (const part of subScore.parts) {
+        const staff = part.staves[0];
+        if (!staff) continue;
+        let mStart = 0;
+        for (const m of staff.measures) {
+          const ts = m.timeSignature ?? { beats: 4, beatUnit: 4 };
+          const mLen = ts.beats / ts.beatUnit;
+          for (const v of m.voices) {
+            let off = 0;
+            for (const it of v.items) {
+              if (it.kind === 'note') {
+                for (const p of it.pitches) {
+                  scheduled.push({
+                    delayMs: Math.round((mStart + off) * secPerWhole * 1000),
+                    midi: Math.round(spelledToMidi(p)),
+                    sound: part.instrument.sound,
+                  });
+                }
+              }
+              off += toNumber(it.duration);
+            }
+          }
+          mStart += mLen;
+        }
+      }
+      if (scheduled.length > 0) {
+        const minDelay = Math.min(...scheduled.map((s) => s.delayMs));
+        for (const ev of scheduled) {
+          const t = setTimeout(() => {
+            opts.onAudition?.(ev.midi, ev.sound);
+          }, ev.delayMs - minDelay);
+          selectionPlayTimers.push(t);
+        }
+        setStatus(`Playing selection (${String(selectedItemIds.size)} note${selectedItemIds.size === 1 ? '' : 's'}).`);
+        return;
+      }
+    }
+    opts.onPlayScore?.(subScore);
+    setStatus(`Playing selection (${String(selectedItemIds.size)} note${selectedItemIds.size === 1 ? '' : 's'}).`);
   };
 
   container.classList.add('ts-editor-root');
@@ -255,6 +403,10 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
   const partsBar = document.createElement('div');
   partsBar.className = 'ts-parts-bar';
+
+  const selectionBar = document.createElement('div');
+  selectionBar.className = 'ts-selection-bar';
+  selectionBar.hidden = true;
 
   const stage = document.createElement('div');
   stage.className = 'ts-stage';
@@ -301,7 +453,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     tooltipEl.hidden = true;
   };
 
-  container.replaceChildren(toolbar, subbar, partsBar, stage, statusBar, fileInput, tooltipEl);
+  container.replaceChildren(toolbar, subbar, partsBar, selectionBar, stage, statusBar, fileInput, tooltipEl);
 
   const setStatus = (msg: string): void => {
     statusBar.textContent = msg;
@@ -357,6 +509,23 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     }
     toolbar.appendChild(tabs);
 
+    // Editable Melody / Score title
+    const titleIn = document.createElement('input');
+    titleIn.type = 'text';
+    titleIn.className = 'ts-input ts-title-input';
+    titleIn.value = history.doc.title ?? 'Untitled Melody';
+    titleIn.setAttribute('aria-label', 'Score or melody title');
+    titleIn.title = 'Rename melody / score title (Enter to save)';
+    titleIn.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') titleIn.blur();
+    });
+    titleIn.addEventListener('change', () => {
+      const next = setScoreTitle(history.doc, titleIn.value);
+      if (next !== history.doc) commit(next, `Renamed score to "${next.title ?? ''}".`);
+    });
+    toolbar.appendChild(titleIn);
+
     // Transport & Tartlet bridge
     const actions = document.createElement('div');
     actions.className = 'ts-group';
@@ -411,8 +580,9 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
     io.appendChild(
       btn('New', 'Create blank 4-bar score', () => {
-        selectedItemId = null;
+        clearSelection();
         activePartIdx = 0;
+        openSettingsPartIdx = null;
         commit(createBlankScore(), 'Created blank score.');
       }),
     );
@@ -441,8 +611,9 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     libSel.addEventListener('change', () => {
       const entry = getScoreLibraryEntry(libSel.value);
       if (!entry) return;
-      selectedItemId = null;
+      clearSelection();
       activePartIdx = 0;
+      openSettingsPartIdx = null;
       commit(entry.create(), `Loaded "${entry.title}" (${entry.composer} · ${entry.meterLabel} · ${entry.keyLabel}).`);
     });
     io.appendChild(libSel);
@@ -493,24 +664,122 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     toolbar.appendChild(io);
   };
 
+  const buildSoundSelect = (currentSound: string, onChange: (sound: string) => void): HTMLSelectElement => {
+    const soundSel = document.createElement('select');
+    soundSel.className = 'ts-select ts-sound-sel';
+    soundSel.title = 'Tartlet instrument (melodic, vocal, percussion, or custom)';
+
+    const addGroup = (label: string, items: readonly { value: string; text: string }[]): void => {
+      if (items.length === 0) return;
+      const g = document.createElement('optgroup');
+      g.label = label;
+      for (const it of items) {
+        const o = document.createElement('option');
+        o.value = it.value;
+        o.textContent = it.text;
+        if (currentSound === it.value) o.selected = true;
+        g.appendChild(o);
+      }
+      soundSel.appendChild(g);
+    };
+
+    if (customInstruments.length > 0) {
+      addGroup(
+        'My Instruments',
+        customInstruments.map((c) => ({ value: c.id, text: c.name })),
+      );
+    }
+    addGroup(
+      'Melodic / Synth',
+      MELODIC_SOUND_OPTIONS.map((s) => ({ value: s, text: s })),
+    );
+    addGroup(
+      'Voice / Vocal',
+      VOCAL_SOUND_OPTIONS.map((s) => ({ value: s, text: s })),
+    );
+    addGroup(
+      'Percussion / Drums',
+      PERCUSSION_SOUND_OPTIONS.map((s) => ({ value: s, text: s })),
+    );
+
+    // Preserve any unknown/custom sound not listed above
+    const known = new Set([
+      ...customInstruments.map((c) => c.id),
+      ...MELODIC_SOUND_OPTIONS,
+      ...VOCAL_SOUND_OPTIONS,
+      ...PERCUSSION_SOUND_OPTIONS,
+    ]);
+    if (!known.has(currentSound)) {
+      const o = document.createElement('option');
+      o.value = currentSound;
+      o.textContent = currentSound;
+      o.selected = true;
+      soundSel.appendChild(o);
+    }
+
+    soundSel.addEventListener('change', () => {
+      onChange(soundSel.value);
+    });
+    return soundSel;
+  };
+
+  const changePartSound = (partIndex: number, newSound: string): void => {
+    const part = history.doc.parts[partIndex];
+    if (!part) return;
+    const chosenCustom = customInstruments.find((c) => c.id === newSound);
+    const label = chosenCustom ? chosenCustom.name : newSound;
+    const curClef = part.staves[0]?.clef ?? 'treble';
+    const nextKind = classifyInstrumentKind(newSound);
+    let nextDoc = updatePart(history.doc, partIndex, { instrument: { ...part.instrument, sound: newSound } });
+    if (nextKind === 'percussion' && curClef !== 'percussion') {
+      nextDoc = setStaffClef(nextDoc, partIndex, 0, 'percussion');
+    } else if (nextKind === 'bass' && curClef !== 'bass') {
+      nextDoc = setStaffClef(nextDoc, partIndex, 0, 'bass');
+    } else if (nextKind !== 'percussion' && curClef === 'percussion') {
+      nextDoc = setStaffClef(nextDoc, partIndex, 0, 'treble');
+    }
+    commit(nextDoc, `Set ${part.name} instrument to ${label} (${nextKind}).`);
+  };
+
   const renderSubbar = (): void => {
     subbar.replaceChildren();
     const doc = history.doc;
+    const primarySel = getPrimarySelectedId();
 
-    // Entry toggle, Voice selector & Duration palette
+    // Tool selector: Cursor / Insert / Delete
+    const toolsSeg = document.createElement('div');
+    toolsSeg.className = 'ts-seg ts-tools-seg';
+    const tools: readonly { id: SheetTool; label: string; title: string }[] = [
+      { id: 'cursor', label: '↖ Cursor', title: 'Cursor & Window Selection tool (V) — click/drag notes or box-select' },
+      { id: 'insert', label: '✎ Insert', title: 'Insert tool (I) — click staff or press A–G to place notes' },
+      { id: 'delete', label: '✕ Delete', title: 'Delete tool (D) — click or sweep across notes to erase' },
+    ];
+    for (const t of tools) {
+      toolsSeg.appendChild(
+        btn(
+          t.label,
+          t.title,
+          () => {
+            activeTool = t.id;
+            renderSubbar();
+            renderStage();
+            setStatus(
+              t.id === 'cursor'
+                ? 'Cursor tool — click/drag notes, or drag empty space to window-select multiple notes.'
+                : t.id === 'insert'
+                  ? 'Insert tool — click staff to place/stack notes at exact beat, or press A–G / R.'
+                  : 'Delete tool — click or sweep over notes to erase them.',
+            );
+          },
+          activeTool === t.id ? 'ts-btn-active' : '',
+        ),
+      );
+    }
+    subbar.appendChild(toolsSeg);
+
+    // Voice selector & Duration palette
     const pal = document.createElement('div');
     pal.className = 'ts-group';
-    pal.appendChild(
-      btn(
-        noteEntryMode ? '✎ Entry: ON' : '✎ Entry: OFF',
-        'Toggle keyboard/click note entry mode (N)',
-        () => {
-          noteEntryMode = !noteEntryMode;
-          renderSubbar();
-        },
-        noteEntryMode ? 'ts-btn-active' : '',
-      ),
-    );
     const activePartVoices = doc.parts[activePartIdx]?.staves[0]?.measures[0]?.voices.length ?? 1;
     const voiceCount = Math.max(activePartVoices, activeVoiceIdx + 1);
     for (let vi = 0; vi < voiceCount; vi++) {
@@ -549,8 +818,8 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           `${d.label} note (key ${d.key})`,
           () => {
             activeDuration = d.rat;
-            if (selectedItemId)
-              commit(setItemDuration(history.doc, selectedItemId, d.rat, activeDots), `Set duration to ${d.label}.`);
+            if (primarySel)
+              commit(setItemDuration(history.doc, primarySel, d.rat, activeDots), `Set duration to ${d.label}.`);
             else renderSubbar();
           },
           isCur ? 'ts-btn-active' : '',
@@ -563,7 +832,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         'Toggle dotted duration (.)',
         () => {
           activeDots = activeDots === 0 ? 1 : 0;
-          if (selectedItemId) commit(toggleDot(history.doc, selectedItemId), 'Toggled dot.');
+          if (primarySel) commit(toggleDot(history.doc, primarySel), 'Toggled dot.');
           else renderSubbar();
         },
         activeDots > 0 ? 'ts-btn-active' : '',
@@ -571,12 +840,12 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     );
     pal.appendChild(
       btn('⌒ Tie', 'Toggle tie to next note (T)', () => {
-        if (selectedItemId) commit(toggleTie(history.doc, selectedItemId), 'Toggled tie.');
+        if (primarySel) commit(toggleTie(history.doc, primarySel), 'Toggled tie.');
       }),
     );
     pal.appendChild(
       btn('♯/♭', 'Respell enharmonically (J)', () => {
-        if (selectedItemId) commit(respellNote(history.doc, selectedItemId), 'Respelled pitch.');
+        if (primarySel) commit(respellNote(history.doc, primarySel), 'Respelled pitch.');
       }),
     );
     subbar.appendChild(pal);
@@ -592,7 +861,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     for (const a of arts) {
       expr.appendChild(
         btn(a.label, `Toggle ${a.id} on selected note`, () => {
-          if (selectedItemId) commit(toggleArticulation(history.doc, selectedItemId, a.id), `Toggled ${a.id}.`);
+          if (primarySel) commit(toggleArticulation(history.doc, primarySel, a.id), `Toggled ${a.id}.`);
         }),
       );
     }
@@ -606,12 +875,9 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         .map((d) => `<option value="${d}">${d}</option>`)
         .join('');
     dynSel.addEventListener('change', () => {
-      if (!selectedItemId) return;
+      if (!primarySel) return;
       const val = dynSel.value as DynamicMark | '';
-      commit(
-        setDynamic(history.doc, selectedItemId, val || undefined),
-        val ? `Set dynamic ${val}.` : 'Cleared dynamic.',
-      );
+      commit(setDynamic(history.doc, primarySel, val || undefined), val ? `Set dynamic ${val}.` : 'Cleared dynamic.');
       dynSel.value = '';
     });
     expr.appendChild(dynSel);
@@ -622,16 +888,16 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     lyricInput.className = 'ts-input ts-lyric-input';
     lyricInput.placeholder = 'Lyric / syl…';
     lyricInput.title = 'Attach vocal syllable to selected note (press Enter)';
-    const selLoc = selectedItemId ? findItem(doc, selectedItemId) : null;
+    const selLoc = primarySel ? findItem(doc, primarySel) : null;
     if (selLoc?.item.kind === 'note' && selLoc.item.lyric) {
       lyricInput.value = selLoc.item.lyric.text;
     }
     lyricInput.addEventListener('keydown', (e) => {
       e.stopPropagation();
-      if (e.key === 'Enter' && selectedItemId) {
+      if (e.key === 'Enter' && primarySel) {
         const txt = lyricInput.value.trim();
         commit(
-          setLyric(history.doc, selectedItemId, txt ? { text: txt } : undefined),
+          setLyric(history.doc, primarySel, txt ? { text: txt } : undefined),
           txt ? `Set lyric "${txt}".` : 'Cleared lyric.',
         );
       }
@@ -709,74 +975,129 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     subbar.appendChild(meta);
   };
 
+  const renderSelectionBar = (): void => {
+    selectionBar.replaceChildren();
+    if (selectedItemIds.size === 0) {
+      selectionBar.hidden = true;
+      return;
+    }
+    selectionBar.hidden = false;
+    const count = selectedItemIds.size;
+    const badge = document.createElement('span');
+    badge.className = 'ts-sel-badge';
+    badge.textContent = `${String(count)} note${count === 1 ? '' : 's'} selected`;
+    selectionBar.appendChild(badge);
+
+    const moveGroup = document.createElement('div');
+    moveGroup.className = 'ts-group';
+    moveGroup.appendChild(
+      btn('↑ Tone', 'Move selection up 1 step (↑)', () => {
+        commit(shiftItemsPitch(history.doc, selectedItemIds, 1, 'diatonic'), 'Shifted selection pitch up.');
+      }),
+    );
+    moveGroup.appendChild(
+      btn('↓ Tone', 'Move selection down 1 step (↓)', () => {
+        commit(shiftItemsPitch(history.doc, selectedItemIds, -1, 'diatonic'), 'Shifted selection pitch down.');
+      }),
+    );
+    moveGroup.appendChild(
+      btn('← Time', 'Move selection earlier by 1 grid step (←)', () => {
+        const delta = sub(ZERO, snapGrid());
+        commit(shiftItemsTime(history.doc, selectedItemIds, delta), 'Moved selection earlier.');
+      }),
+    );
+    moveGroup.appendChild(
+      btn('→ Time', 'Move selection later by 1 grid step (→)', () => {
+        commit(shiftItemsTime(history.doc, selectedItemIds, snapGrid()), 'Moved selection later.');
+      }),
+    );
+    selectionBar.appendChild(moveGroup);
+
+    const actGroup = document.createElement('div');
+    actGroup.className = 'ts-group';
+    actGroup.appendChild(
+      btn(
+        '▶ Play Selection',
+        'Play only the selected notes (Shift+Space)',
+        () => {
+          playCurrentSelection();
+        },
+        'ts-btn-primary',
+      ),
+    );
+    actGroup.appendChild(
+      btn(
+        '✕ Delete Selection',
+        'Delete selected notes (Delete / Backspace)',
+        () => {
+          const ids = new Set(selectedItemIds);
+          clearSelection();
+          commit(deleteItems(history.doc, ids, true), `Deleted ${String(ids.size)} selected note(s).`);
+        },
+        'ts-btn-warn',
+      ),
+    );
+    actGroup.appendChild(
+      btn('Clear', 'Clear selection (Esc)', () => {
+        clearSelection();
+        renderAll();
+      }),
+    );
+    selectionBar.appendChild(actGroup);
+  };
+
   const renderPartsBar = (): void => {
     partsBar.replaceChildren();
     const doc = history.doc;
     for (let i = 0; i < doc.parts.length; i++) {
       const part = doc.parts[i];
       if (!part) continue;
+      const renderKind = classifyInstrumentKind(part.instrument.sound, part.staves[0]?.clef);
       const chip = document.createElement('div');
       chip.className = i === activePartIdx ? 'ts-part-chip ts-part-active' : 'ts-part-chip';
 
-      const nameBtn = btn(
-        part.name,
-        'Select active part for editing / Piano Roll',
-        () => {
+      const badge = document.createElement('span');
+      badge.className = 'ts-part-badge';
+      badge.textContent = instrumentBadge(renderKind);
+      badge.title = `Instrument type: ${renderKind}`;
+      chip.appendChild(badge);
+
+      const nameIn = document.createElement('input');
+      nameIn.type = 'text';
+      nameIn.className = 'ts-part-name-input';
+      nameIn.value = part.name;
+      nameIn.setAttribute('aria-label', `Rename part ${part.name}`);
+      nameIn.title = 'Click to select part · type to rename';
+      nameIn.addEventListener('focus', () => {
+        if (activePartIdx !== i) {
           activePartIdx = i;
-          renderAll();
-        },
-        'ts-part-select',
-      );
-      chip.appendChild(nameBtn);
+          renderSubbar();
+          if (viewMode === 'pianoroll') renderStage();
+        }
+      });
+      nameIn.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') nameIn.blur();
+      });
+      nameIn.addEventListener('change', () => {
+        const trimmed = nameIn.value.trim();
+        if (trimmed && trimmed !== part.name) {
+          commit(updatePart(history.doc, i, { name: trimmed }), `Renamed part to "${trimmed}".`);
+        } else {
+          nameIn.value = part.name;
+        }
+      });
+      chip.appendChild(nameIn);
 
-      const soundSel = document.createElement('select');
-      soundSel.className = 'ts-select ts-sound-sel';
-      soundSel.title = 'Tartlet synthesis/vocal instrument';
-      if (customInstruments.length > 0) {
-        const customGroup = document.createElement('optgroup');
-        customGroup.label = 'My Instruments';
-        for (const c of customInstruments) {
-          const o = document.createElement('option');
-          o.value = c.id;
-          o.textContent = c.name;
-          if (part.instrument.sound === c.id) o.selected = true;
-          customGroup.appendChild(o);
-        }
-        soundSel.appendChild(customGroup);
-
-        const builtinGroup = document.createElement('optgroup');
-        builtinGroup.label = 'Built-in';
-        for (const s of SOUND_OPTIONS) {
-          const o = document.createElement('option');
-          o.value = s;
-          o.textContent = s;
-          if (part.instrument.sound === s) o.selected = true;
-          builtinGroup.appendChild(o);
-        }
-        soundSel.appendChild(builtinGroup);
-      } else {
-        for (const s of SOUND_OPTIONS) {
-          const o = document.createElement('option');
-          o.value = s;
-          o.textContent = s;
-          if (part.instrument.sound === s) o.selected = true;
-          soundSel.appendChild(o);
-        }
-      }
-      soundSel.addEventListener('change', () => {
-        const chosenCustom = customInstruments.find((c) => c.id === soundSel.value);
-        const label = chosenCustom ? chosenCustom.name : soundSel.value;
-        commit(
-          updatePart(history.doc, i, { instrument: { ...part.instrument, sound: soundSel.value } }),
-          `Set ${part.name} sound to ${label}.`,
-        );
+      const soundSel = buildSoundSelect(part.instrument.sound, (nextSound) => {
+        changePartSound(i, nextSound);
       });
       chip.appendChild(soundSel);
 
       const clefSel = document.createElement('select');
       clefSel.className = 'ts-select ts-clef-sel';
       clefSel.title = 'Staff clef';
-      for (const c of ['treble', 'bass', 'alto', 'tenor'] as const) {
+      for (const c of ALL_CLEFS) {
         const o = document.createElement('option');
         o.value = c;
         o.textContent = c;
@@ -811,9 +1132,22 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           part.solo ? 'ts-btn-active' : '',
         ),
       );
+      chip.appendChild(
+        btn(
+          '⚙',
+          'Open part settings',
+          () => {
+            activePartIdx = i;
+            openSettingsPartIdx = openSettingsPartIdx === i ? null : i;
+            renderAll();
+          },
+          openSettingsPartIdx === i ? 'ts-btn-active' : '',
+        ),
+      );
       if (doc.parts.length > 1) {
         chip.appendChild(
           btn('×', 'Remove part', () => {
+            if (openSettingsPartIdx === i) openSettingsPartIdx = null;
             commit(removePart(history.doc, i), `Removed ${part.name}.`);
           }),
         );
@@ -822,11 +1156,27 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     }
 
     partsBar.appendChild(
-      btn('+ Part', 'Add a new instrument/vocal part', () => {
+      btn('+ Part', 'Add a new melodic part', () => {
         const n = history.doc.parts.length + 1;
         commit(
           addPart(history.doc, { name: `Part ${String(n)}`, sound: 'triangle', clef: 'treble' }),
           `Added Part ${String(n)}.`,
+        );
+      }),
+    );
+    partsBar.appendChild(
+      btn('+ Drums', 'Add a percussion / drum kit part', () => {
+        commit(
+          addPart(history.doc, { name: 'Drums', sound: 'drums', clef: 'percussion' }),
+          'Added Percussion / Drums part.',
+        );
+      }),
+    );
+    partsBar.appendChild(
+      btn('+ Voice', 'Add a vocal / voice script part', () => {
+        commit(
+          addPart(history.doc, { name: 'Voice', sound: 'voice', clef: 'treble' }),
+          'Added Voice part with vocal script lane.',
         );
       }),
     );
@@ -843,15 +1193,235 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     return { x: res.x, y: res.y };
   };
 
+  const buildPartSettingsPopover = (partIdx: number, topPx: number, leftPx: number): HTMLElement | null => {
+    const part = history.doc.parts[partIdx];
+    if (!part) return null;
+    const staff = part.staves[0];
+    const renderKind = classifyInstrumentKind(part.instrument.sound, staff?.clef);
+
+    const pop = document.createElement('div');
+    pop.className = 'ts-part-popover';
+    pop.style.top = `${String(Math.max(8, topPx))}px`;
+    pop.style.left = `${String(leftPx)}px`;
+    pop.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+    });
+
+    const head = document.createElement('div');
+    head.className = 'ts-popover-head';
+    const headTitle = document.createElement('strong');
+    headTitle.textContent = `${instrumentBadge(renderKind)} Part Settings`;
+    const closeBtn = btn(
+      '×',
+      'Close settings',
+      () => {
+        openSettingsPartIdx = null;
+        renderAll();
+      },
+      'ts-btn-ghost',
+    );
+    head.append(headTitle, closeBtn);
+    pop.appendChild(head);
+
+    const addRow = (labelText: string, control: HTMLElement): void => {
+      const row = document.createElement('label');
+      row.className = 'ts-popover-row';
+      const lbl = document.createElement('span');
+      lbl.className = 'ts-popover-lbl';
+      lbl.textContent = labelText;
+      row.append(lbl, control);
+      pop.appendChild(row);
+    };
+
+    // Name
+    const nameIn = document.createElement('input');
+    nameIn.type = 'text';
+    nameIn.className = 'ts-input';
+    nameIn.value = part.name;
+    nameIn.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') nameIn.blur();
+    });
+    nameIn.addEventListener('change', () => {
+      const trimmed = nameIn.value.trim();
+      if (trimmed && trimmed !== part.name) {
+        commit(updatePart(history.doc, partIdx, { name: trimmed }), `Renamed part to "${trimmed}".`);
+      }
+    });
+    addRow('Name', nameIn);
+
+    // Instrument / Sound
+    const soundSel = buildSoundSelect(part.instrument.sound, (nextSound) => {
+      changePartSound(partIdx, nextSound);
+    });
+    addRow('Instrument', soundSel);
+
+    // Clef
+    const clefSel = document.createElement('select');
+    clefSel.className = 'ts-select';
+    for (const c of ALL_CLEFS) {
+      const o = document.createElement('option');
+      o.value = c;
+      o.textContent = c;
+      if (staff?.clef === c) o.selected = true;
+      clefSel.appendChild(o);
+    }
+    clefSel.addEventListener('change', () => {
+      commit(
+        setStaffClef(history.doc, partIdx, 0, clefSel.value as ClefKind),
+        `Set ${part.name} clef to ${clefSel.value}.`,
+      );
+    });
+    addRow('Clef', clefSel);
+
+    // Voice Script editor (for vocal parts)
+    if (renderKind === 'voice') {
+      const scriptWrap = document.createElement('div');
+      scriptWrap.className = 'ts-popover-script';
+      const scriptIn = document.createElement('textarea');
+      scriptIn.className = 'ts-input ts-script-area';
+      scriptIn.rows = 2;
+      scriptIn.placeholder = 'e.g. la la shee _ oh ah (use _ for melisma)';
+      scriptIn.value = getVoiceScript(history.doc, partIdx);
+      scriptIn.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+      });
+      const applyScriptBtn = btn(
+        'Apply Voice Script',
+        'Map space-separated syllables onto this part’s notes',
+        () => {
+          commit(applyVoiceScript(history.doc, partIdx, scriptIn.value), `Applied voice script to ${part.name}.`);
+        },
+        'ts-btn-primary',
+      );
+      scriptWrap.append(scriptIn, applyScriptBtn);
+      addRow('Voice Script', scriptWrap);
+    }
+
+    // Gain slider
+    const curGain = typeof part.instrument.controls?.gain === 'number' ? part.instrument.controls.gain : 0.7;
+    const gainIn = document.createElement('input');
+    gainIn.type = 'range';
+    gainIn.min = '0.1';
+    gainIn.max = '1.2';
+    gainIn.step = '0.05';
+    gainIn.value = String(curGain);
+    gainIn.addEventListener('change', () => {
+      const v = Number(gainIn.value);
+      commit(
+        updatePart(history.doc, partIdx, {
+          instrument: { ...part.instrument, controls: { ...part.instrument.controls, gain: v } },
+        }),
+        `Set ${part.name} gain to ${v.toFixed(2)}.`,
+      );
+    });
+    addRow(`Gain (${curGain.toFixed(2)})`, gainIn);
+
+    // Room reverb slider
+    const curRoom = typeof part.instrument.controls?.room === 'number' ? part.instrument.controls.room : 0.3;
+    const roomIn = document.createElement('input');
+    roomIn.type = 'range';
+    roomIn.min = '0';
+    roomIn.max = '1';
+    roomIn.step = '0.05';
+    roomIn.value = String(curRoom);
+    roomIn.addEventListener('change', () => {
+      const v = Number(roomIn.value);
+      commit(
+        updatePart(history.doc, partIdx, {
+          instrument: { ...part.instrument, controls: { ...part.instrument.controls, room: v } },
+        }),
+        `Set ${part.name} room reverb to ${v.toFixed(2)}.`,
+      );
+    });
+    addRow(`Room (${curRoom.toFixed(2)})`, roomIn);
+
+    // FX chain
+    const fxIn = document.createElement('input');
+    fxIn.type = 'text';
+    fxIn.className = 'ts-input';
+    fxIn.placeholder = '.lpf(900).delay(0.2)';
+    fxIn.value = part.instrument.fxChain ?? '';
+    fxIn.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') fxIn.blur();
+    });
+    fxIn.addEventListener('change', () => {
+      const trimmed = fxIn.value.trim();
+      const nextInstr = trimmed
+        ? { ...part.instrument, fxChain: trimmed }
+        : {
+            sound: part.instrument.sound,
+            ...(part.instrument.controls ? { controls: part.instrument.controls } : undefined),
+          };
+      commit(updatePart(history.doc, partIdx, { instrument: nextInstr }), `Updated ${part.name} FX chain.`);
+    });
+    addRow('FX Chain', fxIn);
+
+    // Footer actions: Mute / Solo / Remove
+    const foot = document.createElement('div');
+    foot.className = 'ts-popover-foot';
+    foot.appendChild(
+      btn(
+        part.muted ? 'Unmute' : 'Mute',
+        'Toggle mute',
+        () => {
+          commit(updatePart(history.doc, partIdx, { muted: !part.muted }));
+        },
+        part.muted ? 'ts-btn-warn' : '',
+      ),
+    );
+    foot.appendChild(
+      btn(
+        part.solo ? 'Unsolo' : 'Solo',
+        'Toggle solo',
+        () => {
+          commit(updatePart(history.doc, partIdx, { solo: !part.solo }));
+        },
+        part.solo ? 'ts-btn-active' : '',
+      ),
+    );
+    if (history.doc.parts.length > 1) {
+      foot.appendChild(
+        btn(
+          'Remove Part',
+          'Remove this part from score',
+          () => {
+            openSettingsPartIdx = null;
+            commit(removePart(history.doc, partIdx), `Removed ${part.name}.`);
+          },
+          'ts-btn-warn',
+        ),
+      );
+    }
+    pop.appendChild(foot);
+    return pop;
+  };
+
   const renderStage = (): void => {
     stage.replaceChildren();
     const doc = history.doc;
 
     if (viewMode === 'sheet') {
       const stageWidth = Math.max(680, stage.clientWidth - 20);
-      const { svg, layout } = engraveScore(dragState ? dragState.previewDoc : doc, {
-        selectedItemId,
+      const displayDoc = deleteSweepState ? deleteSweepState.previewDoc : dragState ? dragState.previewDoc : doc;
+      const marqueeRect = marqueeState
+        ? {
+            x: Math.min(marqueeState.startX, marqueeState.curX),
+            y: Math.min(marqueeState.startY, marqueeState.curY),
+            width: Math.abs(marqueeState.curX - marqueeState.startX),
+            height: Math.abs(marqueeState.curY - marqueeState.startY),
+          }
+        : null;
+
+      const { svg, layout } = engraveScore(displayDoc, {
+        selectedItemId: getPrimarySelectedId(),
+        selectedItemIds,
         playheadCycle,
+        marquee: marqueeRect,
+        tool: activeTool,
+        hidePartLabels: true,
+        leftMargin: 152,
         width: stageWidth,
       });
       currentSheetSvg = svg;
@@ -891,6 +1461,20 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
             ghostLayer.appendChild(l);
           }
         }
+        if (st.renderKind === 'percussion') {
+          const lane = percussionLaneForStep(step);
+          if (lane.notehead === 'x' || lane.notehead === 'x-circle') {
+            const r = 4.8;
+            const path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute(
+              'd',
+              `M ${String(cx - r)} ${String(gy - r)} L ${String(cx + r)} ${String(gy + r)} M ${String(cx - r)} ${String(gy + r)} L ${String(cx + r)} ${String(gy - r)}`,
+            );
+            path.setAttribute('class', 'ts-notehead ts-ghost ts-perc-x');
+            ghostLayer.appendChild(path);
+            return;
+          }
+        }
         const head = document.createElementNS(SVG_NS, 'ellipse');
         head.setAttribute('cx', String(cx));
         head.setAttribute('cy', String(gy));
@@ -910,9 +1494,9 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       };
 
       svg.addEventListener('pointermove', (e) => {
-        if (dragState) {
+        if (dragState || marqueeState || deleteSweepState) {
           hideTooltip();
-          return; // handled by window pointermove during active drag
+          return; // handled by window pointermove during active interaction
         }
         // Educational mouseover tooltip for any annotated musical symbol
         if (teachMode) {
@@ -925,7 +1509,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
             hideTooltip();
           }
         }
-        if (!noteEntryMode) {
+        if (activeTool !== 'insert') {
           drawGhost(null, 0, 0);
           return;
         }
@@ -938,10 +1522,17 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         const step = yToStaffStep(pt.y, st);
         const { onset, snappedX } = xToQuantizedBeat(pt.x, st, snapGrid());
         drawGhost(st, snappedX, step);
-        const previewPitch = staffPositionToPitch(step, st.clef, st.key);
-        setStatus(
-          `Insert ${formatPitch(previewPitch)} at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)} (click to place · drag note to move · Shift: lock time · Alt: lock pitch)`,
-        );
+        if (st.renderKind === 'percussion') {
+          const lane = percussionLaneForStep(step);
+          setStatus(
+            `Insert ${lane.label} at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}`,
+          );
+        } else {
+          const previewPitch = staffPositionToPitch(step, st.clef, st.key);
+          setStatus(
+            `Insert ${formatPitch(previewPitch)} at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}`,
+          );
+        }
       });
 
       svg.addEventListener('pointerleave', () => {
@@ -952,76 +1543,59 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       svg.addEventListener('pointerdown', (e) => {
         hideTooltip();
         container.focus();
+        if (openSettingsPartIdx !== null) {
+          openSettingsPartIdx = null;
+        }
         const pt = clientToSvg(svg, e.clientX, e.clientY);
 
-        // 1. Check if user clicked an existing item
-        const hitItem = layout.items.find(
-          (it) => pt.x >= it.x && pt.x <= it.x + it.width && pt.y >= it.y && pt.y <= it.y + it.height,
-        );
-        if (hitItem) {
-          selectedItemId = hitItem.itemId;
-          selectedPitchIndex = hitItem.pitchIndex;
-          activePartIdx = hitItem.partIndex;
-          activeVoiceIdx = hitItem.voiceIndex;
-          const loc = findItem(history.doc, hitItem.itemId);
-          if (loc?.item.kind === 'note') {
-            const pIdx = hitItem.pitchIndex ?? 0;
-            const targetP = loc.item.pitches[pIdx] ?? loc.item.pitches[0];
-            const midi = targetP ? Math.round(spelledToMidi(targetP)) : 60;
-            const origOnset = getItemOnset(history.doc, hitItem.itemId) ?? ZERO;
-            audition(midi, hitItem.partIndex);
-            dragState = {
-              itemId: hitItem.itemId,
-              partIndex: hitItem.partIndex,
-              pitchIndex: pIdx,
-              origDoc: history.doc,
-              origMeasureIndex: hitItem.measureIndex,
-              origOnset,
-              origPitches: loc.item.pitches,
-              lastMeasureIndex: hitItem.measureIndex,
-              lastOnset: origOnset,
-              lastMidi: midi,
-              previewDoc: history.doc,
-              moved: false,
-            };
-            renderAll();
-            return;
-          } else if (loc?.item.kind === 'rest' && noteEntryMode) {
-            // Clicking a rest in entry mode places the note at the exact clicked quantized beat!
-            const st = layout.staves.find(
-              (s) => s.partIndex === hitItem.partIndex && s.measureIndex === hitItem.measureIndex,
-            );
-            if (st) {
-              const step = yToStaffStep(pt.y, st);
-              const pitch = staffPositionToPitch(step, st.clef, st.key);
-              const { onset } = xToQuantizedBeat(pt.x, st, snapGrid());
-              audition(Math.round(spelledToMidi(pitch)), st.partIndex);
-              const { doc: nextDoc, itemId } = placeNoteAtTime(
-                history.doc,
-                {
-                  partIndex: st.partIndex,
-                  staffIndex: st.staffIndex,
-                  measureIndex: st.measureIndex,
-                  voiceIndex: activeVoiceIdx,
-                },
-                { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
-              );
-              selectedItemId = itemId;
-              selectedPitchIndex = undefined;
-              commit(
-                nextDoc,
-                `Placed ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}.`,
-              );
-              return;
-            }
-          }
+        // Clicking a lyric/placeholder in vocal script lane selects the note and focuses lyric input
+        const lyricTarget = (e.target as Element | null)?.closest('[data-lyric-item-id]');
+        const lyricId = lyricTarget?.getAttribute('data-lyric-item-id');
+        if (lyricId && activeTool === 'cursor') {
+          setSingleSelection(lyricId);
           renderAll();
+          const lyricInput = subbar.querySelector<HTMLInputElement>('.ts-lyric-input');
+          lyricInput?.focus();
+          lyricInput?.select();
           return;
         }
 
-        // 2. Otherwise place (or stack onto chord at) the exact clicked quantized beat & staff pitch
-        if (noteEntryMode) {
-          const st = findStaffAt(pt.x, pt.y);
+        const hitItem = layout.items.find(
+          (it) => pt.x >= it.x && pt.x <= it.x + it.width && pt.y >= it.y && pt.y <= it.y + it.height,
+        );
+
+        // ---- DELETE TOOL ----
+        if (activeTool === 'delete') {
+          if (hitItem) {
+            const loc = findItem(history.doc, hitItem.itemId);
+            if (loc?.item.kind === 'note') {
+              if (!e.shiftKey && hitItem.pitchIndex !== undefined && loc.item.pitches.length > 1) {
+                commit(
+                  removePitchFromNote(history.doc, hitItem.itemId, hitItem.pitchIndex),
+                  'Deleted pitch from chord.',
+                );
+                return;
+              }
+              const hitIds = new Set<ScoreId>([hitItem.itemId]);
+              const nextDoc = deleteItems(history.doc, hitIds, !e.shiftKey);
+              deleteSweepState = { origDoc: history.doc, hitIds, previewDoc: nextDoc };
+              selectedItemIds.delete(hitItem.itemId);
+              renderStage();
+              return;
+            }
+          }
+          // Start sweep-delete even from empty space
+          deleteSweepState = { origDoc: history.doc, hitIds: new Set<ScoreId>(), previewDoc: history.doc };
+          return;
+        }
+
+        // ---- INSERT TOOL ----
+        if (activeTool === 'insert') {
+          const st = hitItem
+            ? (layout.staves.find(
+                (s) => s.partIndex === hitItem.partIndex && s.measureIndex === hitItem.measureIndex,
+              ) ?? findStaffAt(pt.x, pt.y))
+            : findStaffAt(pt.x, pt.y);
           if (st) {
             const step = yToStaffStep(pt.y, st);
             const pitch = staffPositionToPitch(step, st.clef, st.key);
@@ -1037,23 +1611,202 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
               },
               { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
             );
-            selectedItemId = itemId;
-            selectedPitchIndex = undefined;
+            setSingleSelection(itemId);
             activePartIdx = st.partIndex;
+            const label = st.renderKind === 'percussion' ? percussionLaneForStep(step).label : formatPitch(pitch);
             commit(
               nextDoc,
-              `Placed/stacked ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}.`,
+              `Inserted ${label} (V${String(activeVoiceIdx + 1)}) at bar ${String(st.measureIndex + 1)}, beat ${formatBeat(onset, st.timeSignature)}.`,
             );
           }
+          return;
         }
+
+        // ---- CURSOR TOOL (Select, Multi-Select, Drag Note/Selection, Window Marquee) ----
+        if (hitItem) {
+          const loc = findItem(history.doc, hitItem.itemId);
+          activePartIdx = hitItem.partIndex;
+          activeVoiceIdx = hitItem.voiceIndex;
+
+          if (loc?.item.kind === 'note') {
+            if (e.shiftKey) {
+              // Toggle item in multi-selection
+              if (selectedItemIds.has(hitItem.itemId)) selectedItemIds.delete(hitItem.itemId);
+              else selectedItemIds.add(hitItem.itemId);
+              selectedPitchIndex = undefined;
+              renderAll();
+              return;
+            }
+
+            const pIdx = hitItem.pitchIndex ?? 0;
+            const targetP = loc.item.pitches[pIdx] ?? loc.item.pitches[0];
+            const midi = targetP ? Math.round(spelledToMidi(targetP)) : 60;
+            const origOnset = getItemOnset(history.doc, hitItem.itemId) ?? ZERO;
+            audition(midi, hitItem.partIndex);
+
+            if (selectedItemIds.has(hitItem.itemId) && selectedItemIds.size > 1) {
+              // Dragging a note inside an existing multi-note selection moves the ENTIRE selection!
+              const st = layout.staves.find(
+                (s) => s.partIndex === hitItem.partIndex && s.measureIndex === hitItem.measureIndex,
+              );
+              const origStep = st ? yToStaffStep(pt.y, st) : 0;
+              dragState = {
+                mode: 'group',
+                anchorItemId: hitItem.itemId,
+                partIndex: hitItem.partIndex,
+                origDoc: history.doc,
+                itemIds: new Set(selectedItemIds),
+                origMeasureIndex: hitItem.measureIndex,
+                origOnset,
+                origStep,
+                lastDeltaTime: ZERO,
+                lastDeltaStep: 0,
+                previewDoc: history.doc,
+                moved: false,
+              };
+            } else {
+              // Single note select & drag
+              setSingleSelection(hitItem.itemId, hitItem.pitchIndex);
+              dragState = {
+                mode: 'single',
+                itemId: hitItem.itemId,
+                partIndex: hitItem.partIndex,
+                pitchIndex: pIdx,
+                origDoc: history.doc,
+                origMeasureIndex: hitItem.measureIndex,
+                origOnset,
+                origPitches: loc.item.pitches,
+                lastMeasureIndex: hitItem.measureIndex,
+                lastOnset: origOnset,
+                lastMidi: midi,
+                previewDoc: history.doc,
+                moved: false,
+              };
+            }
+            renderAll();
+            return;
+          }
+        }
+
+        // Empty space in Cursor tool -> start Window Selection (Marquee)
+        const baseSel = e.shiftKey ? new Set(selectedItemIds) : new Set<ScoreId>();
+        if (!e.shiftKey) clearSelection();
+        marqueeState = {
+          startX: pt.x,
+          startY: pt.y,
+          curX: pt.x,
+          curY: pt.y,
+          additive: e.shiftKey,
+          baseSelection: baseSel,
+        };
+        renderAll();
       });
 
-      stage.appendChild(svg);
+      // Build wrapper with SVG + aside-the-bar Part Settings Widgets + optional anchored Popover
+      const sheetWrap = document.createElement('div');
+      sheetWrap.className = 'ts-sheet-wrap';
+      sheetWrap.appendChild(svg);
+
+      for (const hdr of layout.partHeaders) {
+        if (hdr.systemIndex !== 0) continue;
+        const part = doc.parts[hdr.partIndex];
+        if (!part) continue;
+        const widget = document.createElement('div');
+        widget.className =
+          hdr.partIndex === activePartIdx
+            ? `ts-aside-widget ts-aside-active ts-aside-${hdr.renderKind}`
+            : `ts-aside-widget ts-aside-${hdr.renderKind}`;
+        widget.style.top = `${String(hdr.yTop - 6)}px`;
+        widget.style.left = `${String(hdr.x)}px`;
+        widget.style.width = `${String(hdr.width)}px`;
+
+        const topRow = document.createElement('div');
+        topRow.className = 'ts-aside-row';
+        const icon = document.createElement('span');
+        icon.className = 'ts-aside-icon';
+        icon.textContent = instrumentBadge(hdr.renderKind);
+        icon.title = `${hdr.renderKind} instrument`;
+
+        const nameIn = document.createElement('input');
+        nameIn.type = 'text';
+        nameIn.className = 'ts-aside-name-input';
+        nameIn.value = part.name;
+        nameIn.setAttribute('aria-label', `Rename ${part.name}`);
+        nameIn.title = 'Click to rename part';
+        nameIn.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+        });
+        nameIn.addEventListener('focus', () => {
+          if (activePartIdx !== hdr.partIndex) {
+            activePartIdx = hdr.partIndex;
+            renderSubbar();
+          }
+        });
+        nameIn.addEventListener('keydown', (ev) => {
+          ev.stopPropagation();
+          if (ev.key === 'Enter') nameIn.blur();
+        });
+        nameIn.addEventListener('change', () => {
+          const trimmed = nameIn.value.trim();
+          if (trimmed && trimmed !== part.name) {
+            commit(updatePart(history.doc, hdr.partIndex, { name: trimmed }), `Renamed part to "${trimmed}".`);
+          } else {
+            nameIn.value = part.name;
+          }
+        });
+        topRow.append(icon, nameIn);
+
+        const botRow = document.createElement('div');
+        botRow.className = 'ts-aside-controls';
+        const soundTag = document.createElement('span');
+        soundTag.className = 'ts-aside-sound';
+        const chosenCustom = customInstruments.find((c) => c.id === part.instrument.sound);
+        soundTag.textContent = chosenCustom ? chosenCustom.name : part.instrument.sound;
+        soundTag.title = `Instrument: ${soundTag.textContent}`;
+
+        const mBtn = btn(
+          'M',
+          'Mute part',
+          () => {
+            commit(updatePart(history.doc, hdr.partIndex, { muted: !part.muted }));
+          },
+          `ts-aside-btn ${part.muted ? 'ts-btn-warn' : ''}`.trim(),
+        );
+        const sBtn = btn(
+          'S',
+          'Solo part',
+          () => {
+            commit(updatePart(history.doc, hdr.partIndex, { solo: !part.solo }));
+          },
+          `ts-aside-btn ${part.solo ? 'ts-btn-active' : ''}`.trim(),
+        );
+        const gearBtn = btn(
+          '⚙',
+          'Part settings (instrument, clef, voice script, gain, FX)',
+          () => {
+            activePartIdx = hdr.partIndex;
+            openSettingsPartIdx = openSettingsPartIdx === hdr.partIndex ? null : hdr.partIndex;
+            renderAll();
+          },
+          `ts-aside-btn ${openSettingsPartIdx === hdr.partIndex ? 'ts-btn-active' : ''}`.trim(),
+        );
+        botRow.append(soundTag, mBtn, sBtn, gearBtn);
+        widget.append(topRow, botRow);
+        sheetWrap.appendChild(widget);
+
+        if (openSettingsPartIdx === hdr.partIndex) {
+          const pop = buildPartSettingsPopover(hdr.partIndex, hdr.yTop - 6, hdr.x + hdr.width + 6);
+          if (pop) sheetWrap.appendChild(pop);
+        }
+      }
+
+      stage.appendChild(sheetWrap);
     } else if (viewMode === 'pianoroll') {
       currentSheetSvg = null;
       currentSheetLayout = null;
       const { svg, layout } = renderPianoRoll(doc, activePartIdx, {
-        selectedItemId,
+        selectedItemId: getPrimarySelectedId(),
+        selectedItemIds,
         playheadCycle,
         width: Math.max(680, stage.clientWidth - 20),
       });
@@ -1070,7 +1823,17 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         // Click existing note bar
         const hitId = target?.getAttribute('data-item-id');
         if (hitId) {
-          selectedItemId = hitId;
+          if (activeTool === 'delete') {
+            selectedItemIds.delete(hitId);
+            commit(deleteItem(history.doc, hitId, true), 'Deleted note in Piano Roll.');
+            return;
+          }
+          if (e.shiftKey) {
+            if (selectedItemIds.has(hitId)) selectedItemIds.delete(hitId);
+            else selectedItemIds.add(hitId);
+          } else {
+            setSingleSelection(hitId);
+          }
           const loc = findItem(history.doc, hitId);
           if (loc?.item.kind === 'note' && loc.item.pitches[0]) {
             audition(Math.round(spelledToMidi(loc.item.pitches[0])), activePartIdx);
@@ -1078,8 +1841,8 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           renderAll();
           return;
         }
-        // Click empty grid cell to place note at exact quantized beat in that measure
-        if (pt.x > layout.keyWidth && pt.y > 22) {
+        // Click empty grid cell in Insert tool to place note at exact quantized beat in that measure
+        if (activeTool === 'insert' && pt.x > layout.keyWidth && pt.y > 22) {
           const midi = layout.maxMidi - Math.floor((pt.y - 22) / layout.rowHeight);
           const cycle = Math.max(0, (pt.x - layout.keyWidth) / layout.pxPerCycle);
           const staff = history.doc.parts[activePartIdx]?.staves[0];
@@ -1098,7 +1861,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
             { partIndex: activePartIdx, staffIndex: 0, measureIndex: mIdx, voiceIndex: activeVoiceIdx },
             { onset, pitches: [pitch], baseDuration: activeDuration, dots: activeDots },
           );
-          selectedItemId = itemId;
+          setSingleSelection(itemId);
           commit(
             nextDoc,
             `Piano Roll: placed/stacked ${formatPitch(pitch)} (V${String(activeVoiceIdx + 1)}) in bar ${String(mIdx + 1)}.`,
@@ -1168,6 +1931,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     renderToolbar();
     renderSubbar();
     renderPartsBar();
+    renderSelectionBar();
     renderStage();
   };
 
@@ -1196,7 +1960,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     }
   });
 
-  // Keyboard-first note entry & navigation
+  // Keyboard-first tools, selection manipulation & note entry
   const onKeyDown = (e: KeyboardEvent): void => {
     const target = e.target as HTMLElement | null;
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
@@ -1217,78 +1981,138 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       renderAll();
       return;
     }
+    if (e.key === 'Escape') {
+      if (openSettingsPartIdx !== null) {
+        openSettingsPartIdx = null;
+        renderAll();
+        return;
+      }
+      if (selectedItemIds.size > 0) {
+        clearSelection();
+        renderAll();
+        setStatus('Cleared selection.');
+        return;
+      }
+      if (activeTool !== 'cursor') {
+        activeTool = 'cursor';
+        renderSubbar();
+        renderStage();
+        setStatus('Switched to Cursor tool.');
+      }
+      return;
+    }
     if (e.key === ' ') {
       e.preventDefault();
-      opts.onPlayScore?.(history.doc);
+      if (e.shiftKey && selectedItemIds.size > 0) {
+        playCurrentSelection();
+      } else {
+        opts.onPlayScore?.(history.doc);
+      }
       return;
     }
-    if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey) {
-      noteEntryMode = !noteEntryMode;
-      renderSubbar();
-      setStatus(noteEntryMode ? 'Note entry mode ON (A-G to insert, 1-6 duration, R rest).' : 'Note entry mode OFF.');
-      return;
+
+    const lowerKey = e.key.toLowerCase();
+    // Tool shortcuts: V = Cursor, I / N = Insert, X = Delete (and D when not in Insert mode)
+    if (!e.ctrlKey && !e.metaKey) {
+      if (lowerKey === 'v') {
+        activeTool = 'cursor';
+        renderSubbar();
+        renderStage();
+        setStatus('Cursor tool — click/drag notes or box-select a window of notes.');
+        return;
+      }
+      if (lowerKey === 'i' || lowerKey === 'n') {
+        activeTool = 'insert';
+        renderSubbar();
+        renderStage();
+        setStatus('Insert tool — click staff or press A–G / R to place notes.');
+        return;
+      }
+      if (lowerKey === 'x' || (lowerKey === 'd' && activeTool !== 'insert')) {
+        activeTool = 'delete';
+        renderSubbar();
+        renderStage();
+        setStatus('Delete tool — click or sweep over notes to erase.');
+        return;
+      }
     }
+
+    const primarySel = getPrimarySelectedId();
+
     // Duration hotkeys 1-6
     const durMatch = DURATION_PALETTE.find((d) => d.key === e.key);
     if (durMatch && !e.ctrlKey && !e.metaKey) {
       activeDuration = durMatch.rat;
-      if (selectedItemId)
-        commit(setItemDuration(history.doc, selectedItemId, durMatch.rat, activeDots), `Duration: ${durMatch.label}`);
+      if (primarySel)
+        commit(setItemDuration(history.doc, primarySel, durMatch.rat, activeDots), `Duration: ${durMatch.label}`);
       else renderSubbar();
       return;
     }
     if (e.key === '.') {
       activeDots = activeDots === 0 ? 1 : 0;
-      if (selectedItemId) commit(toggleDot(history.doc, selectedItemId), 'Toggled dot.');
+      if (primarySel) commit(toggleDot(history.doc, primarySel), 'Toggled dot.');
       else renderSubbar();
       return;
     }
-    if (e.key.toLowerCase() === 't' && selectedItemId) {
-      commit(toggleTie(history.doc, selectedItemId), 'Toggled tie.');
+    if (lowerKey === 't' && primarySel) {
+      commit(toggleTie(history.doc, primarySel), 'Toggled tie.');
       return;
     }
-    if (e.key.toLowerCase() === 'j' && selectedItemId) {
-      commit(respellNote(history.doc, selectedItemId), 'Respelled pitch.');
+    if (lowerKey === 'j' && primarySel) {
+      commit(respellNote(history.doc, primarySel), 'Respelled pitch.');
       return;
     }
-    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && selectedItemId) {
+    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && selectedItemIds.size > 0) {
       e.preventDefault();
       const dir = e.key === 'ArrowUp' ? 1 : -1;
       const next =
         e.ctrlKey || e.metaKey
-          ? shiftNotePitch(history.doc, selectedItemId, dir * 12, 'chromatic')
+          ? shiftItemsPitch(history.doc, selectedItemIds, dir * 12, 'chromatic')
           : e.altKey
-            ? shiftNotePitch(history.doc, selectedItemId, dir, 'chromatic')
-            : shiftNotePitch(history.doc, selectedItemId, dir, 'diatonic');
-      const loc = findItem(next, selectedItemId);
-      if (loc?.item.kind === 'note' && loc.item.pitches[0]) {
-        audition(Math.round(spelledToMidi(loc.item.pitches[0])), loc.partIndex);
+            ? shiftItemsPitch(history.doc, selectedItemIds, dir, 'chromatic')
+            : shiftItemsPitch(history.doc, selectedItemIds, dir, 'diatonic');
+      if (primarySel) {
+        const loc = findItem(next, primarySel);
+        if (loc?.item.kind === 'note' && loc.item.pitches[0]) {
+          audition(Math.round(spelledToMidi(loc.item.pitches[0])), loc.partIndex);
+        }
       }
       commit(next);
       return;
     }
-    if ((e.key === 'Backspace' || e.key === 'Delete') && selectedItemId) {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && selectedItemIds.size > 0) {
       e.preventDefault();
-      if (!e.shiftKey && selectedPitchIndex !== undefined) {
+      const grid = snapGrid();
+      const delta = e.key === 'ArrowRight' ? grid : sub(ZERO, grid);
+      commit(
+        shiftItemsTime(history.doc, selectedItemIds, delta),
+        e.key === 'ArrowRight' ? 'Moved selection later.' : 'Moved selection earlier.',
+      );
+      return;
+    }
+    if ((e.key === 'Backspace' || e.key === 'Delete') && selectedItemIds.size > 0) {
+      e.preventDefault();
+      if (selectedItemIds.size === 1 && primarySel && !e.shiftKey && selectedPitchIndex !== undefined) {
         const idx = selectedPitchIndex;
         selectedPitchIndex = undefined;
-        commit(removePitchFromNote(history.doc, selectedItemId, idx), 'Removed pitch from chord.');
+        commit(removePitchFromNote(history.doc, primarySel, idx), 'Removed pitch from chord.');
       } else {
-        selectedPitchIndex = undefined;
+        const ids = new Set(selectedItemIds);
+        clearSelection();
         commit(
-          deleteItem(history.doc, selectedItemId, !e.shiftKey),
-          e.shiftKey ? 'Removed item.' : 'Converted note to rest.',
+          deleteItems(history.doc, ids, !e.shiftKey),
+          `Deleted ${String(ids.size)} selected item${ids.size === 1 ? '' : 's'}.`,
         );
       }
       return;
     }
-    // Pitch entry A-G or Rest R
-    if (noteEntryMode && !e.ctrlKey && !e.metaKey) {
+    // Pitch entry A-G or Rest R (only in Insert tool)
+    if (activeTool === 'insert' && !e.ctrlKey && !e.metaKey) {
       const upper = e.key.toUpperCase();
       if (upper === 'R') {
         const staff = history.doc.parts[activePartIdx]?.staves[0];
         if (!staff) return;
-        const loc = selectedItemId ? findItem(history.doc, selectedItemId) : null;
+        const loc = primarySel ? findItem(history.doc, primarySel) : null;
         const mIdx = loc ? loc.measureIndex : 0;
         const insIdx = loc ? loc.itemIndex + 1 : (staff.measures[mIdx]?.voices[0]?.items.length ?? 0);
         const { doc: nextDoc, itemId } = insertRest(
@@ -1296,7 +2120,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           { partIndex: activePartIdx, staffIndex: 0, measureIndex: mIdx, voiceIndex: 0, itemIndex: insIdx },
           { baseDuration: activeDuration, dots: activeDots },
         );
-        selectedItemId = itemId;
+        setSingleSelection(itemId);
         commit(nextDoc, 'Inserted rest.');
         return;
       }
@@ -1304,7 +2128,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         const letter = upper as PitchLetter;
         const staff = history.doc.parts[activePartIdx]?.staves[0];
         if (!staff) return;
-        const loc = selectedItemId ? findItem(history.doc, selectedItemId) : null;
+        const loc = primarySel ? findItem(history.doc, primarySel) : null;
         const mIdx = loc ? loc.measureIndex : 0;
         const key = effectiveKeyAt(staff, mIdx);
         const acc = keySignatureAccidentals(key).get(letter) ?? 0;
@@ -1313,8 +2137,8 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
         audition(Math.round(spelledToMidi(pitch)), activePartIdx);
 
         // Shift+A..G stacks a chord tone on the selected note!
-        if (e.shiftKey && selectedItemId && loc?.item.kind === 'note') {
-          commit(addChordPitch(history.doc, selectedItemId, pitch), `Added ${formatPitch(pitch)} to chord.`);
+        if (e.shiftKey && primarySel && loc?.item.kind === 'note') {
+          commit(addChordPitch(history.doc, primarySel, pitch), `Added ${formatPitch(pitch)} to chord.`);
           return;
         }
         const voice = staff.measures[mIdx]?.voices[0];
@@ -1327,16 +2151,62 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
           { partIndex: activePartIdx, staffIndex: 0, measureIndex: mIdx, voiceIndex: 0, itemIndex: insIdx },
           { pitches: [pitch], baseDuration: activeDuration, dots: activeDots, replaceAt: replaceWholeRest },
         );
-        selectedItemId = itemId;
+        setSingleSelection(itemId);
         commit(nextDoc, `Inserted ${formatPitch(pitch)}.`);
       }
     }
   };
   container.addEventListener('keydown', onKeyDown);
 
-  // Global drag listeners so moving a note across beats/measures never drops when the SVG re-engraves
+  // Global pointer listeners for dragging notes/selections, marquee window selection, and sweep-delete
   const onWindowPointerMove = (e: PointerEvent): void => {
-    if (!dragState || !currentSheetSvg || !currentSheetLayout) return;
+    if (!currentSheetSvg || !currentSheetLayout) return;
+
+    // 1. Delete-tool sweep
+    if (deleteSweepState) {
+      const pt = clientToSvg(currentSheetSvg, e.clientX, e.clientY);
+      const hit = currentSheetLayout.items.find(
+        (it) => pt.x >= it.x && pt.x <= it.x + it.width && pt.y >= it.y && pt.y <= it.y + it.height,
+      );
+      if (hit && !deleteSweepState.hitIds.has(hit.itemId)) {
+        const loc = findItem(deleteSweepState.origDoc, hit.itemId);
+        if (loc?.item.kind === 'note') {
+          deleteSweepState.hitIds.add(hit.itemId);
+          deleteSweepState.previewDoc = deleteItems(deleteSweepState.origDoc, deleteSweepState.hitIds, !e.shiftKey);
+          setStatus(`Erasing ${String(deleteSweepState.hitIds.size)} note(s)…`);
+          renderStage();
+        }
+      }
+      return;
+    }
+
+    // 2. Window Selection (Marquee)
+    if (marqueeState) {
+      const pt = clientToSvg(currentSheetSvg, e.clientX, e.clientY);
+      marqueeState.curX = pt.x;
+      marqueeState.curY = pt.y;
+      const rx1 = Math.min(marqueeState.startX, marqueeState.curX);
+      const ry1 = Math.min(marqueeState.startY, marqueeState.curY);
+      const rx2 = Math.max(marqueeState.startX, marqueeState.curX);
+      const ry2 = Math.max(marqueeState.startY, marqueeState.curY);
+
+      const nextSel = new Set<ScoreId>(marqueeState.baseSelection);
+      for (const it of currentSheetLayout.items) {
+        // Only select notes (skip rests)
+        const loc = findItem(history.doc, it.itemId);
+        if (loc?.item.kind !== 'note') continue;
+        const overlaps = it.x + it.width >= rx1 && it.x <= rx2 && it.y + it.height >= ry1 && it.y <= ry2;
+        if (overlaps) nextSel.add(it.itemId);
+      }
+      selectedItemIds = nextSel;
+      selectedPitchIndex = undefined;
+      renderSelectionBar();
+      renderStage();
+      return;
+    }
+
+    // 3. Note / Multi-Selection Drag
+    if (!dragState) return;
     const pt = clientToSvg(currentSheetSvg, e.clientX, e.clientY);
     const partStaves = currentSheetLayout.staves.filter((s) => s.partIndex === dragState?.partIndex);
     if (partStaves.length === 0) return;
@@ -1355,10 +2225,29 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       });
 
     const lockTime = e.shiftKey; // Shift-drag: time-locked (pitch only)
-    const lockPitch = e.altKey; // Alt-drag: note/pitch-locked (time only)
+    const lockPitch = e.altKey; // Alt-drag: pitch-locked (time only)
 
     const origStaff = partStaves.find((s) => s.measureIndex === dragState?.origMeasureIndex) ?? targetStaff;
     if (lockTime) targetStaff = origStaff;
+
+    if (dragState.mode === 'group') {
+      const targetOnset = lockTime ? dragState.origOnset : xToQuantizedBeat(pt.x, targetStaff, snapGrid()).onset;
+      const origGlobal = rat(Math.round((origStaff.startCycle + toNumber(dragState.origOnset)) * 64), 64);
+      const targetGlobal = rat(Math.round((targetStaff.startCycle + toNumber(targetOnset)) * 64), 64);
+      const deltaTime = lockTime ? ZERO : sub(targetGlobal, origGlobal);
+      const deltaStep = lockPitch ? 0 : yToStaffStep(pt.y, targetStaff) - dragState.origStep;
+
+      if (eq(deltaTime, dragState.lastDeltaTime) && deltaStep === dragState.lastDeltaStep) return;
+      dragState.lastDeltaTime = deltaTime;
+      dragState.lastDeltaStep = deltaStep;
+      dragState.previewDoc = shiftItemsTime(dragState.origDoc, dragState.itemIds, deltaTime, deltaStep, 'diatonic');
+      dragState.moved = true;
+      setStatus(
+        `Moving ${String(dragState.itemIds.size)} notes (pitch ${deltaStep >= 0 ? '+' : ''}${String(deltaStep)} steps, time ${toNumber(deltaTime) >= 0 ? '+' : ''}${toNumber(deltaTime).toFixed(2)} bars)`,
+      );
+      renderStage();
+      return;
+    }
 
     const targetMeasure = lockTime ? dragState.origMeasureIndex : targetStaff.measureIndex;
     const targetOnset = lockTime ? dragState.origOnset : xToQuantizedBeat(pt.x, targetStaff, snapGrid()).onset;
@@ -1369,8 +2258,9 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     if (!lockPitch) {
       const step = yToStaffStep(pt.y, targetStaff);
       const pitch = staffPositionToPitch(step, targetStaff.clef, targetStaff.key);
+      const pIdx = dragState.pitchIndex;
       if (dragState.origPitches.length > 1) {
-        targetPitches = dragState.origPitches.map((p, idx) => (idx === dragState?.pitchIndex ? pitch : p));
+        targetPitches = dragState.origPitches.map((p, idx) => (idx === pIdx ? pitch : p));
       } else {
         targetPitches = [pitch];
       }
@@ -1412,6 +2302,27 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
   };
 
   const onWindowPointerUp = (): void => {
+    if (deleteSweepState) {
+      const finished = deleteSweepState;
+      deleteSweepState = null;
+      if (finished.hitIds.size > 0) {
+        commit(
+          finished.previewDoc,
+          `Deleted ${String(finished.hitIds.size)} note${finished.hitIds.size === 1 ? '' : 's'}.`,
+        );
+      }
+      return;
+    }
+    if (marqueeState) {
+      marqueeState = null;
+      renderAll();
+      if (selectedItemIds.size > 0) {
+        setStatus(
+          `Selected ${String(selectedItemIds.size)} note${selectedItemIds.size === 1 ? '' : 's'} — drag to move pitch/time, use arrow keys, press Shift+Space to play, or Delete to erase.`,
+        );
+      }
+      return;
+    }
     if (!dragState) return;
     const finished = dragState;
     dragState = null;
@@ -1425,7 +2336,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
 
   renderAll();
   setStatus(
-    'Sheet-Music Editor ready — click staff to place notes at exact beat, drag notes to move pitch/time (Shift: lock time · Alt: lock pitch), or press A–G / 1–6 / R / T.',
+    'Sheet-Music Editor ready — Cursor (V) to select/box-select & drag notes, Insert (I) to place notes, Delete (D) to erase.',
   );
 
   return {
@@ -1433,13 +2344,15 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
     setScore: (doc, setOpts) => {
       if (setOpts?.resetHistory) history.reset(doc);
       else history.commit(doc);
-      selectedItemId = null;
+      clearSelection();
       activePartIdx = 0;
+      openSettingsPartIdx = null;
       renderAll();
     },
     setCustomInstruments: (instruments) => {
       customInstruments = [...instruments];
       renderPartsBar();
+      if (viewMode === 'sheet') renderStage();
     },
     setPlayheadCycle: (cycle) => {
       playheadCycle = cycle;
@@ -1450,6 +2363,7 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
       renderAll();
     },
     destroy: () => {
+      stopSelectionAudition();
       container.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointermove', onWindowPointerMove);
       window.removeEventListener('pointerup', onWindowPointerUp);
@@ -1458,4 +2372,4 @@ export function mountScoreEditor(container: HTMLElement, opts: ScoreEditorOption
   };
 }
 
-export type { LayoutIndex, PianoRollLayout };
+export type { LayoutIndex, PianoRollLayout, SheetTool };
