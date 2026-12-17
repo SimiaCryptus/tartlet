@@ -518,14 +518,18 @@ const queue = initQueue(el('panel-queue'), {
   },
   shown: () => browser.shown().map((s) => ({ name: s.name, source: s.source, ...(s.seed ? { seed: s.seed } : {}) })),
   async play(entry) {
+    if (player.playing) player.stop();
     loadQueueEntry(entry);
-    if (!player.playing) await player.play();
+    await player.play();
   },
   stop() {
     if (player.playing) player.stop();
   },
   isPlaying: () => player.playing,
   flash,
+});
+player.addEventListener('ended', () => {
+  queue.onEnded();
 });
 // ---- installable app, background playback and lock-screen controls
 function skip(dir: 1 | -1): void {

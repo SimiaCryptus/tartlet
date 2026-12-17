@@ -28,6 +28,8 @@ export interface QueueHandle {
   next(): boolean;
   /** Goes back to the previous entry; false when there is none. */
   previous(): boolean;
+  /** Called when the current track ends on its own; advances the queue if running. */
+  onEnded(): void;
 }
 
 type Order = 'sequential' | 'shuffle' | 'random';
@@ -152,6 +154,7 @@ export function initQueue(root: HTMLElement, host: QueueHost): QueueHandle {
   let passCount = 0;
   let elapsed = 0;
   let switching = false;
+  let goSeq = 0;
   let lastTick = performance.now();
 
   intervalInput.value = String(settings.interval);
@@ -234,6 +237,7 @@ export function initQueue(root: HTMLElement, host: QueueHost): QueueHandle {
   async function go(uid: string, record = true): Promise<void> {
     const item = byUid(uid);
     if (!item) return;
+    const seq = ++goSeq;
     if (record && currentUid && currentUid !== uid) {
       history.push(currentUid);
       if (history.length > 100) history.shift();
@@ -247,11 +251,13 @@ export function initQueue(root: HTMLElement, host: QueueHost): QueueHandle {
     try {
       await host.play(item);
     } catch {
-      host.flash(`Could not play "${item.name}"`);
+      if (seq === goSeq) host.flash(`Could not play "${item.name}"`);
     } finally {
-      switching = false;
-      lastTick = performance.now();
-      updateStatus();
+      if (seq === goSeq) {
+        switching = false;
+        lastTick = performance.now();
+        updateStatus();
+      }
     }
   }
 
@@ -525,6 +531,10 @@ export function initQueue(root: HTMLElement, host: QueueHost): QueueHandle {
       if (uid === null) return false;
       void go(uid, false);
       return true;
+    },
+    onEnded() {
+      if (!running || switching) return;
+      advance(false);
     },
   };
 }

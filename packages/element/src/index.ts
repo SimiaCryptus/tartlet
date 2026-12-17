@@ -151,10 +151,13 @@ export class TartletPlayerElement extends HTMLElement {
   #source: string | undefined;
   #result: Checked | undefined;
   #gen = 0;
+  #pendingCheck: Promise<void> | undefined;
+  #playGen = 0;
   #evaluator: Evaluator = createEvaluator();
   #engine: AudioEngine | undefined;
   #scheduler: Scheduler<ControlMap> | undefined;
   #raf = 0;
+  #endTimer: ReturnType<typeof setTimeout> | undefined;
   #params = new Map<string, unknown>();
   #voices = new Map<string, VoiceHandle>();
   #pendingNotes = new Map<string, symbol>();
@@ -235,7 +238,7 @@ export class TartletPlayerElement extends HTMLElement {
   set source(v: string) {
     this.#source = v;
     const gen = ++this.#gen;
-    void this.#runCheck(v, gen);
+    this.#pendingCheck = this.#runCheck(v, gen);
   }
 
   get program(): Program | undefined {
@@ -379,20 +382,31 @@ export class TartletPlayerElement extends HTMLElement {
     this.#result = r;
     this.#scheduler?.setTempo(r.program.settings.cps, r.program.settings.tempoMap ?? []);
     if (!this.#scheduler?.running) this.#render();
-    else this.#renderList();
+    else {
+      this.#renderList();
+      this.#scheduleEndCheck();
+    }
     this.dispatchEvent(new CustomEvent('diagnostics', { detail: this.diagnostics }));
     void this.#loadSamples(r.program.resources);
   }
 
   /** Must be called from a user gesture. */
   async play(): Promise<void> {
+    if (this.#scheduler?.running) return;
+    const playGen = ++this.#playGen;
+    const engine = await this.#ensureEngine();
+    if (!engine || playGen !== this.#playGen || this.#scheduler?.running) return;
+    while (this.#pendingCheck) {
+      const pending = this.#pendingCheck;
+      await pending;
+      if (playGen !== this.#playGen || this.#scheduler?.running) return;
+      if (this.#pendingCheck === pending) this.#pendingCheck = undefined;
+    }
     const result = this.#result;
-    if (!result || this.#scheduler?.running) return;
+    if (!result) return;
     // Hosts may cancel this to show a warning first, for example for steady pulsing (TS-61).
     const detail = { advisories: result.program.advisories ?? [] };
     if (!this.dispatchEvent(new CustomEvent('beforeplay', { cancelable: true, detail }))) return;
-    const engine = await this.#ensureEngine();
-    if (!engine) return;
     this.#scheduler = new Scheduler<ControlMap>({
       query: async (span) => (await this.#evaluator.query(span, false)).events,
       onEvent: (ev, t, d) => {
@@ -411,17 +425,21 @@ export class TartletPlayerElement extends HTMLElement {
     this.#play.disabled = true;
     this.#stop.disabled = false;
     this.toggleAttribute('playing', true);
+    this.#scheduleEndCheck();
     cancelAnimationFrame(this.#raf);
     this.#raf = requestAnimationFrame(this.#tick);
     this.dispatchEvent(new CustomEvent('statechange', { detail: { playing: true } }));
   }
 
   stop(): void {
+    this.#playGen++;
     const wasPlaying = this.playing;
     this.releaseAll();
     this.#scheduler?.stop();
     this.#scheduler = undefined;
     this.#engine?.stopAll();
+    clearTimeout(this.#endTimer);
+    this.#endTimer = undefined;
     cancelAnimationFrame(this.#raf);
     this.#progress.value = 0;
     this.#cycle.textContent = 'cycle 0';
@@ -431,15 +449,38 @@ export class TartletPlayerElement extends HTMLElement {
     if (wasPlaying) this.dispatchEvent(new CustomEvent('statechange', { detail: { playing: false } }));
   }
 
+  #checkEnd(): boolean {
+    const s = this.#scheduler;
+    const song = this.#result?.program.settings.song;
+    const engine = this.#engine;
+    if (!s?.running || song?.once !== true || !engine) return false;
+    if (engine.ctx.currentTime > cycleToTime(s.mapping, song.cycles) + END_GRACE) {
+      this.stop();
+      this.dispatchEvent(new CustomEvent('ended'));
+      return true;
+    }
+    return false;
+  }
+
+  #scheduleEndCheck(): void {
+    clearTimeout(this.#endTimer);
+    this.#endTimer = undefined;
+    const s = this.#scheduler;
+    const song = this.#result?.program.settings.song;
+    const engine = this.#engine;
+    if (!s?.running || song?.once !== true || !engine) return;
+    const endTime = cycleToTime(s.mapping, song.cycles) + END_GRACE;
+    const delayMs = Math.min(2_147_483_647, Math.max(50, Math.ceil((endTime - engine.ctx.currentTime) * 1000) + 50));
+    this.#endTimer = setTimeout(() => {
+      this.#endTimer = undefined;
+      if (!this.#checkEnd()) this.#scheduleEndCheck();
+    }, delayMs);
+  }
+
   readonly #tick = (): void => {
     const s = this.#scheduler;
     if (!s?.running) return;
-    const song = this.#result?.program.settings.song;
-    const engine = this.#engine;
-    if (song?.once === true && engine && engine.ctx.currentTime > cycleToTime(s.mapping, song.cycles) + END_GRACE) {
-      this.stop();
-      return;
-    }
+    if (this.#checkEnd()) return;
     const pos = Math.max(0, s.position());
     const whole = Math.floor(pos);
     this.#cycle.textContent = `cycle ${String(whole)}`;
