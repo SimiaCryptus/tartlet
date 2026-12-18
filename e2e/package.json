@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@cognotik/e2e-demo-kit": "file:../../../packages/e2e-demo-kit",
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.56.0",
     "@types/node": "^22.7.0"
   }
 }
