@@ -3,7 +3,7 @@
   "slug": "07-instrument-waveform-designer",
   "title": "Episode 7 — Instrument & Source Waveform Pattern Designer",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-13T15:47:37.600Z",
+  "generatedAt": "2026-12-18T18:17:32.422Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 115.4,
+    "durationSec": 115.36,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics."
         }
       ],
-      "durationMs": 115037
+      "durationMs": 114965
     }
   ]
 }
