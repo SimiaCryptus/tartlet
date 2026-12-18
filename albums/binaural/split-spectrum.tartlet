@@ -1,0 +1,11 @@
+setcpm(96/4)
+
+// earsplit("harmonics") alternates the partials between the ears: each ear hears a thinner tone
+pad: note("<[a2,e3,a3] [f2,c3,f3] [c3,g3,c4] [g2,d3,g3]>").s("sawtooth").earsplit("harmonics")
+  .attack(.4).sustain(1).release(1).lpf(2400).gain(.16)
+
+// earsplit("bands") splits the lows and highs between the ears at splitfreq; it works on any sound
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8").earsplit("bands").splitfreq(900).gain(.5)
+
+// A plain centred bass
+bass: note("<a1 f1 c2 g1>").s("sine").attack(.05).sustain(.7).release(.3).gain(.35)

@@ -1,0 +1,24 @@
+setcpm(140/4)
+song("intro@4 seal@16 drop@8 seal'@16 break@8 seal''@8 outro@4", "once")
+
+// One break, sealed tight: scrambled in some bars, a moving quarter hurried in every bar
+// It sits out the intro, the break and the outro, and doubles up on the last bar of each section
+const brk = s("bd ~ [~ bd] ~ sd ~ bd sd")
+drums: brk.someCyclesBy(.5, x => x.scramble(8)).chunk(4, x => x.hurry(2))
+  .crush("<16 8 6 4>").seed("seal").gain(.6)
+  .exceptSections("intro break outro").atEnd(1, x => x.ply(2))
+
+// Hats lean right; a seeded coin flip throws some of them into the left ear. Quieter at the edges
+hats: s("hh*16").hpf(7000).ild(10).earswap(irand(2).segment(16)).seed("wrap")
+  .gain(bysec("intro:.14 outro:.14 *:.24"))
+
+// A bass ring-modulated into a gargle, swinging between the ears on delays under a millisecond
+// Its filter opens through every section, and the primed seals jump it up an octave
+bass: note("c2 ~ c2 eb2 ~ c2 gb2 ~").s("sawtooth").ringmod(sine.range(30, 300).slow(4)).ringmix(.5)
+  .itd(sine.range(-.6, .6).slow(2)).lpf(env("400 1800", "section")).decay(.15).sustain(.3).release(.05).gain(.38)
+  .sections("seal drop").variant(x => x.add(12))
+
+// Frequency-shifted bells with no key left, each struck from a random place around your head
+bells: note("<c5 gb5 a4 eb5>").s("sine").fm(4).fmh(1.41).fshift("<0 37 -113 250>")
+  .azimuth(rand.range(-180, 180)).distance(2).decay(.4).sustain(0).seed("bell").gain(.14)
+  .sections("intro drop break outro")

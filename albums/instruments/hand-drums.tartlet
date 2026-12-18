@@ -1,0 +1,5 @@
+setcpm(96/4)
+
+// The kit's toms and rim tuned up: low strokes on lt, slaps on ht, finger taps on the rim
+reference: s("<[lt ~ [~ lt] ht] [lt ht [~ ht] ht, ~ ~ rim ~] [lt rim ~ rim lt ~ rim ~] [lt ht ht [ht ht], rim*8]>")
+  .speed(1.2).room(.3).gain(.45)

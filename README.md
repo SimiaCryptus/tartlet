@@ -147,8 +147,9 @@ To use it in a page:
 
 - `packages/`: the runtime libraries, shipped as TypeScript source (`exports` points at
   `src/index.ts`)
-- `apps/playground/`: the Vite demo app, deployed to S3 and CloudFront by `deploy.sh`.
-  `albums/` holds the bundled album catalog
+- `albums/`: the bundled album catalog (`manifest.json`, `<album>.json` metadata, and dedicated
+  `<album>/<sketch>.tartlet` composition files)
+- `apps/playground/`: the Vite demo app, deployed to S3 and CloudFront by `deploy.sh`
 - `apps/sfx-demo/`: a compact page that adds Tartlet sound effects to button presses, mouse
   clicks and typing (`pnpm --filter sfx-demo dev`)
 - `apps/synth-keyboard/`: an interactive polyphonic synth keyboard demo using `<tartlet-player>`

@@ -1,0 +1,14 @@
+setcpm(90/4)
+
+// ild makes the right ear louder; earswap flips the ears on the steps marked 1
+bells: n("0 4 2 5 4 7 5 9").scale("C:major").transpose(12).s("sine").fm(2).fmh(3)
+  .ild(9).earswap("0 1 0 1 1 0 1 0")
+  .decay(.3).sustain(0).release(.4).gain(.22)
+
+// A softer counter-line that swaps once per bar
+counter: n("<[0 ~ 2 ~] [4 ~ 2 ~]>").scale("C:major").s("triangle").timbre("soft")
+  .ild(6).earswap("<0 1>").decay(.4).sustain(.2).release(.4).gain(.16)
+
+// A centred kit and bass
+drums: s("bd ~ ~ bd, ~ rim ~ rim").gain(.35)
+bass: note("<c2 a1 f1 g1>").s("sine").attack(.02).sustain(.6).release(.3).gain(.32)

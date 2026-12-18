@@ -1,0 +1,160 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "sound-effects",
+  "name": "Sound Effects",
+  "description": "A library of sound effects built from the synthesized kit, with no samples at all: interface clicks and chimes, arcade coins and lasers, a starship bridge, a haunted house, cartoon gags, a thunderstorm, an open-plan office, footsteps walking around you, alarms and sirens, and a trailer-style riser and impact. Each sketch names its bars once in a song line and places every effect in its section, one per bar or layered as a scene, and the comments explain how each sound is made, so you can lift any line into your own sketch.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Sound Design",
+  "tags": [
+    "sound effects",
+    "foley",
+    "sfx",
+    "sound design",
+    "reference"
+  ],
+  "exportedAt": "2026-11-13T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "interface-kit",
+      "name": "Interface Kit",
+      "description": "Five interface sounds, one per bar: a soft click, a toggle, a notification chime, a success arpeggio and an error buzz.",
+      "category": "Interface",
+      "tags": [
+        "90 bpm",
+        "UI",
+        "click",
+        "chime"
+      ],
+      "file": "sound-effects/interface-kit.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "arcade-cabinet",
+      "name": "Arcade Cabinet",
+      "description": "Six classic game sounds, one per bar: a coin, a jump, a laser burst, a power-up run, an explosion and the game-over tune.",
+      "category": "Games",
+      "tags": [
+        "120 bpm",
+        "chiptune",
+        "8-bit",
+        "penv"
+      ],
+      "file": "sound-effects/arcade-cabinet.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "starship-bridge",
+      "name": "Starship Bridge",
+      "description": "A sci-fi bridge: engines humming below and a computer thinking aloud, while a door hisses open, the teleporter charges, a confirmation chirps and red alert sounds, one bar each.",
+      "category": "Sci-Fi",
+      "tags": [
+        "80 bpm",
+        "sci-fi",
+        "ringmod",
+        "teleporter"
+      ],
+      "file": "sound-effects/starship-bridge.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "haunted-house",
+      "name": "Haunted House",
+      "description": "Headphones on: wind outside, a door creaking open on your left, footsteps in the room above, thunder, a heartbeat in the middle of your head and whispers circling you.",
+      "category": "Horror",
+      "tags": [
+        "60 bpm",
+        "horror",
+        "spatial",
+        "occlude"
+      ],
+      "file": "sound-effects/haunted-house.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "cartoon-toolbox",
+      "name": "Cartoon Toolbox",
+      "description": "Five cartoon gags, one per bar: a slide whistle, a spring boing, a bonk on the head with birdies, a run of zips and a clown horn.",
+      "category": "Cartoon",
+      "tags": [
+        "90 bpm",
+        "cartoon",
+        "glide",
+        "vibrato"
+      ],
+      "file": "sound-effects/cartoon-toolbox.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "storm-kit",
+      "name": "Storm Kit",
+      "description": "A thunderstorm in four bars: rain that swells and eases, wind, a sharp lightning crack followed by a rolling rumble, and drips from the gutter all around you.",
+      "category": "Weather",
+      "tags": [
+        "60 bpm",
+        "rain",
+        "thunder",
+        "ambience"
+      ],
+      "file": "sound-effects/storm-kit.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "open-plan-office",
+      "name": "Open-Plan Office",
+      "description": "An office around you: your own keyboard and mouse, a phone ringing across the room, a printer behind you, an elevator ding, air conditioning and muffled chatter.",
+      "category": "Foley",
+      "tags": [
+        "90 bpm",
+        "office",
+        "typing",
+        "spatial"
+      ],
+      "file": "sound-effects/open-plan-office.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "footsteps-around-you",
+      "name": "Footsteps Around You",
+      "description": "Headphones on: someone walks a slow circle around your head, two bars each on wood, gravel and through puddles, then up a flight of stairs.",
+      "category": "Foley",
+      "tags": [
+        "110 bpm",
+        "footsteps",
+        "azimuth",
+        "surfaces"
+      ],
+      "file": "sound-effects/footsteps-around-you.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "alarms-and-sirens",
+      "name": "Alarms and Sirens",
+      "description": "Two bars each: a siren passing from left to right, a smoke detector, an alarm clock, then a foghorn far out at sea and a car alarm whooping.",
+      "category": "Alarms",
+      "tags": [
+        "60 bpm",
+        "siren",
+        "alarm",
+        "glide"
+      ],
+      "file": "sound-effects/alarms-and-sirens.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    },
+    {
+      "id": "trailer-hit",
+      "name": "Trailer Hit",
+      "description": "The movie trailer move: three bars of a rising noise sweep and an accelerating clock, a reverse whoosh into the downbeat, then a huge impact with a sub drop and a brass tail.",
+      "category": "Cinematic",
+      "tags": [
+        "80 bpm",
+        "riser",
+        "impact",
+        "trailer"
+      ],
+      "file": "sound-effects/trailer-hit.tartlet",
+      "savedAt": "2026-11-13T12:00:00.000Z"
+    }
+  ]
+}

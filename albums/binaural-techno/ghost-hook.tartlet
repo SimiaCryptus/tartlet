@@ -1,0 +1,26 @@
+setcpm(126/4)
+
+// 56 cycles, about 1 min 45 s, then a real stop
+song("intro@8 hook@16 break@8 hook'@16 outro@8", "once")
+
+// A centred kick, clap and bass
+kick: s("bd*4").shape(.2).gain(.8).exceptSections("intro break")
+clap: s("~ cp ~ cp").room(.2).gain(.4).sections("hook")
+  .atEnd(1, x => x.ply(2))
+bass: note("<a1 a1 f1 g1>").struct("~ x ~ x ~ x ~ x")
+  .s("sawtooth").lpf(600).decay(.15).sustain(.3).gain(.42)
+  .exceptSections("intro break")
+
+// The hats: the same noise in both ears, but one ear is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear the hook
+ghost: s("[~ white]*4").dichotic("<[440 523 659 523] [440 523 784 659] [349 440 523 440] [392 494 587 494]>")
+  .dichoticq(30).attack(.005).sustain(1).release(.05).gain(.14)
+
+// A quiet hint: the hook on a synth, once every four bars
+// Only in the intro and the first hook section; after that, listen for it yourself
+hint: note("<[~ a4 ~ c5 ~ e5 ~ c5] ~ ~ ~>").s("square").pw(.3)
+  .decay(.15).sustain(.2).release(.1).gain(.08)
+  .sections("intro hook'").exceptSections("hook'")
+
+// Plain hats for the groove, gone in the break so the ghost stands alone
+hats: s("hh*16").hpf(8000).gain("[.15 .06]*8").exceptSections("break")

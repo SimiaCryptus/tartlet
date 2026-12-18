@@ -1,0 +1,10 @@
+setcpm(72/4)
+
+// The patch: a bright, dry pluck over a long wooden box
+const koto = (x) => x.s("triangle").timbre("bright")
+  .attack(.002).decay(.6).sustain(0).release(.7)
+  .body("box").bodymix(.3).room(.45)
+
+// Reference: the hirajoshi scale up and down, then a phrase ending on the root
+reference: n("<[0 1 2 3 4 5 6 7] [7 6 5 4 3 2 1 0] [2 4 3 1 2@2 0 -1] [0 ~ 4 ~ 5@2 0@2]>").scale("D:hirajoshi").transpose(12)
+  .koto().gain(.28)

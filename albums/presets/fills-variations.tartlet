@@ -1,0 +1,10 @@
+setcpm(120/4)
+song("verse@4 verse'@4 chorus@4 chorus''@4")
+
+// a fill in the last cycle of every section
+drums: s("bd sd [~ bd] sd, hh*8").atEnd(1, x => x.ply(2).gain(1.1))
+// the rim doubles up in the first cycle of every section
+rim: s("~ rim ~ rim").atStart(1, x => x.fast(2)).gain(.5)
+// one prime picks the first function, two primes the second
+lead: n("0 2 4 2").scale("A:minor").s("triangle").variant(x => x.add(7), x => x.add(12).fast(2)).release(.1)
+bass: note("<a1 f1 g1 e1>").s("sawtooth").lpf(700).release(.2)

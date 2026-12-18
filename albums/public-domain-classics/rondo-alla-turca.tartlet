@@ -1,0 +1,37 @@
+setcpm(120/2)
+song("(refrain@4 answer@4)*2 (episode@8 refrain@4 answer@4)*2 (march@4 cadence@4)*2 (run@8 march@4 cadence@4)*2 refrain@4 answer@4 coda@8", "once")
+tempomap("0:60 108:60 112:42")
+
+// 2/4: one cycle is a bar of eight sixteenths. Simplified, in rondo order with the repeats: the A minor refrain,
+// the C major episode leading back to it, the A major march, the F# minor runs leading back to the march,
+// the refrain once more and an A major coda
+const refrain = note("<[b4 a4 g#4 a4 c5@4] [d5 c5 b4 c5 e5@4] [f5 e5 d#5 e5 b5 a5 g#5 a5] [b5 a5 g#5 a5 c6@4]>")
+const answer = note("<[a5@2 b5@2 c6@2 b5@2] [a5@2 g#5@2 a5@2 e5@2] [f5@2 d5@2 c5@2 b4@2] [a4@4 ~@4]>")
+const episode = note("<[c5@2 d5@2 e5@2 e5@2] [f5 e5 d5 c5 b4@4] [a4@2 b4@2 c5@2 c5@2] [d5 c5 b4 a4 g#4@4] [c5@2 d5@2 e5@2 e5@2] [f5 e5 d5 c5 b4@4] [a4 b4 c5 a4 b4@2 g#4@2] [a4@4 ~@4]>")
+const march = note("<[c#5@2 d5@2 e5@2 e5@2] [f#5 e5 d5 c#5 b4@4] [a4@2 b4@2 c#5@2 c#5@2] [d5 c#5 b4 a4 g#4@4]>")
+const cadence = note("<[c#5@2 d5@2 e5@2 e5@2] [f#5 e5 d5 c#5 b4@4] [a4 b4 c#5 a4 b4@2 g#4@2] [a4@4 [a4,c#5,e5]@4]>")
+const run = note("<[f#4 a4 c#5 a4 f#5 c#5 a4 c#5] [f#4 b4 d5 b4 f#5 d5 b4 d5] [f4 g#4 c#5 g#4 b4 g#4 f4 g#4] [f#4 a4 c#5 f#5 c#5@4] [f#4 a4 d5 a4 f#5 d5 a4 d5] [f#4 b4 d5 b4 f#5 d5 b4 d5] [f4 g#4 b4 g#4 c#5 b4 g#4 f4] [f#4@4 [c#4,f#4,a4]@4]>")
+const coda = note("<[a4 c#5 e5 a5 c#6@4] [e4 g#4 b4 e5 g#5@4] [a4 c#5 e5 a5 c#6@4] [e4 g#4 b4 e5 g#5@4] [c#5 e5 a5 e5 c#5 e5 a5 e5] [b4 e5 g#5 e5 b4 e5 g#5 e5] [[a4,c#5,e5,a5]@2 [e4,g#4,b4,e5]@2 [a4,c#5,e5,a5]@4] [[a4,c#5,e5,a5]@4 ~@4]>")
+
+melody: stack(refrain.sections("refrain"), answer.sections("answer"), episode.sections("episode"), march.sections("march"), cadence.sections("cadence"), run.sections("run"), coda.sections("coda"))
+  .s("triangle").timbre("bright").attack(.002).decay(.25).sustain(.1).release(.15).room(.3).gain(.22)
+// The piccolo joins for the march and the coda
+piccolo: stack(march.sections("march"), cadence.sections("cadence"), coda.sections("coda")).add(12)
+  .s("sine").decay(.1).sustain(.2).release(.05).gain(.07)
+
+// Oom-pah: bass on the first beat, chord on the second. A minor for the refrain, C major for the episode,
+// A major for the march, F# minor for the runs
+const pahA = note("<[a2 [a3,c4,e4]] [a2 [a3,c4,e4]] [e2 [e3,g#3,b3]] [a2 [a3,c4,e4]]>")
+const pahB = note("<[a2 [a3,c4,e4]] [e2 [e3,g#3,b3]] [d2 [d3,f3,a3]] [a2 [a3,c4,e4]]>")
+const pahEpisode = note("<[c3 [c4,e4,g4]] [g2 [g3,b3,d4,f4]] [a2 [a3,c4,e4]] [e2 [e3,g#3,b3,d4]] [c3 [c4,e4,g4]] [g2 [g3,b3,f4]] [a2 [a3,c4,e4] e2 [e3,g#3,b3]] [a2 [a3,c4,e4]]>")
+const pahC = note("<[a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]] [a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]]>")
+const pahD = note("<[a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]] [e2 [e3,g#3,b3]] [a2 [a3,c#4,e4]]>")
+const pahRun = note("<[f#2 [f#3,a3,c#4]] [b2 [b3,d4,f#4]] [c#2 [c#3,f3,g#3,b3]] [f#2 [f#3,a3,c#4]] [d2 [d3,f#3,a3]] [b2 [b3,d4,f#4]] [c#2 [c#3,f3,g#3,b3]] [f#2 [f#3,a3,c#4]]>")
+const pahCoda = note("<[a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]] [a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]] [a2 [a3,c#4,e4]] [e2 [e3,g#3,b3]] [[a2,e3] [e2,b2]] [[a1,a2] ~]>")
+oompah: stack(pahA.sections("refrain"), pahB.sections("answer"), pahEpisode.sections("episode"), pahC.sections("march"), pahD.sections("cadence"), pahRun.sections("run"), pahCoda.sections("coda"))
+  .s("triangle").timbre("soft").decay(.25).sustain(0).release(.1).gain(.28)
+
+// The janissary band: bass drum, snare taps and hats, louder for the march; a cymbal at the end of every four-bar
+// phrase, and on every bar of the coda
+janissary: s("bd [rim rim], hh*4").room(.3).gain(bysec("march:.44 cadence:.44 coda:.48 *:.34"))
+cymbals: stack(s("<~ ~ ~ cr>").exceptSections("coda"), s("cr ~").sections("coda")).room(.5).gain(.25)

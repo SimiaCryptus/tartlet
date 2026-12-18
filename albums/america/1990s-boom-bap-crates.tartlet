@@ -1,0 +1,31 @@
+setcpm(90/4)
+
+// A muffled intro, verse and hook twice, a last verse, and the record stops
+song("intro@4 (verse@8 hook@4)*2 verse@8 outro@4", "once")
+tempomap("0:22.5 38:22.5 40:6")
+
+// Dusty, swung drums that drop out for the last two beats of every section
+drums: stack(
+  s("bd ~ ~ bd ~ ~ bd ~, ~ ~ sd ~ ~ ~ sd ~").swing(4).crush(10).lpf(4500).gain(.75),
+  s("hh*8").swing(4).hpf(6000).gain("[.3 .15]*4")
+).exceptSections("intro outro")
+  .atEnd(1, x => x.mask("1 0"))
+
+// A jazz loop off an old record: Dm7, Dm7, Gm7, A7, muffled in the intro and outro
+loop: note("<[d3,f3,a3,c4] [d3,f3,a3,c4] [g3,bb3,d4,f4] [a3,c#4,e4,g4]>").struct("x ~ ~ x ~ x ~ ~").swing(4)
+  .s("sine").fm(1.1).fmh(2).trem(5).tremdepth(.2).crush(7)
+  .lpf(bysec("intro:700 outro:700 *:1800")).decay(.6).sustain(.3).release(.4).gain(.3)
+
+// An upright bass
+bass: note("<[d2 ~ ~ d2 ~ ~ a1 c2] [d2 ~ ~ d2 ~ f2 e2 c2] [g1 ~ ~ g1 ~ ~ f1 g1] [a1 ~ ~ a1 ~ c#2 e2 a1]>").swing(4)
+  .exceptSections("intro outro")
+  .s("sine").shape(.1).decay(.4).sustain(.3).release(.1).gain(.55)
+
+// A horn sample on the turnaround, and a busier one on the hook
+horns: stack(
+  note("<~ ~ ~ [~ ~ ~ ~ [c#5,e5] ~ [e5,g5] ~]>").sections("verse"),
+  note("<[[d5,f5]@2 ~ [d5,f5] ~ ~ [c5,e5] ~] [~ ~ ~ ~ [d5,f5] ~ ~ ~] [[bb4,d5]@2 ~ [bb4,d5] ~ ~ [a4,c5] ~] [~ ~ ~ ~ [c#5,e5] ~ [e5,g5] ~]>").sections("hook")
+).s("sawtooth").timbre("reed").crush(8).lpf(2000).decay(.2).sustain(.3).room(.3).gain(.18)
+
+// Vinyl crackle
+crackle: s("click*16?0.3").hpf(3000).gain(rand.range(.03, .1))

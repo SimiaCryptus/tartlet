@@ -1,0 +1,26 @@
+setcpm(108/4)
+song("breeze@4 (verse@8 chorus@8 1.turn@2 2.break@2)*2 outro@4", "once")
+tempomap("0:27 40:27 44:22")
+
+// Wind in the new grass and a meadowlark singing
+wind: s("wind").slow(8).intensity(.25).gain(.1)
+meadowlark: s("bird").slow(2).azimuth(-60).distance(4).gain(.28)
+
+// A banjo roll through D, G, A, D
+banjo: n("0 4 7 9 7 4 2 4").add("<0 3 4 0>").scale("D:major")
+  .s("triangle").timbre("bright").attack(.002).decay(.2).sustain(0).release(.2)
+  .pan(.35).gain(.24)
+  .exceptSections("breeze")
+
+// The fiddle tune, in the choruses and to close
+fiddle: note("<[a4@2 b4 d5 e5@3 d5] [g5@2 f#5 e5 d5@4] [a4@2 b4 a4 f#4@3 e4] [d4@6 ~@2]>")
+  .s("sawtooth").timbre("reed").lpf(3000).vib(6).vibdepth(.12)
+  .attack(.03).sustain(.6).release(.2).pan(.6).room(.4).gain(.2)
+  .sections("chorus outro")
+
+// A bouncing bass and brushes, with a fill into each turn
+bass: note("<[d2 a1]*2 [g1 d2]*2 [a1 e2]*2 [d2 a1]*2>")
+  .s("triangle").decay(.2).sustain(.3).release(.1).gain(.4)
+  .sections("verse chorus turn break")
+drums: s("bd ~ bd ~, ~ rim ~ rim").lpf(3000).gain(.3)
+  .sections("verse chorus turn").atEnd(1, x => x.ply(2))

@@ -1,0 +1,26 @@
+setcpm(100/4)
+song("pulse@12 phase@24 phase'@24 still@12", "once")
+
+// The first piano sets the pulse, and is left alone and quieter at the end
+piano1: note("{e4 f#4 b4 c#5 d5 f#4 e4 c#5 b4 f#4 d5 c#5}%12")
+  .s("triangle").timbre("bright").attack(.002).decay(.2).sustain(0).release(.2)
+  .pan(.2).gain(bysec("still:.2 *:.28"))
+
+// The second piano has dropped its last note,
+// so it slides one step ahead of the first every cycle until they meet again
+piano2: note("{e4 f#4 b4 c#5 d5 f#4 e4 c#5 b4 f#4 d5}%12")
+  .s("triangle").timbre("bright").attack(.002).decay(.2).sustain(0).release(.2)
+  .pan(.8).gain(.28)
+  .sections("phase")
+
+// A marimba of seven notes in six steps, drifting at its own speed;
+// the second time it rises an octave
+marimba: note("{b2 e3 f#3 b2 e3 c#3 d3}%6")
+  .s("sine").fm(.6).fmh(4).decay(.35).sustain(0).room(.3).gain(.32)
+  .exceptSections("pulse").variant(x => x.add(12))
+
+// Clapping: one part holds still, the other rotates one step each cycle
+clap1: s("cp cp cp ~ cp cp ~ cp ~ cp cp ~").pan(.35).gain(.3)
+  .exceptSections("still")
+clap2: s("cp cp cp ~ cp cp ~ cp ~ cp cp ~").iter(12).speed(1.1).pan(.65).gain(.25)
+  .sections("phase")

@@ -1,0 +1,30 @@
+setcpm(40/4)
+
+// The room gathers, two rounds of bowls, a deep round, then stillness
+song("gather@4 bath@16 bath'@16 deep@16 still@8", "once")
+
+// Bowls struck one at a time, each left to ring out
+// The second round answers a fifth higher
+bowls: note("<c4 ~ g4 ~ eb4 ~ ~ bb3>").s("sine").fm(1.2).fmh(2.76)
+  .decay(8).sustain(0).release(8)
+  .pan(sine.slow(8)).space("hall").gain(.24)
+  .variant(x => x.add(7))
+  .sections("bath")
+
+// A large bowl, slightly out of tune with the others, so they beat gently
+const strike = x => x.s("sine").fm(.8).fmh(2.41)
+  .decay(10).sustain(0).release(10).room(.8).size(.95)
+
+// It opens every section, and the stillness begins with one last strike
+greatbowl: strike(note("<c3 ~ ~ ~ ~ ~ ~ ~>")).gain(.28).exceptSections("deep")
+
+// In the deep round it sounds twice as often, answered by a low fifth
+deepbowl: strike(note("<c3 ~ ~ ~ g2 ~ ~ ~>")).gain(.3).sections("deep")
+
+// The hum underneath, with a faint overtone whistle, fading out at the end
+const tone = note("c2").slow(8).s("hum").overtone(6)
+hum: tone.gain(.16).exceptSections("still")
+humfade: tone.gain(env(".16 0", "section")).sections("still")
+
+// Soft air in the room
+air: s("pink").slow(8).lpf(600).gain(bysec("gather:.05 still:.02 *:.03"))

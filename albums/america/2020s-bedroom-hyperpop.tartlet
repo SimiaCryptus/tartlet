@@ -1,0 +1,34 @@
+setcpm(150/4)
+
+// A glitchy intro, verse and chorus twice, a hazy bridge, a faster last chorus, and a crash
+song("glitch@4 (verse@8 chorus@8)*2 bridge@8 chorus'@16 crash@2", "once")
+tempomap("0:37.5 44:37.5 44:45 62:45")
+
+// Half-time drums and glitchy, seeded hats
+drums: s("bd ~ ~ bd ~ ~ bd ~, ~ ~ ~ ~ [cp,sd] ~ ~ ~").shape(.3).gain(.75).sections("verse chorus")
+hats: s("hh*8").sometimesBy(.4, x => x.ply("<2 3 4>")).seed("glitch").hpf(7000).gain(.3)
+  .exceptSections("bridge crash")
+
+// A distorted 808 that glides between notes
+b808: note("<[c2@3 c2 eb2@2 g1@2] [ab1@4 bb1@4]>").sections("verse chorus")
+  .s("sine").mono(1).glide(.06).shape(.5)
+  .decay(1).sustain(.6).release(.1).gain(.5)
+
+// Sugary, bit-crushed supersaw chords: Cm7, Abmaj7, hazy and filtered in the bridge
+chords: note("<[c4,eb4,g4,bb4] [ab3,c4,eb4,g4]>").struct("x ~ x ~ ~ x ~ x").sections("chorus bridge")
+  .s("sawtooth").unison(4).detune(.35).crush(10).lpf(bysec("bridge:1200 *:5000"))
+  .decay(.3).sustain(.4).release(.2).room(.3).gain(.18)
+
+// Pitched-up vocal chops that stutter every other bar: down an octave in the bridge, up one on the last chorus
+chops: note("<[g5 eb5 c5 g5] [ab5 g5 eb5 c5]>").sections("verse chorus bridge")
+  .add(bysec("bridge:-12 *:0")).variant(x => x.add(12))
+  .s("voice").syl("ya yi yo ya")
+  .every(2, x => x.ply(2)).crush(9).delay(.3).delaytime(3/16).pan(sine.slow(2)).gain(.22)
+
+// Glassy sparkles
+sparkle: n(irand(8).segment(16)).scale("C:minor pentatonic").transpose(24)
+  .degradeBy(.6).seed("sparkle").sections("glitch chorus bridge")
+  .s("triangle").timbre("glass").decay(.1).sustain(0).pan(rand).gain(.1)
+
+// One crushed burst, then silence
+crash: s("<[[white,cp,bd] ~ ~ ~] ~>").crush(4).shape(.4).gain(.3).sections("crash")

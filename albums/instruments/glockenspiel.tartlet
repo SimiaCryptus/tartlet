@@ -1,0 +1,9 @@
+setcpm(100/4)
+
+// The patch: small steel bars, bright inharmonic FM with a quick fade
+const glock = (x) => x.s("sine").fm(3).fmh(3.5)
+  .attack(.001).decay(.9).sustain(0).release(.8).room(.45)
+
+// Reference: a simple tune in the top register
+reference: note("<[e5 g5 c6 g5] [a5 g5 e5 ~] [f5 a5 d6 a5] [g5@2 ~@2] [e5 g5 c6 e6] [d6 c6 a5 f5] [g5 b5 d6 b5] [c6@3 ~]>")
+  .glock().gain(.2)

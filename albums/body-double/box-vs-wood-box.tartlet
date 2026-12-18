@@ -1,0 +1,9 @@
+setcpm(96/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const kit = s("<[bd rim sd rim] [bd rim sd rim] [bd [rim rim] sd lt] [bd [rim rim] sd lt]>")
+const tune = note("<[c4 e4 g4 e4] [c4 e4 g4 e4] [a3 c4 e4 c4] [a3 c4 e4 c4]>").s("triangle").decay(.3).sustain(0)
+
+preset: stack(kit, tune).body("box").mask("<1 0>").gain(.4)
+rendered: stack(kit, tune).cavity("box").cavsize(.95).cavratio(.5).material("wood").mask("<0 1>").gain(.4)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

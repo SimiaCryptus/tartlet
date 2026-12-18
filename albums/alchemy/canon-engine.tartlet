@@ -1,0 +1,22 @@
+setcpm(76/4)
+
+// One theme, written as scale degrees
+const theme = n("<[0 2 4 2] [5 4 2 0] [1 3 5 3] [4@2 2 0]>")
+// An entry waits some cycles, moves by some degrees, then picks the scale
+const entry = (x, wait, step) => x.late(wait).add(step).scale("C:major")
+// A bowed string, with a default brightness
+const bowed = (x, bright = 2400) => x.s("sawtooth").vib(5.5).vibdepth(.1).attack(.04).sustain(.6).release(.2).lpf(bright)
+
+// Three entries, a cycle apart, each at its own height
+first: theme.entry(0, 7).bowed(3200).pan(.3).room(.5).gain(.22)
+second: theme.entry(1, 9).bowed().pan(.7).room(.5).gain(.2)
+third: theme.entry(2, 4).bowed(1800).room(.5).gain(.18)
+
+// The ground bass an octave down; on every fourth cycle it doubles its notes
+ground: n("<0 5 1 4>").scale("C:major").octave(-1)
+  .s("sawtooth").lpf(700).attack(.04).sustain(.5).release(.3).legato(.9)
+  .lastOf(4, x => x.ply(2)).room(.4).gain(.3)
+
+// A harpsichord taps the off-beats, each tap trailing fading echoes
+harpsichord: n("<[0,2,4] [5,7,9] [1,3,5] [4,6,8]>").scale("C:major").struct("~ x ~ x")
+  .s("square").pw(.15).decay(.15).sustain(0).echo(3, 1/8, .5).room(.3).gain(.1)

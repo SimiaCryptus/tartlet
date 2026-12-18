@@ -1,0 +1,23 @@
+setcpm(116/4)
+
+// The villain steps out of the shadows, singing low: Dm, Gm, A7, Dm
+villain: note("<[a2@3 bb2 a2@2 g#2 a2] [d3@4 c3 bb2 a2 g2] [f2@2 e2 f2 g2@2 a2 bb2] [a2@4 ~@4]>")
+  .s("voice").syl("<[ah@3 ha ha@2 ha ha] [mo@4 ri ta la ga] [so@2 ni ta ka@2 ma na] [ha@4 ~@4]>")
+  .voicetype("bass").mono(1).vglide(.08).attack(.05).release(.6).space("hall").gain(.34)
+
+// Bandoneon chords on the 3-3-2
+bandoneon: note("<[d3,f3,a3] [d3,g3,bb3] [c#3,e3,g3,a3] [d3,f3,a3]>").struct("x ~ ~ x ~ ~ x ~")
+  .s("sawtooth").timbre("reed").unison(2).detune(15)
+  .attack(.01).decay(.2).sustain(.3).release(.1).lpf(2000).pan(.4).gain(.26)
+
+// A marcato bass, creeping chromatically home
+bass: note("<[d2 ~ a1 ~ d2 ~ a1 ~] [g1 ~ d2 ~ g1 ~ d2 ~] [a1 ~ e2 ~ a1 ~ c#2 ~] [d2 ~ a1 ~ d2 [a1 bb1] [b1 c#2] d2]>")
+  .s("triangle").attack(.003).decay(.2).sustain(.2).release(.1).gain(.5)
+
+// Castanets in the wings
+castanets: s("[rim rim] ~ rim ~ [rim rim] ~ rim rim").speed(1.4).hpf(2000).pan(.65).gain(.16)
+
+// A sinister stinger closes each verse, and thunder rolls outside his lair
+stinger: note("<~ ~ ~ [~ ~ ~ ~ ~ ~ [d3,ab3,c#4]@2]>").s("sawtooth").unison(4).detune(25)
+  .lpf(1800).lpenv(2).lpattack(.02).attack(.01).sustain(.5).release(.8).room(.6).gain(.22)
+thunder: s("<~ ~ ~ ~ ~ ~ ~ [lt ~ ~ ~]>").speed(.4).lpf(300).room(.9).size(.95).gain(.4)

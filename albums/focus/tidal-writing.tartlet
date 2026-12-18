@@ -1,0 +1,24 @@
+setcpm(56/4)
+song("shore@8 swell@16 swell'@16 calm@8 swell''@16 ebb@8", "once")
+tempomap("0:14 64:14 72:11")
+
+// Waves and a light wind that picks up in the calm
+surf: s("surf").slow(8).intensity(.4).gain(.3)
+wind: s("wind").slow(8).intensity(.2).gain(bysec("calm:.1 *:.06"))
+
+// A slow pad in D, rising and falling like the swell
+pad: note("<[d3,a3,e4,f#4] [b2,f#3,d4,a4] [g2,d3,b3,f#4] [a2,e3,c#4,e4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.25)
+  .lpf(sine.range(500, 1600).slow(16)).attack(2).release(4)
+  .room(.8).size(.9).gain(.14)
+  .exceptSections("shore")
+
+// A glassy motif drifting through the echoes: longer echoes on the second swell,
+// an octave lower on the third
+glass: n("<[0 ~ 4 ~] [~ 2 ~ ~] [7 ~ ~ 4] [~ ~ 2 ~]>").scale("D:major").transpose(12)
+  .s("triangle").timbre("glass").decay(.5).sustain(0).release(1)
+  .pan(sine.slow(8)).delay(.45).delaytime(3/8).delayfeedback(.5).room(.6).gain(.2)
+  .sections("swell").variant(x => x.delayfeedback(.65), x => x.transpose(-12))
+
+// A gull, far off to the left
+gull: s("bird").slow(4).azimuth(-70).distance(8).gain(.12)

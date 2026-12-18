@@ -1,0 +1,22 @@
+setcpm(72/4)
+
+// From the last of the dark to full morning, then the piece stops
+song("dark@4 first@4 chorus@16 morning@8", "once")
+
+// The dawn chorus: each bird has its own place around you and joins in its turn
+robin: s("bird").slow(2).azimuth(-40).distance(3).exceptSections("dark").gain(.24)
+wren: s("bird").slow(3).azimuth(60).elevation(25).distance(4).sections("chorus morning").gain(.2)
+thrush: s("bird").slow(5).azimuth(150).distance(6).sections("chorus morning").gain(.16)
+blackbird: s("bird").slow(7).azimuth(-120).elevation(10).distance(7).sections("chorus").gain(.14)
+
+// A lark crossing high overhead during the full chorus, gliding between positions
+lark: s("bird").slow(4).azimuth(saw.range(-90, 90).slow(16)).elevation(50).distance(8)
+  .posglide(.5).sections("chorus").gain(.14)
+
+// A dove cooing behind you on the left as the morning settles
+dove: note("<[~ e4 [e4 c4] ~] ~>").s("hum").azimuth(-150).distance(5)
+  .attack(.05).release(.4).sections("morning").gain(.1)
+
+// A stream far off all along, and a breeze that rises with the light
+stream: s("stream").slow(4).azimuth(80).distance(8).gain(.1)
+breeze: s("wind").slow(8).intensity(.15).gain(env(".02 .06", "song"))

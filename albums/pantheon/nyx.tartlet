@@ -1,0 +1,17 @@
+setcpm(46/4)
+
+// Night herself: a low choir breathing in the dark
+choir: note("<[a2,e3,c4] [f2,c3,a3] [d2,a2,f3] [e2,b2,g#3]>").slow(2)
+  .s("choir").syl("<oo oh oo ah>").attack(3).release(4).space("hall").gain(.26)
+
+// Her sons Hypnos and Thanatos: a hum and a whisper at either ear
+sleep: note("a2").slow(8).s("hum").azimuth(-70).distance(3).gain(.12)
+death: s("whisper").slow(4).syl("<sha ha>").azimuth(70).distance(4).lpf(2000).gain(.08)
+
+// Stars coming out, one by one
+stars: n(irand(8).segment(8)).scale("A:minor pentatonic").transpose(24)
+  .degradeBy(.85).seed("nyx")
+  .s("sine").fm(3).fmh(2.76).decay(1.5).sustain(0).release(2)
+  .pan(rand).room(.8).size(.95).gain(.08)
+
+crickets: s("insect").slow(4).distance(7).gain(.08)

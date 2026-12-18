@@ -1,0 +1,19 @@
+setcpm(72/4)
+
+// The god of music: a lyre plucking a hymn
+lyre: note("<[e3 b3 e4 g4 b4 g4 e4 b3] [d3 a3 d4 f4 a4 f4 d4 a3] [c3 g3 c4 e4 g4 e4 c4 g3] [b2 f#3 b3 d4 f#4 d4 b3 f#3]>")
+  .s("triangle").timbre("bright").attack(.002).decay(.6).sustain(0).release(.7)
+  .pan(.4).room(.5).gain(.28)
+
+// A solo voice sings his praise: i-o pa-i, a-po-lo
+hymn: note("<[b4@3 a4 g4@2 a4 b4] [a4@4 f4@2 e4@2] [g4@3 e4 c5@2 b4 a4] [b4@6 ~@2]>")
+  .s("voice").syl("<[i o pa i] [a po lo] [ka li] [o _]>")
+  .voicetype("alto").mono(1).vglide(.08).attack(.1).release(.8).space("hall").gain(.34)
+
+// A drone of fifths, like a kithara's open strings
+drone: note("[e2,b2]").slow(4).s("sawtooth").timbre("bright").lpf(1200)
+  .attack(.02).decay(2).sustain(.4).release(3).room(.5).gain(.16)
+
+// Golden bells of the sun temple
+bells: note("<e5 ~ b4 ~>").s("sine").fm(2).fmh(2.76)
+  .decay(3).sustain(0).release(3).space("hall").gain(.12)

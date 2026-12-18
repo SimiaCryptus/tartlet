@@ -1,0 +1,21 @@
+setcpm(60/4)
+
+// The whole piece, played once: the chamber, the voices fading one by one, then stillness
+song("chamber@4 fading@10 stillness@10", "once")
+tempomap("0:15 20:15 24:12")
+
+// The chamber: the same few words, whispered from every side at once
+const slogan = s("whisper*4").syl("<[sha ha sha ha] [ko ta ko ta]>").hpf(800)
+  .exceptSections("stillness")
+
+// Each voice has its own place around your head, and each fades out in turn
+// fadeout(k, at) lowers the gain over k bars, starting at bar at; none reaches the stillness
+left: slogan.azimuth(-90).distance(1.5).gain(.12).fadeout(4, 4)
+right: slogan.late(1/8).azimuth(90).distance(1.5).gain(.12).fadeout(4, 6)
+behind: slogan.late(1/4).azimuth(180).distance(2).gain(.1).fadeout(4, 8)
+above: slogan.late(3/8).elevation(60).distance(2).gain(.1).fadeout(4, 10)
+
+// What is left when they have gone: a still pad in the middle, and your breath
+pad: note("<[d3,a3,e4] [b2,f#3,d4]>").slow(4).s("sawtooth").unison(3).detune(.2)
+  .lpf(1100).attack(3).sustain(1).release(4).room(.6).gain(.12).fadein(12)
+breath: s("pink").slow(2).hpf(300).lpf(900).attack(3).release(4).gain(.04).fadein(12)

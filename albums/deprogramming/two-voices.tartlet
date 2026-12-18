@@ -1,0 +1,24 @@
+setcpm(66/4)
+
+// The whole piece, played once: the old voice insists, the two trade ears, then only yours
+song("insist@8 trading@16 yours@8", "once")
+tempomap("0:16.5 28:16.5 32:13")
+
+// ild makes the right ear louder; earswap flips the ears on the bars marked 1
+// The old voice leans into one ear, flat and insistent, and fades from bar 8 to bar 24
+old: note("<[a2 a2 a2 a2] [a2 a2 g2 a2] [a2 a2 a2 a2] [g2 g2 a2 ~]>")
+  .s("voice").voicetype("bass").syl("<[must must must must] [no no shud no] [must must must must] [shud shud no ~]>")
+  .ild(8).earswap("<0 0 0 1>").mono(1).vglide(.04)
+  .attack(.05).release(.3).room(.3).gain(.2).fadeout(16, 8).exceptSections("yours")
+
+// Your own voice leans into the other ear, and on the fourth bar they trade places
+// In the last section it no longer leans: ild 0 puts it in the middle, in both ears
+yours: note("<[e4@3 d4] [c#4@2 e4@2] [f#4@3 e4] [a4@4]>")
+  .s("voice").voicetype("alto").syl("<[i@3 am] [hir@2 _@2] [i@3 am] [fri@4]>")
+  .ild(bysec("yours:0 *:8")).earswap("<1 1 1 0>").mono(2).vglide(.1)
+  .attack(.1).release(.8).room(.5).gain(.26)
+
+// A centred drone and soft harp chords, the same in both ears: A, F#m, D, E
+drone: note("[a1,e2]").slow(4).s("sine").attack(2).sustain(1).release(3).gain(.16)
+harp: note("<[a3 c#4 e4 c#4] [f#3 a3 c#4 a3] [d3 f#3 a3 f#3] [e3 g#3 b3 g#3]>")
+  .s("triangle").timbre("soft").decay(.5).sustain(0).release(.6).room(.5).gain(.16)

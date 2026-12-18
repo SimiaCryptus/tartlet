@@ -1,0 +1,21 @@
+setcpm(140/4)
+
+// Sieves twice, first answered by Collatz alone, then by everything at once
+song("intro@4 (sieve@16 1.collatz@8 2.lsys@8)*2 outro@4", "once")
+
+// Seven generations of rewriting: 0 becomes 0 3, 3 becomes 5 0, 5 becomes 3, spread over four bars
+melody: n(lsys("0", "0=0 3, 3=5 0, 5=3", 7, 4)).scale("C:phrygian dominant").transpose(12)
+  .s("square").pw(.2).decay(.08).sustain(0).delay(.25).delaytime(3/16).gain(.16)
+  .exceptSections("intro collatz")
+
+// Rhythms from number theory, layered until they make no sense
+kick: s("bd").struct(sieve("3@0 | 5@1", 16)).shape(.3).gain(.7).exceptSections("outro")
+snare: s("sd").struct(sieve("7@3 | 11@6", 16)).gain(.45).sections("sieve lsys")
+hats: s("hh").struct(ints("thuemorse", 16)).hpf(7000).gain(.25)
+toms: s("lt").struct(ints("prime", 16)).speed(ints("ruler", 16).add(1)).gain(.3)
+  .sections("collatz lsys")
+
+// The bass counts Collatz steps from each step number, folded into seven degrees, and screams about it
+bass: n(ints("collatz", 4).mod(7)).scale("C:phrygian dominant").octave(-1)
+  .s("sawtooth").lpf(900).lpq(12).lpenv(3).lpdecay(.1).decay(.15).sustain(.3).gain(.35)
+  .exceptSections("intro outro")

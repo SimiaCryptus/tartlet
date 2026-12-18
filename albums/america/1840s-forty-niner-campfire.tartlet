@@ -1,0 +1,30 @@
+setcpm(120/4)
+
+// Embers, two verses, a quicker dance round the fire, a last verse, and night
+song("embers@4 (verse@8)*2 dance@16 verse'@8 night@4", "once")
+tempomap("0:30 20:30 20:34 36:34 36:30 44:30 48:20")
+
+// The campfire
+fire: s("fire").slow(4).intensity(.4).density(8).gain(.25)
+
+// Banjo rolls through C, F, C and G, softly at first, and one last chord at night
+banjo: stack(
+  note("<[c4 e4 g4 c5 g4 e4 g4 e4] [f4 a4 c5 f5 c5 a4 c5 a4] [c4 e4 g4 c5 g4 e4 g4 e4] [g3 b3 d4 g4 f4 d4 b3 g3]>").exceptSections("night"),
+  note("<[c4,e4,g4,c5] ~ ~ ~>").sections("night")
+).s("triangle").timbre("bright").attack(.001).decay(.15).sustain(0).release(.15)
+  .pan(.35).gain(bysec("embers:.15 *:.26"))
+
+// A wheezing concertina sings the tune, plays a dance, and sings the last verse low
+concertina: stack(
+  note("<[e5@2 d5 c5 e5@2 g5@2] [a5@2 g5 f5 c5@4] [e5 f5 g5 e5 c5@2 d5 e5] [d5@2 b4 g4 d5@4]>").sections("verse"),
+  note("<[g5 e5 c5 e5 g5@2 e5 g5] [a5 f5 c5 f5 a5@4] [g5 e5 c5 e5 g5 a5 g5 e5] [d5 b4 g4 b4 c5@4]>").sections("dance")
+).variant(x => x.add(-12))
+  .s("sawtooth").timbre("reed").vowel("a").lpf(2200)
+  .attack(.04).sustain(.7).release(.15).trem(6).tremdepth(.15)
+  .pan(.65).room(.3).gain(.2)
+
+// A plucked bass, spoons on a knee, crickets in the dark
+bass: note("<[c2 g2]*2 [f2 c3]*2 [c2 g2]*2 [g1 d2]*2>")
+  .s("triangle").decay(.2).sustain(.2).gain(.4).exceptSections("embers night")
+spoons: s("rim*8").speed(1.4).lpf(4000).gain("[.25 .1 .15 .1]*2").sections("verse dance")
+crickets: s("insect").slow(4).distance(6).gain(.06)

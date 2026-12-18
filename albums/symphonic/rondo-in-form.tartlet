@@ -1,0 +1,31 @@
+setcpm(96/4)
+
+// One song line lays out the rondo for every track: refrain, episode, refrain', contrast, refrain''
+song("refrain@4 episode@4 refrain'@4 contrast@4 refrain''@4")
+
+// The refrain makes seeded choices, so each primed refrain also draws new ornaments
+const refrain = n("<[0 2 4 2] [5 4 2 0] [1 3 5 3] [4@2 2 0]>")
+  .sometimesBy(.3, x => x.add(2)).degradeBy(.1)
+  .scale("G:major").transpose(12)
+  .s("triangle").timbre("bright").decay(.25).sustain(.3).release(.2)
+
+// Two episodes: one in the relative minor, one in C
+const episode1 = n("<[4 ~ 5 4] [2@2 0@2] [3 ~ 4 3] [1@4]>").scale("E:minor").transpose(12)
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1).attack(.05).sustain(.6).release(.4)
+const episode2 = n("<[0 4 7 4] [5 4 2 4] [0 4 7 9] [7@4]>").scale("C:major").transpose(12)
+  .s("sawtooth").timbre("reed").lpf(2400).attack(.03).sustain(.5).release(.2)
+
+// sections keeps each part in its own sections; every occurrence starts the part from its first bar
+// sections("refrain") also covers refrain' and refrain''; variant applies one function per prime count
+melody: refrain.sections("refrain")
+  .variant(x => x.delay(.3).delaytime(3/8), x => x.transpose(12))
+  .room(.4).gain(.24)
+minorline: episode1.sections("episode").room(.4).gain(.24)
+majorline: episode2.sections("contrast").room(.4).gain(.24)
+
+// One bass line for the whole rondo: bysec picks the key of each section
+bass: n("<0 3 4 0>").scale(bysec("episode:E:minor contrast:C:major *:G:major")).octave(-1)
+  .s("sawtooth").lpf(700).attack(.02).decay(.3).sustain(.5).release(.2).gain(.3)
+
+// atEnd doubles the drums in the last bar of every section, a fill into the next one
+drums: s("bd ~ bd ~, ~ rim ~ rim, hh*8").atEnd(1, x => x.ply(2)).gain(.32)

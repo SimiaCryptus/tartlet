@@ -1,0 +1,27 @@
+setcpm(54/3)
+
+// One cycle is a bar of 3/4
+// About three minutes: the box plays, a hush, the box winds down, and the room goes quiet
+song("intro@8 box@16 hush@8 box'@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:18 48:18 56:12")
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+drone: note("[d2,a2]").slow(8).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.22)
+
+// A music box floating a little above your head: D, A, Bm, G, D, G, A, D
+// On its second pass it winds down to half speed
+musicbox: note("<[f#5 e5 d5] [e5@2 c#5] [d5 b4 f#4] [g4@3] [a4 d5 f#5] [g5@2 b4] [a4 c#5 e5] [d5@3]>")
+  .s("sine").fm(2).fmh(4).attack(.002).decay(1).sustain(0).release(1.5)
+  .elevation(30).distance(2).room(.6).size(.85).gain(.16)
+  .sections("box").variant(x => x.slow(2))
+
+// A soft root on each downbeat, until the room goes quiet
+bass: note("<d2 a1 b1 g1 d2 g1 a1 d2>").s("triangle").timbre("soft")
+  .attack(.01).decay(1).sustain(0).release(1).gain(.18)
+  .exceptSections("outro")
+
+// Warm brown noise and crickets far away
+bed: s("brown").slow(8).lpf(400).gain(.07)
+crickets: s("insect").slow(4).distance(8).gain(.05)

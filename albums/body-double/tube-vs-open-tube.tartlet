@@ -1,0 +1,9 @@
+setcpm(80/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const phrase = note("<[a2 e3 a3 e3] [a2 e3 a3 e3] [g2 d3 g3 d3] [g2 d3 g3 d3]>")
+const blow = (x) => x.s("sawtooth").attack(.02).decay(.3).sustain(.3).release(.2).lpf(2400)
+
+preset: phrase.blow().body("tube").mask("<1 0>").gain(.25)
+rendered: phrase.blow().cavity("tube").cavsize(.78).cavratio(.15).material("plastic").mask("<0 1>").gain(.25)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

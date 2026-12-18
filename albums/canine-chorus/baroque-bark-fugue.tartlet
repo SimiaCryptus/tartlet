@@ -1,0 +1,21 @@
+setcpm(112/4)
+
+// Open-source dog breed recordings from Wikimedia Commons (see ./clips/open/CREDITS.md)
+importClip("terrier", "./clips/open/terrier-bark.wav", "d4")
+importClip("bullterrier", "./clips/open/bull-terrier.wav", "a3")
+importClip("rottweiler", "./clips/open/rottweiler.wav", "d3")
+importClip("farmdog", "./clips/open/farmdog.wav", "d2")
+
+song("subject answer stretto finale")
+
+// Soprano subject: Terrier
+soprano: note("d4 a3 f4 e4 d4 c#4 d4 ~").s("terrier").room(.45).gain(.75)
+
+// Alto answer at the fifth: Bull Terrier
+alto: note("~ ~ a3 e4 c4 b3 a3 g3").s("bullterrier").room(.45).gain(.7).sections("answer stretto finale")
+
+// Basso continuo: Rottweiler
+bass: note("<d3 a2 bb2 a2> <g2 a2 d3 a2>").s("rottweiler").lpf(1600).room(.35).gain(.8)
+
+// Pedal point: Danish-Swedish Farmdog
+pedal: note("d2 ~ ~ a1").s("farmdog").lpf(900).room(.4).gain(.65).sections("stretto finale")

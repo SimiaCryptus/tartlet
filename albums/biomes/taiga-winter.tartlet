@@ -1,0 +1,24 @@
+setcpm(54/4)
+song("snow@4 owl@4 choir@8 bells@8 choir'@8 snow'@4", "once")
+tempomap("0:13.5 32:13.5 36:10")
+
+// Wind muffled by the spruce, and footsteps that stop while we listen
+wind: s("wind").slow(8).intensity(.3).occlude(.4).gain(.12)
+steps: s("step ~ step ~").lpf(1200).gain(.14).exceptSections("choir bells")
+
+// An owl hooting from deep in the trees
+owl: note("<[~ ~ d4 [d4 a3]] ~ ~ ~>").s("hum").attack(.05).release(.5).distance(7).room(.7).gain(.18)
+  .sections("owl bells snow'")
+
+// A hushed choir: Dm, Bb, Gm, A, opening its vowels when it returns
+choir: note("<[d3,f3,a3] [bb2,d3,f3] [g2,bb2,d3] [a2,c#3,e3]>").slow(2)
+  .s("choir").syl("<oo oo ah oo>")
+  .attack(2).release(3).space("hall").gain(.2)
+  .sections("choir bells").variant(x => x.syl("<ah oh ah oo>"))
+
+// Snowflakes: high bells, a few at a time
+bells: note("<[a5 ~ f5 ~] [~ d5 ~ ~] [~ ~ e5 ~] [c#5 ~ ~ ~]>")
+  .degradeBy(.25).seed("spruce")
+  .s("sine").fm(3).fmh(2.76).decay(2).sustain(0).release(2)
+  .pan(rand).space("hall").gain(.07)
+  .sections("bells choir' snow'")

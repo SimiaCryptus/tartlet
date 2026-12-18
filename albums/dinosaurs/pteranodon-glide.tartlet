@@ -1,0 +1,24 @@
+setcpm(96/4)
+
+// Wingbeats: soft whooshes circling your head once every two bars, high up
+wings: s("pink*4").hpf(500).lpf(2500).attack(.1).release(.3)
+  .azimuth(saw.range(-180, 180).slow(2)).elevation(45).distance(3).posglide(.3).gain(.06)
+
+// Shrieks wheeling the other way, slower and further out
+shrieks: note("<~ [c6@2 g5@2 ~@4] ~ [eb6 c6 ~ ~]>").s("sine").timbre("reed")
+  .mono(1).glide(.06).vib(7).vibdepth(.3).attack(.02).sustain(.5).release(.3)
+  .azimuth(isaw.range(-180, 180).slow(4)).elevation(35).distance(6).posglide(.3).gain(.1)
+
+// The sea far below you
+sea: s("surf").slow(8).intensity(.5).elevation(-40).distance(8).gain(.2)
+
+// Soaring strings and a wide pad, centred: D, E/D, Bm, G
+strings: note("<[a4@3 b4 c#5@2 e5@2] [f#5@4 e5@2 d5@2] [d5@2 c#5 b4 a4@4] [g#4@4 a4@4]>")
+  .s("sawtooth").unison(3).detune(.2).vib(5).vibdepth(.1).lpf(3000)
+  .attack(.2).sustain(.7).release(.6).room(.6).gain(.18)
+pad: note("<[d3,a3,f#4] [d3,b3,g#4] [b2,f#3,d4] [g2,d3,b3]>").s("sawtooth").unison(4).detune(.25)
+  .attack(.5).release(1.5).lpf(1600).room(.6).gain(.12)
+
+// Timpani on the downbeat, a bass rising with the thermals
+drums: s("lt ~ ~ lt ~ ~ lt ~, ~ ~ ~ ~ rim ~ ~ ~").room(.4).gain(.38)
+bass: note("<d2 d2 b1 g1>").s("sine").attack(.1).sustain(.7).release(.5).gain(.36)

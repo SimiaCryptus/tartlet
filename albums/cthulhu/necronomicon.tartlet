@@ -1,0 +1,25 @@
+setcpm(60/4)
+
+// The forbidden library: nothing is panned, yet the organ's brightness creeps from ear to ear
+// A low-pass on each ear alone, sweeping in opposite directions every eight bars
+organ: note("<[d3,f3,a3,c4] [bb2,db3,f3,ab3] [g2,bb2,db3,f3] [a2,c#3,e3,g3]>")
+  .s("sawtooth").timbre("organ")
+  .lcutoff(saw.range(400, 3000).slow(8)).rcutoff(isaw.range(400, 3000).slow(8))
+  .attack(.5).sustain(.9).release(1).space("church").gain(.12)
+
+// The pedal holds the roots, centred
+pedal: note("<d2 bb1 g1 a1>").s("sawtooth").timbre("organ").lpf(450)
+  .attack(.4).sustain(.8).release(1).space("church").gain(.2)
+
+// A candle on your left, a clock on your right, rain beyond the leaded windows
+candle: s("fire").slow(4).intensity(.2).density(4).azimuth(-60).distance(2).gain(.12)
+clock: s("tick ~ tick ~").azimuth(70).distance(4).gain(.05)
+rain: s("rain").slow(4).intensity(.4).occlude(.6).gain(.14)
+
+// Pages turning, now and then
+pages: s("~ ~ ~ pink").mask("<0 1 0 0 0 0 1 0>").hpf(2000).lpf(6000)
+  .attack(.05).decay(.2).sustain(0).gain(.06)
+
+// Someone reading aloud, right behind your shoulder
+reader: s("whisper*4?0.5").syl("<[ne kro no mi] [al haz red ah]>").hpf(900)
+  .azimuth(170).distance(1).seed("tome").gain(.08)

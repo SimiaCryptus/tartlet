@@ -1,0 +1,16 @@
+setcpm(60/4)
+
+// Two sections that loop: one only headphones can produce, one any speaker can
+song("headphones@2 speakers@2")
+
+// A 5 Hz binaural beat: each ear hears a steady tone, and the beat forms between them
+binaural: note("a2").s("sine").binaural(5).sections("headphones")
+  .attack(.5).sustain(1).release(.5).gain(.3)
+
+// The same rate as plain amplitude pulsing, audible on speakers too
+pulse: note("a2").s("sine").isochronic(5).isodepth(.6).sections("speakers")
+  .attack(.5).sustain(1).release(.5).gain(.3)
+
+// A quiet pad that never changes, for reference
+pad: note("[a3,c#4,e4]").slow(4).s("triangle").timbre("soft")
+  .attack(2).sustain(1).release(3).lpf(1200).room(.6).gain(.12)

@@ -1,0 +1,22 @@
+setcpm(112/4)
+
+// Rubber stamps in a cycle of seven, typewriters in a cycle of eleven, sharing one step size
+stamps: s("{lt ~ lt lt ~ lt ~}%8").speed(1.5).lpf(1500).azimuth(-40).distance(2).gain(.4)
+typewriter: s("{click click click click click click click click click click tick}%16")
+  .hpf(2000).azimuth(50).distance(2).gain(.14)
+
+// The carriage-return bell
+return: note("<~ ~ ~ [~ ~ ~ c6]>").s("sine").fm(3).fmh(3.5).decay(.8).sustain(0).azimuth(50).gain(.12)
+
+// The phone rings and rings, and nobody answers
+phone: note("<[e5,g5] ~ [e5,g5] ~>").s("sine").trem(20).tremdepth(1)
+  .sustain(1).release(.05).azimuth(110).distance(4).gain(.06)
+
+// Hold music, crushed and heard through the wall
+hold: n("<[0 2 4 2] [3 2 1 ~]>").scale("A:minor").transpose(12).s("square").pw(.3)
+  .crush(6).occlude(.6).decay(.2).sustain(.4).gain(.14)
+
+// The clerk calls next, and the buzzer rejects your form every eight bars
+clerk: note("<~ [a3 e3] ~ ~>").s("voice").syl("<~ [nek sto] ~ ~>").voicetype("alto")
+  .release(.3).distance(3).gain(.24)
+buzzer: note("c2").s("square").mask("<0 0 0 0 0 0 0 1>").lpf(900).sustain(1).gain(.12)

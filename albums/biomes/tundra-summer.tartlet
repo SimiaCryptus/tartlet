@@ -1,0 +1,23 @@
+setcpm(80/4)
+song("dawn@4 bog@8 tune@8 herd@8 tune'@8 dusk@4", "once")
+tempomap("0:20 36:20 40:16")
+
+// The sun never sets: a bright pad that never quite comes to rest
+pad: note("<[e3,b3,f#4] [c#3,g#3,e4] [a2,e3,b3] [b2,f#3,c#4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2)
+  .lpf(sine.range(800, 2200).slow(16)).attack(1.5).release(3).room(.6)
+  .gain(env(".06 .14@4 .06", "song"))
+
+// Insects swarming over the bogs, and a light wind
+insects: s("insect").slow(4).azimuth(60).distance(2).gain(.14).exceptSections("dawn")
+wind: s("wind").slow(8).intensity(.2).gain(.08)
+
+// A plover's call, and a herd on the move far off
+plover: s("bird").slow(3).azimuth(-50).distance(5).gain(.22).sections("bog herd dusk")
+herd: s("lt*4?0.5").speed(.8).lpf(400).distance(8).gain(.18).sections("herd tune'")
+
+// A lilting folk tune, an octave higher when it returns
+tune: n("<[0 2 4 2] [5 4 2 ~] [4 5 7 5] [4@3 ~]>").scale("E:major").transpose(12)
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1)
+  .attack(.05).sustain(.5).release(.4).room(.5).gain(.2)
+  .sections("tune").variant(x => x.add(12))

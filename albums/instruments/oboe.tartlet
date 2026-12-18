@@ -1,0 +1,9 @@
+setcpm(72/4)
+
+// The patch: a reedy saw through a narrow e vowel, nasal and focused
+const oboe = (x) => x.s("sawtooth").timbre("reed").vowel("e").vib(5.2).vibdepth(.08)
+  .attack(.04).sustain(.7).release(.25).lpf(3000).room(.45)
+
+// Reference: a pastoral phrase
+reference: note("<[d5@3 c5 a4@2 f4@2] [g4@2 a4 bb4 a4@4] [c5@3 bb4 a4@2 g4 f4] [e4@2 f4@6]>")
+  .oboe().gain(.22)

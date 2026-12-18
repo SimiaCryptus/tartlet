@@ -1,0 +1,10 @@
+setcpm(30/4)
+
+// A deep, steady blanket of brown noise
+blanket: s("brown").slow(8).lpf(600).gain(.25)
+
+// A faint airy layer on top
+hush: s("pink").slow(8).hpf(1500).lpf(4000).gain(.02)
+
+// A low hum underneath
+hum: note("f1").slow(8).s("hum").gain(.1)

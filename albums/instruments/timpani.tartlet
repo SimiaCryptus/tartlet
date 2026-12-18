@@ -1,0 +1,9 @@
+setcpm(72/4)
+
+// The patch: a low FM tone that drops slightly in pitch, ringing in a hall
+const timpani = (x) => x.s("sine").fm(1.2).fmh(1.5).penv(2).pdecay(.06)
+  .attack(.002).decay(1.4).sustain(0).release(1.2).space("hall").room(.5)
+
+// Reference: tonic and dominant strokes, growing busier, then a roll
+reference: note("<[c2 ~ g1 ~] [c2 ~ g1 g1] [c2 [~ c2] g1 [~ g1]] c2*16>")
+  .timpani().gain(.45)

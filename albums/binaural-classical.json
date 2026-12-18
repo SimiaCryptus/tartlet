@@ -1,0 +1,179 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "binaural-classical",
+  "name": "Binaural Classical",
+  "description": "Concert music for headphones: original pieces in classical styles that use the two ears as part of the score, each a complete movement of one and a half to nearly three minutes with its own form and a real ending. Brass choirs answering from opposite galleries, a canon whose voices enter from around your head, a nocturne over a pad that spreads from the centre to all around you, divided violins after Tchaikovsky, a chorale placed by tiny delays, an adagio whose strings drift apart in cents, an organ split by partials, a rotating chorale and a delta-wave lullaby. Each sketch explains its trick and its form in the comments. Headphones on, volume low.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "classical",
+    "binaural",
+    "headphones",
+    "spatial",
+    "orchestral"
+  ],
+  "exportedAt": "2026-11-14T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "antiphonal-canzona",
+      "name": "Antiphonal Canzona",
+      "description": "Venetian polychoral music: two brass choirs, one at each ear, answer each other bar by bar across a church. The left gallery intones alone, the right gallery has an echo to itself, and both join with timpani for a tutti and a broadening coda over a centred organ pedal. About a minute and a half.",
+      "category": "Renaissance",
+      "tags": [
+        "84 bpm",
+        "C major",
+        "azimuth",
+        "antiphonal",
+        "brass",
+        "song"
+      ],
+      "file": "binaural-classical/antiphonal-canzona.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "canon-around-you",
+      "name": "Canon Around You",
+      "description": "A three-voice canon over a D pedal: the first violin enters ahead-left, the second a bar later ahead-right, and the viola two bars later from behind you, while the cello stays in front. After a short prelude the canon is played twice, the second time as a baroque double in repeated notes, and the piece closes on a held D major chord. About a minute and three quarters.",
+      "category": "Baroque",
+      "tags": [
+        "72 bpm",
+        "D major",
+        "azimuth",
+        "canon",
+        "song"
+      ],
+      "file": "binaural-classical/canon-around-you.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "nocturne-in-phase",
+      "name": "Nocturne in Phase",
+      "description": "A piano nocturne in E-flat sings in the centre of your head while a string pad underneath steps from in phase to 90 and 180 degrees in every section, spreading from a point into a haze around you. The song moves down to the tenor in the middle section and returns an octave higher, then everything gathers back to the centre on a final chord. Soft rain falls outside, uncorrelated in each ear. On speakers the 180-degree bars of the pad nearly vanish. About two minutes.",
+      "category": "Romantic",
+      "tags": [
+        "60 bpm",
+        "Eb major",
+        "iphase",
+        "icorr",
+        "piano",
+        "song"
+      ],
+      "file": "binaural-classical/nocturne-in-phase.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "divided-violins",
+      "name": "Divided Violins",
+      "description": "After the finale of Tchaikovsky's Sixth Symphony: a falling melody and a rising countermelody are shared between the first violins in the left ear and the seconds in the right, swapping on every note. Each ear alone plays a jagged line; many listeners instead hear smooth lines grouped by pitch. A reveal section gives each ear the smooth line instead, so you can compare, before the divided passage returns, swells and settles on D major. About a minute and a half.",
+      "category": "Romantic",
+      "tags": [
+        "60 bpm",
+        "D major",
+        "dichotic",
+        "illusion",
+        "strings",
+        "song"
+      ],
+      "file": "binaural-classical/divided-violins.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "chorale-in-delays",
+      "name": "Chorale in Delays",
+      "description": "A four-part chorale in G whose voices are placed only by tiny delays between the ears: soprano left, alto right, tenor slightly left, bass dead centre. In the second verse the voices swap sides, and in the third they all gather in the centre, with organ interludes between. An organ underneath is widened by a longer, precedence-range delay that grows bar by bar, and an unaccompanied amen closes the piece. About a minute and a half.",
+      "category": "Baroque",
+      "tags": [
+        "60 bpm",
+        "G major",
+        "itd",
+        "chorale",
+        "voices",
+        "song"
+      ],
+      "file": "binaural-classical/chorale-in-delays.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "adagio-in-cents",
+      "name": "Adagio in Cents",
+      "description": "A slow string adagio in B-flat minor. The string orchestra's ears drift further apart in cents with each section: 2 cents beats slowly in the introduction, 6 and 12 shimmer like a larger section, and 30 blooms into a chorus at the climax, before a final chord returns to 2. The solo violin, an octave higher the second time, and the cellos stay true in the centre. About two and three quarter minutes.",
+      "category": "Modern",
+      "tags": [
+        "48 bpm",
+        "Bb minor",
+        "earsh",
+        "strings",
+        "adagio",
+        "song"
+      ],
+      "file": "binaural-classical/adagio-in-cents.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "split-toccata",
+      "name": "Split Toccata",
+      "description": "An organ toccata in D minor with spectral fusion: the manual's arpeggios send alternate partials to each ear, and the chords split lows from highs at 600 Hz. Neither ear hears the whole organ; together, and in mono, it sounds complete. The manual opens alone, the pedal and chords join, the toccata returns in repeated notes, and a broad D major chord ends it. About a minute and a half.",
+      "category": "Baroque",
+      "tags": [
+        "108 bpm",
+        "D minor",
+        "earsplit",
+        "organ",
+        "toccata",
+        "song"
+      ],
+      "file": "binaural-classical/split-toccata.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "rotary-chorale",
+      "name": "Rotary Chorale",
+      "description": "A chorale prelude: a reed stop sings the hymn in the centre while the accompanying organ chords turn their interaural phase, once every four seconds in the prelude, every two in the first verse, twice a second in the interlude and once a second in the second verse, so the harmony rolls around inside your head. The hymn returns an octave higher, and the postlude settles on a slowly turning C major chord. All rates stay below 3 Hz. About two minutes.",
+      "category": "Baroque",
+      "tags": [
+        "56 bpm",
+        "C major",
+        "irate",
+        "organ",
+        "chorale",
+        "song"
+      ],
+      "file": "binaural-classical/rotary-chorale.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "twilight-quartet",
+      "name": "Twilight Quartet",
+      "description": "A string quartet movement in A minor in sonata shape, where nothing is panned, yet the first violin's brightness wanders between the ears: a low-pass on each ear alone sweeps in opposite directions. The development turns to C major, and in the recapitulation the sweeps swap ears. The viola is thinner on the right, where a high-pass cuts its body. About two minutes.",
+      "category": "Classical",
+      "tags": [
+        "66 bpm",
+        "A minor",
+        "lcutoff",
+        "rcutoff",
+        "quartet",
+        "song"
+      ],
+      "file": "binaural-classical/twilight-quartet.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    },
+    {
+      "id": "delta-lullaby",
+      "name": "Delta Lullaby",
+      "description": "Headphones on: an original cradle song in 3/4 on a music box floating above your head, over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning. The drone begins alone, the music box sings, a voice hums the tune, the music box returns an octave higher and further away, and a last chime fades into the crickets. About a minute and a half.",
+      "category": "Romantic",
+      "tags": [
+        "60 bpm",
+        "3/4",
+        "F major",
+        "binaural",
+        "lullaby",
+        "song"
+      ],
+      "file": "binaural-classical/delta-lullaby.tartlet",
+      "savedAt": "2026-11-14T12:00:00.000Z"
+    }
+  ]
+}

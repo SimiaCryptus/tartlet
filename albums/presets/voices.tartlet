@@ -1,0 +1,10 @@
+setcpm(84/4)
+// voice sings syllables: consonants lead into the beat and _ holds the vowel
+$: note("c4 d4 e4 [g4 e4]").s("voice").syl("la la li [lu _]").voicetype("alto").mono(1).vglide(.08).room(.4)
+// a choir of scattered voices on slow chords
+$: note("<[c3,e3,g3] [a2,c3,e3]>").s("choir").syl("<ah oo>").attack(.3).release(1.5).gain(.5).slow(2)
+// a hum drone with an overtone whistle, and a whispered pulse
+$: note("c2").s("hum").overtone(8).gain(.4)
+$: s("whisper*4").syl("<sha ha>").gain(.3)
+// talk puts a vowel track on a saw bass
+$: note("c2*8").s("sawtooth").syl("wa wa wo wi").talk(1).gain(.4)

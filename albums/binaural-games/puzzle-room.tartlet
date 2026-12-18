@@ -1,0 +1,31 @@
+setcpm(84/4)
+song("enter@4 think@8 think'@8 click@4 think''@8 solved@4", "once")
+tempomap("0:21 32:21 36:15")
+
+// The form: you enter, think, think an octave higher, pause as a piece clicks, think twice as fast
+// and solve it on a cadence that slows to a stop (about 1 min 45 s)
+
+// Three clocks in three corners: five, six and seven ticks sharing one step size
+clock1: s("{tick tick tick tick tick}%8").azimuth(-60).distance(2).gain(.12)
+clock2: s("{rim ~ rim ~ rim ~}%8").azimuth(60).distance(2).gain(.1)
+clock3: s("{click ~ ~ click ~ click ~}%8").hpf(2000).azimuth(180).distance(3).gain(.1)
+
+// The marimba figure rotates each bar, and its ears drift apart in cents
+marimba: n("0 2 4 7 4 2 5 4").scale("F:major").iter(4)
+  .s("sine").fm(.6).fmh(4).earsh("<2 6 12 6>").decay(.35).sustain(0).room(.3).gain(.22)
+  .sections("think").variant(x => x.add(12).gain(.16), x => x.fast(2))
+
+// A chime when a piece fits: the right ear louder, swapped every other bar
+chime: note("<[~ ~ ~ c6] [~ ~ ~ a5]>").s("sine").fm(2).fmh(2.76).ild(6).earswap("<0 1>")
+  .decay(1.5).sustain(0).release(1.5).room(.5).gain(.12).exceptSections("enter")
+
+// Soft chords and a centred bass: Fmaj7, Dm7, Bbmaj7, C7
+pad: note("<[f3,a3,c4,e4] [d3,f3,a3,c4] [bb2,d3,f3,a3] [c3,e3,g3,bb3]>").s("triangle").timbre("soft")
+  .attack(.5).sustain(.8).release(1).lpf(1500).room(.5).gain(.14).exceptSections("solved")
+bass: note("<f2 d2 bb1 c2>").s("sine").attack(.05).decay(.5).sustain(.3).release(.3).gain(.35)
+  .exceptSections("enter solved")
+
+// Solved: Bbmaj7, C7 and a held F major chord with its root below
+cadence: note("[bb1,bb2,d3,f3,a3] [c2,c3,e3,g3,bb3] [f1,f3,a3,c4,f4]@2").slow(4)
+  .s("triangle").timbre("soft").attack(.3).sustain(.8).release(2).lpf(1500).room(.5).gain(.14)
+  .sections("solved")

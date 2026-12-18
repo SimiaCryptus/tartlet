@@ -1,0 +1,28 @@
+setcpm(90/4)
+song("intro@8 flow@32 pause@8 flow'@32 outro@8", "once")
+tempomap("0:22.5 80:22.5 88:18")
+
+// A soft, steady kit way back in the mix, only in the flow sections
+drums: stack(
+  s("bd ~ ~ ~ bd ~ ~ ~").lpf(200).gain(.5),
+  s("~ ~ rim ~").room(.3).gain(.18),
+  s("hh*8").hpf(8000).gain(perlin.range(.05, .15))
+).exceptSections("intro pause outro")
+
+// Round bass on the roots, two bars per chord
+bass: note("<a1 f1 c2 g1>").slow(2).struct("x ~ ~ x ~ ~ x ~")
+  .s("sine").shape(.1).decay(.4).sustain(.3).release(.2).gain(.45)
+  .exceptSections("intro")
+
+// An arpeggio in the delay keeps time without asking for attention;
+// a rounder pulse width in the second flow
+arp: n("[0 2 4 2]*2").add("<0 0 5 5 2 2 6 6>").scale("A:minor").transpose(12)
+  .s("square").pw(.3).lpf(1600).decay(.1).sustain(0)
+  .delay(.35).delaytime(3/16).delayfeedback(.35).gain(.1)
+  .exceptSections("outro").variant(x => x.pw(.5))
+
+// A pad holding the chords, one gentle arc over the whole piece
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.25)
+  .attack(1).release(2).lpf(1200).room(.6)
+  .gain(env("0 .14@10 .04", "song"))

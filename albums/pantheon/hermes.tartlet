@@ -1,0 +1,22 @@
+setcpm(172/4)
+
+// The messenger: winged sandals and a fast break
+drums: stack(
+  s("bd ~ ~ ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~, ~ ~ ~ ~ sd ~ ~ sd?0.3 ~ ~ ~ ~ sd ~ ~ ~").gain(.75),
+  s("hh*16").hpf(8000).gain("[.3 .15 .2 .15]*4")
+)
+
+// Notes darting from ear to ear
+runner: n("0 2 4 7 9 7 4 2").add("<0 3 5 4>").scale("A:minor pentatonic").transpose(12)
+  .s("square").pw(.25).decay(.08).sustain(0).iter(4)
+  .pan(square).delay(.3).delaytime(3/16).gain(.16)
+
+// The trickster's bass
+bass: note("<a1 c2 d2 e2>").struct("x ~ ~ x ~ ~ x ~").s("sawtooth").lpf(800).lpq(3)
+  .decay(.2).sustain(.4).release(.08).gain(.45)
+
+// The caduceus: two lines winding around each other
+snake1: note("<[a4 c5 e5 c5] [g4 b4 d5 b4]>").s("triangle").timbre("glass")
+  .decay(.2).sustain(0).pan(sine.fast(2)).gain(.16)
+snake2: note("<[e5 c5 a4 c5] [d5 b4 g4 b4]>").s("triangle").timbre("glass")
+  .decay(.2).sustain(0).pan(cosine.fast(2)).late(1/16).gain(.14)

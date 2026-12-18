@@ -1,0 +1,18 @@
+setcpm(112/4)
+
+const figure = n("0 2 4 5 7 5 4 2").scale("A:minor")
+
+// additive cuts the figure into eight steps and plays one step more each bar, stretched to fill it
+grow: figure.transpose(12).additive(8)
+  .s("square").pw(.3).lpf(2400).decay(.12).sustain(0)
+  .delay(.25).delaytime(3/16).pan(.35).gain(.15)
+
+// subtractive plays one step fewer each bar
+shrink: figure.subtractive(8)
+  .s("triangle").timbre("bright").decay(.2).sustain(0).pan(.65).gain(.2)
+
+// A steady floor under the process
+pad: note("<[a3,c4,e4] [f3,a3,c4]>").slow(4).s("sawtooth").unison(3).detune(.2)
+  .attack(1).release(2).lpf(1200).room(.6).gain(.12)
+bass: note("<a1 f1>").slow(4).s("sine").attack(.3).sustain(.8).release(1).gain(.3)
+kick: s("bd*4").lpf(250).gain(.45)

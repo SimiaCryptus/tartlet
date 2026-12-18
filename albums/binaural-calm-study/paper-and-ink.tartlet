@@ -1,0 +1,24 @@
+setcpm(64/4)
+
+// Over four minutes at the desk: a draft, a second draft, a pause, a revision in Bb, a close
+song("intro@4 draft@16 draft'@16 pause@8 revise@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:16 60:16 68:12")
+
+// A low-pass on each ear alone, sweeping in opposite directions every eight bars
+// The level stays put; only the brightness drifts: Fmaj7, Dm7, Bbmaj7, C
+// The revision moves to Bb (Bbmaj7, Gm7, Ebmaj7, F); the second draft plays backwards
+figure: n("0 2 4 6 4 2 0 2").add("<0 -2 -4 -3>").scale(bysec("revise:Bb:major *:F:major"))
+  .s("triangle").timbre("soft")
+  .lcutoff(saw.range(500, 3000).slow(8)).rcutoff(isaw.range(500, 3000).slow(8))
+  .attack(.005).decay(.8).sustain(.05).release(1).room(.5).gain(.2)
+  .sections("draft revise outro").variant(x => x.rev())
+
+// A low root, the same in both ears, a fourth higher in the revision
+bass: note("<f2 d2 bb1 c2>").add(bysec("revise:5 *:0")).s("sine")
+  .attack(.3).sustain(.6).release(1).gain(.26)
+
+// A fire on your left, a clock on your right, and a warm floor of brown noise
+fire: s("fire").slow(4).intensity(.25).density(5).azimuth(-60).distance(3).gain(.12)
+clock: s("tick ~ tick ~").azimuth(70).distance(4).gain(.04)
+floor: s("brown").slow(8).lpf(500).gain(.06)

@@ -1,0 +1,28 @@
+setcpm(50/4)
+
+// The whole piece: a quiet intro, two long drifts and a slow settling, then silence
+song("intro@8 drift@32 drift'@32 settle@16", "once")
+
+// Steady, then easing down over the last sixteen cycles
+tempomap("0:12.5 72:12.5 88:10")
+
+// A warm pad drifting through Fmaj7, Dm9, Bbmaj7 and C6, swelling in and fading away
+pad: note("<[f3,a3,c4,e4] [d3,f3,a3,e4] [bb2,d3,f3,a3] [c3,e3,g3,a3]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2)
+  .attack(2).release(4).lpf(900).room(.8).size(.95)
+  .gain(env(".04 .14@6 0", "song"))
+
+// A few soft keys, now and then; half as many on the second drift
+keys: n("<[4 ~ ~ 2] [~ 1 ~ ~] [0 ~ ~ ~] [~ ~ 2 ~]>").scale("F:major").transpose(12)
+  .degradeBy(.3).seed("dream")
+  .s("triangle").timbre("soft")
+  .attack(.01).decay(1.5).sustain(0).release(2)
+  .delay(.3).delaytime(3/8).delayfeedback(.35).room(.7).gain(.2)
+  .exceptSections("intro").variant(x => x.slow(2))
+
+// A low root underneath, once the pad has arrived
+bass: note("<f2 d2 bb1 c2>").slow(2).s("sine").attack(1).release(3).gain(.22)
+  .exceptSections("intro")
+
+// Light rain on the roof, softer at the edges
+rain: s("rain").slow(4).intensity(.2).gain(bysec("intro:.12 settle:.1 *:.18"))

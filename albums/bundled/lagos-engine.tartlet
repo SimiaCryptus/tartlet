@@ -1,0 +1,41 @@
+setcpm(112/4)
+song("bell@4 groove@16 horns@16 break@8 horns'@16 outro@7 end@1", "once")
+
+// The bell holds the whole band together
+bell: s("rim").struct("x ~ x ~ x x ~ x ~ x ~ x x ~ x ~").hpf(1500).gain(.35)
+  .exceptSections("end")
+shekere: s("hh*16").hpf(6000).gain(sine.range(.12, .3).fast(4))
+  .exceptSections("bell end")
+
+// Kit: syncopated kick, backbeat snare, open hats on the off-beats, a fill to close each section
+drums: s("bd ~ ~ bd ~ ~ bd ~ bd ~ ~ ~ ~ ~ bd ~, ~ ~ ~ ~ sd ~ ~ sd?0.3 ~ ~ ~ ~ sd ~ ~ ~, ~ ~ oh ~ ~ ~ oh ~ ~ ~ oh ~ ~ ~ oh ~")
+  .gain(.65)
+  .atEnd(1, x => x.ply(2))
+  .exceptSections("bell break end")
+
+// A bass line that never stops moving
+bass: note("e2 ~ ~ e2 ~ g2 ~ a2 ~ ~ e2 ~ d2 ~ b1 d2")
+  .s("sawtooth").lpf(700).lpq(3).decay(.2).sustain(.4).release(.08).gain(.5)
+  .exceptSections("bell end")
+
+// Two guitars locking together: one scratchy, one picking
+scratch: note("[~ e4 ~ e4 ~ [e4 g4] ~ e4]*2")
+  .s("square").pw(.2).hpf(800).decay(.08).sustain(0).pan(.3).gain(.18)
+  .exceptSections("bell end")
+pick: note("b3 d4 e4 ~ b3 d4 ~ g4 b3 d4 e4 ~ a3 ~ b3 d4")
+  .s("triangle").timbre("bright").decay(.12).sustain(0).pan(.7).gain(.24)
+  .exceptSections("bell break end")
+
+// Horn section: a call, then the answer; twice as busy when it returns
+horns: note("<[~@3 [g4,b4,e5] ~ [g4,b4,e5] ~@2] [~@3 [a4,d5,f#5]@2 [g4,b4,e5]@3]>")
+  .s("sawtooth").unison(2).detune(.1)
+  .lpf(1200).lpenv(2).lpattack(.03).lpdecay(.2)
+  .attack(.02).release(.15).room(.3).gain(.28)
+  .sections("horns").variant(x => x.ply(2))
+
+// The band's last hit
+hit: note("[e2,b2,e3,g3,b3,d4]").struct("x ~ ~ ~")
+  .s("sawtooth").unison(2).detune(.1).lpf(1500)
+  .attack(.01).decay(.6).sustain(0).release(.4).room(.4).gain(.3)
+  .sections("end")
+hitkit: s("[bd,cr] ~ ~ ~").gain(.6).sections("end")

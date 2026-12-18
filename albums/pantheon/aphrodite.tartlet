@@ -1,0 +1,23 @@
+setcpm(76/4)
+
+// Born from the sea foam
+surf: s("surf").slow(8).intensity(.3).gain(.22)
+
+// Warm, tender chords: Fmaj9, Em7, Dm9, Cmaj7
+keys: note("<[f3,a3,c4,e4,g4] [e3,g3,b3,d4] [d3,f3,a3,c4,e4] [c3,e3,g3,b3]>")
+  .struct("x ~ ~ [~ x] ~ ~ x ~")
+  .s("sine").fm(1.1).fmh(2).trem(3).tremdepth(.2)
+  .decay(1).sustain(.3).release(1).lpf(2200).room(.5).gain(.28)
+
+// A voice sings of love
+voice: note("<[a4@3 g4 e4@4] [g4@3 f4 d4@4] [f4@2 e4 d4 c4@4] [e4@6 ~@2]>")
+  .s("voice").syl("<la lo mo a>")
+  .voicetype("alto").mono(1).vglide(.1).attack(.1).release(1).room(.6).gain(.32)
+
+// Soft bass and a lazy kit
+bass: note("<f2 e2 d2 c2>").s("sine").shape(.1).decay(.6).sustain(.4).release(.4).gain(.4)
+drums: s("bd ~ ~ bd, ~ rim ~ rim, hh*8").swing(4).lpf(3500).gain(.32)
+
+// A shimmer of sea foam
+shimmer: note("<e5 ~ d5 ~>").s("triangle").timbre("glass").decay(.6).sustain(0).release(1)
+  .delay(.4).delaytime(3/8).delayfeedback(.45).room(.6).gain(.12)

@@ -1,0 +1,200 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "focus",
+  "name": "Deep Work",
+  "description": "Music for working, reading and thinking: quiet dynamics, long chord cycles, gentle ambient beds and seeded, generative parts that never repeat in quite the same way. Each piece is a complete form of three to eight minutes. It eases in, develops through sections and slows into a real ending, so you can use it to time a block of work. Noise Shelter loops for as long as you need it. Nothing sudden, nothing that asks for your attention. Change the Seed box for a fresh take.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Focus",
+  "tags": [
+    "focus",
+    "study",
+    "reading",
+    "ambient",
+    "long-form"
+  ],
+  "exportedAt": "2026-10-31T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "library-hours",
+      "name": "Library Hours",
+      "description": "The hush of a big reading room: a slow clock, warm chords that swell in and fade away, and a sparse piano that never plays the same phrase twice. A quiet lull sits between two reading sections. About five minutes.",
+      "category": "Reading",
+      "tags": [
+        "60 bpm",
+        "F major",
+        "piano",
+        "generative",
+        "5 min"
+      ],
+      "file": "focus/library-hours.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "deep-focus",
+      "name": "Deep Focus",
+      "description": "A filtered brown-noise bed and a low fifth that barely moves. A pad opens and closes through two long deep sections, a distant bell marks every sixteen bars, and everything settles back to noise at the end. About seven and a half minutes.",
+      "category": "Focus",
+      "tags": [
+        "50 bpm",
+        "C minor",
+        "drone",
+        "noise",
+        "7 min"
+      ],
+      "file": "focus/deep-focus.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "cafe-corner",
+      "name": "Café Corner",
+      "description": "A corner table: the murmur of the room, a brushed and swung kit, jazz voicings, a walking bass and a vibraphone that leaves plenty of space. It plays the head twice, with a turnaround the first time and a stretch of solos the second, then a last head an octave lower and a slow tag. About three and a half minutes.",
+      "category": "Working",
+      "tags": [
+        "84 bpm",
+        "jazz",
+        "D dorian",
+        "café",
+        "3½ min"
+      ],
+      "file": "focus/cafe-corner.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "rain-skylight",
+      "name": "Rain on the Skylight",
+      "description": "Steady rain and stray drips overhead. A felt piano rolls slow broken chords, first alone and then with a cello holding the roots. In a short bridge the cello is left alone with the rain, then the piano returns an octave higher before a slow close. Over four minutes.",
+      "category": "Reading",
+      "tags": [
+        "64 bpm",
+        "A minor",
+        "rain",
+        "piano",
+        "4 min"
+      ],
+      "file": "focus/rain-skylight.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "fireside-reading",
+      "name": "Fireside Reading",
+      "description": "A crackling fire, folk guitar picking in G, a low cello, a mantel clock and a distant whistle that comes and goes. The verse is played twice, with the guitar alone by the embers in between, then a last verse with a lower whistle and a slow close. About four minutes.",
+      "category": "Reading",
+      "tags": [
+        "70 bpm",
+        "G major",
+        "fire",
+        "guitar",
+        "4 min"
+      ],
+      "file": "focus/fireside-reading.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "tidal-writing",
+      "name": "Tidal Writing",
+      "description": "A desk by the sea: surf and a light wind, a pad that rises and falls like the swell, a glassy motif in the echoes and a far-off gull. Three swells with a calm between them, each one a little different, then the tide goes out. About five minutes.",
+      "category": "Writing",
+      "tags": [
+        "56 bpm",
+        "D major",
+        "surf",
+        "ambient",
+        "5 min"
+      ],
+      "file": "focus/tidal-writing.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "thought-garden",
+      "name": "Thought Garden",
+      "description": "Generative piano over a soft held fifth: two hands improvise from the same pentatonic scale, each with its own seed. The left hand starts alone, the right hand joins, and each new section draws new phrases. They pause, talk once more and slow to a close. Change the seed for a new take. About five minutes.",
+      "category": "Thinking",
+      "tags": [
+        "72 bpm",
+        "E minor",
+        "generative",
+        "seeded",
+        "5 min"
+      ],
+      "file": "focus/thought-garden.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "flow-state",
+      "name": "Flow State",
+      "description": "A soft, steady beat for heads-down work: a muted kick, drifting hats, a round bass and a delayed arpeggio over Am, F, C, G, two bars each. Two long flow sections are separated by a short beatless pause, and the piece eases out without the kit. About four minutes.",
+      "category": "Working",
+      "tags": [
+        "90 bpm",
+        "A minor",
+        "steady",
+        "downtempo",
+        "4 min"
+      ],
+      "file": "focus/flow-state.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "midnight-terminal",
+      "name": "Midnight Terminal",
+      "description": "Late-night coding: a slow filtered sequence in C minor, a deep pad and sub, a quiet kit and the hum of the server room behind you. The hum is louder as the machines boot and shut down. The drums drop out for a debugging stretch, then return with a sharper sequence. About five minutes.",
+      "category": "Working",
+      "tags": [
+        "80 bpm",
+        "C minor",
+        "synth",
+        "night",
+        "5 min"
+      ],
+      "file": "focus/midnight-terminal.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "thinking-in-circles",
+      "name": "Thinking in Circles",
+      "description": "Three marimba figures of five, six and seven notes share one step size, so they only line up again every 210 steps. They enter one by one over two slow string chords, turn together in a long middle section, then leave one by one. About three and a half minutes.",
+      "category": "Thinking",
+      "tags": [
+        "96 bpm",
+        "A minor",
+        "polymeter",
+        "minimalism",
+        "3½ min"
+      ],
+      "file": "focus/thinking-in-circles.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "night-train",
+      "name": "Night Train",
+      "description": "A book on a night train: the engine rumble, wheels over rail joints, rain on the window and an electric piano watching the lights go by. The train goes through a tunnel and later stops at a quiet station, then the last stretch slows into the terminus. About four minutes.",
+      "category": "Reading",
+      "tags": [
+        "76 bpm",
+        "Eb major",
+        "travel",
+        "Rhodes",
+        "4 min"
+      ],
+      "file": "focus/night-train.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "noise-shelter",
+      "name": "Noise Shelter",
+      "description": "Nothing tonal at all: brown and pink noise drifting slowly under rain that alternates between lighter and heavier, so the ear never fixes on one sound. A wall against open-plan chatter. It loops for as long as you need it, about four minutes per cycle.",
+      "category": "Focus",
+      "tags": [
+        "noise",
+        "masking",
+        "rain",
+        "no melody",
+        "loop"
+      ],
+      "file": "focus/noise-shelter.tartlet",
+      "savedAt": "2026-10-31T12:00:00.000Z"
+    }
+  ]
+}

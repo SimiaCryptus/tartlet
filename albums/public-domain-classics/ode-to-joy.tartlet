@@ -1,0 +1,41 @@
+setcpm(108/4)
+song("intro@2 first@4 second@4 (bridge@4 second@4)*2 first'@4 second'@4 (bridge'@4 second'@4)*2 first''@4 second''@4 bridge''@4 second''@4 first'''@4 second'''@4 (bridge'''@4 second'''@4)*2 coda@4", "once")
+tempomap("0:27 90:27 94:18")
+
+// One cycle is a bar of 4/4. Each verse is the tune's first line, its second line, then the bridge and second line
+// (twice, as the repeat asks, except in the march). The primes count the verses and select the variant
+const themeA = note("<[f#4 f#4 g4 a4] [a4 g4 f#4 e4] [d4 d4 e4 f#4] [f#4@3 e4 e4@4]>")
+const themeB = note("<[f#4 f#4 g4 a4] [a4 g4 f#4 e4] [d4 d4 e4 f#4] [e4@3 d4 d4@4]>")
+const bridge = note("<[e4 e4 f#4 d4] [e4 [f#4 g4] f#4 d4] [e4 [f#4 g4] f#4 e4] [d4 e4 a3@2]>")
+const ending = note("<[e4 [f#4 g4] f#4 e4] [d4@2 a3@2] [e4 [f#4 g4] f#4 e4] [d4@4]>")
+const tune = stack(themeA.sections("first"), themeB.sections("second"), bridge.sections("bridge"), ending.sections("coda"))
+// The flute plays in the second and fourth verses and the close
+const descant = stack(themeA.sections("first' first'''"), themeB.sections("second' second'''"), bridge.sections("bridge' bridge'''"), ending.sections("coda"))
+
+const bowed = (x, bright = 2600) => x.s("sawtooth").vib(5).vibdepth(.08).attack(.04).sustain(.7).release(.2).lpf(bright)
+// Verse two: violas double below. Verse three: the march, a major third lower and in the winds. Verse four: doubled again
+const verses = (x) => x.variant(y => y.superimpose(z => z.add(-12)), y => y.add(-4).s("square").pw(.3).lpf(1800), y => y.superimpose(z => z.add(-12)))
+// The accompaniment follows the march down to B-flat
+const inKey = (x) => x.variant(y => y, y => y.add(-4), y => y)
+
+lead: tune.bowed().room(.4).gain(.2).verses()
+flute: descant.add(12).s("sine").timbre("hollow").attack(.04).sustain(.6).release(.2).gain(.1)
+
+// Oom-pah underneath, section by section: bass on one and three, chords on two and four
+const low = stack(note("<d2 a1>").sections("intro"), note("<d2 a1 d2 a1>").sections("first"), note("<d2 a1 d2 d2>").sections("second"), note("<a1 a1 d2 a1>").sections("bridge"), note("<a1 d2 a1 d2>").sections("coda"))
+bass: low.struct("x ~ x ~").inKey()
+  .s("triangle").decay(.4).sustain(.3).release(.1).gain(.34)
+
+const padIntro = note("<[d3,f#3,a3] [a2,c#3,e3]>")
+const padA = note("<[d3,f#3,a3] [a2,c#3,e3] [d3,f#3,a3] [a2,c#3,e3]>")
+const padB = note("<[d3,f#3,a3] [a2,c#3,e3] [d3,f#3,a3] [d3,f#3,a3]>")
+const padC = note("<[a2,c#3,e3] [a2,c#3,e3] [d3,f#3,a3] [a2,c#3,e3]>")
+const padCoda = note("<[a2,c#3,e3] [d3,f#3,a3] [a2,c#3,e3] [d3,f#3,a3]>")
+const pads = stack(padIntro.sections("intro"), padA.sections("first"), padB.sections("second"), padC.sections("bridge"), padCoda.sections("coda"))
+chords: pads.struct("~ x ~ x").inKey()
+  .s("triangle").timbre("soft").decay(.3).sustain(.1).release(.1).gain(.16)
+
+// Timpani throughout, rolling into every phrase; the janissary band only in the march; a cymbal for the last verse
+timpani: s("lt ~ lt ~").speed(.7).lpf(900).room(.4).gain(.22).atEnd(1, x => x.ply(2))
+band: s("bd ~ bd ~, ~ hh ~ hh, ~ ~ ~ [sd sd]").sections("first'' second'' bridge''").room(.3).gain(.3)
+cymbal: s("<cr ~ ~ ~>").sections("first''' coda").room(.5).gain(.2)

@@ -1,0 +1,23 @@
+setcpm(96/4)
+
+// The bonfire at the heart of the swamp, and frogs in the reeds behind you
+fire: s("fire").slow(4).intensity(.7).density(14).distance(2).gain(.2)
+frogs: s("click*4?0.5").lpf(1200).azimuth(160).distance(5).seed("marsh").gain(.1)
+
+// One chant, sung from four places in a ring around you
+const chant = note("<[d3 d3 f3 d3] [c3 c3 eb3 d3]>").syl("<[i_a i_a ka thu] [fa tag loo ah]>")
+const cultist = (x, type, az) => x.s("voice").voicetype(type).attack(.03).release(.4)
+  .azimuth(az).distance(3).room(.4)
+
+front: chant.cultist("bass", 0).gain(.2)
+right: chant.late(1/16).cultist("tenor", 90).gain(.16)
+behind: chant.late(1/8).cultist("bass", 180).gain(.16)
+left: chant.late(3/16).add(12).cultist("alto", -90).gain(.14)
+
+// A frame drum in the middle; toms lean right and earswap throws the steps marked 1 to the left
+frame: s("bd ~ ~ bd ~ ~ bd ~").lpf(300).gain(.5)
+toms: s("lt*8").speed(.8).ild(8).earswap("0 1 1 0 1 0 0 1").gain(.24)
+
+// A 6 Hz binaural beat in the theta range: each ear is detuned by 3 Hz. Keep it quiet
+drone: note("[d2,a2]").slow(4).s("sine").binaural(6)
+  .attack(3).sustain(1).release(4).gain(.12)

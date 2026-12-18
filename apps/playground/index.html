@@ -15,6 +15,8 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" title="Tartlet CLI Reference" href="./cli.md" />
+    <link rel="alternate" type="text/markdown" title="Tartlet Agent Onboarding" href="./onboarding.md" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Tartlet" />
@@ -60,6 +62,16 @@
         <button id="help-btn" class="top-btn" type="button" title="Cheat sheet">
           <span aria-hidden="true">?</span><span class="top-label">Cheat sheet</span>
         </button>
+        <button
+          id="cli-btn"
+          class="top-btn"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="cli-dialog"
+          title="Standalone Node.js CLI &amp; AI agent onboarding"
+        >
+          <span aria-hidden="true">&gt;_</span><span class="top-label">CLI</span>
+        </button>
         <details class="docs-menu" id="docs-menu">
           <summary class="top-btn" title="Onboarding, CLI, language &amp; embedding docs (HTML &amp; Markdown)">
             <span aria-hidden="true">▤</span><span class="top-label">Docs</span>
@@ -68,6 +80,9 @@
             <a href="./onboarding.html" title="Agent &amp; human onboarding, standalone CLI &amp; browser runtime">
               Agent Onboarding
             </a>
+            <a href="./cli.html" title="Standalone Node.js CLI: parse, validate, WAV/MP3 render, sanity &amp; share">
+              Node.js CLI
+            </a>
             <a href="./model.html" title="Synthesis, rational timing, determinism &amp; DSP model">Model &amp; DSP</a>
             <a href="./format.html" title="Composition DSL, Music IR, album &amp; sample formats">File Format</a>
             <a href="./language.html" title="Complete Tartlet language reference">Language Reference</a>
@@ -75,6 +90,10 @@
             <a href="./diagnostics.html" title="Diagnostic codes &amp; recovery rules">Diagnostics</a>
             <a href="./samples.html" title="WAV sample banks &amp; manifests">Samples &amp; Banks</a>
             <hr />
+            <a href="./tartlet.mjs" download="tartlet.mjs" title="Download standalone zero-dependency Node.js CLI">
+              Download tartlet.mjs ⬇
+            </a>
+            <a href="./cli.md" title="Raw Markdown CLI reference for AI agents">Raw cli.md</a>
             <a href="./onboarding.md" title="Raw Markdown onboarding reference for AI agents">Raw onboarding.md</a>
           </nav>
         </details>
@@ -1017,6 +1036,8 @@
                   >Report an Issue ↗</a
                 >
                 <a class="button-link" href="./onboarding.html">Documentation</a>
+                <a class="button-link" href="./cli.html">Node.js CLI Docs</a>
+                <a class="button-link" href="./tartlet.mjs" download="tartlet.mjs">Download tartlet.mjs ⬇</a>
                 <a
                   class="button-link"
                   href="https://tools.cognotik.com/tools/tartlet/demo/series/"
@@ -1146,6 +1167,107 @@
         <button id="pulse-play" type="button" class="primary">Play anyway</button>
         <button id="pulse-cancel" type="button">Cancel</button>
       </div>
+    </dialog>
+
+    <dialog id="cli-dialog" class="dialog cli-dialog" aria-labelledby="cli-dialog-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="cli-dialog-title">Tartlet Node.js CLI &amp; Agent Onboarding</h2>
+        <button type="submit" class="dialog-close" aria-label="Close">×</button>
+      </form>
+      <p class="dialog-note">
+        Single-file, zero-dependency Node.js (<code>&gt;= 22</code>) CLI to parse, validate, sanity-check, render
+        offline <strong>WAV</strong> (pure JS) or <strong>MP3</strong> (via <code>ffmpeg</code>), query events, and
+        generate Playground share links.
+      </p>
+
+      <div class="cli-section">
+        <div class="cli-section-head">
+          <h3>1. Install (Zero Dependencies)</h3>
+          <div class="cli-actions">
+            <button id="cli-copy-install" type="button" class="primary">Copy curl</button>
+            <a class="button-link" href="./tartlet.mjs" download="tartlet.mjs">⬇ tartlet.mjs</a>
+            <a class="button-link" href="./cli.html">Full CLI Docs</a>
+            <a class="button-link" href="./cli.md">Raw cli.md</a>
+          </div>
+        </div>
+        <pre class="cli-code"><code id="cli-install-cmd"></code></pre>
+      </div>
+
+      <div class="cli-section">
+        <div class="cli-section-head">
+          <h3>2. Run on Current Sketch</h3>
+          <div class="cli-actions">
+            <button id="cli-download-sketch" type="button">Download .tartlet</button>
+            <button id="cli-copy-cmds" type="button">Copy commands</button>
+          </div>
+        </div>
+        <pre class="cli-code"><code id="cli-sketch-cmds"></code></pre>
+      </div>
+
+      <div class="cli-section">
+        <div class="cli-section-head">
+          <h3>3. AI Agent Onboarding Prompt</h3>
+          <div class="cli-actions">
+            <button id="cli-copy-agent" type="button">Copy agent prompt</button>
+            <a class="button-link" href="./onboarding.md">Raw onboarding.md</a>
+          </div>
+        </div>
+        <pre class="cli-code"><code id="cli-agent-prompt"></code></pre>
+      </div>
+
+      <details class="rt-help cli-ref">
+        <summary>Command quick reference</summary>
+        <table class="cli-table">
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>parse &lt;file|-&gt; [--json]</code></td>
+              <td>Parse into AST &amp; lexer/parser diagnostics</td>
+            </tr>
+            <tr>
+              <td><code>validate &lt;file|-&gt; [--strict] [--sanity] [--json]</code></td>
+              <td>Type-check, diagnose &amp; sanity-check (alias: <code>check</code>)</td>
+            </tr>
+            <tr>
+              <td><code>render &lt;file|-&gt; -o &lt;out.wav|out.mp3&gt;</code></td>
+              <td>Offline stereo WAV (pure JS) or MP3 (<code>ffmpeg</code>) render</td>
+            </tr>
+            <tr>
+              <td><code>sanity &lt;file|-&gt; [--cycles n]</code></td>
+              <td>Check event density, silence, pitch range &amp; piece length</td>
+            </tr>
+            <tr>
+              <td><code>events &lt;file|-&gt; [begin] [end] [--json]</code></td>
+              <td>Query discrete musical events in cycle interval</td>
+            </tr>
+            <tr>
+              <td><code>ir &lt;file|-&gt;</code></td>
+              <td>Emit canonical encoded Music IR JSON</td>
+            </tr>
+            <tr>
+              <td><code>share &lt;file|-&gt; [--json]</code></td>
+              <td>Generate a clickable <code>#src=…</code> Playground URL</td>
+            </tr>
+            <tr>
+              <td><code>prompt</code></td>
+              <td>Print registry-generated LLM language cheatsheet</td>
+            </tr>
+            <tr>
+              <td><code>samples &lt;import|verify|list&gt; &lt;dir&gt;</code></td>
+              <td>Manage local WAV sample collections</td>
+            </tr>
+            <tr>
+              <td><code>corpus &lt;runs-dir&gt;</code></td>
+              <td>Classify LLM generation corpus outputs</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
     </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

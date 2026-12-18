@@ -1,0 +1,7 @@
+setcpm(110/4)
+
+// arrange plays 2 cycles of the first part, 1 of the next, 1 of the last, then repeats
+$: arrange(2, n("0 2 4 7"), 1, n("7 4 2 0"), 1, n("<0 3>")).scale("E:minor").s("triangle").release(.1)
+$: s("bd*2 sd, hh*8").gain(.8)
+// .once plays from cycle zero, then stays silent
+$: s("cp*4").ply(2).gain(.5).once()

@@ -1,0 +1,25 @@
+setcpm(70/4)
+song("preheat@4 defrost@8 cook@8 cook'@8 ding@4", "once")
+
+// The choir in the centre, ring-modulated and sliding a few hertz either way; it waits out the preheat
+choir: note("<[c3,e3,g3] [ab2,c3,eb3] [f2,a2,c3] [g2,b2,d3]>").s("choir")
+  .syl("<ah oo ee oh>").ringmod(220).ringmix(.4).fshift(sine.range(-60, 60).slow(8))
+  .attack(1).release(2).space("church").gain(.28)
+  .exceptSections("preheat")
+
+// The turntable: a robot tenor rides once around your head every two bars while the food cooks
+// The second round of cooking puts it up an octave
+robot: note("<c4 ab3 a3 b3>").s("voice").syl("<beep boop bip bop>").voicetype("tenor")
+  .spectral("robot").samount(.8).mono(1).vglide(.05)
+  .azimuth(saw.range(-180, 180).slow(2)).distance(1.5).posglide(.3).gain(.28)
+  .sections("cook").variant(x => x.add(12))
+
+// The magnetron hum: the phase between the ears turns a quarter, half, one, then two times a second
+// Its filter opens once over the whole piece
+hum: note("[c2,g2]").s("sawtooth").irate("<.25 .5 1 2>").lpf(env("200 600", "song"))
+  .attack(1).sustain(1).release(1).gain(.12)
+
+// The timer: three dings at the end of every four bars, right, left, right
+ding: note("<~ ~ ~ [c6 c6 c6 ~]>").s("sine").fm(3).fmh(3.5)
+  .ild(10).earswap("0 1 0 0").decay(1.2).sustain(0).release(1).room(.4).gain(.2)
+  .exceptSections("preheat")

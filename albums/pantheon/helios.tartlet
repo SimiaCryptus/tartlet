@@ -1,0 +1,19 @@
+setcpm(116/4)
+
+// The sun chariot climbs: bright lydian arpeggios
+arp: n("0 2 4 6 7 9 11 14").scale("D:lydian").s("square").pw(.3)
+  .decay(.1).sustain(0).lpf(3000).delay(.3).delaytime(3/16).delayfeedback(.4).gain(.16)
+
+// Golden brass holding wide chords: D, E/D, D, C
+brass: note("<[d3,a3,f#4] [e3,b3,g#4] [d3,a3,f#4] [c3,g3,e4]>")
+  .s("sawtooth").unison(3).detune(.2).lpf(1400).lpenv(2).lpattack(.2)
+  .attack(.3).release(1.2).room(.5).gain(.24)
+
+// Hoofbeats of the four horses
+horses: s("[lt ~ lt lt]*2, hh*8").lpf(3000).room(.3).gain(.4)
+
+bass: note("<d2 e2 d2 c2>").s("sine").shape(.15).decay(.4).sustain(.5).release(.2).gain(.42)
+
+// A long bright line overhead
+lead: note("<a4 b4 [d5@3 c#5] [e5@2 g#4@2]>").s("sine").timbre("hollow")
+  .vib(5).vibdepth(.1).attack(.1).sustain(.6).release(.6).room(.5).gain(.22)

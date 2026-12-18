@@ -5,6 +5,7 @@ Everything you need to author Strudel-family music compositions, validate and sa
 
 - **Tartlet Playground Web UI:** `https://tartlet.cognotik.com/`
 - **Standalone Tartlet CLI (Node 22+, zero deps):** `https://tartlet.cognotik.com/tartlet.mjs`
+- **Node.js CLI Reference (WAV/MP3 render, parse, validate):** `https://tartlet.cognotik.com/cli.md` ([HTML](./cli.html))
 - **Standalone Browser Runtime (`<tartlet-player>` + core, zero deps):** `https://tartlet.cognotik.com/tartlet-player.mjs`
 - **Language Reference:** `https://tartlet.cognotik.com/language.md` ([HTML](./language.html))
 - **Embedding Guide:** `https://tartlet.cognotik.com/embedding.md` ([HTML](./embedding.html))
@@ -46,17 +47,24 @@ $: note('<d2 d2 f2 c2>').s('sawtooth').lpf(650).release(0.2);
 $: n('<0 2 4 6>').scale('D:minor').s('triangle').room(0.35).slow(2);
 ```
 
-### 1.4 Validate and sanity-check until clean
+### 1.4 Parse, validate, sanity-check, and render to WAV / MP3
 
 ```bash
-node .tartlet/tartlet.mjs check track.tartlet --json
-node .tartlet/tartlet.mjs sanity track.tartlet --cycles 8
+node .tartlet/tartlet.mjs parse track.tartlet --json
+node .tartlet/tartlet.mjs validate track.tartlet --strict --sanity --cycles 8 --json
+node .tartlet/tartlet.mjs render track.tartlet -o track.wav --cycles 4 --normalize --json
+node .tartlet/tartlet.mjs render track.tartlet -o track.mp3 --seconds 15 --bitrate 192k
+node .tartlet/tartlet.mjs share track.tartlet
 ```
 
-- `check` parses and type-checks every track independently, printing either a compact model-friendly repair payload (default) or raw diagnostics JSON (`--json`). It exits `1` if any error exists.
-- `sanity` compiles the IR and queries `N` cycles (default `4`), reporting silent outputs, event density, pitch range, and estimated piece length. It exits `1` if `ok` is `false`.
+- `parse` lexes and parses the source into its AST and syntax diagnostics (`--json`).
+- `validate` (alias for `check`) parses and type-checks every track independently, printing either a compact model-friendly repair payload (default) or raw diagnostics JSON (`--json`). Add `--sanity` to verify event density, silence, pitch range, and piece length in one command, or run `sanity` standalone.
+- `render` synthesizes stereo PCM audio offline to **WAV** (pure JS, zero external tools) or **MP3** (via `ffmpeg` on `PATH`). Pass `-` as the filename to read from `stdin`, or omit `-o` to stream audio bytes to `stdout`.
+- `share` prints a clickable `https://tartlet.cognotik.com/#src=...` Playground URL.
 
-Iterate on `track.tartlet` until `check` exits `0` with zero errors and `sanity` reports `"ok": true`.
+See the full [Node.js CLI Reference](./cli.html) (`cli.md`) for every subcommand and flag.
+
+Iterate on `track.tartlet` until `validate` exits `0` with zero errors and `sanity` reports `"ok": true`.
 
 ### 1.5 Embed in any website (zero install)
 

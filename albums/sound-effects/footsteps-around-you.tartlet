@@ -1,0 +1,23 @@
+setcpm(110/4)
+
+// Two bars on each surface, then up the stairs
+song("wood@2 gravel@2 puddles@2 stairs@2")
+
+// One path for everything: a full circle around your head every eight bars, once per pass
+const path = saw.range(-180, 180).slow(8)
+
+// The surfaces change the speed and brightness of the step, and the stairs climb
+steps: s("step*4").speed(bysec("gravel:1.2 puddles:.9 *:1"))
+  .lpf(bysec("wood:2000 gravel:5000 puddles:3000 stairs:2500"))
+  .azimuth(path).elevation("<0 0 0 0 0 0 10 30>").distance(2).posglide(.3).gain(.3)
+
+// Gravel: a crunch of filtered noise on each step
+gravel: s("pink*4").hpf(2500).decay(.08).sustain(0)
+  .azimuth(path).distance(2).posglide(.3).gain(.05).sections("gravel")
+
+// Puddles: a low splash on each step
+splash: s("drip*4").speed(.6)
+  .azimuth(path).distance(2).posglide(.3).gain(.2).sections("puddles")
+
+// The room itself, wide and quiet
+room: s("brown").slow(8).lpf(400).icorr(.3).gain(.04)

@@ -1,0 +1,15 @@
+setcpm(48/4)
+
+// A cold wind across the open ice
+wind: s("wind").slow(8).intensity(.4).gain(.14)
+
+// Snow blowing across the surface: wide and different in each ear
+snow: s("pink").slow(8).icorr(.15).hpf(3000).lpf(7000).gain(.02)
+
+// Your own footsteps, crunching in the snow
+steps: s("step ~ step ~").lpf(1800).elevation(-30).distance(1).gain(.12)
+
+// The ice booming and cracking far out across the lake, from a new place each time
+ice: s("~ ~ ~ creak").mask("<0 0 1 0 0 0 0 1>").speed(.4)
+  .azimuth("<-60 40 -120 90>").distance(10).room(.6).gain(.16)
+boom: s("<~ ~ ~ ~ ~ [~ lt] ~ ~>").speed(.3).lpf(200).azimuth(120).distance(12).room(.8).gain(.3)

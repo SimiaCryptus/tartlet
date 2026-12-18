@@ -1,0 +1,16 @@
+setcpm(90/4)
+
+// converge stacks copies at the given speed ratios, aligned so that at bar 8 they all start the figure together
+// With 1, 9/8 and 5/4 they meet again every eight bars
+clocks: n("0 2 4 7 4 2 0 -3").scale("A:minor pentatonic").transpose(12)
+  .converge(8, 1, 9/8, 5/4)
+  .s("triangle").timbre("glass").decay(.2).sustain(0).release(.3).room(.5).gain(.14)
+
+// A bell marks every meeting point
+bell: note("<a5 ~ ~ ~ ~ ~ ~ ~>").s("sine").fm(2).fmh(2.76)
+  .decay(3).sustain(0).release(3).space("hall").gain(.14)
+
+// The clock that keeps the steady tempo
+tick: s("tick*4").gain(.1)
+pad: note("[a2,e3,c4]").slow(8).s("sawtooth").unison(3).detune(.2)
+  .attack(3).release(4).lpf(900).room(.7).gain(.1)

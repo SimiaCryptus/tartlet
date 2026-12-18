@@ -1,0 +1,35 @@
+setcpm(150/4)
+song("intro@4 (theme@8 1.turn@4 2.lift@4)*2 bridge@8 theme'@8 theme''@8 outro@8", "once")
+tempomap("0:37.5 52:37.5 60:25")
+
+// The form: an intro, the theme twice with a different turnaround each pass, a bridge,
+// two variations an octave up and an outro that slows to a stop (about 1 min 40 s)
+
+// The hero theme on a pulse wave, dead centre; the variations climb an octave
+lead: note("<[c5 ~ g4 c5 e5 ~ g5 e5] [f5 ~ e5 d5 c5 ~ d5 e5] [a5 g5 e5 c5 d5 ~ g4 ~] [c5@6 ~@2]>")
+  .s("square").pw(.25).vib(6).vibdepth(.05)
+  .attack(.001).decay(.1).sustain(.6).release(.05).gain(.18)
+  .sections("theme outro").variant(x => x.add(12).gain(.12))
+
+// A centred counter-melody on a triangle for the turnarounds and the bridge
+counter: note("<[e5 ~ d5 c5] [d5 ~ c5 a4] [c5 ~ b4 a4] [b4@4]>")
+  .s("triangle").attack(.01).decay(.2).sustain(.5).release(.1).gain(.2)
+  .sections("turn lift bridge")
+
+// ild makes the right ear louder; earswap flips the steps marked 1 to the left: C, F, Am, G
+arp: note("<[c4 e4 g4 c5]*2 [f4 a4 c5 f5]*2 [a3 c4 e4 a4]*2 [g3 b3 d4 g4]*2>")
+  .s("square").pw(.5).ild(8).earswap("0 1 0 1 1 0 1 0")
+  .decay(.05).sustain(0).gain(bysec("intro:.07 outro:.07 *:.1"))
+
+// A triangle bass jumping octaves, centred
+bass: note("<[c2 c3]*4 [f1 f2]*4 [a1 a2]*4 [g1 g2]*4>")
+  .s("triangle").decay(.1).sustain(.5).release(.05).gain(.45).exceptSections("intro")
+
+// Noise-channel drums: kick and snare centred, a snare fill closing each section,
+// hats circling your head every two bars
+kick: note("c2 ~ [~ c2] ~").s("sine").penv(30).pdecay(.04).decay(.15).sustain(0).gain(.55)
+  .exceptSections("intro bridge")
+snare: s("~ white ~ white").hpf(2000).decay(.1).sustain(0).gain(.22)
+  .exceptSections("intro").atEnd(1, x => x.ply(2))
+hats: s("white*8").hpf(9000).decay(.02).sustain(0)
+  .azimuth(saw.range(-180, 180).slow(2)).distance(1.5).posglide(.2).gain(.08)

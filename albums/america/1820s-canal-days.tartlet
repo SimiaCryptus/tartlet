@@ -1,0 +1,34 @@
+setcpm(100/4)
+
+// Casting off, the tune and the locks twice, the tune once more up the octave, and mooring at dusk
+song("cast@4 (tune@8 locks@8)*2 tune'@8 moor@4", "once")
+tempomap("0:25 44:25 48:18")
+
+const ripple = n("0 2 4 2 6 4 2 4")
+
+// A hammered dulcimer rippling: D, D, G, A for the tune, D, C, G, D through the locks
+dulcimer: stack(
+  ripple.add("<0 0 3 4>").sections("cast tune"),
+  ripple.add("<0 6 3 0>").sections("locks"),
+  n("[0,4,7]").sections("moor")
+).scale("D:mixolydian").transpose(12)
+  .s("sine").fm(2.5).fmh(3).decay(.4).sustain(0).release(.5)
+  .pan(.35).room(.4).gain(.22)
+
+// The fiddle plays the tune and the second strain
+fiddle: stack(
+  note("<[a4@2 b4 c5 d5@2 c5 a4] [g4@3 a4 b4@2 g4 e4] [d4 e4 g4 a4 b4@2 a4 g4] [a4 g4 e4 c5 a4@4]>").sections("tune"),
+  note("<[d5@2 c5 a4 g4@2 a4 b4] [c5@2 a4 g4 e4@4] [d4 e4 g4 a4 b4@2 a4 g4] [a4 g4 e4 f#4 d4@4]>").sections("locks")
+).variant(x => x.add(12))
+  .s("sawtooth").timbre("reed").lpf(2800).vib(6).vibdepth(.12)
+  .attack(.03).sustain(.6).release(.15).pan(.65).room(.4).gain(.24)
+
+// A boot stomping on the deck, and a jug for the bass
+stomp: s("bd ~ bd ~").lpf(400).gain(.4).exceptSections("cast moor")
+jug: stack(
+  note("<[d2 ~ a1 ~] [d2 ~ a1 ~] [g1 ~ d2 ~] [a1 ~ e2 ~]>").sections("tune"),
+  note("<[d2 ~ a1 ~] [c2 ~ g1 ~] [g1 ~ d2 ~] [d2 ~ a1 ~]>").sections("locks")
+).s("sine").vowel("o").shape(.1).decay(.25).sustain(.2).gain(.4)
+
+// Water against the hull
+water: s("stream").slow(4).distance(3).gain(.15)

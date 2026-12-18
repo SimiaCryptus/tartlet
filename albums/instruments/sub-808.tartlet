@@ -1,0 +1,9 @@
+setcpm(140/4)
+
+// The patch: a long sine with a punchy pitch drop, a little grit and glide between notes
+const boom = (x) => x.s("sine").mono(1).glide(.07).shape(.4).penv(6).pdecay(.03)
+  .attack(.003).decay(1.2).sustain(.6).release(.2)
+
+// Reference: long notes, short pickups and slides
+reference: note("<[c2@6 c2 ~ eb2@4 ~ ~ g1@2] [ab1@6 ab1 ~ g1@8]>")
+  .boom().gain(.55)

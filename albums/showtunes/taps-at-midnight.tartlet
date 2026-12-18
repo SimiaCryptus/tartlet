@@ -1,0 +1,25 @@
+setcpm(152/4)
+
+// The tap dancer: toes, heels and shuffles, all swung
+taps: s("[click click] ~ click [~ click] click ~ [click click click] ~").swing(4)
+  .hpf(1500).room(.2).gain(.28)
+heels: s("~ step ~ step").lpf(3000).gain(.2)
+
+// A swinging kit and a walking bass: Bb6, Eb7, F7, Bb
+drums: s("rd [rd@2 rd] rd [rd@2 rd], ~ hh ~ hh, bd*4").gain(.24)
+bass: note("<[bb1 d2 f2 g2] [eb2 g2 bb2 c3] [f1 a1 c2 eb2] [bb1 f2 d2 bb1]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.48)
+
+// Piano comping on the pushed beats
+piano: note("<[d3,f3,g3,bb3] [db3,f3,g3,bb3] [eb3,f3,a3,c4] [d3,f3,bb3,d4]>").struct("~ [~@2 x] ~ x")
+  .s("triangle").timbre("soft").decay(.4).sustain(.1).release(.3).pan(.3).gain(.2)
+
+// The sax section carries the tune
+saxes: note("<[f4@2 g4 bb4 c5@2 bb4 g4] [bb4@4 g4@4] [a4@2 c5 eb5 f5@2 eb5 c5] [d5@6 ~@2]>").swing(4)
+  .s("sawtooth").timbre("reed").vowel("o").unison(2).detune(10).lpf(2200)
+  .attack(.03).sustain(.6).release(.15).pan(.4).gain(.2)
+
+// Brass shouts answer at the end of every other bar
+brass: note("<~ [~ ~ ~ [~@2 [g4,bb4,db5]]] ~ [~ ~ [[f4,g4,bb4,d5]@2 [f4,g4,bb4,d5]] [f4,g4,bb4,d5]]>")
+  .s("sawtooth").unison(2).detune(10).lpf(2400).lpenv(2).lpattack(.02)
+  .attack(.02).decay(.2).sustain(.4).release(.1).pan(.6).room(.3).gain(.22)

@@ -1,0 +1,37 @@
+setcpm(120/4)
+
+// An intro, D dorian and the lift to Eb dorian twice, a last stretch of D and an outro
+song("intro@4 (vamp@8 lift@8)*2 vamp'@8 outro@4", "once")
+tempomap("0:30 44:30 48:22")
+
+// The key follows the form: every lift section moves up a half step
+const key = bysec("lift:Eb:dorian *:D:dorian")
+const up = bysec("lift:1 *:0")
+
+// A centred kit: ride, hats on two and four, a lazy kick, a fill at the end of each section
+drums: stack(
+  s("rd [rd@2 rd] rd [rd@2 rd]").gain(.24),
+  s("~ hh ~ hh").gain(.22),
+  s("bd ~ ~ ~ ~ ~ [~ bd?0.4] ~").lpf(250).seed("modal").gain(.3)
+).exceptSections("intro outro").atEnd(1, x => x.ply(2))
+bass: n("0 4 6 [3 2]").scale(key).sub(12)
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.48).exceptSections("intro")
+
+// Quartal chords: 0 degrees centred, 90 looser, 180 diffuse and nearly gone in mono
+// The filter opens through every section
+pad: note("[e3,a3,d4,g4]").add(up).s("sawtooth").unison(3).detune(.2)
+  .iphase("<0 90 180 90>").lpf(env("700 2400", "section"))
+  .attack(.6).sustain(.8).release(1).room(.5).gain(.14)
+comp: note("[e3,a3,d4,g4]").struct("~ ~ x ~ ~ [~ x] ~ ~").add(up)
+  .s("sine").fm(1.1).fmh(2).decay(.5).sustain(.2).release(.3).lpf(2400).gain(.2)
+  .exceptSections("intro outro")
+
+// A vibraphone drone whose phase between the ears turns a quarter to one time a second
+vibes: note("[d4,a4]").add(up).s("sine").fm(2).fmh(4).irate("<.25 .5 1 .5>")
+  .attack(.5).sustain(.7).release(1).gain(.1)
+
+// The trumpet plays the theme, straight ahead; on the last vamp it breaks into doubled notes
+trumpet: n("<[4@3 3 2@2 0@2] [1@4 ~@4] [4@2 5 6 7@4] [6@2 4@2 3@4]>").scale(key).transpose(12)
+  .s("sawtooth").timbre("bright").lpf(2600).mono(1).glide(.04).vib(5).vibdepth(.08)
+  .attack(.02).sustain(.6).release(.2).room(.4).gain(.2)
+  .sections("vamp lift").variant(x => x.ply(2).degradeBy(.4).seed("vamp"))

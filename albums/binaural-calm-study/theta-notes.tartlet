@@ -1,0 +1,25 @@
+setcpm(56/4)
+
+// About five minutes of reading; each primed pass reseeds the piano for new phrases
+song("intro@8 read@16 read'@16 margin@8 read''@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:14 64:14 72:11")
+
+// A 6 Hz binaural beat in the theta range, following the roots: keep the volume low
+drone: note("<d2 bb1 g1 a1>").slow(2).s("sine").binaural(6)
+  .attack(3).sustain(1).release(4).gain(.14)
+
+// Sparse piano from the minor pentatonic, never quite the same twice
+// It plays while reading and in the outro, and rests in the margin
+piano: n(irand(8).segment(4)).scale("D:minor pentatonic").transpose(12)
+  .degradeBy(.55).seed("theta")
+  .s("triangle").timbre("soft").attack(.005).decay(1.4).sustain(.08).release(1.6)
+  .room(.6).size(.85).gain(.24).sections("read outro")
+
+// Soft chords, two bars each: Dm, Bb, Gm, A
+chords: note("<[d3,f3,a3] [bb2,d3,f3] [g2,bb2,d3] [a2,c#3,e3]>").slow(2)
+  .s("triangle").timbre("soft").attack(2).sustain(.6).release(3)
+  .lpf(900).room(.6).gain(.14)
+
+// Rain beyond the window, heard through the glass
+rain: s("rain").slow(4).intensity(.35).occlude(.6).gain(.16)

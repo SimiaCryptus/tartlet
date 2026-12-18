@@ -1,0 +1,27 @@
+setcpm(112/4)
+
+// 48 cycles, about 1 min 50 s, then a real stop
+song("intro@8 groove@24 fade@16", "once")
+
+// Steady through the groove, then slowing through the fade
+tempomap("0:28 32:28 48:22")
+
+// A soft minimal kit, rolled off, only in the groove
+drums: stack(
+  s("bd*4").lpf(250).gain(.6),
+  s("~ ~ rim ~ ~ ~ rim ~").room(.4).gain(.18),
+  s("[~ rd]*4").gain(.12)
+).sections("groove")
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, so a slow beat forms between them
+drone: note("<f1 f1 db1 eb1>").slow(2).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.28)
+
+// Clicks drifting slowly around the room, thinning out in the fade
+clicks: s("click*8?0.5").hpf(2500).azimuth(sine.range(-150, 150).slow(8))
+  .distance(3).posglide(.4).seed("afterhours").gain(bysec("fade:.06 *:.12"))
+  .exceptSections("intro")
+
+// A pad that barely moves, in one slow arc over the whole night
+pad: note("<[f2,c3,ab3,eb4] [db2,ab2,f3,c4]>").slow(4).s("sawtooth").unison(4).detune(.3)
+  .attack(4).release(6).lpf(700).room(.8).size(.9).gain(env("0 .1@4 0", "song"))

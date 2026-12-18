@@ -1,0 +1,19 @@
+setcpm(78/4)
+
+// Open-source dog breed clips (see ./clips/open/CREDITS.md)
+importClip("rottweiler", "./clips/open/rottweiler.wav", "g2")
+importClip("farmdog", "./clips/open/farmdog.wav", "g2")
+importClip("hound", "./clips/open/medium-dog.wav", "g3")
+importClip("terrier", "./clips/open/terrier-bark.wav", "d4")
+
+// One-drop drums
+drums: s("~ ~ [bd,rim] ~, hh*8?0.7").room(.35).gain(.8)
+
+// Deep dub Rottweiler & Farmdog bass
+bass: note("g2 ~ [g2 bb2] ~ f2 ~ [d2 f2] ~").s("<rottweiler farmdog>").lpf(900).gain(.85)
+
+// Offbeat skank chords on Medium House Dog
+skank: note("~ [g3,bb3,d4] ~ [f3,a3,c4]").s("hound").delay(.45).delaytime(3/8).delayfeedback(.5).room(.4).gain(.55)
+
+// Dub echo Terrier lead bursts
+dub: note("~ ~ d4 [f4 g4]").s("terrier").degradeBy(.25).seed("dubdog").delay(.6).delaytime(3/16).room(.5).gain(.6)

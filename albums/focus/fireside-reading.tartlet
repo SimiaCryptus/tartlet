@@ -1,0 +1,28 @@
+setcpm(70/4)
+song("kindling@4 (verse@16 1.ember@4 2.ember'@8)*2 verse'@16 outro@8", "once")
+tempomap("0:17.5 64:17.5 72:14")
+
+// The fire
+fire: s("fire").slow(4).intensity(.4).density(10).gain(.3)
+
+// Guitar picking a slow folk pattern: G, Em, C, D. Softer by the embers.
+guitar: note("<[g2 d3 g3 b3 d4 b3 g3 d3] [e2 b2 e3 g3 b3 g3 e3 b2] [c3 g3 c4 e4 g4 e4 c4 g3] [d3 a3 d4 f#4 a4 f#4 d4 a3]>")
+  .s("triangle").timbre("bright")
+  .attack(.002).decay(.5).sustain(0).release(.5)
+  .lpf(2600).pan(.4).room(.4)
+  .gain(bysec("ember:.22 *:.3"))
+  .exceptSections("kindling")
+
+// A low cello under the guitar in the verses and the close
+cello: note("<g2 e2 c2 d2>").s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(600).attack(.6).sustain(.6).release(1.2).room(.5).gain(.18)
+  .sections("verse outro")
+
+// A soft whistle, far away, every other phrase of a verse; lower in the last one
+whistle: note("<[d5@3 b4] [g4@4] [e5@2 d5 c5] [a4@4]>").mask("<0 0 0 0 1 1 1 1>")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1)
+  .attack(.2).sustain(.6).release(1).pan(.65).room(.6).gain(.16)
+  .sections("verse").variant(x => x.transpose(-12))
+
+// The clock on the mantelpiece
+clock: s("tick ~ tick ~").pan(.25).gain(.08)

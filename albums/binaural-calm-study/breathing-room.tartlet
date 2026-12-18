@@ -1,0 +1,30 @@
+setcpm(48/4)
+
+// Nearly five minutes: arrive in the centre, breathe, open out, breathe again, rest
+song("arrive@8 breathe@16 open@8 breathe@16 rest@8", "once")
+// The last breaths lengthen as the tempo eases
+tempomap("0:12 48:12 56:9")
+
+// The pad, named once: C, Am, F, G
+const chords = note("<[c3,g3,e4] [a2,e3,c4] [f2,c3,a3] [g2,d3,b3]>").slow(2)
+  .s("triangle").attack(2).sustain(1).release(3).lpf(1400)
+
+// While breathing, the pad steps through the interaural phase, a chord at a time
+// 0 degrees: centred. 90: looser. 180: diffuse and all around, and nearly gone in mono
+pad: chords.iphase("<0 0 90 90 180 180 90 90>").gain(.18).sections("breathe")
+
+// Arriving and resting, it sits in phase in the centre of your head
+centre: chords.gain(.18).sections("arrive rest")
+
+// Opening out, it stays at 180 degrees, all around you
+haze: chords.iphase(180).gain(.18).sections("open")
+
+// One breath every two bars, ten seconds: breathe in as the air rises, out as it fades
+breath: s("pink").slow(2).hpf(200).lpf(700).attack(4).release(5).gain(.04)
+
+// Far-off bells every few breaths, once you have arrived
+bell: note("<g4 ~ e4 ~ c5 ~ ~ ~>").s("sine").fm(2).fmh(2.76)
+  .decay(4).sustain(0).release(4).room(.7).gain(.08).sections("breathe open")
+
+// A low root, the same in both ears
+bass: note("<c2 a1 f1 g1>").slow(2).s("sine").attack(2).sustain(.8).release(3).gain(.2)

@@ -1,0 +1,33 @@
+setcpm(56/4)
+
+// The form: an organ prelude, the first verse, an interlude, the second verse and a postlude
+song("prelude@4 verse@8 interlude@4 verse'@8 postlude@4", "once")
+// The postlude slows to a close
+tempomap("0:14 24:14 28:9")
+
+// irate turns the phase between the ears, in turns per second, like a slowly rotating speaker
+// Each section turns at its own rate; all rates stay below 3 Hz, so no pulse warning is needed
+organ: note("<[c3,e3,g3,c4] [a2,c3,e3,a3] [f2,a2,c3,f3] [g2,b2,d3,g3]>")
+  .s("sawtooth").timbre("organ").irate(bysec("prelude:.25 verse:.5 interlude:2 verse':1"))
+  .lpf(1200).attack(.4).sustain(.9).release(1).space("church").gain(.16)
+  .exceptSections("postlude")
+
+// The hymn on a reed stop, the same in both ears: C, Am, F, G
+// In the second verse it moves up an octave on a brighter stop
+cantus: note("<[e4@2 d4 c4] [c4@2 e4 a4] [a4@2 g4 f4] [d4@2 b3 d4]>")
+  .s("sawtooth").timbre("reed").lpf(1800).attack(.1).sustain(.7).release(.6)
+  .space("church").gain(.2)
+  .sections("verse").variant(x => x.add(12).lpf(2600).gain(.16))
+
+// The pedal walks the roots, centred
+pedal: note("<c2 a1 f1 g1>").s("sawtooth").timbre("organ").lpf(450)
+  .attack(.2).sustain(.8).release(1).space("church").gain(.24)
+  .exceptSections("postlude")
+
+// The postlude: one C major chord, turning once every four seconds
+final: note("[c2,c3,e3,g3,c4]").slow(4).s("sawtooth").timbre("organ").irate(.25)
+  .lpf(1000).attack(.4).sustain(.9).release(3).space("church").gain(.13).sections("postlude")
+
+// A bell at the start of each phrase
+bell: note("<g4 ~ ~ ~>").s("sine").fm(2).fmh(2.76)
+  .decay(3).sustain(0).release(3).space("church").gain(.1)

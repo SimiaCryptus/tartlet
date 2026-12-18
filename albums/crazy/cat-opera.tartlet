@@ -1,0 +1,25 @@
+setcpm(66/4)
+
+// An opera in five scenes, with a dying ritardando over the finale
+song("overture@4 aria@8 duet@8 aria'@8 finale@4", "once")
+tempomap("0:16.5 28:16.5 32:12")
+
+// The diva: mi_a_u glides across three vowels in one note, scooping up into each.
+// In the primed aria she reprises it an octave higher.
+diva: note("<[g4@3 c5] [e5@2 d5 c5] [a5@4] [g5@2 ~@2]>")
+  .s("voice").syl("mi_a_u").voicetype("soprano").scoop(-7).jitter(.5)
+  .mono(1).vglide(.15).attack(.1).release(.8).space("hall").gain(.3)
+  .exceptSections("overture").variant(x => x.add(12))
+
+// The tomcat answers from the fence, gravelly, off to the left
+tom: note("<~ [c3@2 g2@2] ~ [eb3@3 c3]>").s("voice").syl("ma_o").voicetype("tenor").fry(.6)
+  .mono(2).vglide(.2).release(.6).azimuth(-60).distance(3).gain(.26)
+  .sections("duet aria'")
+
+// The orchestra plucks along inside a violin body
+pizz: note("<[c3 e3 g3 e3] [f3 a3 c4 a3] [d3 f3 a3 f3] [g3 b3 d4 b3]>").s("triangle").timbre("bright")
+  .decay(.15).sustain(0).body("violin").bodymix(.3).room(.4).gain(.2)
+
+// The purr: a low saw trembling twenty-five times a second
+purr: note("c1").slow(4).s("sawtooth").lpf(200).trem(25).tremdepth(.8)
+  .attack(1).sustain(1).release(1).gain(.12)

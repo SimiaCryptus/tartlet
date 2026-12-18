@@ -1,0 +1,21 @@
+setcpm(48/4)
+
+// The sea far above you, muffled by fathoms of water
+surface: s("surf").slow(8).intensity(.5).elevation(70).distance(10).occlude(.7).gain(.2)
+
+// The city's hum: 0 degrees sits in the centre of your head, 90 loosens, 180 spreads into the stone
+// On speakers the 180-degree bars nearly vanish
+city: note("[c1,g1,db2]").s("sawtooth").lpf(400).iphase("<0 0 90 90 180 180 90 90>")
+  .attack(3).sustain(1).release(4).gain(.2)
+
+// Cyclopean masonry shifting: a creak from a new and wrong angle every bar
+masonry: s("~ ~ creak ~").speed(.5).azimuth("<-120 60 150 -30 90 -150 30 180>")
+  .elevation("<-20 10 -40 0 20 -10 -30 40>").distance(5).space("church").gain(.14)
+
+// Bubbles rising from the doors of the tomb, below and around you
+bubbles: s("drip*8?0.5").speed(rand.range(.3, .8)).azimuth(rand.range(-180, 180))
+  .elevation(rand.range(-60, 0)).distance(rand.range(1, 4)).seed("rlyeh").gain(.12)
+
+// A choir of the drowned, singing through the stone: Cm, Db, Ab, G
+choir: note("<[c3,eb3,g3] [db3,f3,ab3] [ab2,c3,eb3] [g2,b2,d3]>").slow(2)
+  .s("choir").syl("<oo oh oo ah>").occlude(.6).attack(3).release(4).space("church").gain(.22)

@@ -1,0 +1,6 @@
+setcpm(90/4)
+
+$: note("<c3 g2>").s("sawtooth").lpf(isaw.range(600, 3000).slow(2)).lpq(8).attack(.02).decay(.2).sustain(.4).release(.6).shape(.3)
+$: freq("110 165 220 165").s("square").hpf(300).gain(.3).velocity(.8).release(.1)
+$: s("bd sd:1 [~ bd] sd").crush(6).speed(1.5)
+$: note("~ g4 ~ eb4").s("sine").vowel("<a o>").delay(.4).delaytime(.25).delayfeedback(.5).room(.6).size(.8).orbit(1)

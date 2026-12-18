@@ -1,0 +1,28 @@
+setcpm(6)
+
+// One cycle is one breath of ten seconds: in for four, out for six
+song("arrive@3 breathe@12 deepen@12 breathe'@12 rest@6", "once")
+
+// In the final rest the breath lengthens towards twelve seconds
+tempomap("0:6 39:6 45:5")
+
+// Breathe in as the chord swells, breathe out as it fades
+// It opens up while you deepen, and rises an octave on the second round
+breath: note("<[d3,a3,f#4] [b2,f#3,d4] [g2,d3,b3] [a2,e3,c#4]>")
+  .struct("x@2 ~@3")
+  .s("sawtooth").unison(3).detune(.2)
+  .attack(4).sustain(1).release(6)
+  .lpf(bysec("deepen:1400 *:900")).room(.7).size(.9)
+  .gain(bysec("rest:.12 *:.2"))
+  .variant(x => x.add(12).gain(.14))
+  .exceptSections("arrive")
+
+// A soft bowl at the start of every breath, once the guide begins
+bowl: note("d4").s("sine").fm(1.5).fmh(2.76)
+  .decay(6).sustain(0).release(6).space("hall").gain(.18)
+  .exceptSections("arrive")
+
+// A low drone and the sea far away, there from the first moment
+drone: note("[d2,a2]").slow(4).s("sine").attack(4).sustain(1).release(6)
+  .gain(bysec("arrive:.12 *:.16"))
+surf: s("surf").intensity(bysec("arrive:.4 rest:.2 *:.3")).distance(4).gain(.2)

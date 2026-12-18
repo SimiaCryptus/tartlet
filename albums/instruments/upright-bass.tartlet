@@ -1,0 +1,10 @@
+setcpm(120/4)
+
+// The patch: a round sine with a little grit and a woody body, plucked
+const upright = (x) => x.s("sine").shape(.15)
+  .attack(.004).decay(.4).sustain(.3).release(.15)
+  .body("box").bodymix(.2)
+
+// Reference: a walking line through Gm7, C7, Fmaj7 and D7
+reference: note("<[g1 a1 bb1 b1] [c2 e2 g2 bb2] [f1 a1 c2 e2] [d2 f#2 a2 c3]>")
+  .upright().gain(.5)

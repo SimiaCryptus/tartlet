@@ -1,0 +1,29 @@
+setcpm(132/4)
+
+// 56 cycles, about 1 min 40 s, then a real stop
+song("intro@8 acid@16 breakdown@8 acid'@16 outro@8", "once")
+
+// A straight club kit, all centred, with a doubled fill at the end of each section
+drums: stack(
+  s("bd*4").shape(.2).gain(.8),
+  s("[~ oh]*4").gain(.3),
+  s("hh*16").hpf(8000).gain("[.25 .1]*8")
+).exceptSections("intro breakdown").atEnd(1, x => x.ply(2))
+
+// The acid line: irate turns the phase between the ears, in turns per second
+// In acid' the key darkens to Phrygian and the rotation runs backwards through its speeds
+acid: n("0 0 7 0 3 0 10 5").scale(bysec("acid':A:phrygian *:A:minor")).sub(12)
+  .s("sawtooth").lpf(perlin.range(400, 2400)).lpq(10).lpenv(2).lpdecay(.1)
+  .irate("<.5 1 2 1>").legato(.5).gain(.35)
+  .sections("acid").variant(x => x.irate("<2 1 .5 1>"))
+
+// A pad that steps from the centre of your head to all around it
+// 0 degrees: centred. 90: looser. 180: diffuse, and nearly gone in mono
+// In the breakdown it sits fully diffuse and a little louder
+pad: note("<[a3,c4,e4] [f3,a3,c4]>").slow(2).s("sawtooth").unison(3).detune(.2)
+  .iphase("<0 90 180 180>").lpf(env("900 1800", "section")).attack(1).release(2).room(.6)
+  .gain(bysec("breakdown:.2 *:.14"))
+
+// A centred sub keeps the floor
+sub: note("<a1 a1 f1 f1>").s("sine").attack(.05).sustain(.8).release(.3).gain(.35)
+  .exceptSections("intro")

@@ -1,0 +1,27 @@
+setcpm(72/4)
+
+// No half steps anywhere: the whole-tone scale floats with no home note
+const dream = n("0 1 2 3 4 5 6 7").scale("C:whole tone")
+const glassy = (x) => x.s("triangle").timbre("glass").decay(.4).sustain(0).release(.8)
+// A halo: an octave above, quiet, to the right
+const halo = (x) => x.add(12).gain(.08).pan(.8)
+
+// The run with its halo; within makes the second half answer with the first half backwards
+upper: dream.transpose(12).glassy().gain(.2).superimpose(halo).within(.5, 1, x => x.rev())
+  .delay(.35).delaytime(3/8).delayfeedback(.4).room(.6)
+
+// zoom stretches the middle half of the run across the whole bar
+middle: dream.zoom(.25, .75).glassy().pan(.3).room(.6).gain(.16)
+
+// compress squeezes the whole run into the first half of the bar, an octave down
+low: dream.compress(0, .5).octave(-1).s("sine").fm(1.5).fmh(2)
+  .decay(.3).sustain(0).room(.6).gain(.2)
+
+// fastGap plays eight ticks in the first half and leaves the second half silent
+ticks: s("tick*8").fastGap(2).gain(.1)
+
+// Augmented chords, and a bass walking the augmented scale
+pad: note("<[c3,e3,g#3] [d3,f#3,a#3]>").slow(2).s("sawtooth").unison(3).detune(.25)
+  .attack(2).release(3).lpf(1100).room(.8).size(.9).gain(.12)
+bass: n("<0 1 2 3>").slow(2).scale("C:augmented").octave(-1)
+  .s("sine").attack(.5).sustain(.8).release(1.5).gain(.28)

@@ -1,5 +1,5 @@
 ---
-specifies: ../apps/playground/albums/*.json
+specifies: ../albums/*.json
 ---
 
 # Writing longer compositions

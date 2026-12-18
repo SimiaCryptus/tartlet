@@ -1,0 +1,31 @@
+setcpm(60/3)
+
+// One cycle is a bar of 3/4
+// Drone and bass alone, the minuet with its repeat, an octave lower, once more, a last chord
+song("intro@4 minuet@16 minuet'@8 minuet@8 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:20 36:20 40:13")
+
+// A 2 Hz binaural drone on an open fifth: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+drone: note("[bb1,f2]").slow(8).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.22)
+
+// The harp minuet, floating a little above your head: Bb, Bb, Cm, F, Bb, Eb, F, Bb
+harp: note("<[d5 c5 bb4] [f4@2 bb4] [c5 eb5 d5] [c5@3] [d5 f5 eb5] [d5@2 bb4] [c5 a4 c5] [bb4@3]>")
+  .s("triangle").timbre("soft").attack(.002).decay(1.4).sustain(0).release(1.4)
+  .elevation(30).distance(2).room(.6).size(.85).gain(.22)
+  .sections("minuet").variant(x => x.add(-12))
+
+// A soft root on each downbeat
+bass: note("<bb1 bb1 c2 f1 bb1 eb2 f1 bb1>").s("triangle").timbre("soft")
+  .attack(.01).decay(1).sustain(0).release(1).gain(.18)
+  .exceptSections("coda")
+
+// The last chord, still floating above your head
+final: note("[bb3,d4,f4,bb4]").slow(4).s("triangle").timbre("soft")
+  .attack(.002).decay(4).sustain(0).release(4)
+  .elevation(30).distance(2).room(.6).size(.85).gain(.2)
+  .sections("coda")
+
+// Crickets far away
+crickets: s("insect").slow(4).distance(8).gain(.05)

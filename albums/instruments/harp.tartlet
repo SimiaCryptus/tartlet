@@ -1,0 +1,9 @@
+setcpm(72/4)
+
+// The patch: a soft pluck with a long, warm ring
+const harp = (x) => x.s("triangle").timbre("soft")
+  .attack(.002).decay(1.6).sustain(0).release(1.4).room(.55).size(.8)
+
+// Reference: a glissando up and down, then rolled chords of Eb, Ab, Bb and Eb
+reference: note("<[eb3 f3 g3 ab3 bb3 c4 d4 eb4 f4 g4 ab4 bb4 c5 d5 eb5 f5] [f5 eb5 d5 c5 bb4 ab4 g4 f4 eb4 d4 c4 bb3 ab3 g3 f3 eb3] [eb3 bb3 g4 eb5 ab3 eb4 c5 ab5] [bb2 f3 d4 bb4 eb3 bb3 g4 eb5]>")
+  .harp().gain(.22)

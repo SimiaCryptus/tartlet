@@ -1,0 +1,38 @@
+setcpm(104/4)
+song("count@1 groove@16 groove'@16 break@4 groove''@16 tag@1", "once")
+
+// Count-in on the sticks
+sticks: s("rim*4").gain(.4).sections("count")
+
+// Tight kit with ghost notes on the snare and accented hats, with a fill to close each section
+drums: stack(
+  s("bd ~ ~ bd ~ ~ bd ~ ~ ~ bd ~ ~ ~ ~ ~, ~ ~ ~ ~ sd ~ ~ sd?0.3 ~ sd?0.25 ~ ~ sd ~ ~ ~").gain(.75),
+  s("hh*16").hpf(7000).gain("[.35 .15]*8")
+).atEnd(1, x => x.ply(2))
+  .exceptSections("count tag")
+
+// Snapping bass with a filter pluck
+bass: note("e2 ~ e3 ~ ~ e2 g2 ~ a2 ~ ~ e2 ~ d3 b2 ~")
+  .s("sawtooth").lpf(900).lpenv(2.5).lpdecay(.08)
+  .decay(.15).sustain(.2).release(.05).gain(.55)
+  .exceptSections("count tag")
+
+// Clavinet through an auto-wah: Em7 and A7 shapes
+clav: note("~ [g3,b3,d4] ~ [g3,b3,d4] [g3,b3,d4] ~ ~ [g3,b3,d4] ~ [g3,c#4,e4] ~ [g3,b3,d4] ~ ~ [g3,c#4,e4] ~")
+  .s("square").pw(.2).lpf(sine.range(800, 3000).fast(2)).lpq(8)
+  .attack(.002).decay(.08).sustain(0).pan(.35).gain(.2)
+  .exceptSections("count break tag")
+
+// Horn punches on every fourth bar, doubled up when the groove comes back
+horns: note("<~ ~ ~ [~ ~ ~ ~ ~ ~ [b4,e5] [b4,e5] ~ [c#5,e5] ~ [d5,g5] ~ [e5,a5]@3]>")
+  .s("sawtooth").unison(2).detune(.1)
+  .lpf(1500).lpenv(2).lpattack(.02).lpdecay(.15)
+  .attack(.01).release(.1).pan(.65).room(.3).gain(.3)
+  .sections("groove").variant(x => x.ply(2))
+
+// The tag: one last hit from the whole band
+tagband: note("[e2,e3,b3,d4,g4]").struct("x ~ ~ ~")
+  .s("sawtooth").unison(2).detune(.1).lpf(1800)
+  .attack(.005).decay(.5).sustain(0).release(.4).room(.3).gain(.32)
+  .sections("tag")
+tagkit: s("[bd,cr] ~ ~ ~").gain(.6).sections("tag")

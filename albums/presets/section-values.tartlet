@@ -1,0 +1,11 @@
+setcpm(96/4)
+song("intro@2 verse@4 chorus@4 bridge@2 chorus@4")
+
+// bysec holds one value per section, with * as the default
+drums: s("bd [~ bd] sd ~, hh*8").gain(bysec("intro:.3 verse:.6 *:.9"))
+// a section envelope opens the filter through every section
+bass: note("<c2 c2 eb2 bb1>").s("sawtooth").lpf(env("300 2400", "section")).release(.15)
+// a song envelope draws one arc over the whole piece
+pad: note("<[c3,eb3,g3] [ab2,c3,eb3]>").s("triangle").gain(env("0 1@3 .3", "song")).room(.5)
+// the scale is read at each onset, so the bridge changes key
+lead: n("0 2 4 7").scale(bysec("bridge:Eb:major *:C:minor")).s("square").gain(.25).release(.05).sections("chorus bridge")

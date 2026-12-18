@@ -1,0 +1,9 @@
+setcpm(128/4)
+
+// The patch: a resonant saw with a snappy filter envelope and short notes
+const acid = (x) => x.s("sawtooth").lpf(500).lpq(14).lpenv(3).lpdecay(.12)
+  .attack(.002).decay(.15).sustain(.3).release(.05).legato(.6)
+
+// Reference: a line with accents off the beat; the cutoff wanders on smooth noise
+reference: n("0 0 7 0 3 0 10 5 0 12 0 3 7 0 5 3").scale("A:minor").sub(12)
+  .acid().lpf(perlin.range(300, 2200)).accent("~ ~ x ~ ~ ~ x ~ ~ x ~ ~ ~ ~ x ~").gain(.35)

@@ -1,0 +1,24 @@
+setcpm(40/4)
+
+// A descent, two long delta passes and a deep ending, then silence
+song("descend@10 delta@40 delta'@40 deep@20", "once")
+
+// Slowing through the deep ending
+tempomap("0:10 90:10 110:8")
+
+// Headphones: a 2 Hz delta beat, below the 3-30 Hz range that shows a warning
+drone: note("<c2 c2 ab1 bb1>").slow(2).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.32)
+
+// A dark pad that slowly opens and closes, rising in and fading over the whole piece
+pad: note("[c3,g3,eb4]").slow(4).s("sawtooth").unison(4).detune(.3)
+  .lpf(sine.range(300, 900).slow(16)).attack(4).release(6)
+  .room(.8).size(.95).gain(env("0 .1@6 .04", "song"))
+
+// A floor of brown noise that thickens as you go down
+noise: s("brown").slow(8).lpf(400).gain(env(".06 .1@3 .12", "song"))
+
+// Bells far away, an octave lower on the second pass
+bells: note("<g4 ~ ~ ~ eb4 ~ ~ ~>").s("sine").fm(1.5).fmh(2)
+  .decay(6).sustain(0).release(6).distance(6).gain(.08)
+  .sections("delta").variant(x => x.add(-12))

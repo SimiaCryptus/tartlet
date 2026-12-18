@@ -1,0 +1,4 @@
+setcpm(100/4)
+
+$: n("0 2 4 <7 9>").scale("D:dorian").s("triangle").jux(rev).release(.2)
+$: s("bd*2 sd, hh(5,8)").gain(.8)

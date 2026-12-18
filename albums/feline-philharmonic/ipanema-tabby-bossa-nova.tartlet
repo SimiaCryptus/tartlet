@@ -1,0 +1,19 @@
+setcpm(114/4)
+
+// Open-source cat recordings (see ./clips/open/CREDITS.md)
+importClip("siamese", "./clips/open/siamese.wav", "f4")
+importClip("shorthair", "./clips/open/british-shorthair.wav", "c4")
+importClip("purr", "./clips/open/cat-purr.wav", "f2")
+importClip("hiss", "./clips/open/cat-hiss.wav")
+
+// Bossa clave + soft Cat Hiss shaker
+perc: s("rim ~ ~ rim ~ ~ rim ~, hiss*8").hpf(3000).gain(.4)
+
+// Syncopated Purr bass
+bass: note("<f2 ~ [~ c3] f2> <g2 ~ [~ d3] g2>").s("purr").lpf(900).gain(.82)
+
+// British Shorthair guitar-style bossa comping
+comp: note("[f3,a3,c4,e4] ~ ~ [f3,a3,c4,e4] ~ [g3,b3,d4,f4] ~ ~").s("shorthair").lpf(2400).room(.35).gain(.55)
+
+// Breezy Siamese lead melody
+lead: n("4 2 0 ~ 2 4 5 4").scale("F4:major").s("siamese").room(.45).gain(.7)

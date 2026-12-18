@@ -1,0 +1,23 @@
+setcpm(50/4)
+
+// One tide of about four minutes, then it comes back around
+song("ebb@8 flow@16 flow'@16 slack@8")
+
+// The shore rises with the tide
+surf: s("surf").slow(8).intensity(bysec("ebb:.3 flow:.45 flow':.5 slack:.35")).gain(.32)
+wind: s("wind").slow(8).intensity(bysec("flow':.3 *:.2")).gain(.06)
+
+// A warm pad whose filter opens and closes once over every section
+pad: note("<[f3,a3,c4,e4] [d3,f3,a3,c4] [bb2,d3,f3,a3] [c3,e3,g3,c4]>").slow(2)
+  .s("sawtooth").unison(4).detune(.25)
+  .attack(3).release(4)
+  .lpf(env("400 1200 400", "section")).room(.8).size(.9)
+  .gain(bysec("ebb:.1 *:.16"))
+
+// A few clear notes, like light on the water
+// They settle into D minor at slack water, and their echoes linger on the second flow
+shimmer: n("<4 ~ ~ 2 ~ ~ 6 ~>").scale(bysec("slack:D:minor *:F:major")).transpose(12)
+  .s("sine").fm(2).fmh(4).decay(2).sustain(0).release(2)
+  .delay(.35).delaytime(3/8).delayfeedback(.4).room(.7).gain(.14)
+  .variant(x => x.delayfeedback(.6).room(.85))
+  .exceptSections("ebb")

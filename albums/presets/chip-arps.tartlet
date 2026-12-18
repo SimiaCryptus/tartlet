@@ -1,0 +1,5 @@
+setcpm(140/4)
+
+$: n("0 [2 4] 7 [4 2]").add("<0 5 3 4>").scale("C:major").s("square").gain(.3).release(.05)
+$: n("<0 5 3 4>").scale("C:major").add(-14).s("triangle").release(.3)
+$: s("bd [~ bd] sd ~, hh*8").every(4, x => x.fast(2))

@@ -1,0 +1,180 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "body-double",
+  "name": "Body Double",
+  "description": "A listening test for Tier A0 of acoustic rendering: should the hand-designed body presets be replaced by rendered cavities? In every sketch, odd bars play the body preset and even bars play the cavity proposed to replace it, on the same source sound. One click marks a preset bar, two clicks a rendered bar. Rate each sketch by how well the rendered version stands in for the preset (5 = at least as good, 1 = clearly worse), and note what differs: brightness, ring, air resonance, loudness. The first rendered bars may use the fallback body while the render finishes, so give each test a few loops. The cavity settings are estimates from the box, tube and air-hole formulas; that is what is being tested.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Testing",
+  "tags": [
+    "testing",
+    "body",
+    "cavity",
+    "acoustic rendering",
+    "A/B"
+  ],
+  "exportedAt": "2026-11-19T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "guitar-vs-spruce-box",
+      "name": "Guitar · Spruce Box",
+      "description": "body(\"guitar\") against a 45 cm spruce box with a sound hole, whose air mode should sit near the guitar's 100 Hz.",
+      "category": "Plucked",
+      "tags": [
+        "guitar",
+        "spruce",
+        "box",
+        "cavhole"
+      ],
+      "file": "body-double/guitar-vs-spruce-box.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "violin-vs-maple-box",
+      "name": "Violin · Maple Box",
+      "description": "body(\"violin\") against a small, narrow maple box with f-hole-sized openings, under a bowed saw.",
+      "category": "Bowed",
+      "tags": [
+        "violin",
+        "maple",
+        "box"
+      ],
+      "file": "body-double/violin-vs-maple-box.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "box-vs-wood-box",
+      "name": "Box · Wooden Box",
+      "description": "body(\"box\") against a closed wooden box sized so its first mode lands near 180 Hz, on drums and a pluck.",
+      "category": "Plucked",
+      "tags": [
+        "box",
+        "wood",
+        "drums"
+      ],
+      "file": "body-double/box-vs-wood-box.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "tube-vs-open-tube",
+      "name": "Tube · Open Tube",
+      "description": "body(\"tube\"), with modes at 220, 440, 660 Hz, against a 78 cm open tube, whose half-wave series should start near 220 Hz.",
+      "category": "Pipes",
+      "tags": [
+        "tube",
+        "harmonic series"
+      ],
+      "file": "body-double/tube-vs-open-tube.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "can-vs-metal-cylinder",
+      "name": "Can · Metal Cylinder",
+      "description": "body(\"can\") against a small open-topped metal cylinder, on claps, rims and hats where the metallic ring is easy to hear.",
+      "category": "Percussion",
+      "tags": [
+        "can",
+        "metal",
+        "cylinder"
+      ],
+      "file": "body-double/can-vs-metal-cylinder.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "phone-vs-plastic-box",
+      "name": "Phone · Plastic Box",
+      "description": "body(\"phone\") against a tiny plastic box, on a sung line, the case where speech intelligibility matters most.",
+      "category": "Voices",
+      "tags": [
+        "phone",
+        "plastic",
+        "voice"
+      ],
+      "file": "body-double/phone-vs-plastic-box.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "radio-vs-speaker-box",
+      "name": "Radio · Speaker Box",
+      "description": "body(\"radio\") against a 30 cm wooden box with a large opening, like an old cabinet radio, on saw chords.",
+      "category": "Appliances",
+      "tags": [
+        "radio",
+        "wood",
+        "chords"
+      ],
+      "file": "body-double/radio-vs-speaker-box.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "megaphone-vs-metal-tube",
+      "name": "Megaphone · Metal Tube",
+      "description": "body(\"megaphone\") against a short metal tube, on a shouted line. There is no cone shape yet, so this tests how far a tube gets.",
+      "category": "Voices",
+      "tags": [
+        "megaphone",
+        "metal",
+        "tube",
+        "voice"
+      ],
+      "file": "body-double/megaphone-vs-metal-tube.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "size-ladder",
+      "name": "Size Ladder",
+      "description": "Does cavsize scale like bodysize? Guitar at bodysize 0.5, 1 and 2 against the spruce box at 22, 45 and 90 cm. A song gives each size its own two-bar section, and bysec sets both sizes per section. Each new size may play the fallback until its render is ready.",
+      "category": "Scaling",
+      "tags": [
+        "bodysize",
+        "cavsize",
+        "guitar",
+        "song",
+        "bysec"
+      ],
+      "file": "body-double/size-ladder.tartlet",
+      "savedAt": "2026-11-19T12:00:00.000Z"
+    },
+    {
+      "id": "material-ladder",
+      "name": "Material Ladder",
+      "description": "The guitar preset held fixed against the same box in spruce, maple, wood and plastic. A song gives each material its own two-bar section, and bysec picks the material. Note which material comes closest.",
+      "category": "Scaling",
+      "tags": [
+        "material",
+        "guitar",
+        "comparison",
+        "song",
+        "bysec"
+      ],
+      "file": "body-double/material-ladder.tartlet",
+      "savedAt": "2026-11-19T12:00:00.000Z"
+    },
+    {
+      "id": "half-wet",
+      "name": "Half Wet",
+      "description": "bodymix(.5) against cavmix(.5): with half the dry sound mixed back in, the two should sit at the same level and keep the attack equally sharp.",
+      "category": "Mix",
+      "tags": [
+        "bodymix",
+        "cavmix",
+        "level"
+      ],
+      "file": "body-double/half-wet.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "cavity-wins",
+      "name": "Cavity Wins",
+      "description": "A precedence check: one track sets both body and cavity, which should warn (W-ARG-UNSUPPORTED on body) and sound like the cavity. A reference track plays the body alone on even bars.",
+      "category": "Precedence",
+      "tags": [
+        "precedence",
+        "warning expected"
+      ],
+      "file": "body-double/cavity-wins.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+setcpm(80/4)
+
+// Three bars of rise, one bar of impact
+song("build@3 impact")
+
+// The riser: pink noise whose filter and level climb across the whole build
+riser: s("pink").hpf(env("200 8000", "section")).gain(env(".02 .12", "section")).sections("build")
+
+// A clock ticking faster and faster, then silent for the hit
+ticks: s("<tick*4 tick*8 tick*16>").hpf(2000).gain(.12).sections("build")
+
+// A whoosh into the downbeat: a slow attack on bright noise, cut off sharply
+whoosh: s("<~ ~ [~ ~ ~ white]>").hpf(1000).attack(.25).sustain(1).release(.02).gain(.08).sections("build")
+
+// The impact: a slowed kick and crash, driven hard into a big hall
+impact: s("[bd,cr]").speed(.4).lpf(800).shape(.4).room(.8).size(.95).gain(.7).sections("impact")
+
+// A sub that drops two octaves into place
+sub: note("c1").s("sine").penv(24).pdecay(.15).decay(2).sustain(0).release(1).gain(.5).sections("impact")
+
+// And a brass tail ringing out
+tail: note("[c3,g3,c4]").s("sawtooth").unison(4).detune(25).lpf(1200)
+  .attack(.01).decay(3).sustain(0).release(2).space("hall").gain(.12).sections("impact")

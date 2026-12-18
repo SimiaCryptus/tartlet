@@ -1,0 +1,10 @@
+setcpm(60/4)
+// octave illusion: each ear hears the opposite octave on every step
+$: note("c5 c4").s("sine").pan(1).gain(.4)
+$: note("c4 c5").s("sine").pan(0).gain(.4)
+// a wide bed: unrelated pink noise in each ear, with a filter drifting on the left only
+$: s("pink").slow(8).icorr(.2).lcutoff("<800 1200 600>").gain(.3)
+// a drone that sits inside the head: the ears in opposite phase, slightly detuned (it nearly vanishes in mono)
+$: note("c2").s("sawtooth").iphase(180).earsh(6).slow(4).gain(.4)
+// precedence: delaying the left ear by 12 ms widens the pluck and leans it right
+$: note("e3 g3 b3 d4").s("triangle").itd(12).release(.2).gain(.4)

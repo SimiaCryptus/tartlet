@@ -1,0 +1,12 @@
+setcpm(96/4)
+
+// The patch: a narrow pulse plucked short, with a wooden case resonating around it
+const harpsichord = (x) => x.s("square").pw(.15)
+  .attack(.002).decay(.35).sustain(0).release(.2)
+  .lpf(3800).body("box").bodymix(.3).room(.3)
+
+// Reference: a running figure in the right hand over a walking bass
+right: note("<[d5 a4 f#4 a4 d5 e5 f#5 d5] [g5 e5 c#5 e5 a5 g5 f#5 e5] [f#5 d5 b4 d5 g5 f#5 e5 d5] [c#5 a4 e5 c#5 d5@4]>")
+  .harpsichord().gain(.2)
+left: note("<[d3 f#3 a3 f#3] [a2 c#3 e3 c#3] [b2 d3 g2 b2] [a2 a2 d3@2]>")
+  .harpsichord().gain(.18)

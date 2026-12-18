@@ -1,0 +1,24 @@
+setcpm(80/4)
+song("boot@8 compile@32 debug@16 compile'@32 shutdown@8", "once")
+tempomap("0:20 88:20 96:16")
+
+// A quiet electronic kit, only while compiling
+drums: s("bd ~ ~ ~, ~ ~ ~ ~ ~ ~ rim ~, [~ hh]*4").lpf(3000).room(.3).gain(.32)
+  .exceptSections("boot debug shutdown")
+
+// A slow sequence through Cm, Ab, Fm, Gm, two bars each; more resonant the second time
+seq: n("0 2 4 2 7 4 2 4").add("<0 0 -2 -2 -4 -4 -3 -3>").scale("C:minor")
+  .s("sawtooth").lpf(sine.range(500, 1800).slow(16)).lpq(4).decay(.15).sustain(0)
+  .pan(.4).delay(.35).delaytime(3/8).delayfeedback(.4).gain(.15)
+  .sections("compile debug").variant(x => x.lpq(8))
+
+// A deep pad and sub bass
+pad: note("<[c3,eb3,g3,bb3] [ab2,c3,eb3,g3] [f2,ab2,c3,eb3] [g2,bb2,d3,f3]>").slow(2)
+  .s("sawtooth").unison(4).detune(.3)
+  .attack(2).release(3).lpf(1000).room(.8).size(.9).gain(.14)
+sub: note("<c2 ab1 f1 g1>").slow(2).s("sine").attack(.5).sustain(.8).release(1).gain(.35)
+  .exceptSections("boot")
+
+// The hum of the server room, somewhere behind you, louder at boot and shutdown
+hum: s("engine").slow(8).azimuth(180).distance(5)
+  .gain(bysec("boot:.16 shutdown:.16 *:.1"))

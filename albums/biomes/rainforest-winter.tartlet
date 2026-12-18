@@ -1,0 +1,21 @@
+setcpm(70/4)
+song("mist@4 stream@8 gibbons@4 pluck@8 gibbons'@4 mist'@4", "once")
+tempomap("0:17.5 28:17.5 32:13")
+
+// Morning mist, a low stream and a few insects
+mist: s("pink").slow(8).hpf(400).lpf(1200).gain(bysec("mist:.06 *:.04"))
+stream: s("stream").slow(4).intensity(.2).distance(5).gain(.16).exceptSections("mist")
+insects: s("insect").slow(4).distance(6).gain(.06)
+
+// Gibbons singing their rising dawn duet
+gibbons: note("<[e4 g4 a4 b4 d5 e5@2 ~] ~ ~ ~>").s("sine").timbre("hollow")
+  .mono(1).glide(.12).vib(5).vibdepth(.15)
+  .attack(.05).sustain(.6).release(.4).distance(7).room(.7).gain(.16)
+  .sections("gibbons mist'")
+
+// A plucked line over a quiet drone
+pluck: n("<[0 ~ 2 ~] [4 ~ ~ 2] [3 ~ 1 ~] [0@4]>").scale("E:minor pentatonic").transpose(12)
+  .s("triangle").timbre("bright").attack(.002).decay(.6).sustain(0).release(.6)
+  .delay(.3).delaytime(3/8).room(.6).gain(.22)
+  .sections("pluck gibbons'")
+drone: note("[e2,b2]").slow(8).s("sine").attack(3).sustain(1).release(4).gain(.16)

@@ -1,0 +1,30 @@
+setcpm(124/4)
+
+// Open-source dog, cat & SFX clips from Wikimedia Commons (see ./clips/open/CREDITS.md)
+importClip("rottweiler", "./clips/open/rottweiler.wav", "c3")
+importClip("terrier", "./clips/open/terrier-bark.wav", "c4")
+importClip("siamese", "./clips/open/siamese.wav", "g4")
+importClip("kitten", "./clips/open/kitten.wav", "c5")
+importClip("hiss", "./clips/open/cat-hiss.wav")
+importClip("cowbell", "./clips/open/cowbell.wav")
+importClip("horn", "./clips/open/matatu-horn.wav", "c3")
+importClip("applause", "./clips/open/applause.wav")
+
+song("dogs cats duet finale")
+
+// Rhythm section: kit, cowbell, and Cat Hiss accents
+drums: s("bd*2 [~ bd] sd, hh*8").gain(.8)
+accents: s("~ cowbell ~ hiss").gain(.48)
+
+// Matatu horn bass anchoring the whole concerto
+bass: note("<c2 eb2 f2 g2>").s("horn").lpf(900).gain(.75)
+
+// Team Dogs: Rottweiler & Terrier
+dogLead: n("0 0 2 4 3 2 0 ~").scale("C4:minor").s("terrier").room(.35).gain(.72).sections("dogs duet finale")
+dogBass: note("c3 ~ g2 c3").s("rottweiler").lpf(1400).gain(.7).sections("dogs duet finale")
+
+// Team Cats: Siamese & Kitten
+catLead: n("4 5 7 4 3 2 0 ~").scale("C4:minor").s("<siamese kitten>").room(.4).gain(.72).sections("cats duet finale")
+
+// Standing ovation on the finale
+ovation: s("applause ~ ~ ~").gain(.55).sections("finale")

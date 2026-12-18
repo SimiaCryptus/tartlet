@@ -1,0 +1,17 @@
+setcpm(60/4)
+
+// The noise of the deep: the same white noise feeds both ears, but one ear is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear the call
+call: s("white*4").dichotic("<[294 311 349 311] [294 262 233 262] [349 392 440 392] [311 294 311 294]>")
+  .dichoticq(30).attack(.03).sustain(1).release(.08).gain(.14)
+
+// A quiet hint: the first bar hummed, once every four bars
+hint: note("<[d4 eb4 f4 eb4] ~ ~ ~>").s("hum").attack(.05).release(.3).gain(.07)
+
+// Whispers circling your head once every four bars: the words nobody should say aloud
+whispers: s("whisper*4?0.6").syl("<[i_a i_a ka thu] [fa tag loo ah]>").hpf(800)
+  .azimuth(saw.range(-180, 180).slow(4)).distance(1.5).posglide(.3).seed("call").gain(.08)
+
+// The sea, and a low drone from far below
+sea: s("surf").slow(8).intensity(.3).distance(6).gain(.14)
+drone: note("[d1,a1]").slow(8).s("sine").attack(4).sustain(1).release(6).gain(.2)

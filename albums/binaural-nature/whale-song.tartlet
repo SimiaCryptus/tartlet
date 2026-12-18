@@ -1,0 +1,26 @@
+setcpm(44/4)
+song("surface@4 descent@8 deep@16 calf@8 ascent@4", "once")
+tempomap("0:11 36:11 40:8")
+
+// The open sea above you: loud at the surface, faint in the deep
+surf: s("surf").slow(8).intensity(.3).elevation(50).distance(4)
+  .gain(bysec("surface:.3 ascent:.3 *:.12"))
+
+// The deep: a 2 Hz binaural drone, below the 3-30 Hz warning range
+deep: note("<d1 d1 bb0 c1>").slow(4).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.28).exceptSections("surface")
+
+// A whale circling slowly beneath you, once around in the deep, gliding from note to note
+whale: note("<[d3@2 a3@4 g3@2] ~ [f3@3 c4@3 a3@2] ~>").s("sine").timbre("hollow")
+  .mono(1).glide(.4).vib(3).vibdepth(.2).attack(.6).sustain(.8).release(2)
+  .azimuth(saw.range(-180, 180).slow(16)).elevation(-30).distance(8).posglide(1)
+  .room(.8).gain(.2).sections("descent deep calf")
+
+// A calf answers from the other side
+calf: note("<~ [a4@3 d5@5] ~ [g4@4 c5@4]>").s("sine").timbre("hollow")
+  .mono(2).glide(.3).vib(4).vibdepth(.2).attack(.4).sustain(.6).release(1.5)
+  .azimuth(120).elevation(-20).distance(10).room(.8).gain(.12).sections("calf")
+
+// Bubbles rising past your ears
+bubbles: s("drip*8?0.3").azimuth(rand.range(-180, 180)).elevation(rand.range(-40, 40))
+  .distance(1.5).seed("bubbles").gain(.1)

@@ -1,0 +1,9 @@
+setcpm(90/4)
+
+// The patch: a reedy saw through an o vowel, bending quickly between notes
+const harmonica = (x) => x.s("sawtooth").timbre("reed").vowel("o").mono(1).glide(.04)
+  .vib(5.5).vibdepth(.3).attack(.03).sustain(.6).release(.2).lpf(2600).room(.35)
+
+// Reference: two call-and-answer phrases in the blues scale
+reference: n("<[0 2 3 4 6@2 4 3] [2@2 0@6] [4 6 7 9 7@2 6 4] [3 2 0@6]>").scale("A:blues").transpose(12)
+  .harmonica().gain(.24)

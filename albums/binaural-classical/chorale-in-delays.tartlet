@@ -1,0 +1,31 @@
+setcpm(60/4)
+
+// The form: an organ intonation, three verses with organ interludes between, and a sung amen
+song("intonation@4 verse@4 interlude@2 verse'@4 interlude@2 verse''@4 amen@2", "once")
+// The amen broadens
+tempomap("0:15 20:15 22:10")
+
+// Under about 0.7 ms a delay between the ears moves a voice sideways
+// Negative values lean left, positive values lean right; the bass has no delay at all
+// In the second verse the voices swap sides; in the third they all sing from the centre
+soprano: note("<[g4 g4 a4 b4] [c5 b4 a4@2] [b4 c5 d5 c5] [b4 a4 g4@2]>")
+  .s("ooh").itd(-.5).attack(.08).release(.4).room(.4).gain(.2)
+  .sections("verse").variant(x => x.itd(.5), x => x.itd(0))
+alto: note("<[d4 e4 f#4 g4] [g4 g4 f#4@2] [g4 g4 g4 a4] [g4 f#4 d4@2]>")
+  .s("ooh").itd(.5).attack(.08).release(.4).room(.4).gain(.18)
+  .sections("verse").variant(x => x.itd(-.5), x => x.itd(0))
+tenor: note("<[b3 c4 d4 d4] [e4 d4 d4@2] [d4 e4 d4 e4] [d4 d4 b3@2]>")
+  .s("ooh").itd(-.25).attack(.08).release(.4).room(.4).gain(.18)
+  .sections("verse").variant(x => x.itd(.25), x => x.itd(0))
+bass: note("<[g2 c3 d3 g2] [c3 g2 d3@2] [g2 c3 b2 a2] [d3 d3 g2@2]>")
+  .s("ooh").attack(.08).release(.4).room(.4).gain(.22).sections("verse")
+
+// From about 1 to 30 ms the organ stays on the leading side but grows wider each bar
+// It plays everywhere but the amen, alone in the intonation and the interludes
+organ: note("<[g2,d3,g3] [c3,g3,c4] [g2,d3,b3] [d3,a3,d4]>").s("sawtooth").timbre("organ")
+  .itd("<1 6 12 20>").lpf(900).attack(.4).sustain(.8).release(1).space("church").gain(.1)
+  .exceptSections("amen")
+
+// The amen, unaccompanied and centred: C to G
+amen: note("<[c3,g3,e4,c5] [g2,g3,d4,b4]>").s("ooh")
+  .attack(.2).release(2).room(.5).gain(.16).sections("amen")

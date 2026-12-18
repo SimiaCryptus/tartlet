@@ -100,8 +100,16 @@ export async function buildStandaloneCli(): Promise<string> {
       },
     },
   });
-  const code = extractCode(result, 'tartlet.mjs');
-  return code.startsWith('#!') ? code : `#!/usr/bin/env node\n${code}`;
+  const code = extractCode(result, 'tartlet.mjs').replace(/^#!.*\r?\n/, '');
+  const banner = [
+    '#!/usr/bin/env node',
+    '// Tartlet Standalone Node.js CLI & Offline Audio Renderer — single-file zero-dependency bundle.',
+    '// Download: https://tartlet.cognotik.com/tartlet.mjs',
+    '// Docs:     https://tartlet.cognotik.com/cli.html (raw: https://tartlet.cognotik.com/cli.md)',
+    '// Usage:    node tartlet.mjs --help',
+    '',
+  ].join('\n');
+  return `${banner}${code}`;
 }
 
 export async function buildStandalonePlayer(): Promise<string> {

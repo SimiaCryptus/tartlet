@@ -1,0 +1,32 @@
+setcpm(170/4)
+song("intro@8 roll@16 drop@16 break@8 drop'@16 outro@8", "once")
+
+// A clear pulse on all four beats for 170 SPM, never dropping out
+pulse: stack(
+  s("bd*4").lpf(400).gain(.75),
+  s("rim*4").hpf(1800).gain(.28)
+)
+
+// Fast break over the top, with a snare roll into each new section
+drums: stack(
+  s("~ sd ~ sd").room(.2).gain(.6).atEnd(1, x => x.ply(4)),
+  s("hh*16").hpf(8000).gain("[.35 .15 .25 .15]*4")
+).exceptSections("intro break outro")
+
+// Warm reese bass propelling the low end, opening through each section
+reese: note("<e1 c1 g1 d1>").s("sawtooth").unison(4).detune(.35)
+  .lpf(env("300 900", "section")).lpq(3)
+  .attack(.03).sustain(1).release(.2).gain(.4)
+  .sections("roll drop")
+
+// Uplifting chord progression: Em, C, G, D
+pad: note("<[e3,g3,b3,d4] [c3,e3,g3,b3] [g3,b3,d4,f#4] [d3,f#3,a3,c#4]>")
+  .s("sawtooth").unison(3).detune(.2)
+  .attack(.2).release(.8).lpf(2000).room(.6).gain(env(".14 .22@4 .12", "song"))
+
+// Sparkling lead motif in the drops, answered in G major on the last one
+lead: n("<[4 ~ 6 ~ 7 ~ 9 ~] [7 ~ 6 ~ 4 ~ 2 ~]>")
+  .scale(bysec("drop':G:major *:E:minor")).transpose(12)
+  .s("triangle").timbre("bright").decay(.2).sustain(0)
+  .delay(.35).delaytime(3/16).room(.5).gain(.28)
+  .sections("drop")

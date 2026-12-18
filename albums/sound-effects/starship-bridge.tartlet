@@ -1,0 +1,26 @@
+setcpm(80/4)
+
+// Four events, one bar each, over a bridge that never stops humming
+song("door teleport confirm alert")
+
+// The bridge: engines humming somewhere below, and the computer thinking aloud, in every section
+hum: s("engine").slow(8).lpf(300).elevation(-30).distance(3).gain(.12)
+computer: n(irand(8).segment(8)).scale("C:major pentatonic").transpose(24)
+  .degradeBy(.5).seed("bridge").s("sine").decay(.05).sustain(0).pan(rand).gain(.08)
+
+// The door hisses open on your left, filtered pink noise with a fast decay
+door: s("pink").hpf(1500).lpf(6000).attack(.05).decay(.5).sustain(0)
+  .azimuth(-50).distance(1.5).gain(.14).sections("door")
+
+// The teleporter charges, a rising sine sweep ring-modulated into a shimmer
+teleport: freq(saw.range(300, 3000).segment(32)).s("sine").mono(1).glide(.03)
+  .ringmod(80).ringmix(.4).sustain(1).release(.02).gain(.06).sections("teleport")
+sparks: s("white*16?0.6").hpf(6000).decay(.03).sustain(0)
+  .azimuth(rand.range(-90, 90)).seed("sparks").gain(.06).sections("teleport")
+
+// A confirmation chirp
+confirm: note("c6 g6 ~ ~").s("sine").fm(1.5).fmh(2).decay(.15).sustain(0).gain(.1).sections("confirm")
+
+// Red alert, two notes alternating like a klaxon
+alert: note("[a4 e5]*4").s("square").pw(.5).lpf(1800)
+  .decay(.1).sustain(.6).release(.05).gain(.07).sections("alert")

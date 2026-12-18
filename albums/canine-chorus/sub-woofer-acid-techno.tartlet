@@ -1,0 +1,18 @@
+setcpm(132/4)
+
+// Open-source dog & percussion clips (see ./clips/open/CREDITS.md)
+importClip("woofer", "./clips/open/woofer.wav", "a2")
+importClip("terrier", "./clips/open/terrier-bark.wav", "a3")
+importClip("bullterrier", "./clips/open/bull-terrier.wav", "e4")
+importClip("cowbell", "./clips/open/cowbell.wav")
+
+// Driving four-on-the-floor + Studio Hound sub-woofer
+drums: s("bd*4, ~ cp ~ cp, [~ hh]*4").gain(.85)
+sub: note("a1 ~ a1 [a1 g1]").s("woofer").lpf(700).gain(.8)
+
+// Resonant acid Terrier 16th-note line
+acid: n("0 0 3 7 0 5 3 10").scale("A3:minor").s("terrier").lpf(sine.range(500, 3200).slow(4)).lpq(6).gain(.68)
+
+// Syncopated Bull Terrier warehouse stabs + Cowbell
+stabs: note("~ [a3,c4,e4] ~ ~").s("bullterrier").delay(.35).delaytime(3/16).room(.4).gain(.55)
+bell: s("~ cowbell ~ [cowbell ~]").gain(.45)

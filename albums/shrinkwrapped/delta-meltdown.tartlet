@@ -1,0 +1,24 @@
+setcpm(60/4)
+song("plain@4 freeze@4 blur@4 comb@4 plain'@4 still@4", "once")
+
+// In the stillness at the end, the clock slows from 60 to 40 bpm
+tempomap("0:15 20:15 24:10")
+
+// One innocent piano phrase
+const phrase = n("<[0 2 4 7] [5 4 2 0] [3 5 7 9] [7@2 4 2]>").scale("F:major").transpose(12)
+  .s("triangle").timbre("soft").decay(.6).sustain(.1).release(.6)
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+drone: note("<f2 d2 bb1 c2>").s("sine").binaural(2).attack(3).sustain(1).release(4).gain(.24)
+
+// Plain, frozen into a smear, blurred into fog, combed into metal at 110 Hz, then plain again
+// The plain sections get no spectral value, so the phrase passes through untouched
+piano: phrase.spectral(bysec("freeze:freeze blur:blur comb:comb"))
+  .samount(bysec("freeze:.9 blur:.8 comb:.7")).scomb(110)
+  .room(.5).gain(.24).sections("plain freeze blur comb")
+
+// The air of the room: unrelated noise in each ear, wide and all around
+air: s("pink").slow(8).icorr(.1).hpf(800).lpf(4000).gain(.025)
+
+// A clock ticking somewhere behind you
+clock: s("tick ~ tick ~").azimuth(170).distance(4).gain(.05)

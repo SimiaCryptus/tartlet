@@ -1,0 +1,20 @@
+setcpm(84/4)
+
+// The subject, written as scale degrees so every transformation stays in the key
+const subject = n("<[0 2 4 3] [1 2 0 -1]>")
+const voiced = (x) => x.scale("D:minor").transpose(12)
+  .s("sawtooth").vib(5).vibdepth(.1).lpf(2600).attack(.03).sustain(.6).release(.2)
+
+// Five sections of four bars:
+// A the subject, B inverted around degree 2, C each two-bar window backwards,
+// D raised one degree more each bar for four bars, E the opening half of each bar repeated
+lead: form("A@4 B@4 C@4 D@4 E@4",
+  subject, subject.invert(2), subject.retro(2), subject.sequence(1, 4), subject.fragment(.5))
+  .voiced().room(.4).gain(.2)
+
+// augment: the bass plays the same subject four times slower, an octave down
+bass: subject.augment(4).scale("D:minor").octave(-1)
+  .s("sawtooth").lpf(700).attack(.1).sustain(.7).release(.5).room(.4).gain(.26)
+
+drone: note("[d2,a2]").slow(4).s("sine").attack(2).sustain(1).release(3).gain(.14)
+click: s("rim ~ rim ~").gain(.12)

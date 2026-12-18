@@ -1,0 +1,10 @@
+setcpm(120/4)
+
+// The patch: a saw pushed into a tube curve and played through a combo cabinet
+const overdrive = (x) => x.s("sawtooth").curve("tube").drive(14).bias(.1)
+  .attack(.003).decay(.4).sustain(.5).release(.15)
+  .lpf(3200).cab("combo").room(.2)
+
+// Reference: two bars of power chords, then a riff
+reference: note("<[[e2,b2,e3]@3 [e2,b2,e3] [g2,d3,g3]@2 [a2,e3,a3]@2] [[e2,b2,e3]@3 [e2,b2,e3] [d2,a2,d3]@2 [c2,g2,c3]@2] [e3 g3 a3 b3 d4 b3 a3 g3] [e3 ~ e3 g3 a3 ~ b3@2]>")
+  .overdrive().gain(.2)

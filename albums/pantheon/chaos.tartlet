@@ -1,0 +1,15 @@
+setcpm(40/4)
+
+// Before anything: unshaped noise, drifting filters and no key at all
+void: s("brown").slow(8).lpf(sine.range(200, 900).slow(24)).gain(.2)
+static: s("pink").slow(8).hpf(1500).lpf(perlin.range(2000, 6000).slow(4)).pan(sine.slow(12)).gain(.04)
+
+// Pitches flicker in and out, never settling
+sparks: n(irand(12).segment(8)).scale("C:minor pentatonic").transpose(12)
+  .degradeBy(.8).seed("chaos")
+  .s("sine").fm(4).fmh(1.41).decay(.6).sustain(0).release(1)
+  .pan(rand).room(.8).size(.95).gain(.1)
+
+// A cluster that slowly rubs against itself
+cluster: note("[c2,db2,gb2]").slow(8).s("sawtooth").unison(4).detune(.5)
+  .lpf(400).attack(6).sustain(1).release(8).gain(.12)

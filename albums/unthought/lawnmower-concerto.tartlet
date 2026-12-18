@@ -1,0 +1,21 @@
+setcpm(100/4)
+
+// The soloist: a lawnmower, pitched by note like any machine, right in front of you
+mower: note("<[c3@3 d3 e3@2 g3@2] [a3@4 g3@4] [f3@2 e3 d3 e3@2 c3@2] [d3@6 ~@2]>")
+  .s("engine").lpf(2400).distance(1.5).gain(.26)
+
+// The orchestra: C, Am, F, G
+strings: note("<[c3,g3,e4] [a2,e3,c4] [f2,c3,a3] [g2,d3,b3]>").s("sawtooth").unison(5).detune(18)
+  .attack(.4).sustain(1).release(1.2).lpf(2200).room(.6).gain(.12)
+horns: note("<~ [e4@2 g4@2] ~ [d4@2 b3@2]>").s("sawtooth").lpf(900).lpenv(1).lpattack(.1)
+  .attack(.1).sustain(.8).release(.6).space("hall").gain(.18)
+timpani: note("<[c2 ~ g1 ~] [a1 ~ e2 ~] [f1 ~ c2 ~] [g1 g1 g1 g1]>").s("sine").fm(1.2).fmh(1.5)
+  .penv(2).pdecay(.06).decay(1).sustain(0).release(1).space("hall").gain(.4)
+
+// Grass clippings flying all around you
+clippings: s("click*16?0.4").hpf(4000).azimuth(rand.range(-180, 180)).distance(2)
+  .seed("clippings").gain(.08)
+
+// The neighbour's dog objects, from behind the fence
+dog: note("<~ ~ ~ [~ ~ a2 a2]>").s("voice").syl("wuf").voicetype("bass").fry(.8)
+  .attack(.01).release(.2).azimuth(150).distance(5).gain(.24)

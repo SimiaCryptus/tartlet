@@ -1,0 +1,28 @@
+setcpm(124/4)
+
+// 56 cycles, about 1 min 50 s, then a real stop
+song("intro@8 sweep@16 break@8 sweep'@16 outro@8", "once")
+
+// A rolling, centred kit, with a doubled fill at the end of each section
+drums: stack(
+  s("bd*4").shape(.2).gain(.8),
+  s("~ cp ~ cp").room(.25).gain(.45),
+  s("[~ oh]*4").gain(.28),
+  s("~ ~ rim ~ ~ rim ~ ~").gain(.25)
+).exceptSections("break").atEnd(1, x => x.ply(2))
+
+// A low-pass on each ear alone, sweeping in opposite directions every four bars
+// The level stays put; only the brightness wanders. In sweep' the line jumps an octave
+acid: n("0 ~ 0 7 ~ 3 0 10").scale("G:minor").sub(12)
+  .s("sawtooth").lpq(6)
+  .lcutoff(saw.range(300, 4000).slow(4)).rcutoff(isaw.range(300, 4000).slow(4))
+  .decay(.15).sustain(.2).release(.05).gain(.35)
+  .sections("sweep break").variant(x => x.add(12))
+
+// A high-pass on the right ear only: the pad sounds fuller on the left
+// In the break the right ear loses even more body
+pad: note("<[g3,bb3,d4,f4] [eb3,g3,bb3,d4]>").slow(2).s("triangle")
+  .rhcutoff(bysec("break:2400 *:1200")).attack(1).sustain(1).release(2).room(.5).gain(.16)
+
+sub: note("<g1 g1 eb1 eb1>").s("sine").attack(.05).sustain(.8).release(.3).gain(.35)
+  .exceptSections("intro outro")

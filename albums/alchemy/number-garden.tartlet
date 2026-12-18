@@ -1,0 +1,29 @@
+setcpm(96/4)
+
+// run(8).mul(3).mod(8) gives 0 3 6 1 4 7 2 5: every step once, in leaps
+// The pan is a sine made bipolar, scaled by .4 and mapped back, so it sways from .3 to .7
+leaps: n(run(8).mul(3).mod(8)).scale("F:lydian").transpose(12)
+  .s("triangle").timbre("glass").decay(.3).sustain(0).release(.5)
+  .pan(sine.toBipolar().mul(.4).fromBipolar())
+  .delay(.3).delaytime(3/16).gain(.22)
+
+// run(8).div(2).floor() gives 0 0 1 1 2 2 3 3: the same count, each step twice, an octave down
+steps: n(run(8).div(2).floor()).scale("F:lydian").sub(12)
+  .s("sawtooth").lpf(900).decay(.2).sustain(.3).release(.1).gain(.26)
+
+// irand(4).mul(2) picks only even degrees, so every bell is a chord tone
+bells: n(irand(4).mul(2).segment(4)).scale("F:lydian").transpose(12)
+  .s("sine").fm(2).fmh(2.76).decay(1).sustain(0).release(1.2).seed("even").room(.6).gain(.16)
+
+// Smooth noise, rounded into scale steps and thinned out
+wander: n(perlin.range(-2, 6).segment(16).round()).scale("F:lydian").transpose(24)
+  .degradeBy(.5).seed("numbers")
+  .s("sine").decay(.1).sustain(0).release(.3).pan(rand).room(.5).gain(.1)
+
+// ceil lifts a slow sine onto whole-number degrees for the pad's root
+root: n(sine.range(0, 3).segment(2).ceil()).scale("F:lydian").octave(-1).slow(2)
+  .s("sine").attack(.5).sustain(.8).release(1).gain(.3)
+pad: note("[f3,a3,c4,e4]").slow(4).s("sawtooth").unison(3).detune(.2)
+  .attack(2).release(3).lpf(1200).room(.7).gain(.12)
+
+drums: s("bd ~ ~ bd ~ ~ bd ~, ~ ~ rim ~").lpf(3000).gain(.32)

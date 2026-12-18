@@ -1,0 +1,24 @@
+setcpm(120/4)
+
+// The swarm arrives, buzzes, gathers, stings and leaves
+song("arrive@8 buzz@16 swarm@16 sting@8 leave@4", "once")
+
+// The swarm: one bee circles once a bar, one the other way every two bars, one darts at random
+bee1: s("insect*8").azimuth(saw.range(-180, 180)).elevation(20).distance(1).posglide(.1).gain(.18)
+bee2: s("insect*8").azimuth(isaw.range(-180, 180).slow(2)).elevation(-10).distance(1.5).posglide(.1).gain(.14)
+  .exceptSections("arrive")
+bee3: s("insect*16").azimuth(rand.range(-180, 180)).elevation(rand.range(-40, 60))
+  .distance(.7).posglide(.05).seed("sting").gain(.1)
+  .sections("swarm sting")
+
+// Hats lean right, and a seeded coin flip sends some of them to the left
+hats: s("hh*16").hpf(7000).ild(10).earswap(irand(2).segment(16)).seed("hop").gain(.25)
+  .exceptSections("arrive leave")
+
+// The phase between the ears turns half a time, once, twice, then almost three times a second,
+// one step per section, and calms down again as the swarm leaves
+drone: note("[e2,b2]").s("sawtooth").irate(bysec("buzz:1 swarm:2 sting:2.9 *:.5")).lpf(800)
+  .attack(1).sustain(1).release(1).gain(.18)
+
+// The kick: the only thing left in the middle of your head, with a stutter before each new section
+kick: s("bd*4").shape(.2).gain(.6).exceptSections("arrive leave").atEnd(1, x => x.ply(2))

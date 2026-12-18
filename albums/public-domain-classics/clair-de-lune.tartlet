@@ -1,0 +1,38 @@
+setcpm(20)
+song("opening@8 second@8 flow@8 flow'@8 climax@4 opening'@8 coda@6", "once")
+// Slow at first, un poco mosso for the flowing middle, easing back for the return and slowing to the end
+tempomap("0:20 16:20 16:26 34:26 36:22 36:20 46:20 50:13")
+
+// 9/8: one cycle is a bar of three groups of three eighths. An impression in the spirit of the piece, not a transcription
+const felt = (x) => x.s("triangle").timbre("soft").attack(.008).decay(2).sustain(.15).release(2).lpf(2000).room(.65).size(.85)
+
+// Rolling arpeggios. Opening: Db, Gb, Ab7, Db, Bbm, Gb, Ab7, Db. Second: Ebm, Ab7, Db, Bbm, Gbmaj7, Ebm, Ab7, Db.
+// Flow: nine eighths through two octaves on Db, Bbm, Gb, Ab7, Db, Fm, Gb, Ab7. Climax: Gb, Ab7, Bbm, Ab7
+const arpA = note("<[db3 ab3 f4]*3 [gb2 db3 bb3]*3 [ab2 eb3 c4]*3 [db3 ab3 f4]*3 [bb2 f3 db4]*3 [gb2 db3 bb3]*3 [ab2 eb3 c4]*3 [db3 ab3 f4]*3>")
+const arpB = note("<[eb3 gb3 db4]*3 [ab2 eb3 gb3]*3 [db3 f3 ab3]*3 [bb2 db3 f3]*3 [gb2 bb2 f3]*3 [eb3 gb3 bb3]*3 [ab2 c3 gb3]*3 [db3 ab3 f4]*3>")
+const arpFlow = note("<[db3 ab3 db4 f4 ab4 db5 ab4 f4 db4] [bb2 f3 bb3 db4 f4 bb4 f4 db4 bb3] [gb2 db3 gb3 bb3 db4 gb4 db4 bb3 gb3] [ab2 eb3 ab3 c4 gb4 ab4 gb4 c4 ab3] [db3 ab3 db4 f4 ab4 db5 ab4 f4 db4] [f2 c3 f3 ab3 c4 f4 c4 ab3 f3] [gb2 db3 gb3 bb3 db4 gb4 db4 bb3 gb3] [ab2 eb3 ab3 c4 gb4 ab4 gb4 c4 ab3]>")
+const arpClimax = note("<[gb2 db3 bb3]*3 [ab2 eb3 c4]*3 [bb2 f3 db4]*3 [ab2 eb3 gb3]*3>")
+const arpCoda = note("<[db3 ab3 f4]*3 [gb2 db3 bb3]*3 [db3 ab3 f4]*3 [gb2 db3 bb3]*3 [db3 ab3 f4]*3 [db3,ab3,db4,f4]>")
+// The filter opens and closes through every section
+arp: stack(arpA.sections("opening"), arpB.sections("second"), arpFlow.sections("flow"), arpClimax.sections("climax"), arpCoda.sections("coda"))
+  .felt().lpf(env("1400 2600 1400", "section")).gain(bysec("flow:.2 flow':.2 climax:.24 coda:.15 *:.17"))
+
+// The roots, held
+const rootsA = note("<db2 gb1 ab1 db2 bb1 gb1 ab1 db2>")
+const rootsB = note("<eb2 ab1 db2 bb1 gb1 eb2 ab1 db2>")
+const rootsFlow = note("<db2 bb1 gb1 ab1 db2 f1 gb1 ab1>")
+const rootsClimax = note("<gb1 ab1 bb1 ab1>")
+const rootsCoda = note("<db2 gb1 db2 gb1 db2 db2>")
+bass: stack(rootsA.sections("opening"), rootsB.sections("second"), rootsFlow.sections("flow"), rootsClimax.sections("climax"), rootsCoda.sections("coda"))
+  .felt().gain(.3)
+
+// The melody floats above, three beats to a note in the outer sections and in long notes over the flowing middle.
+// The second flow and the return are doubled an octave below
+const lineA = note("<[ab4@3 db5@3 f5@3] [gb5@3 f5@3 db5@3] [eb5@3 db5@3 c5@3] [db5@6 ~@3] [f5@3 db5@3 bb4@3] [bb4@3 db5@3 gb5@3] [ab5@3 f5@3 eb5@3] [db5@9]>")
+const lineB = note("<[bb4@3 db5@3 eb5@3] [gb5@3 f5@3 eb5@3] [f5@6 ab4@3] [db5@3 f5@3 bb5@3] [bb5@3 ab5@3 f5@3] [gb5@3 eb5@3 db5@3] [c5@3 eb5@3 gb5@3] [f5@9]>")
+const lineFlow = note("<[f5@6 eb5@3] [db5@6 f5@3] [bb5@6 ab5@3] [gb5@6 eb5@3] [f5@6 ab5@3] [ab5@6 f5@3] [bb5@6 gb5@3] [ab5@3 gb5@3 eb5@3]>")
+const lineClimax = note("<[bb5@6 db6@3] [c6@6 ab5@3] [db6@6 bb5@3] [ab5@9]>")
+const lineCoda = note("<[f5@3 eb5@3 db5@3] [db5@3 bb4@3 ab4@3] [ab4@6 ~@3] [bb4@3 db5@3 bb4@3] [ab4@9] [f4@9]>")
+melody: stack(lineA.sections("opening"), lineB.sections("second"), lineFlow.sections("flow"), lineClimax.sections("climax"), lineCoda.sections("coda"))
+  .variant(x => x.superimpose(y => y.add(-12)))
+  .s("sine").fm(.7).fmh(2).attack(.03).decay(2).sustain(.25).release(2.2).room(.7).gain(.26)

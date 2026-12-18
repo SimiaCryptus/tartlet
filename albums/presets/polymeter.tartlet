@@ -1,0 +1,7 @@
+setcpm(110/4)
+
+// three against four: both layers keep the same step length
+$: s("{bd sd hh, cp ~ hh rim}")
+// %n sets how many steps fit in a cycle, so five notes wrap across cycles
+$: note("{c3 eb3 g3 bb3 d4}%8").s("square").gain(.25).release(.05)
+$: note("{c2 g1 bb1}%2").s("sawtooth").lpf(500).release(.2)

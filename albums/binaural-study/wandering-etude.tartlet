@@ -1,0 +1,30 @@
+setcpm(80/4)
+
+// Inner voices and bass alone, the etude three times (reversed in the middle), then a last chord
+song("intro@4 etude@16 etude'@16 etude@8 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:20 44:20 48:14")
+
+// A low-pass on each ear alone, sweeping in opposite directions every eight bars
+// The level stays put; only the brightness wanders: Em, C, Am, B
+etude: n("0 2 4 2 7 4 2 4").add("<0 -2 -4 -3>").scale("E:minor").transpose(12)
+  .s("triangle").timbre("bright")
+  .lcutoff(saw.range(600, 4000).slow(8)).rcutoff(isaw.range(600, 4000).slow(8))
+  .attack(.003).decay(.4).sustain(.1).release(.4).room(.4).gain(.22)
+  .sections("etude").variant(x => x.rev())
+
+// A high-pass on the right ear only: the inner voices sound fuller on the left
+inner: note("<[g3,b3] [g3,c4] [a3,c4] [f#3,b3]>").s("sawtooth").rhcutoff(1100)
+  .lpf(1600).attack(.6).sustain(.8).release(1).room(.4).gain(.1)
+  .exceptSections("coda")
+
+// The left hand on the roots, the same in both ears
+left: note("<e2 c2 a1 b1>").s("triangle").timbre("soft")
+  .attack(.005).decay(1.2).sustain(.2).release(1).gain(.24)
+  .exceptSections("coda")
+
+// The last chord: both ears at the same brightness, at rest in the middle
+final: note("[e2,b2,g3,b3,e4]").slow(4).s("triangle").timbre("soft")
+  .lcutoff(2000).rcutoff(2000)
+  .attack(.005).decay(3).sustain(.1).release(4).room(.5).gain(.22)
+  .sections("coda")

@@ -1,0 +1,23 @@
+setcpm(44/4)
+song("night@4 aurora@8 ice@4 aurora'@8 night'@4", "once")
+tempomap("0:11 24:11 28:8")
+
+// Polar night: a low drone under endless dark, opening with the aurora
+drone: note("[c2,g2]").slow(8).s("sawtooth").unison(3).detune(.15)
+  .lpf(env("300 650@2 300", "song")).attack(4).sustain(1).release(6).gain(.16)
+
+// A cold wind and blowing snow
+wind: s("wind").slow(8).intensity(.5).gain(.14)
+snow: s("pink").slow(8).hpf(3000).lpf(7000).gain(.02)
+
+// The aurora: slow, shimmering tones drifting across the sky, longer echoes on its return
+aurora: n(irand(8).segment(4)).scale("C:minor pentatonic").transpose(24)
+  .degradeBy(.5).seed("aurora")
+  .s("triangle").timbre("glass").attack(.8).decay(2).sustain(0).release(3)
+  .pan(sine.slow(16)).delay(.5).delaytime(3/8).delayfeedback(.5)
+  .room(.9).size(.95).gain(.1)
+  .sections("aurora").variant(x => x.delayfeedback(.65))
+
+// Ice cracking far out on the frozen sea
+ice: s("~ ~ ~ creak").mask("<0 0 1 0>").speed(.5).distance(9).gain(.14)
+  .sections("ice night'")

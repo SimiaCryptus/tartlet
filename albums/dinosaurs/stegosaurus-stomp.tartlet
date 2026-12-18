@@ -1,0 +1,19 @@
+setcpm(88/4)
+
+// earsplit("bands") puts everything below 700 Hz in one ear and above it in the other
+drums: s("bd ~ ~ bd ~ ~ bd ~, ~ ~ sd ~ ~ ~ sd ~, hh*8").earsplit("bands").splitfreq(700).gain(.6)
+
+// The stomp itself: big low toms, dead centre
+stomp: s("lt ~ ~ ~ lt ~ ~ ~").speed(.4).lpf(300).shape(.3).gain(.5)
+
+// earsplit("harmonics") alternates the brass partials: each ear hears a thinner stab
+brass: note("<[e2,b2,e3,g3] [e2,b2,e3,g3] [c2,g2,c3,e3] [d2,a2,d3,f#3]>").struct("x ~ ~ x ~ ~ ~ ~")
+  .s("sawtooth").earsplit("harmonics").lpf(1400).lpenv(2).lpattack(.03)
+  .attack(.02).decay(.4).sustain(.3).release(.3).room(.4).gain(.22)
+
+// The tail spikes swing from ear to ear on delays under a millisecond
+spikes: s("rim*8").speed(.7).itd(sine.range(-.6, .6).slow(1)).hpf(1200).gain(.2)
+
+// A plain, centred bass
+bass: note("<e1 e1 c1 d1>").struct("x ~ x ~ ~ x ~ ~").s("sawtooth").lpf(500)
+  .curve("tube").drive(8).decay(.3).sustain(.4).release(.1).gain(.36)

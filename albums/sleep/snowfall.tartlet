@@ -1,0 +1,27 @@
+setcpm(46/4)
+
+// First flakes, the choir twice with a hush and a drift between, a last verse and a settling
+song("first@8 (snow@16 1.hush@8 2.drift@8)*2 snow'@16 settle@8", "once")
+
+// Slowing as the snow settles
+tempomap("0:11.5 72:11.5 80:9")
+
+// Wind at the window, rising and falling over the whole night
+wind: s("wind").slow(8).intensity(.2).gain(env(".08 .13@4 .06", "song"))
+
+// A hushed choir: Em, C, Am, B; silent in the hush, singing 'ah' in the last verse
+choir: note("<[e3,g3,b3] [c3,e3,g3] [a2,c3,e3] [b2,d#3,f#3]>").slow(2)
+  .s("choir").syl("<oo oo ah oo>")
+  .attack(2).release(3).space("hall").gain(bysec("settle:.12 *:.2"))
+  .exceptSections("first hush").variant(x => x.syl("ah"))
+
+// A low root beneath the choir
+bass: note("<e2 c2 a1 b1>").slow(2).s("sine").attack(2).release(4).gain(.18)
+  .exceptSections("first")
+
+// Snowflakes: high bells, a few at a time, until the snow settles
+flakes: note("<[b5 ~ g5 ~] [~ e5 ~ ~] [~ ~ f#5 ~] [d#5 ~ ~ ~]>")
+  .degradeBy(.25).seed("snow")
+  .s("sine").fm(3).fmh(2.76).decay(2).sustain(0).release(2)
+  .pan(rand).space("hall").gain(.07)
+  .exceptSections("settle")

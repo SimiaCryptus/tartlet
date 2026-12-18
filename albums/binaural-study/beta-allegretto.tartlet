@@ -1,0 +1,33 @@
+setcpm(96/4)
+
+// Continuo and cello alone, the violin's runs, the runs reversed, the runs again, a last chord
+song("intro@4 allegretto@16 allegretto'@8 allegretto@16 coda@2", "once")
+// Steady, then a ritardando into the last chord
+tempomap("0:24 42:24 46:16")
+
+// The violin runs in eighths through G, C, D and G, the same in both ears
+violin: n("0 2 4 2 5 4 2 4").add("<0 3 4 0>").scale("G:major").transpose(12)
+  .s("sawtooth").vib(5).vibdepth(.08).lpf(3000)
+  .attack(.02).decay(.2).sustain(.5).release(.1).room(.4).gain(.18)
+  .sections("allegretto").variant(x => x.rev())
+
+// earsplit("bands") puts the continuo's lows in one ear and its highs in the other
+continuo: note("<[g3,b3,d4] [c4,e4,g4] [d4,f#4,a4] [g3,b3,d4]>").struct("x ~ x ~")
+  .s("square").pw(.15).earsplit("bands").splitfreq(800)
+  .decay(.25).sustain(0).lpf(3200).room(.3).gain(.12)
+  .exceptSections("coda")
+
+// The cello on root and fifth, centred
+cello: note("<[g2 d2] [c3 g2] [d3 a2] [g2 d2]>").s("sawtooth").lpf(700)
+  .attack(.04).sustain(.6).release(.3).room(.4).gain(.22)
+  .exceptSections("coda")
+
+// The last G chord, bowed and held
+final: note("[g2,d3,b3,g4]").slow(2).s("sawtooth").vib(5).vibdepth(.06).lpf(1400)
+  .attack(.3).sustain(.8).release(3).room(.5).gain(.14)
+  .sections("coda")
+
+// A 14 Hz binaural beat in the beta range: each ear is detuned by 7 Hz. Keep it very quiet,
+// and quieter still in the intro and coda
+drone: note("[g2,d3]").slow(4).s("sine").binaural(14)
+  .attack(3).sustain(1).release(4).gain(bysec("intro:.06 coda:.05 *:.08"))

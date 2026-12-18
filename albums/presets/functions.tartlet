@@ -1,0 +1,15 @@
+setcpm(104/4)
+
+// a function names a transform once; n has a default
+const stutter = (x, n = 2) => x.ply(n).gain(.7)
+// a builder makes a whole pattern from a number
+const beat = (k) => s("bd").euclid(k, 8)
+
+$: beat(3)
+$: beat(5).late(1/16).gain(.5)
+// as a function value: the extra argument follows the pattern
+$: s("~ sd ~ sd").every(4, stutter(3))
+// as a method, using the default
+$: s("hh*8").stutter().gain(.4)
+// through apply
+$: n("0 2 4 7").scale("A:minor").s("triangle").apply(stutter).release(.1)

@@ -1,0 +1,22 @@
+setcpm(96/4)
+song("intro@4 cheby@8 fold@8 cheby'@8 fold'@8 outro@4", "once")
+
+// One sine tune through a different Chebyshev curve each bar: the 2nd, 3rd, 5th and 7th harmonic
+// Each ear has its own low-pass, sweeping in opposite directions every two bars
+// The primed section drives the curves harder
+lead: n("0 2 4 7 4 2 0 -1").scale("A:minor").transpose(12)
+  .s("sine").curve("<cheby2 cheby3 cheby5 cheby7>").drive(18)
+  .lcutoff(saw.range(500, 6000).slow(2)).rcutoff(isaw.range(500, 6000).slow(2))
+  .decay(.2).sustain(.4).release(.1).gain(.18)
+  .sections("intro cheby outro").variant(x => x.drive(30))
+
+// A bass folded over on itself through a stack cabinet, its interaural phase turning slowly
+bass: note("<a1 a1 f1 g1>").struct("x ~ x x ~ x ~ x").s("sine")
+  .curve("fold").drive(sine.range(4, 22).slow(4)).bias(.2).irate(.5)
+  .decay(.2).sustain(.4).release(.05).cab("stack").gain(.32)
+  .exceptSections("intro")
+
+// Drums through a rectifier, half wet: the lows in one ear, the highs in the other
+drums: s("bd ~ bd ~, ~ sd ~ sd, hh*8").curve("rect").drive(8).curvemix(.5)
+  .earsplit("bands").splitfreq(900).gain(.45)
+  .exceptSections("intro outro").atEnd(1, x => x.ply(2))

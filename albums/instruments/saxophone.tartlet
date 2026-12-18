@@ -1,0 +1,9 @@
+setcpm(96/4)
+
+// The patch: a reedy saw through an o vowel, gliding between notes
+const sax = (x) => x.s("sawtooth").timbre("reed").vowel("o").mono(1).glide(.05)
+  .vib(5).vibdepth(.15).attack(.03).sustain(.65).release(.2).lpf(2400).room(.35)
+
+// Reference: a swung blues lick
+reference: note("<[f4 ab4 bb4 b4 c5@2 bb4 ab4] [f4@4 ~@4] [bb4 db5 eb5 e5 f5@2 eb5 db5] [bb4@6 ~@2]>").swing(4)
+  .sax().gain(.24)

@@ -1,0 +1,12 @@
+setcpm(108/3)
+
+// One cycle is a bar of 3/4
+// The patch: two reeds tuned slightly apart, the musette wobble, through an a vowel
+const accordion = (x) => x.s("sawtooth").timbre("reed").unison(2).detune(16).vowel("a")
+  .attack(.03).sustain(.8).release(.15).lpf(2400).room(.3)
+
+// Reference: a waltz, the tune on the right hand and oom-pah-pah on the left
+right: note("<[e5 c5 a4] [b4@2 g#4] [d5 b4 g#4] [a4@3] [c5 e5 a5] [g5@2 f5] [e5 d5 b4] [a4@3]>")
+  .accordion().gain(.2)
+left: note("<[a2 [c4,e4] [c4,e4]] [e2 [d4,e4] [d4,e4]] [e2 [d4,g#4] [d4,g#4]] [a2 [c4,e4] [c4,e4]] [a2 [c4,e4] [c4,e4]] [d2 [d4,f4] [d4,f4]] [e2 [d4,g#4] [b3,d4]] [a2 [c4,e4] ~]>")
+  .accordion().gain(.14)

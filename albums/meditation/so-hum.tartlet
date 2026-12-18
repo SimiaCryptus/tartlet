@@ -1,0 +1,23 @@
+setcpm(48/4)
+
+// Settle, chant, breathe, chant again, sit in silence, return and close
+song("settle@4 (mantra@12 1.breath@4 2.silent@8)*2 return@12 close@4", "once")
+
+// The last breaths lengthen
+tempomap("0:12 52:12 56:9")
+
+// So on the in-breath, hum on the out-breath: one breath every two cycles
+// Each section restarts the part, so 'so' always falls on an in-breath
+mantra: note("g3 d3").slow(2)
+  .s("voice").syl("<so hu>").voicetype("alto")
+  .mono(1).vglide(.2).attack(.6).release(2)
+  .space("hall").gain(bysec("breath:.2 *:.34"))
+  .sections("mantra breath return")
+
+// A ringing drone on the tonic and fifth
+drone: note("d2 a2 d3 a2").slow(2).s("sawtooth").timbre("bright")
+  .unison(2).detune(.08).attack(.02).decay(2).sustain(.4).release(3)
+  .lpf(1400).room(.6).gain(bysec("settle:.12 close:.1 *:.18"))
+
+// The hum underneath
+hum: note("d2").slow(8).s("hum").overtone(5).gain(.16)

@@ -1,0 +1,27 @@
+setcpm(126/4)
+
+// 72 cycles, about 2 min 15 s, then a real stop
+song("intro@8 groove@16 break@8 groove'@16 peak@16 outro@8", "once")
+
+// earsplit("bands") puts everything below splitfreq in one ear and above it in the other
+// The split point rises in the peak, so more of the kit lands in the low ear
+drums: s("bd*4, ~ cp ~ cp, [~ hh]*4, hh*16?0.3").earsplit("bands")
+  .splitfreq(bysec("peak:1400 *:900")).gain(.6)
+  .exceptSections("break").atEnd(1, x => x.ply(2))
+
+// earsplit("harmonics") alternates the partials: each ear hears a thinner stab
+stabs: note("<[d3,f3,a3,c4] [bb2,d3,f3,a3]>").struct("~ x ~ ~ x ~ x ~")
+  .s("sawtooth").earsplit("harmonics").lpf(env("1200 3200", "section")).decay(.2).sustain(0)
+  .delay(.3).delaytime(3/16).delayfeedback(.35)
+  .gain(bysec("peak:.17 *:.2"))
+  .sections("groove break peak").variant(x => x.delayfeedback(.5))
+
+// The stabs an octave up, only in the peak
+high: note("<[d4,f4,a4,c5] [bb3,d4,f4,a4]>").struct("~ x ~ ~ x ~ x ~")
+  .s("sawtooth").earsplit("harmonics").lpf(3000).decay(.15).sustain(0).gain(.1)
+  .sections("peak")
+
+// A plain centred bass on the off-beats
+bass: note("<d2 bb1>").struct("~ x ~ x ~ x ~ x")
+  .s("sine").shape(.2).decay(.2).sustain(.3).release(.1).gain(.5)
+  .exceptSections("intro break outro")

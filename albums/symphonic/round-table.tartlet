@@ -1,0 +1,17 @@
+setcpm(72/4)
+
+// One tune; every strong beat lands on D, F# or A, so the entries fit together
+const tune = n("<[0 2 4 2] [4 5 4 2] [7 6 7 4] [2@2 1 0]>")
+
+// canon: three copies, each one bar later and seven degrees (an octave) higher
+round: tune.canon(3, 1, 7).scale("D:major")
+  .s("sawtooth").vib(5.5).vibdepth(.1).attack(.04).sustain(.6).release(.25)
+  .lpf(2600).room(.4).gain(.15)
+
+// prolation: the same tune at half speed and quarter speed at once, an octave down
+cello: tune.prolation(1/2, 1/4).scale("D:major").octave(-1)
+  .s("sawtooth").lpf(700).attack(.08).sustain(.6).release(.4).room(.4).gain(.18)
+
+// A harpsichord marks the off-beats
+harpsichord: note("[d4,f#4,a4]").struct("~ x ~ x").s("square").pw(.15)
+  .decay(.15).sustain(0).lpf(3000).gain(.07)

@@ -1,0 +1,9 @@
+setcpm(124/4)
+
+// ? drops steps at random, ?0.4 sets the odds
+$: s("bd*4, hh*16?0.4")
+// | picks one option every cycle
+$: s("[~ sd] | [~ cp] | [~ sd sd]")
+$: note("c3 eb3 g3 bb3").s("triangle").degradeBy(.3).sometimesBy(.4, x => x.add(12)).release(.1)
+// .seed pins the draws below it to a named take
+$: s("rim*8?").seed("take-2").gain(.5)

@@ -1,0 +1,28 @@
+setcpm(48/4)
+
+// The form: the strings alone, the adagio, the adagio again an octave higher, a climax and a coda
+song("intro@4 adagio@8 adagio'@8 climax@8 coda@4", "once")
+// The coda slows further
+tempomap("0:12 28:12 32:8")
+
+// earsh raises the right ear and lowers the left by half the value each, and it widens with each section
+// 2 cents beats slowly; 6 and 12 shimmer like a larger section; 30 blooms into a chorus
+strings: note("<[bb2,f3,db4,f4] [gb2,db3,bb3,eb4] [ab2,eb3,c4,eb4] [f2,c3,a3,eb4]>").slow(2)
+  .s("sawtooth").unison(2).detune(.1).earsh(bysec("intro:2 adagio:6 adagio':12 climax:30"))
+  .lpf(1300).attack(2).sustain(1).release(3).room(.7).size(.9).gain(.14)
+  .exceptSections("coda")
+
+// A solo violin, the same in both ears, singing over the chords: Bbm, Gb, Ab, F7
+// It rises an octave the second time and sings out at the climax
+solo: note("<[f4@3 gb4] [ab4@2 gb4 f4] [eb4@4] [db4 eb4 f4@2] [eb4@3 f4] [ab4@2 gb4 eb4] [f4@4] [a4@2 f4@2]>")
+  .s("sawtooth").mono(1).glide(.1).vib(5).vibdepth(.15).lpf(2600)
+  .attack(.3).sustain(.7).release(1).room(.6).gain(bysec("climax:.22 *:.18"))
+  .sections("adagio climax").variant(x => x.add(12))
+
+// The cellos hold the roots, centred
+cello: note("<bb1 gb1 ab1 f1>").slow(2).s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(600).attack(1).sustain(.8).release(2).room(.5).gain(.22).exceptSections("coda")
+
+// The coda: one Bb minor chord, back to a slow 2-cent beat
+final: note("[bb1,f2,bb2,db3,f3,bb3]").slow(4).s("sawtooth").unison(2).detune(.1).earsh(2)
+  .lpf(1100).attack(1).sustain(1).release(4).room(.7).size(.9).gain(.11).sections("coda")

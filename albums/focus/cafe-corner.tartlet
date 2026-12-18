@@ -1,0 +1,30 @@
+setcpm(84/4)
+song("intro@4 (head@16 1.turn@4 2.solos@16)*2 head'@16 outro@4", "once")
+tempomap("0:21 72:21 76:18")
+
+// The murmur of a café
+crowd: s("crowd").slow(8).intensity(.3).gain(.12)
+
+// Brushed kit, lazily swung and rolled off; a soft brush fill closes each section
+drums: s("bd ~ ~ bd, ~ rim ~ rim, hh*8").swing(4).lpf(4000)
+  .gain(bysec("solos:.42 *:.38"))
+  .exceptSections("intro outro").atEnd(1, x => x.ply(2))
+
+// Jazz piano voicings: Dm9, G13, Cmaj9, A7
+keys: note("<[f3,a3,c4,e4] [f3,b3,e4,a4] [e3,g3,b3,d4] [g3,c#4,e4,g4]>")
+  .struct("x ~ ~ [~ x] ~ x ~ ~")
+  .s("sine").fm(1.1).fmh(2)
+  .decay(.8).sustain(.3).release(.6).lpf(2400).room(.4).gain(.28)
+
+// Walking upright bass, in after the piano intro
+bass: note("<[d2 f2 a2 c3] [g1 b1 d2 f2] [c2 e2 g2 b2] [a1 c#2 e2 g2]>")
+  .s("sine").shape(.15).decay(.4).sustain(.3).release(.15).gain(.48)
+  .exceptSections("intro")
+
+// A vibraphone wandering the changes, forgetting a note now and then.
+// It sits out the turnaround and drops an octave for the last head.
+vibes: n("~ [4 ~ 2] ~ 1 ~ ~ [0 2] ~").scale("D:dorian").transpose(12)
+  .every(3, rev).degradeBy(.3).seed("cafe")
+  .s("sine").fm(2).fmh(4).decay(.6).sustain(0).release(.8)
+  .delay(.25).delaytime(3/8).room(.5).gain(.2)
+  .sections("head solos").variant(x => x.transpose(-12))

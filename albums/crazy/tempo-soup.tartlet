@@ -1,0 +1,20 @@
+setcpm(100/4)
+
+// Three bowls of soup, sixteen bars each, so every convergence lands on a section boundary
+song("intro@4 soup@16 soup'@16 soup''@16 outro@4", "once")
+tempomap("0:25 52:25 56:18")
+
+// One figure at five speeds, shifted so that every copy reaches the start together at bar 16
+soup: n("0 3 5 7 10 7 5 3").scale("C:minor pentatonic").transpose(12)
+  .converge(16, 1, 7/6, 5/4, 4/3, 3/2)
+  .s("triangle").timbre("glass").decay(.15).sustain(0).pan(rand).room(.4).gain(.1)
+  .exceptSections("intro")
+
+// Two drummers who disagree: one holds still, the other slips a sixteenth further every bar
+drummer1: s("bd ~ sd ~ bd bd sd ~, hh*8").pan(.3).gain(.4).exceptSections("outro")
+drummer2: s("bd ~ sd ~ bd bd sd ~, hh*8").phase(1/16).pan(.7).gain(.35).sections("soup")
+
+// A crash on each meeting point: sections restart at bar zero, so it hits the first bar of each
+crash: s("<cr ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~>").room(.6).gain(.4).sections("soup outro")
+
+bass: note("<c2 eb2 f2 g2>").s("sine").shape(.2).decay(.4).sustain(.4).release(.2).gain(.4)

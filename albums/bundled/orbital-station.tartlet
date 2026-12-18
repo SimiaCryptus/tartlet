@@ -1,0 +1,29 @@
+setcpm(70/4)
+song("approach@8 dock@16 station@16 departure@8", "once")
+
+// A binaural drone hums through the hull
+drone: note("<c2 c2 ab1 bb1>").slow(2).s("sine").binaural(4)
+  .attack(2).sustain(1).release(3).gain(.4)
+
+// Wide pad that opens over the whole visit and closes as you leave
+pad: note("[c3,g3,d4,eb4]").slow(4).s("sawtooth").unison(4).detune(.35)
+  .lpf(env("300 1200 600", "song")).attack(3).release(4).room(.8).size(.95).gain(.15)
+  .exceptSections("approach")
+
+// Telemetry: random blips from a pentatonic computer
+blips: n(irand(10).segment(16)).scale("C:minor pentatonic").transpose(24)
+  .degradeBy(.6).seed("orbit")
+  .s("sine").decay(.05).sustain(0).release(.05)
+  .pan(rand).delay(.3).delaytime(1/8).delayfeedback(.4).gain(.18)
+  .sections("dock station")
+
+// The engines, somewhere behind you; distant on approach, falling away on departure
+engine: s("engine").slow(8).azimuth(180).distance(bysec("approach:6 departure:8 *:3")).gain(.25)
+
+// Crackling radio chatter while docking
+radio: s("whisper*4?0.4").syl("<sha ko ta ri>").crush(5).hpf(900).pan(.8).gain(.14)
+  .sections("approach dock")
+
+// An airlock cycling as you board and as you leave
+airlock: s("white").slow(8).hpf(env("200 5000", "section")).gain(.05)
+  .sections("dock departure")

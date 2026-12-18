@@ -1,0 +1,26 @@
+setcpm(96/4)
+song("heat@8 clouds@8 storm@12 clearing@8", "once")
+tempomap("0:24 16:24 28:26 36:21")
+
+// Heat: insects before the storm and again after it
+insects: s("insect").slow(4).gain(.12).sections("heat clearing")
+
+// The wind builds with the clouds and dies away
+wind: s("pink").hpf(200).lpf(env("400 2000@2 400", "song"))
+  .gain(bysec("heat:.03 clouds:.1 storm:.24 clearing:.04")).pan(sine.slow(3))
+
+// Thunder far off as the clouds gather, then overhead in the storm
+farthunder: s("<~ ~ [~ lt] ~>").speed(.5).lpf(250).room(.9).size(.95).gain(.35)
+  .sections("clouds")
+thunder: s("<[lt ~ ~ lt] lt ~ [~ lt]>").speed(.5).lpf(300).room(.9).size(.95).gain(.5)
+  .sections("storm")
+rain: s("rain").intensity(.6).gain(.3).sections("storm")
+
+// A pad that darkens and opens with the storm: Em, C, Am, B
+pad: note("<[e3,b3,d4] [c3,g3,b3] [a2,e3,c4] [b2,f#3,a3]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2)
+  .lpf(env("600 2400@2 700", "song")).attack(.5).release(1.5).room(.6).gain(.16)
+
+// Drums arrive with the clouds and leave with the storm
+drums: s("bd ~ ~ bd ~ ~ bd ~, ~ ~ sd ~").gain(bysec("clouds:.35 storm:.5"))
+  .sections("clouds storm").atEnd(1, x => x.ply(2))

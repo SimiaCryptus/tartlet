@@ -1,0 +1,28 @@
+setcpm(128/4)
+
+// 64 cycles, about 2 min, then a real stop
+song("intro@8 build@4 drop@16 break@8 build'@4 drop'@16 outro@8", "once")
+
+// The riser: icorr 1 is the same noise in both ears, near 0 is unrelated noise in each
+riser: s("pink").icorr("<1 .7 .4 .1>")
+  .hpf(saw.range(300, 6000).slow(4)).gain("<.04 .06 .09 .12>").sections("build")
+
+// After the build the noise stays open as a quiet wash under the drop
+wash: s("pink").icorr(.1).hpf(3000).gain(.03).sections("drop")
+
+// A snare roll that speeds up into the drop
+roll: s("<sd*4 sd*8 sd*16 sd*16>").gain(saw.range(.15, .5)).hpf(400).room(.3)
+  .sections("build")
+
+// The drop: kick, bass and wide chords
+kick: s("bd*4").shape(.25).gain(.85).exceptSections("build break")
+clap: s("~ cp ~ cp").room(.3).gain(.45).sections("drop")
+  .atEnd(1, x => x.ply(2))
+bass: note("<f1 f1 db1 eb1>").struct("~ x ~ x ~ x ~ x")
+  .s("sawtooth").lpf(600).decay(.15).sustain(.3).gain(.45).sections("drop")
+
+// The chords keep playing through the break, darker; in drop' they spread twice as wide
+chords: note("<[f3,ab3,c4] [f3,ab3,c4] [db3,f3,ab3] [eb3,g3,bb3]>").struct("x*8")
+  .s("sawtooth").unison(4).detune(.3).earsh(12).lpf(bysec("break:1200 *:3500"))
+  .gain("[.06 .16 .2 .24]*2").room(.4)
+  .sections("drop break").variant(x => x.earsh(24))

@@ -1,0 +1,32 @@
+setcpm(128/4)
+song("intro@8 groove@16 build@8 drop@16 break@8 drop'@16 outro@8", "once")
+
+// Punchy club kick, out only for the breakdown
+kick: s("bd*4").shape(.2).gain(.82).exceptSections("break")
+
+// Club kit with a clap fill at the end of each section
+drums: stack(
+  s("[~ oh]*4").gain(.35),
+  s("~ cp ~ cp").room(.2).gain(.55).atEnd(1, x => x.ply(2)),
+  s("hh*16").hpf(8000).gain(saw.range(.12, .32).fast(4)),
+  s("~ ~ rim ~ ~ rim ~ ~").pan(.35).gain(.3)
+).exceptSections("intro break")
+
+// Rolling off-beat tech-house bassline
+bass: note("~ g1 g1 ~ g1 ~ bb1 c2 ~ g1 g1 ~ f1 ~ eb1 f1")
+  .s("sawtooth").lpf(550).lpq(4).lpenv(2).lpdecay(.1)
+  .decay(.15).sustain(.2).release(.05).shape(.15).gain(.55)
+  .exceptSections("break")
+
+// Hypnotic synth hook: the filter builds through each section and resets on the change
+hook: note("[g3 bb3 d4 g3 eb4 d4 bb3 g3]*2")
+  .s("square").pw(.2).unison(2).detune(.15)
+  .lpf(env("500 3200", "section")).lpq(5)
+  .decay(.1).sustain(0).delay(.3).delaytime(3/16).gain(.22)
+  .exceptSections("intro outro")
+
+// Vocal chop accent on the turnaround, only in the drops
+vox: note("<~ [~ d4 ~ f4 ~ g4 ~ ~]>").s("aah")
+  .attack(.01).decay(.15).sustain(0).release(.1)
+  .delay(.35).delaytime(3/8).room(.4).gain(.3)
+  .sections("drop")

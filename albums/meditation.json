@@ -1,0 +1,168 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "meditation",
+  "name": "Still Water",
+  "description": "An album for meditation, breathwork and rest: a paced breathing guide, singing bowls, chant, sea, rain and forest, a body scan that moves around your head, and gentle binaural drones for sleep. Each piece is a whole session of four to seven minutes, laid out once on a song timeline with an arrival, a settled middle and a quiet ending. Slow tempos, long envelopes and nothing sudden.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Meditation",
+  "tags": [
+    "meditation",
+    "calm",
+    "breathwork",
+    "sleep",
+    "ambience"
+  ],
+  "exportedAt": "2026-11-01T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "breath-guide",
+      "name": "Breath Guide",
+      "description": "Paced breathing at six breaths a minute for about seven and a half minutes. Breathe in for four seconds while the chord swells, and out for six while it fades. A soft bowl marks each new breath; the chord brightens as you deepen, and in the final rest the breath slowly lengthens to twelve seconds.",
+      "category": "Breathwork",
+      "tags": [
+        "6 breaths/min",
+        "D major",
+        "guided",
+        "sea",
+        "7 min"
+      ],
+      "file": "meditation/breath-guide.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "singing-bowls",
+      "name": "Singing Bowls",
+      "description": "A six-minute sound bath: the room gathers, FM singing bowls are struck slowly and drift across the stereo field, a second round answers a fifth higher, the great bowl leads a deep round, and the hum fades into stillness.",
+      "category": "Sound Bath",
+      "tags": [
+        "40 bpm",
+        "C minor",
+        "bowls",
+        "drone",
+        "6 min"
+      ],
+      "file": "meditation/singing-bowls.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "ocean-breath",
+      "name": "Ocean Breath",
+      "description": "Waves on a quiet shore with a warm pad that opens and closes like the tide through every section. A tide of about four minutes that comes back around: the water rises, the light on it lingers, then the sea goes slack and darker before the next ebb. Let your breathing follow the water.",
+      "category": "Nature",
+      "tags": [
+        "50 bpm",
+        "F major",
+        "sea",
+        "pad",
+        "4 min loop"
+      ],
+      "file": "meditation/ocean-breath.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "temple-dawn",
+      "name": "Temple Dawn",
+      "description": "Night to sunrise in a little under four and a half minutes. A reed drone holds through the dark, a choir breathes open fifths, distant bells sound, the chant returns an octave higher as the birds wake, and everything slows as the sun comes up.",
+      "category": "Chant",
+      "tags": [
+        "50 bpm",
+        "C",
+        "choir",
+        "church",
+        "4 min"
+      ],
+      "file": "meditation/temple-dawn.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "so-hum",
+      "name": "So Hum",
+      "description": "A mantra meditation of about four and three quarter minutes: a single voice sings 'so' on the in-breath and 'hum' on the out-breath, over a ringing drone. It chants, breathes softly, chants again, then falls silent: keep repeating it inwardly until the voice returns.",
+      "category": "Chant",
+      "tags": [
+        "mantra",
+        "voice",
+        "drone",
+        "5 min"
+      ],
+      "file": "meditation/so-hum.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "forest-clearing",
+      "name": "Forest Clearing",
+      "description": "Headphones on: you sit in a clearing by a stream through a morning of about four minutes that comes back around. Birds are placed around you, insects wake in the grass, and a slow wooden flute plays its tune twice, the second time an octave higher.",
+      "category": "Nature",
+      "tags": [
+        "60 bpm",
+        "spatial",
+        "G major",
+        "flute",
+        "4 min loop"
+      ],
+      "file": "meditation/forest-clearing.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "rain-retreat",
+      "name": "Rain Retreat",
+      "description": "Rain on the roof of a quiet retreat, in a cycle of about three and three quarter minutes. Sparse piano notes fall into the reverb, turning to D minor for a darker interlude; a seeded random choice leaves a few out, and the second piano passage leaves out different ones. The rain eases as the sky clears.",
+      "category": "Nature",
+      "tags": [
+        "56 bpm",
+        "F major",
+        "rain",
+        "piano",
+        "4 min loop"
+      ],
+      "file": "meditation/rain-retreat.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "body-scan",
+      "name": "Body Scan",
+      "description": "Headphones on: a soft humming tone circles your head, one region of the body at a time, rising in pitch and height from your feet to the crown of your head. A small bell marks each new region, and the session ends in a slower rest. About five and a half minutes.",
+      "category": "Guided",
+      "tags": [
+        "headphones",
+        "spatial",
+        "hum",
+        "6 min"
+      ],
+      "file": "meditation/body-scan.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "delta-sleep",
+      "name": "Delta Sleep",
+      "description": "Headphones on: a binaural beat that starts at 4 Hz and steps down into the delta range at 2 Hz, over warm brown noise and a pad that barely moves. The tempo slows across the session and the drone fades away at the end. About seven minutes, for falling asleep.",
+      "category": "Sleep",
+      "tags": [
+        "binaural",
+        "delta",
+        "headphones",
+        "A minor",
+        "7 min"
+      ],
+      "file": "meditation/delta-sleep.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": "theta-drift",
+      "name": "Theta Drift",
+      "description": "Headphones on: about seven minutes of deep meditation. The binaural beat arrives at 8 Hz, settles to 6 Hz in the theta range under slow choir chords and a stream, and rises to 10 Hz to bring you gently back. The choir answers itself an octave higher on each second drift. The player asks before playing, as with any steady pulse.",
+      "category": "Binaural",
+      "tags": [
+        "binaural",
+        "theta",
+        "headphones",
+        "D minor",
+        "7 min"
+      ],
+      "file": "meditation/theta-drift.tartlet",
+      "savedAt": "2026-11-01T12:00:00.000Z"
+    }
+  ]
+}

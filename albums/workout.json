@@ -1,0 +1,169 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "workout",
+  "name": "Pulse & Iron",
+  "description": "High-energy, fully arranged pieces for training, running and movement: locked-in running cadences (160, 170 and 180 SPM), heavy lifting grooves, a true 8-round Tabata timer, cardio house, synthwave and a cool-down stretch that slows to a stop. Every piece has a beginning, middle and end and stops on its own.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Workout",
+  "tags": [
+    "workout",
+    "running",
+    "cardio",
+    "gym",
+    "cadence",
+    "HIIT",
+    "song form"
+  ],
+  "exportedAt": "2026-11-17T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "warm-up-stride",
+      "name": "Warm-Up Stride",
+      "description": "Ease into motion at 118 BPM (about 1 min 38 s): a lone kick and opening chords in the intro, then the groove builds section by section with Dorian stabs that open up, a rising arpeggio and clap fills into every change.",
+      "category": "Warm-Up",
+      "tags": [
+        "118 bpm",
+        "D dorian",
+        "warm-up",
+        "house"
+      ],
+      "file": "workout/warm-up-stride.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cadence-160",
+      "name": "Easy Jog (160 SPM)",
+      "description": "A two-minute, steady 160 steps-per-minute cruising cadence: the quarter-note kick never drops out, so every beat matches a footstrike from first bar to last, while synthwave bass, arpeggio lifts and a horizon pad build and fade around it.",
+      "category": "Running",
+      "tags": [
+        "160 bpm",
+        "160 spm",
+        "cadence",
+        "A minor",
+        "jog"
+      ],
+      "file": "workout/cadence-160.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cadence-170",
+      "name": "Tempo Run (170 SPM)",
+      "description": "A 170 SPM tempo-run metronome disguised as melodic drum and bass (about 1 min 42 s): a click-kick on every step that never stops, rolling breaks with snare rolls into each drop, a reese bass, a breakdown and a final drop that answers the lead in G major.",
+      "category": "Running",
+      "tags": [
+        "170 bpm",
+        "170 spm",
+        "cadence",
+        "dnb",
+        "E minor"
+      ],
+      "file": "workout/cadence-170.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cadence-180",
+      "name": "Race Pace (180 SPM)",
+      "description": "Classic 180 steps-per-minute race cadence (96 s): a relentless footstrike kick from first beat to last, alternating push and anthem sections, an arpeggio that doubles to sixteenths in the final push and an anthem lead that lifts an octave for the finish.",
+      "category": "Running",
+      "tags": [
+        "180 bpm",
+        "180 spm",
+        "cadence",
+        "race",
+        "F minor"
+      ],
+      "file": "workout/cadence-180.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "tabata-timer",
+      "name": "Tabata HIIT (20s On / 10s Off)",
+      "description": "A true Tabata interval timer at 120 BPM (2 s per bar, 4 min 16 s in total): a short ready count, then eight rounds of 10 bars (20 s) of high-intensity work and 5 bars (10 s) of recovery breathing, each work round opened by a triple boxing bell, then a final bell.",
+      "category": "HIIT",
+      "tags": [
+        "120 bpm",
+        "intervals",
+        "HIIT",
+        "timer",
+        "tabata",
+        "C minor"
+      ],
+      "file": "workout/tabata-timer.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "iron-temple",
+      "name": "Iron Temple",
+      "description": "Heavy half-time lifting music at 140 BPM (about 1 min 57 s): a tense bell intro, three verse-and-drop sets with aggressive brass stabs, a distorted 808 sub, snapping snares and triplet hat rolls into each drop, a bridge and a brighter final drop.",
+      "category": "Strength",
+      "tags": [
+        "140 bpm",
+        "trap",
+        "brass",
+        "heavy",
+        "D minor"
+      ],
+      "file": "workout/iron-temple.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cardio-engine",
+      "name": "Cardio Engine",
+      "description": "Peak-hour tech-house at 128 BPM (2 min 30 s): a rolling sub-bass groove, a synth hook whose filter builds through every section, crisp claps with fills, a kick-free breakdown and two drops with vocal chops for bikes, rowers and circuits.",
+      "category": "Cardio",
+      "tags": [
+        "128 bpm",
+        "tech house",
+        "G minor",
+        "cycling"
+      ],
+      "file": "workout/cardio-engine.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cyber-sprint",
+      "name": "Cyber Sprint",
+      "description": "Dark outrun synthwave at 134 BPM (about 1 min 40 s): a pad-and-bass intro, relentless sixteenth-note bass, gated snares and a heroic minor-key lead in two chase sections, soaring an octave higher in the final push.",
+      "category": "Cardio",
+      "tags": [
+        "134 bpm",
+        "synthwave",
+        "outrun",
+        "C minor"
+      ],
+      "file": "workout/cyber-sprint.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "boxers-jump-rope",
+      "name": "Boxer's Jump Rope",
+      "description": "High-stepping 112 BPM funk (about 1 min 34 s): a skip-rope hi-hat intro, then rounds of tight clavinet and slapping bass with first and second endings (a horn combo, then a drill), a last round and combo, and a horn outro for footwork, shadowboxing and agility drills.",
+      "category": "Agility",
+      "tags": [
+        "112 bpm",
+        "funk",
+        "jump rope",
+        "E dorian"
+      ],
+      "file": "workout/boxers-jump-rope.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "cool-down-stretch",
+      "name": "Cool-Down Stretch",
+      "description": "Bring the heart rate back down over about four minutes: the tempo eases from 72 to 64 BPM and slows to 52 BPM at the end. A gentle halftime pulse fades out under warm Rhodes chords and a deep sub, a chime marks every four-bar stretch change, and a four-bar breathing guide leads into the final rest.",
+      "category": "Cool-Down",
+      "tags": [
+        "64 bpm",
+        "cool-down",
+        "stretch",
+        "Eb major",
+        "ritardando"
+      ],
+      "file": "workout/cool-down-stretch.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+setcpm(96/2)
+
+// One cycle is a bar of 2/4. Intro, A A, B B, A an octave up, trio C C, A again, and a coda
+song("intro@4 (strain@8)*2 (second@8)*2 strain'@8 (trio@8)*2 strain''@8 coda@4", "once")
+tempomap("0:48 68:48 72:36")
+
+// The left hand strides
+left: stack(
+  note("<[g1 ~ g2 ~] [g1 ~ g2 ~] [g1 ~ g1 ~] [g1 ~ ~ ~]>").sections("intro"),
+  note("<[c2 [e3,g3,c4] g1 [e3,g3,c4]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [f2 [f3,a3,c4] c2 [f3,a3,c4]] [f2 [f3,a3,c4] c2 [f3,a3,c4]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [a1 [e3,a3,c#4] e2 [e3,a3,c#4]] [d2 [f3,a3,c4] g1 [f3,g3,b3]] [c2 [e3,g3,c4] ~ ~]>").sections("strain"),
+  note("<[g1 [f3,g3,b3] d2 [f3,g3,b3]] [g1 [f3,g3,b3] d2 [f3,g3,b3]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [d2 [f#3,a3,c4] a1 [f#3,a3,c4]] [g1 [f3,g3,b3] d2 [f3,g3,b3]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [c2 [e3,g3,c4] ~ ~]>").sections("second"),
+  note("<[f2 [f3,a3,c4] c2 [f3,a3,c4]] [f2 [f3,a3,c4] c2 [f3,a3,c4]] [bb1 [f3,bb3,d4] f2 [f3,bb3,d4]] [f2 [f3,a3,c4] c2 [f3,a3,c4]] [d2 [f3,a3,d4] a1 [f3,a3,d4]] [g1 [f3,g3,bb3] d2 [e3,g3,bb3]] [c2 [e3,g3,bb3] g1 [e3,g3,bb3]] [f2 [f3,a3,c4] ~ ~]>").sections("trio"),
+  note("<[c2 [e3,g3,c4] g1 [e3,g3,c4]] [c2 [e3,g3,c4] g1 [e3,g3,c4]] [c2 ~ c2 ~] [c1@2 ~@2]>").sections("coda")
+).s("triangle").timbre("bright").attack(.003).decay(.3).sustain(.1).release(.2)
+  .lpf(2400).gain(.3)
+
+// The right hand syncopates against it, up the octave when the first strain returns
+right: stack(
+  note("<[g5 f5 e5 d5 c5 b4 a4 g4] [f4 e4 d4 c4 b3@2 d4@2] [g4 ~ g4 ~ [g4,b4,d5,f5]@4] [[g4,b4,d5,f5] ~ ~ ~ ~ ~ ~ ~]>").sections("intro"),
+  note("<[e5 g5 ~ e5 c6@2 g5 e5] [g5@2 e5 c5@2 d5 e5@2] [f5 a5 ~ f5 c6@2 a5 f5] [a5@2 f5 c5@2 d5 f5@2] [e5 g5 ~ e5 c6@2 g5 e5] [e5 a5 ~ c#6 e6@2 c#6 a5] [d6@2 c6 a5 g5@2 f5 d5] [c5@3 c6 ~@4]>")
+    .sections("strain").variant(x => x.add(12)),
+  note("<[b4 d5 ~ f5 g5@2 f5 d5] [b4@2 g4 b4@2 d5 f5@2] [e5 g5 ~ c6 e6@2 c6 g5] [e5@2 c5 g4@2 a4 c5@2] [d5 f#5 ~ a5 c6@2 a5 f#5] [g5 f5 d5 b4 g4@2 b4 d5] [e5 g5 ~ e5 c6@2 b5 g5] [c6@3 g5 c5@4]>").sections("second"),
+  note("<[c5@2 a4 c5 f5@2 a5 g5] [f5@3 c5 a4@4] [d5 f5 ~ bb5 d6@2 bb5 f5] [c5@2 a4 f4@2 a4 c5@2] [d5 f5 ~ a5 d6@2 a5 f5] [g5@2 f5 d5 bb4@2 d5 e5] [g5 e5 c5 bb4 g4@2 e5 c5] [f5@3 c5 f4@4]>").sections("trio"),
+  note("<[c6 g5 e5 c5 g5 e5 c5 g4] [e5 c5 g4 e4 c4@4] [[c4,e4,g4,c5] ~ [c4,e4,g4,c5] ~] [[c4,e4,g4,c5]@2 ~@2]>").sections("coda")
+).s("triangle").timbre("bright").attack(.002).decay(.25).sustain(.15).release(.15)
+  .lpf(3500).gain(.26)
+
+// The chatter of the saloon deck
+crowd: s("crowd").slow(8).intensity(.25).gain(.08)

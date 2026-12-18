@@ -1,0 +1,5 @@
+setcpm(72/4)
+
+$: s("bd ~ ~ ~, ~ ~ sd ~, hh*4?").room(.3)
+$: note("~ [c3,eb3,g3] ~ [c3,eb3,g3]").s("triangle").off(1/8, x => x.add(12).gain(.4)).delay(.5)
+$: note("<c2 c2 ab1 bb1>").s("sine").release(.8)

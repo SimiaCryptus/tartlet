@@ -1,0 +1,8 @@
+setcpm(40/4)
+
+// The patch: inharmonic FM plus a little ring modulation, shimmering for seconds
+const gong = (x) => x.s("sine").fm(1.6).fmh(1.41).ringmod(90).ringmix(.25)
+  .attack(.01).decay(8).sustain(0).release(8).space("hall").room(.7)
+
+// Reference: two strokes a fifth apart, each left to ring out
+reference: note("<c2 ~ ~ ~ g1 ~ ~ ~>").gong().gain(.3)

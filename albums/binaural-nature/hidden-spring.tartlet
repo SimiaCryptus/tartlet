@@ -1,0 +1,23 @@
+setcpm(60/4)
+// Two passes: the first ends with a guide phrase, the second with the tune alone
+song("clearing@4 (spring@8 1.guide@4 2.alone@4)*2 clearing'@4", "once")
+tempomap("0:15 28:15 32:12")
+
+// The spring bubbling up nearby, a breeze and a bird in the trees
+spring: s("stream").slow(4).azimuth(-30).distance(2).gain(.2)
+breeze: s("wind").slow(8).intensity(.15).gain(.06)
+bird: s("bird").slow(4).azimuth(60).elevation(20).distance(6).gain(.16)
+
+// Splashes: the same noise in both ears, but one ear is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear a faint tune in the water
+tune: s("[~ white]*4").dichotic("<[392 440 494 587] [523 494 440 392] [330 392 440 494] [440 392 330 294]>")
+  .dichoticq(30).attack(.01).sustain(1).release(.08).gain(.12).exceptSections("clearing")
+
+// A quiet guide: the first phrase on a sine, lined up with the tune
+hint: note("<[~ g4 ~ a4 ~ b4 ~ d5] ~ ~ ~>").s("sine")
+  .decay(.3).sustain(.2).release(.2).gain(.08).sections("guide")
+
+// A soft pad holding the key: G, C, Em, D; it drops out to leave the tune alone
+pad: note("<[g2,d3,b3] [c3,g3,e4] [e2,b2,g3] [d3,a3,f#4]>")
+  .s("triangle").timbre("soft").attack(1).sustain(.6).release(2)
+  .lpf(1000).room(.6).gain(.14).exceptSections("alone")

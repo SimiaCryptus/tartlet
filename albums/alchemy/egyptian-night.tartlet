@@ -1,0 +1,21 @@
+setcpm(60/4)
+
+// The egyptian pentatonic: fourths and fifths and no thirds, open and unresolved
+// A singer is a function: the voice type has a default, the phrasing is shared
+const singer = (x, type = "alto") => x.s("voice").voicetype(type).mono(1).vglide(.1).attack(.1).release(.8)
+
+// The syllables use the same weights as the notes, so each lands on its note
+solo: n("<[0@3 1 2@4] [4@2 3 2 1@4] [2@3 3 4@2 5 4] [3@6 ~@2]>").scale("D:egyptian").transpose(12)
+  .singer().syl("<[ya@3 ha la@4] [ma@2 ni ra so@4] [ka@3 li ma@2 na o] [hu@6 ~@2]>")
+  .space("hall").gain(.32)
+
+// A tenor answers below, with the same function and a different voice
+tenor: n("<0 [2 1] 3 [2 0]>").scale("D:egyptian").singer("tenor")
+  .syl("<oh [ah oh] oo [ah oh]>").space("hall").gain(.22)
+
+// A choir on open chords, a hum with an overtone, a frame drum and the desert wind
+choir: note("<[d3,a3,d4] [c3,g3,c4] [e3,a3,e4] [d3,g3,a3]>").slow(2)
+  .s("choir").syl("<oo ah>").attack(2).release(3).space("church").gain(.2)
+hum: note("d2").slow(8).s("hum").overtone(6).gain(.14)
+frame: s("lt ~ ~ lt ~ ~ lt ~, ~ ~ rim ~").room(.4).gain(.3)
+wind: s("wind").slow(8).intensity(.25).gain(.08)

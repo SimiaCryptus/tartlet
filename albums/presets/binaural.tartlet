@@ -1,0 +1,7 @@
+setcpm(60/4)
+// binaural sets a beat in hertz: each ear hears the note detuned by half of it
+$: note("<a2 a2 f2 g2>").s("sine").binaural(6).attack(1).release(2).gain(.6).slow(2)
+// azimuth moves a sound around your head, in degrees: 0 ahead, 90 right, -90 left
+$: s("hh*8").azimuth(saw.range(-180, 180).slow(4)).gain(.5)
+// elevation and distance place it above and further away
+$: n("0 2 4 7").scale("A:minor pentatonic").s("triangle").azimuth("<-60 60>").elevation(20).distance(2).release(.2).gain(.4)

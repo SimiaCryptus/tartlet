@@ -1,0 +1,10 @@
+setcpm(120/4)
+
+// The patch: a bright, short pluck; the can body gives the drumhead twang
+const banjo = (x) => x.s("triangle").timbre("bright")
+  .attack(.001).decay(.18).sustain(0).release(.15)
+  .body("can").bodymix(.35)
+
+// Reference: a forward roll through G, C, D and G
+reference: note("<[g3 b3 d4 g4 b3 d4 g4 b4] [c4 e4 g4 c5 e4 g4 c5 e5] [d4 f#4 a4 d5 f#4 a4 d5 f#5] [g4 b4 d5 g5 d5 b4 g4@2]>")
+  .banjo().gain(.26)

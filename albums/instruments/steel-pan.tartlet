@@ -1,0 +1,10 @@
+setcpm(108/4)
+
+// The patch: close FM and a peak in the upper mids where the steel sings
+const steelpan = (x) => x.s("sine").fm(1.4).fmh(2)
+  .attack(.002).decay(.7).sustain(.08).release(.4)
+  .peak(5).peakfreq(1600).room(.3)
+
+// Reference: a calypso phrase; long notes are played as rolls
+reference: note("<[c5 ~ e5 g5 ~ e5 c5 ~] [d5 ~ f5 a5 ~ f5 d5 ~] [e5 g5 e5 c5 d5 b4 g4 ~] [c5*8 e5*8]>")
+  .steelpan().gain(.26)

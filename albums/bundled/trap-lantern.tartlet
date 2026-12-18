@@ -1,0 +1,29 @@
+setcpm(140/4)
+song("intro@4 hook@8 verse@16 hook'@8 verse'@16 hook''@8 outro@4", "once")
+
+// Half-time kit: the clap lands on beat three
+drums: s("bd ~ ~ ~ ~ ~ ~ bd ~ ~ bd ~ ~ ~ ~ ~, ~ ~ ~ ~ ~ ~ ~ ~ [cp,sd] ~ ~ ~ ~ ~ ~ ~")
+  .room(.2).gain(.75)
+  .exceptSections("intro outro")
+
+// Hi-hats that roll into triplets and thirty-seconds, and race at each section end
+hats: s("hh*8").sometimesBy(.35, x => x.ply("<2 3 4>"))
+  .hpf(6000).pan(sine.range(.4, .6)).gain(.32)
+  .atEnd(1, x => x.ply(2))
+  .exceptSections("intro")
+
+// The 808: a mono sine that glides between notes
+b808: note("<[c2@6 c2 ~ eb2@4 ~ ~ g1@2] [ab1@6 ab1 ~ g1@6 bb1@2] [f1@6 f1 ~ ab1@4 ~ ~ c2@2] [g1@8 g1 ~ ~ g1 b1@2 d2@2]>")
+  .s("sine").mono(1).glide(.08).shape(.3)
+  .attack(.005).decay(1).sustain(.6).release(.2).gain(.55)
+  .exceptSections("intro outro")
+
+// A dark FM bell hook that rises an octave when it comes back
+bell: n("<[0 ~ 3 ~ 2 ~ 0 ~] [~ 4 ~ 3 2 ~ ~ ~]>").scale("C:minor").transpose(12)
+  .s("sine").fm(2).fmh(3).decay(.4).sustain(0)
+  .delay(.3).delaytime(3/16).room(.5).gain(.24)
+  .sections("intro hook outro").variant(x => x.add(12))
+
+// A choir pad: Cm, Ab, Fm, G
+pad: note("<[c3,eb3,g3] [ab2,c3,eb3] [f2,ab2,c3] [g2,b2,d3]>")
+  .s("ooh").attack(.5).release(1.5).room(.6).gain(.2)

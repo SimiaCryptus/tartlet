@@ -1,0 +1,167 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "unthought",
+  "name": "Unthought Of",
+  "description": "Ideas nobody asked for and nobody had: a modem that falls in love mid-handshake, a lift whose music climbs with every floor, a lawnmower playing a concerto, a committee that only agrees every eight bars, a choir that sneezes, a tune with the memory of a goldfish, a melody that falls upwards, saucepans ringing changes like a bell tower, an office in seven against eleven, and the heat death of the universe, played once. Every sketch explains its trick in the comments.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Experimental",
+  "tags": [
+    "experimental",
+    "absurd",
+    "weird",
+    "concept",
+    "showcase"
+  ],
+  "exportedAt": "2026-11-19T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "dial-up-romance",
+      "name": "Dial-Up Romance",
+      "description": "Two bars of a modem handshake (a sweeping carrier ring-modulated into a screech, and hiss crushed to three bits) then the line connects and a tenor sings a love song to it. It happens again every four bars.",
+      "category": "Absurd",
+      "tags": [
+        "90 bpm",
+        "G major",
+        "ringmod",
+        "crush",
+        "voice",
+        "song"
+      ],
+      "file": "unthought/dial-up-romance.tartlet",
+      "savedAt": "2026-11-19T12:00:00.000Z"
+    },
+    {
+      "id": "express-to-the-penthouse",
+      "name": "Express to the Penthouse",
+      "description": "Lift music that climbs one scale degree per floor, with a floor ding that climbs along with it. On the top floor the band panics and plays twice as fast, then the lift drops back to the lobby.",
+      "category": "Processes",
+      "tags": [
+        "84 bpm",
+        "C major",
+        "sequence",
+        "bossa"
+      ],
+      "file": "unthought/express-to-the-penthouse.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "lawnmower-concerto",
+      "name": "Lawnmower Concerto",
+      "description": "A concerto for two-stroke engine and orchestra: the mower takes the solo, pitched by note like any machine, over strings, horns and timpani. Grass clippings fly around you and the neighbour's dog objects from behind.",
+      "category": "Absurd",
+      "tags": [
+        "100 bpm",
+        "C major",
+        "engine",
+        "orchestral"
+      ],
+      "file": "unthought/lawnmower-concerto.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "committee-meeting",
+      "name": "Committee Meeting",
+      "description": "Everyone reads the same sentence at once, each at their own speed, so it is babble, except every eight bars, when converge brings them all to the start together, a choir agrees and the gavel comes down.",
+      "category": "Voices",
+      "tags": [
+        "96 bpm",
+        "D dorian",
+        "converge",
+        "voices"
+      ],
+      "file": "unthought/committee-meeting.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "sneeze-cantata",
+      "name": "Sneeze Cantata",
+      "description": "A choir swells on three rising chords, ah, ah, ah, then the sneeze: a burst of noise and a whispered shoo. A bass voice says bless you, the organ carries on as if nothing happened.",
+      "category": "Voices",
+      "tags": [
+        "72 bpm",
+        "C major",
+        "choir",
+        "syllables"
+      ],
+      "file": "unthought/sneeze-cantata.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "goldfish-memory",
+      "name": "Goldfish Memory",
+      "description": "A tune that forgets itself: subtractive drops one more note every bar, a random forgetting grows over sixteen bars, and a second fish only remembers the first quarter of each bar and keeps repeating it. Bubbles rise and the filter hums.",
+      "category": "Processes",
+      "tags": [
+        "72 bpm",
+        "E major",
+        "subtractive",
+        "env",
+        "linger"
+      ],
+      "file": "unthought/goldfish-memory.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "gravity-fails",
+      "name": "Gravity Fails",
+      "description": "A melody stated, then inverted so it falls upwards, then played backwards, then both. Raindrops fall up past your ears on rising pitch envelopes, and the drums run in reverse.",
+      "category": "Motifs",
+      "tags": [
+        "80 bpm",
+        "F major",
+        "invert",
+        "retro",
+        "elevation"
+      ],
+      "file": "unthought/gravity-fails.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "kitchen-bell-tower",
+      "name": "Kitchen Bell Tower",
+      "description": "Six saucepans hung from a rack ring plain hunt, a new order every bar, coming back to rounds after twelve. Wooden spoons run through every ordering of four pots, the fridge hums and the blender joins in every fourth bar.",
+      "category": "Generators",
+      "tags": [
+        "96 bpm",
+        "C major",
+        "ring",
+        "permute",
+        "body"
+      ],
+      "file": "unthought/kitchen-bell-tower.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "please-take-a-number",
+      "name": "Please Take a Number",
+      "description": "An office in seven against eleven: rubber stamps in seven, typewriters in eleven, a phone that rings and rings, hold music through the wall, a clerk calling next and a buzzer that rejects your form every eight bars.",
+      "category": "Absurd",
+      "tags": [
+        "112 bpm",
+        "A minor",
+        "polymeter",
+        "voices"
+      ],
+      "file": "unthought/please-take-a-number.tartlet",
+      "savedAt": "2026-11-12T12:00:00.000Z"
+    },
+    {
+      "id": "heat-death",
+      "name": "Heat Death of the Universe",
+      "description": "Listen through once. Eight bars of stars, eight of dust, eight of almost nothing: the melody slows and thins, the pad cools and closes, the background noise spreads from a point in your head to everywhere and the last protons decay. Then a 2 Hz binaural drone hums in the void, below the rates that trigger a pulse warning, and fades too.",
+      "category": "Form",
+      "tags": [
+        "60 bpm",
+        "C major pentatonic",
+        "once",
+        "env",
+        "binaural",
+        "song"
+      ],
+      "file": "unthought/heat-death.tartlet",
+      "savedAt": "2026-11-19T12:00:00.000Z"
+    }
+  ]
+}

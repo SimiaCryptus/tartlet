@@ -1,0 +1,24 @@
+setcpm(84/4)
+
+// The invention, a pass where the voices trade octaves, the invention again and a final C
+song("invention@16 invention'@8 invention@16 coda@2", "once")
+// Steady, then a ritardando into the last chord
+tempomap("0:21 38:21 42:15")
+
+// ild makes the right ear louder; earswap flips the ears on the steps marked 1
+// The upper voice leans right, the lower left; every fourth bar they swap
+// In the primed pass they cross in pitch but keep their ears
+upper: note("<[c5 d5 e5 f5 d5 e5 c5 g5] [c6@2 b5 c6 d6@2 g5@2] [a5 g5 f5 e5 d5 f5 e5 d5] [c5@4 ~@4]>")
+  .s("triangle").timbre("bright").ild(6).earswap("<0 0 0 1>")
+  .attack(.003).decay(.3).sustain(.2).release(.2).room(.4).gain(.22)
+  .sections("invention").variant(x => x.add(-12))
+lower: note("<[c3@2 e3@2 g3@2 e3@2] [g2@2 b2@2 g3@2 b2@2] [f2@2 a2@2 g2@2 b2@2] [c3@4 g2 a2 b2 c3]>")
+  .s("square").pw(.25).lpf(1800).ild(6).earswap("<1 1 1 0>")
+  .attack(.003).decay(.3).sustain(.3).release(.2).room(.4).gain(.14)
+  .sections("invention").variant(x => x.add(12))
+
+// The final C: the upper voice on the right, the lower on the left
+upperend: note("[c5,e5]").slow(2).s("triangle").timbre("bright").ild(6)
+  .attack(.003).decay(2).sustain(.1).release(2).room(.5).gain(.18).sections("coda")
+lowerend: note("c3").slow(2).s("square").pw(.25).lpf(1400).ild(6).earswap(1)
+  .attack(.003).decay(2).sustain(.1).release(2).room(.5).gain(.12).sections("coda")

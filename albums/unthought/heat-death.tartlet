@@ -1,0 +1,28 @@
+setcpm(60/4)
+
+// The universe, played once: eight bars of stars, eight of dust (one prime), eight of almost nothing (two primes), then eight of void
+// "once" stops the piece at the end, so no track needs an exit just to end it
+song("stars@8 stars'@8 stars''@8 void@8", "once")
+
+// Written once; variant thins it out as the primes pile up
+const stars = n("0 2 4 7 9 7 4 2").scale("C:major pentatonic").transpose(12)
+light: stars.sections("stars").variant(x => x.slow(2).degradeBy(.4), x => x.slow(8).degradeBy(.8))
+  .s("triangle").timbre("glass").decay(.4).sustain(0).release(1.5)
+  .room(.8).size(.95).seed("entropy").gain(.18)
+
+// The tracks below fade across sections, so they keep whole-piece time instead of restarting per section
+
+// The pad cools over twenty-four bars: its filter closes as it fades
+pad: note("<[c3,g3,e4] [a2,e3,c4] [f2,c3,a3] [g2,d3,b3]>").s("sawtooth").unison(3).detune(.2)
+  .lpf(env("2400 200", 24)).attack(1).release(2).room(.7).gain(.12).fadeout(8, 16).exit(24)
+
+// Background radiation: the noise spreads from one point in your head to everywhere
+radiation: s("pink").icorr(env("1 0", 24)).hpf(1000).lpf(4000).gain(.03).exit(28)
+
+// The last protons decaying, fewer and fewer
+protons: s("click*16").degradeBy(env(".5 1", 24)).hpf(3000)
+  .azimuth(rand.range(-180, 180)).distance(4).seed("protons").gain(.1).exit(24)
+
+// The void hums: a 2 Hz binaural drone, below the 3-30 Hz warning range, then nothing at all
+nothing: note("[c1,g1]").s("sine").binaural(2).attack(4).sustain(1).release(6)
+  .enter(8).gain(.2).fadeout(8, 24)

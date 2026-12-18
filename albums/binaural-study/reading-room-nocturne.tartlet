@@ -1,0 +1,31 @@
+setcpm(58/4)
+
+// The left hand alone, the song three times (an octave higher in the middle), then a held A
+song("intro@4 nocturne@8 nocturne'@8 nocturne@8 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:14.5 28:14.5 32:10")
+
+// Left hand: broken chords through A, F#m, D and E
+left: note("<[a2 e3 c#4 e3 a3 e3 c#4 e3] [f#2 c#3 a3 c#3 f#3 c#3 a3 c#3] [d2 a2 f#3 a2 d3 a2 f#3 a2] [e2 b2 g#3 b2 e3 b2 g#3 b2]>")
+  .s("triangle").timbre("soft").attack(.005).decay(.9).sustain(.1).release(1.2)
+  .lpf(1800).room(.5).gain(.26)
+  .exceptSections("coda")
+
+// Right hand: the song, in the centre of your head
+right: note("<[e5@3 d5 c#5@2 e5@2] [c#5@4 b4@2 a4@2] [a4@3 b4 d5@2 f#5@2] [e5@6 ~@2]>")
+  .s("sine").fm(.8).fmh(2).attack(.01).decay(1.4).sustain(.2).release(1.5)
+  .room(.6).gain(.3)
+  .sections("nocturne").variant(x => x.add(12).gain(.2))
+
+// The last chord, left to ring in the room
+final: note("[a2,e3,c#4,e4,a4]").slow(4).s("triangle").timbre("soft")
+  .attack(.005).decay(3).sustain(.1).release(4).lpf(1800).room(.6).gain(.24)
+  .sections("coda")
+
+// The air of the room: unrelated noise in each ear, wide and enveloping
+air: s("pink").slow(8).icorr(.15).hpf(600).lpf(3000).gain(.025)
+
+// A fire on your left, a clock on your right, rain beyond the window
+fire: s("fire").slow(4).intensity(.25).density(5).azimuth(-60).distance(3).gain(.14)
+clock: s("tick ~ tick ~").azimuth(70).distance(4).gain(.05)
+rain: s("rain").slow(4).intensity(.35).occlude(.6).gain(.16)

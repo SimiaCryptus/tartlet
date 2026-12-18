@@ -1,0 +1,25 @@
+setcpm(120/4)
+song("hiss@4 ghost@8 hint@8 ghost'@8 open@8 ghost''@8 outro@4", "once")
+
+// The off-beats are white noise hiding a hook between the ears: each ear alone hears only hiss
+ghost: s("[~ white]*4").dichotic("<[440 523 659 523] [440 523 784 659] [349 440 523 440] [392 494 587 494]>")
+  .dichoticq(30).attack(.005).sustain(1).release(.05).gain(.14)
+
+// The hook on a frozen, smeared synth, once every four bars, so you know what to listen for
+hint: note("<[~ a4 ~ c5 ~ e5 ~ c5] ~ ~ ~>").s("square").pw(.3).spectral("freeze").samount(.6)
+  .decay(.15).sustain(.2).release(.1).gain(.08)
+  .sections("hint open")
+
+// A pad that steps from the centre of your head to all around it, and nearly vanishes in mono
+pad: note("<[a3,c4,e4] [f3,a3,c4] [d3,f3,a3] [e3,g#3,b3]>").s("sawtooth").unison(3).detune(.2)
+  .iphase("<0 90 180 90>").lpf(1400).attack(.5).release(1).gain(.12)
+  .sections("ghost open outro")
+
+// A centred kick and bass, with a doubled kick on the last bar of each section
+kick: s("bd*4").shape(.2).gain(.75).exceptSections("hiss outro").atEnd(1, x => x.ply(2))
+bass: note("<a1 f1 d1 e1>").struct("~ x ~ x ~ x ~ x").s("sawtooth").lpf(600).decay(.15).sustain(.3).gain(.4)
+  .exceptSections("hiss outro")
+
+// Clicks crushed to four bits, drifting slowly around the room
+clicks: s("click*8?0.4").crush(4).azimuth(sine.range(-150, 150).slow(8))
+  .distance(3).posglide(.4).seed("ghost").gain(.12)

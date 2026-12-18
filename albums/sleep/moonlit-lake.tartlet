@@ -1,0 +1,23 @@
+setcpm(60/4)
+
+// Still water, two ripples and a mist, then silence
+song("still@8 ripple@24 ripple'@24 mist@16", "once")
+
+// Slowing as the mist comes in
+tempomap("0:15 56:15 72:12")
+
+// A low open fifth, barely there
+drone: note("[d2,a2]").slow(4).s("sine").attack(3).sustain(1).release(4).gain(.17)
+
+// Glass notes scattered on the water; lower and sparser on the second ripple
+glass: n(irand(5).segment(8)).scale("D:minor pentatonic").transpose(12)
+  .degradeBy(.75).seed("lake")
+  .s("triangle").timbre("glass").decay(1).sustain(0).release(2)
+  .pan(rand).delay(.4).delaytime(3/8).delayfeedback(.45).room(.7)
+  .gain(bysec("mist:.08 *:.14"))
+  .exceptSections("still").variant(x => x.add(-12).slow(2))
+
+// A stream on the left, insects on the right as the night deepens
+stream: s("stream").slow(4).azimuth(-60).distance(4).gain(env(".2 .2@3 .1", "song"))
+insects: s("insect").slow(4).azimuth(80).distance(5).gain(.08)
+  .sections("ripple' mist")

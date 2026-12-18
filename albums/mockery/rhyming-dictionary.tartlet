@@ -1,0 +1,21 @@
+setcpm(72/4)
+
+// A love song, written with a rhyming dictionary that only has two pages
+// Four bars of verse, then four bars of the same verse with strings
+song("verse@4 swell@4")
+
+// Piano arpeggios through C, Am, F and G
+piano: note("<[c3 g3 c4 e4 g4 e4 c4 g3] [a2 e3 a3 c4 e4 c4 a3 e3] [f2 c3 f3 a3 c4 a3 f3 c3] [g2 d3 g3 b3 d4 b3 g3 d3]>")
+  .s("triangle").timbre("soft").attack(.005).decay(.8).sustain(.1).release(.9).room(.5).gain(.26)
+
+// Every word rhymes with moon, or with heart: there are no other feelings
+// The syllables carry the same weights as the notes
+crooner: note("<[e4@3 g4 c5@4] [c5@2 b4@2 a4@4] [a4@3 g4 f4@2 e4@2] [d4@6 ~@2]>")
+  .s("voice").syl("<[moon@3 yoon spoon@4] [toon@2 kroon@2 soon@4] [hart@3 part star@2 far@2] [oo@6 ~@2]>")
+  .voicetype("tenor").mono(1).vglide(.12)
+  .attack(.1).release(1).space("hall").gain(.3)
+
+// The strings come in exactly when you knew they would: the swell, by name
+strings: note("<[e3,g3,c4] [e3,a3,c4] [f3,a3,c4] [g3,b3,d4]>").sections("swell")
+  .s("sawtooth").unison(4).detune(20).lpf(1800).attack(.8).sustain(.9).release(1.5).room(.6).gain(.12)
+bass: note("<c2 a1 f1 g1>").s("sine").attack(.05).sustain(.8).release(.6).gain(.32)

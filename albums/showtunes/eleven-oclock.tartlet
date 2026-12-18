@@ -1,0 +1,26 @@
+setcpm(66/4)
+
+// The big number: four bars in Eb, then up a half step for the last chorus
+song("verse@4 chorus@4")
+const lift = bysec("chorus:1 *:0")
+
+// She sings it out, alone in the spotlight
+belt: note("<[g4@3 ab4 bb4@4] [c5@3 bb4 ab4@2 g4@2] [f4@2 g4@2 ab4@2 c5 d5] [eb5@6 ~@2]>").add(lift)
+  .s("voice").syl("<[ho@3 la mi@4] [no@3 la ma@2 na@2] [so@2 ri@2 la@2 ho a] [o@6 ~@2]>")
+  .voicetype("alto").mono(1).vglide(.1).attack(.1).release(1).space("hall").gain(.34)
+
+// Piano chords on every beat: Eb, Cm, Fm7 to Bb7, Eb
+piano: note("<[eb3,g3,bb3] [c3,eb3,g3] [[f3,ab3,c4]@2 [f3,ab3,bb3,d4]@2] [eb3,g3,bb3,eb4]>").add(lift)
+  .struct("x x x x").s("triangle").timbre("soft")
+  .attack(.005).decay(.8).sustain(.15).release(.8).room(.4).gain(.24)
+
+// The strings swell in on the second phrase and stay through the last chorus
+strings: note("<[g3,bb3,eb4] [g3,c4,eb4] [[ab3,c4,f4]@2 [ab3,bb3,d4]@2] [g3,bb3,eb4,g4]>").add(lift)
+  .mask("<0 0 1 1 1 1 1 1>")
+  .s("sawtooth").unison(4).detune(20).lpf(2000).attack(.6).sustain(.9).release(1.5).room(.6).gain(.12)
+bass: note("<eb2 c2 [f1 bb1] eb2>").add(lift).s("sine").attack(.05).sustain(.8).release(.6).gain(.36)
+
+// A timpani crescendo in the last bar of the verse, and a crash on the new key
+timpani: note("bb1*8").mask("<0 0 0 1>").s("sine").fm(1.2).fmh(1.5).penv(2).pdecay(.06)
+  .decay(.4).sustain(0).release(.3).gain(saw.range(.1, .5)).space("hall").sections("verse")
+crash: s("<cr ~ ~ ~>").room(.6).gain(.35).sections("chorus")

@@ -1,0 +1,22 @@
+setcpm(72/4)
+song("intro@4 (bank@8 stones@8)*2 crossing@8 outro@4", "once")
+tempomap("0:18 44:18 48:14")
+
+// A brook running past you from left to right, starting again in every section
+brook: s("stream").slow(4).azimuth(saw.range(-120, 120).slow(8)).distance(2).posglide(.5).gain(.24)
+breeze: s("wind").slow(8).intensity(bysec("crossing:.35 *:.2")).gain(.07)
+
+// A wren on the far bank, a thrush behind you
+wren: s("bird").slow(3).azimuth(70).distance(5).gain(.24).sections("bank crossing outro")
+thrush: s("bird").slow(5).azimuth(-150).elevation(20).distance(6).gain(.18).exceptSections("intro")
+
+// Stepping stones: under about 0.7 ms, a delay between the ears moves the pluck sideways
+// In the last bar of each section, half the steps drop out, like a pause before a jump
+stones: n("0 2 4 7 4 2 0 ~").scale("G:major pentatonic").transpose(12)
+  .s("triangle").timbre("bright").itd(sine.range(-.6, .6).slow(4))
+  .decay(.3).sustain(0).release(.4).room(.4).gain(.2)
+  .sections("stones crossing").atEnd(1, x => x.degradeBy(.5).seed("stones"))
+
+// A soft centred bass, with no delay at all: G, Em, C, D
+bass: note("<g2 e2 c2 d2>").s("sine").attack(.2).sustain(.7).release(.8)
+  .gain(bysec("outro:.18 *:.28")).exceptSections("intro")

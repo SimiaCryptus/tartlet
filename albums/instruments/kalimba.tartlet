@@ -1,0 +1,10 @@
+setcpm(90/4)
+
+// The patch: a plucked tine, FM with a high ratio, and a small box beneath it
+const kalimba = (x) => x.s("sine").fm(.8).fmh(5.4)
+  .attack(.001).decay(1).sustain(0).release(.9)
+  .body("box").bodymix(.35).room(.35)
+
+// Reference: the thumbs alternate between low and high tines
+reference: note("<[g4 b4 d4 d5 g4 b4 d4 d5] [e4 g4 c4 c5 e4 g4 c4 c5] [d4 f#4 a3 a4 d4 f#4 a3 a4] [g4 b4 d5 g5 d5 b4 g4@2]>")
+  .kalimba().gain(.28)

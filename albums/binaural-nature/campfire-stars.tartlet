@@ -1,0 +1,28 @@
+setcpm(52/4)
+song("dusk@4 fire@16 stars@8 fire'@16 embers@4", "once")
+tempomap("0:13 44:13 48:10")
+
+// The fire in front of you, burning down at the end; the woods all around
+fire: s("fire").slow(4).intensity(bysec("dusk:.25 embers:.15 *:.35")).density(6).distance(1.5).gain(.24)
+crickets: s("insect").slow(4).azimuth(-100).distance(6).gain(.06)
+owl: note("<[~ ~ d4 [d4 a3]] ~ ~ ~>").s("hum").azimuth(150).distance(7)
+  .attack(.05).release(.5).gain(.14).sections("stars embers")
+
+// irate turns the phase between the ears, in turns per second
+// All rates stay below 3 Hz, so no pulse warning is needed
+drone: note("[d2,a2]").s("sine").irate("<.25 .5 1 .5>")
+  .attack(1).sustain(1).release(1).gain(.24)
+
+// From about 1 to 30 ms the guitar stays on the leading side but grows wider each bar
+// Later in the night, a variant runs the widths the other way
+guitar: note("<[d3 a3 d4 f4 a4 f4 d4 a3] [bb2 f3 bb3 d4 f4 d4 bb3 f3] [c3 g3 c4 e4 g4 e4 c4 g3] [a2 e3 a3 c#4 e4 c#4 a3 e3]>")
+  .s("triangle").timbre("soft").attack(.005).decay(.8).sustain(0).release(1)
+  .itd("<1 6 12 6>").lpf(2200).room(.4).gain(.2)
+  .sections("fire stars").variant(x => x.itd("<12 6 1 6>"))
+
+// Stars twinkling high above, each in its own place
+stars: n(irand(8).segment(8)).scale("D:minor pentatonic").transpose(24)
+  .degradeBy(.8).seed("embers")
+  .s("sine").decay(.2).sustain(0).release(.5)
+  .azimuth(rand.range(-180, 180)).elevation(60).distance(4).room(.6).gain(.08)
+  .sections("stars fire' embers")

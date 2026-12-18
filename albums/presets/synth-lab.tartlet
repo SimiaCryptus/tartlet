@@ -1,0 +1,12 @@
+setcpm(100/4)
+// noise and a pitch envelope make hats and a kick from nothing
+$: s("white*8").hpf(6000).decay(.05).sustain(0).gain(.3)
+$: note("c2 ~ c2 ~").s("sine").penv(24).pdecay(.08).release(.1)
+// FM bells in a medium room
+$: note("<c4 g4 eb4 bb4>*2").s("sine").fm(3).fmh(3.5).decay(.4).sustain(0).room(.5).size(.6).gain(.4)
+// a detuned lead: filter envelope, a mono line with glide, and echoes
+$: note("c3 eb3 g3 <bb3 f3>").s("sawtooth").unison(3).detune(12).lpf(400).lpenv(3).lpdecay(.15).lpq(6).mono(1).glide(.05).delay(.3).delaytime(.18).delayfeedback(.4).gain(.5)
+// pulse width, vibrato and tremolo on a square bass
+$: note("<c2 ab1>").s("square").pw(sine.range(.1, .5).slow(4)).vib(5).vibdepth(.2).trem(4).tremdepth(.3).gain(.4)
+// a named waveform through crush, shape and a vowel filter
+$: n("0 2 4 7").scale("C:minor").s("triangle").timbre("organ").crush(8).shape(.2).vowel("o").gain(.3)

@@ -1,0 +1,21 @@
+setcpm(124/4)
+
+// sieve builds a rhythm from residue classes: m@r keeps the steps whose remainder modulo m is r
+kick: s("bd").struct(sieve("4@0", 16)).shape(.2).gain(.75)
+clap: s("cp").struct(sieve("8@4", 16)).room(.2).gain(.4)
+
+// | joins, & keeps the overlap and - takes the complement
+hats: s("hh").struct(sieve("(2@1 | 3@0) & -8@4", 16)).hpf(7000).gain(.24)
+
+// Steps count from the start of the piece, so moduli that do not divide 16 drift across bars
+rim: s("rim").struct(sieve("5@0 | 7@3", 16)).gain(.22)
+
+// A Sturmian rhythm: five hits spread as evenly as possible over every thirteen steps
+toms: s("lt").struct(ints("sturm", 16, 5, 13)).gain(.3)
+
+// Clicks on the prime-numbered steps, growing sparser as the piece goes on
+clicks: s("click").struct(ints("prime", 16)).hpf(3000).gain(.12)
+
+// The bass reads the digits of 0, 1, 2, 3 ... written one after another in base 5
+bass: n(ints("digits", 8, 5)).scale("C:minor").octave(-1)
+  .s("sawtooth").lpf(800).lpq(4).decay(.15).sustain(.3).release(.05).gain(.38)

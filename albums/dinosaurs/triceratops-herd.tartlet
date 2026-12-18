@@ -1,0 +1,22 @@
+setcpm(72/4)
+
+// earsh raises the right ear and lowers the left by half the value each
+// 2 cents beats slowly; 30 cents widens into a whole herd
+herd: note("[f2,c3]").s("sawtooth").vowel("oo").earsh("<2 6 12 30>")
+  .lpf(700).attack(1).sustain(1).release(1).gain(.18)
+
+// Hooves falling all around you, each step somewhere new
+hooves: s("lt*8?0.5").speed(.5).lpf(400).azimuth(rand.range(-180, 180)).distance(rand.range(2, 8))
+  .seed("herd").gain(.2)
+
+// The dust they kick up: wide and diffuse
+dust: s("pink").slow(8).icorr(.2).hpf(800).lpf(3000).gain(.03)
+
+// A horn calling across the valley, from the left
+horn: note("<[c4@2 f4@6] ~ [a4@3 g4 f4@4] ~>").s("sawtooth").lpf(900).lpenv(1).lpattack(.12)
+  .attack(.1).sustain(.8).release(.8).azimuth(-60).distance(10).space("outdoor").gain(.18)
+
+// Plains music in the middle: F, Dm, Bb, C
+piano: note("<[f3 c4 a4 c4] [d3 a3 f4 a3] [bb2 f3 d4 f3] [c3 g3 e4 g3]>")
+  .s("triangle").timbre("soft").attack(.005).decay(.8).sustain(.1).release(.8).room(.5).gain(.24)
+bass: note("<f2 d2 bb1 c2>").s("sine").attack(.05).sustain(.7).release(.4).gain(.34)

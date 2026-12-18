@@ -1,0 +1,20 @@
+setcpm(116/4)
+
+// The millennial whoop: a fifth and a third, back and forth, on wo, forever
+whoop: note("<[g4 e4 g4 e4 g4@2 e4@2] [g4 e4 g4 e4 a4@2 g4@2]>")
+  .s("choir").syl("wo").attack(.02).release(.2).room(.4).gain(.3)
+
+// A ukulele strummed by someone who has just discovered ukuleles: C, Am, F, G
+uke: note("<[c4,e4,g4,c5] [a3,c4,e4,a4] [a3,c4,f4,a4] [b3,d4,g4,b4]>").struct("x ~ x x ~ x x x")
+  .s("triangle").timbre("bright").attack(.002).decay(.2).sustain(0).release(.15)
+  .body("box").bodysize(.5).bodymix(.4).gain(.2)
+bass: note("<c2 a1 f1 g1>").struct("x ~ x ~").s("sine").decay(.3).sustain(.4).gain(.38)
+
+// Stomp, clap, stomp, clap. Everyone in the barn is wearing braces
+stomp: s("bd ~ bd ~").lpf(400).gain(.5)
+clap: s("~ cp ~ cp").room(.4).gain(.4)
+
+// A glockenspiel, for whimsy, and a shout of hey at the end of every other bar
+glock: note("<[e5 ~ g5 ~] [c6 ~ g5 ~]>").s("sine").fm(3).fmh(3.5)
+  .decay(.8).sustain(0).release(.6).room(.4).gain(.14)
+hey: note("<~ [~ ~ ~ [c4,e4,g4]]>").s("aah").attack(.01).release(.3).room(.3).gain(.24)

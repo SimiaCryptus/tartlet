@@ -1,0 +1,24 @@
+setcpm(90/4)
+song("clouds@4 downpour@8 groove@8 thunder@4 groove'@8 drizzle@4", "once")
+tempomap("0:22.5 32:22.5 36:18")
+
+// A downpour, and water dripping from every leaf
+rain: s("rain").slow(4).intensity(.8).gain(bysec("clouds:.12 drizzle:.1 *:.3"))
+drips: s("drip*16?0.5").pan(rand).gain(rand.range(.05, .15)).space("outdoor")
+
+// Thunder rolling over the canopy
+thunder: s("<~ ~ [~ lt] ~ ~ ~ lt ~>").speed(.5).lpf(250).room(.9).size(.95).gain(.45)
+  .sections("downpour thunder groove'")
+
+// A deep, slow groove of low drums
+drums: s("bd ~ ~ bd ~ ~ bd ~, ~ ~ rim ~ ~ rim ~ ~, ht ~ mt ~ ~ lt ~ ~").lpf(2000).room(.3).gain(.4)
+  .sections("groove thunder").atEnd(1, x => x.ply(2))
+
+// A heavy pad and bass: Dm7, Bbmaj7, Gm7, A7
+pad: note("<[d3,f3,a3,c4] [bb2,d3,f3,a3] [g2,bb2,d3,f3] [a2,c#3,e3,g3]>").slow(2)
+  .s("sawtooth").unison(3).detune(.25)
+  .lpf(sine.range(500, 1400).slow(8)).attack(1).release(2).room(.7)
+  .gain(env(".06 .14@4 .05", "song"))
+bass: note("<d2 bb1 g1 a1>").slow(2).struct("x ~ ~ x ~ ~ x ~")
+  .s("sine").shape(.15).decay(.4).sustain(.3).release(.2).gain(.42)
+  .sections("groove thunder")

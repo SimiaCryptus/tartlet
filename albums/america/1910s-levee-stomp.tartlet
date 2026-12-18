@@ -1,0 +1,46 @@
+setcpm(176/4)
+
+// Intro, ensemble twice, a clarinet chorus, a stop-time chorus, two ride-out choruses, and a tag
+song("intro@4 (ensemble@8)*2 clarinet@16 stoptime@8 (ensemble'@8)*2 tag@2", "once")
+tempomap("0:44 58:44 62:32")
+
+// Tuba and banjo: Bb, Bb, Eb, Ebm6, Bb, Gm7, Cm7-F7, Bb
+tuba: stack(
+  note("<[f1 ~ f1 ~] [f1 ~ f1 ~] [f1 ~ a1 ~] [c2 ~ f1 ~]>").sections("intro"),
+  note("<[bb1 ~ f1 ~] [bb1 ~ f1 ~] [eb2 ~ bb1 ~] [eb2 ~ bb1 ~] [bb1 ~ f2 ~] [g1 ~ d2 ~] [c2 ~ f1 ~] [bb1 ~ f1 ~]>").sections("ensemble clarinet"),
+  note("<~ [bb1 ~ ~ ~]>").sections("tag")
+).s("sawtooth").lpf(500).decay(.25).sustain(.3).release(.1).gain(.45)
+banjo: note("<[bb2,d3,f3] [bb2,d3,f3] [eb3,g3,bb3] [eb3,gb3,bb3,c4] [bb2,d3,f3] [g2,bb2,d3,f3] [[c3,eb3,g3,bb3] [f3,a3,eb4]] [bb2,d3,f3]>")
+  .struct("x x x x").sections("ensemble clarinet")
+  .s("triangle").timbre("bright").decay(.12).sustain(0).gain(.18)
+
+// The band hits on one in the stop-time chorus, and on the last chord
+hits: stack(
+  note("<[bb2,d3,f3] [bb2,d3,f3] [eb3,g3,bb3] [eb3,gb3,bb3,c4] [bb2,d3,f3] [g2,bb2,d3,f3] [c3,eb3,g3,bb3] [bb2,d3,f3]>").struct("x ~ ~ ~").sections("stoptime"),
+  note("<~ [[bb1,f2,d3,f3,bb3]@2 ~@6]>").sections("tag")
+).s("sawtooth").unison(2).detune(.1).lpf(1600).decay(.2).sustain(.2).release(.1).gain(.22)
+
+// The trumpet leads, and takes the stop-time chorus alone
+trumpet: stack(
+  note("<[f5@2 ~ f5 f5@2 ~ f5] [f5 eb5 d5 c5 bb4@2 a4 g4] [f4@2 ~ f4 a4@2 c5 eb5] [f5@4 ~@4]>").sections("intro"),
+  note("<[d5@3 f5 d5@2 bb4@2] [c5 d5 ~ bb4 f4@4] [g4@2 bb4 eb5 g5@2 f5 eb5] [eb5@2 db5 bb4 gb4@4] [f4 bb4 d5 f5 ~ d5 bb4@2] [bb4@2 d5 f5 g5@2 f5 d5] [eb5@2 c5 bb4 a4@2 c5 eb5] [d5@4 bb4@2 ~@2]>").sections("ensemble"),
+  note("<[f5 d5 bb4 d5 f5@2 ~ f5] [g5 f5 d5 bb4 c5@4] [eb5 g5 bb5 g5 eb5@2 c5 bb4] [gb5@2 eb5 db5 bb4@4] [d5 f5 bb5 f5 d5@2 bb4 d5] [f5@2 d5 bb4 g4@4] [c5 eb5 g5 eb5 a4 c5 eb5 f5] [d5@4 bb4@2 ~@2]>").sections("stoptime"),
+  note("<[d5 c5 bb4 g4 f4@4] [bb4@2 ~@6]>").sections("tag")
+).s("sawtooth").timbre("bright").lpf(2800).vib(5.5).vibdepth(.1)
+  .attack(.02).sustain(.6).release(.1).swing(4).gain(.24)
+
+// The clarinet noodles above, out front in its own chorus; the trombone slides below
+clarinet: n("[7 9 11 9 7 4 2 4]").add("<0 0 3 0 0 5 1 0>").scale("C:major").transpose(10)
+  .mask("<1 1 1 0 1 1 1 1>").sections("ensemble clarinet")
+  .s("square").pw(.4).lpf(2400).decay(.15).sustain(.3).swing(4).pan(.7)
+  .gain(bysec("clarinet:.2 *:.12"))
+trombone: note("<[bb2@4 f3@4] [d3@4 bb2@4] [eb3@4 g3@4] [eb3@4 gb2@4] [d3@4 f3@4] [bb2@4 d3@4] [c3@4 a2@4] [bb2@6 ~@2]>")
+  .sections("ensemble")
+  .s("sawtooth").mono(1).glide(.12).lpf(1200)
+  .attack(.04).sustain(.6).release(.15).pan(.35).gain(.2)
+
+// A two-beat drum and woodblocks, cymbals on the ride-out, a hit on each stop
+drums: s("bd ~ bd ~, ~ sd ~ sd").swing(4).gain(.45).exceptSections("stoptime tag")
+blocks: s("rim*4").speed(.8).gain(.15).exceptSections("stoptime tag")
+rideout: s("~ cr ~ cr").gain(.12).sections("ensemble'")
+stops: s("[bd,cr] ~ ~ ~").gain(.4).sections("stoptime")

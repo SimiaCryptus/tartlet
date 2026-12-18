@@ -1,0 +1,179 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "binaural-study",
+  "name": "Binaural Study Hall",
+  "description": "Classical music for studying, reading and writing, built for headphones: a prelude over a soft alpha beat, a string quartet seated around you, a sarabande over a pad that spreads from the centre to all around you, a larghetto whose strings breathe apart in cents, a slowly rotating chorale, an etude whose brightness wanders between the ears, a two-part invention with one voice in each ear, a nocturne in a wide, quiet reading room, a baroque allegretto over a beta beat and a harp minuet over a delta drone to close the books. Each sketch is a short complete piece of about two minutes: an introduction, the main section with a varied repeat, a slower final chord and a real stop. Slow tempos, gentle levels and nothing sudden; each sketch explains its trick in the comments. Headphones on, volume low.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "classical",
+    "study",
+    "binaural",
+    "headphones",
+    "focus"
+  ],
+  "exportedAt": "2026-11-17T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "alpha-prelude",
+      "name": "Alpha Prelude",
+      "description": "A prelude of broken chords in C, the same in both ears, over a cello and a quiet 10 Hz binaural drone in the alpha range. The cello and drone open alone, the prelude plays twice (the second time an octave up) and a slower held C ends the piece. The beat forms only between the ears, so on speakers you hear a plain drone. The player asks before playing, as with any steady pulse.",
+      "category": "Beats",
+      "tags": [
+        "60 bpm",
+        "C major",
+        "binaural",
+        "alpha",
+        "piano",
+        "song"
+      ],
+      "file": "binaural-study/alpha-prelude.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "seated-quartet",
+      "name": "Seated Quartet",
+      "description": "An andante in F for string quartet, seated in a semicircle in front of you as on a concert stage: first violin far left, second violin left of centre, viola right of centre and cello on the right. The viola and cello open, the theme plays twice (the second time an octave up), the viola sings the tune from its seat in an episode, the theme returns and the quartet closes slowly on F.",
+      "category": "Space",
+      "tags": [
+        "72 bpm",
+        "F major",
+        "azimuth",
+        "quartet",
+        "song"
+      ],
+      "file": "binaural-study/seated-quartet.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "sarabande-in-phase",
+      "name": "Sarabande in Phase",
+      "description": "A harpsichord sarabande in D minor, with its weight on the second beat, sits in the centre of your head while a string pad underneath steps from in phase to 90 and 180 degrees, two bars at a time, spreading from a point into a haze. The sarabande plays with its repeat, then as a double with every note struck twice, then once more before a final D minor chord where the pad comes back to a point. On speakers the 180-degree bars of the pad nearly vanish.",
+      "category": "Phase",
+      "tags": [
+        "54 bpm",
+        "3/4",
+        "D minor",
+        "iphase",
+        "harpsichord",
+        "song"
+      ],
+      "file": "binaural-study/sarabande-in-phase.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "larghetto-in-cents",
+      "name": "Larghetto in Cents",
+      "description": "A slow piano larghetto in G over strings whose ears drift apart in cents and back again: 3 cents beats slowly, 8 shimmers and 15 widens like a larger section. The strings open alone, the piano sings three times (an octave higher the second time) and the strings settle back to 3 cents over a held G. The piano and cello stay true in the centre.",
+      "category": "Pitch",
+      "tags": [
+        "50 bpm",
+        "G major",
+        "earsh",
+        "piano",
+        "strings",
+        "song"
+      ],
+      "file": "binaural-study/larghetto-in-cents.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "lento-flute-organ",
+      "name": "Lento for Flute and Organ",
+      "description": "A slow flute melody in E-flat sings in the centre while the organ chords underneath turn their interaural phase, from once every five seconds to just under once a second, so the harmony drifts gently around inside your head. The organ opens alone, the flute sings three times (an octave higher the second time) and a last Eb chord turns once every ten seconds as it fades. All rates stay well below 3 Hz.",
+      "category": "Phase",
+      "tags": [
+        "56 bpm",
+        "Eb major",
+        "irate",
+        "organ",
+        "flute",
+        "song"
+      ],
+      "file": "binaural-study/lento-flute-organ.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "wandering-etude",
+      "name": "Wandering Etude",
+      "description": "A flowing piano etude in E minor where nothing is panned, yet the brightness drifts from ear to ear: a low-pass on each ear alone sweeps in opposite directions every eight bars. The inner voices are thinner on the right, where a high-pass cuts their body. The inner voices and bass open, the etude runs three times (its figures reversed the second time) and an E minor chord comes to rest in the middle.",
+      "category": "Filtering",
+      "tags": [
+        "80 bpm",
+        "E minor",
+        "lcutoff",
+        "rcutoff",
+        "etude",
+        "song"
+      ],
+      "file": "binaural-study/wandering-etude.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "invention-for-two-ears",
+      "name": "Invention for Two Ears",
+      "description": "A two-part invention in C with one voice in each ear: the upper line leans right and the lower line left through a level difference, and on every fourth bar they trade places. In the middle pass the voices also trade octaves but keep their ears, so you still follow each one by its side. A slower final C closes the piece. Easy to follow, and a gentle way to hear counterpoint as two separate lines.",
+      "category": "Level",
+      "tags": [
+        "84 bpm",
+        "C major",
+        "ild",
+        "earswap",
+        "counterpoint",
+        "song"
+      ],
+      "file": "binaural-study/invention-for-two-ears.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "reading-room-nocturne",
+      "name": "Reading Room Nocturne",
+      "description": "Headphones on: a nocturne in A in a quiet reading room. The air of the room is wide and diffuse, a fire crackles to your left, a clock ticks on the right and rain falls outside, behind the glass. The left hand opens alone, the song is sung three times (an octave higher the second time) and the piece slows to a held A as the room goes on around you.",
+      "category": "Space",
+      "tags": [
+        "58 bpm",
+        "A major",
+        "icorr",
+        "azimuth",
+        "occlude",
+        "song"
+      ],
+      "file": "binaural-study/reading-room-nocturne.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "beta-allegretto",
+      "name": "Beta Allegretto",
+      "description": "A baroque allegretto in G for violin, harpsichord continuo and cello, over a very quiet 14 Hz binaural drone in the beta range. The continuo sends its lows to one ear and its highs to the other; together, and in mono, it sounds whole. The continuo and cello open, the violin plays its runs, turns them backwards for a pass and returns before a slower G chord ends the piece. The player asks before playing, as with any steady pulse.",
+      "category": "Beats",
+      "tags": [
+        "96 bpm",
+        "G major",
+        "binaural",
+        "beta",
+        "earsplit",
+        "song"
+      ],
+      "file": "binaural-study/beta-allegretto.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    },
+    {
+      "id": "closing-the-books",
+      "name": "Closing the Books",
+      "description": "The end of the session: a slow harp minuet in B-flat floating a little above your head, over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning, with crickets far away. The drone and bass open, the minuet plays with its repeat, drops an octave for a pass, returns once more and slows to a last floating Bb chord.",
+      "category": "Beats",
+      "tags": [
+        "60 bpm",
+        "3/4",
+        "Bb major",
+        "binaural",
+        "delta",
+        "song"
+      ],
+      "file": "binaural-study/closing-the-books.tartlet",
+      "savedAt": "2026-11-17T12:00:00.000Z"
+    }
+  ]
+}

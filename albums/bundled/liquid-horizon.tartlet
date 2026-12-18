@@ -1,0 +1,30 @@
+setcpm(174/4)
+song("intro@16 drop@32 roller@32 break@16 drop'@32 outro@16", "once")
+
+// Two-step break with ghost snares, and a double-time fill to close each section
+beat: s("bd ~ ~ ~ ~ ~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~, ~ ~ ~ ~ sd ~ ~ sd?0.3 ~ ~ ~ ~ sd ~ ~ sd?0.2")
+  .gain(.8)
+  .atEnd(1, x => x.ply(2))
+  .exceptSections("intro break outro")
+hats: s("hh*16?0.25").hpf(8000).gain(.3).exceptSections("break")
+ride: s("[~ rd]*4").gain(.2).sections("roller drop'")
+
+// Reese bass: detuned saws under a slow filter
+reese: note("<e1 e1 c1 d1>").s("sawtooth").unison(4).detune(.4)
+  .lpf(sine.range(200, 700).slow(4)).lpq(3)
+  .attack(.05).sustain(1).release(.3).gain(.38)
+  .exceptSections("intro break")
+
+// Lush pads: Em7, Em7, Cmaj7, Dadd9
+pads: note("<[e3,g3,b3,d4] [e3,g3,b3,d4] [c3,e3,g3,b3] [d3,f#3,a3,e4]>")
+  .s("sawtooth").unison(3).detune(.2)
+  .attack(.6).release(1.8).lpf(1600).room(.8).size(.9).gain(.18)
+
+// Rhodes arpeggios bouncing through the delay
+keys: n("0 2 4 6 7 6 4 2").add("<0 0 -2 -1>").scale("E:minor").transpose(12)
+  .s("sine").fm(1).fmh(2).decay(.25).sustain(0)
+  .pan(sine.slow(4)).delay(.45).delaytime(3/16).delayfeedback(.5).gain(.22)
+
+// A distant voice, from the breakdown on
+vox: note("<b4 ~ a4 [g4 f#4]>").s("ooh").attack(.4).release(2).room(.8).gain(.22)
+  .sections("break drop'")

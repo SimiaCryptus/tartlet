@@ -1,0 +1,32 @@
+setcpm(56/4)
+song("pedal@4 choir@8 ave@8 ave'@8 amen@4", "once")
+tempomap("0:14 28:14 32:9")
+
+// A choir breathing slow chords in D minor
+choir: note("<[d3,a3,f4] [bb2,f3,d4] [g2,d3,bb3] [a2,e3,c#4]>").slow(2)
+  .s("choir").syl("<ah oh oo ah>")
+  .attack(1.5).release(3).space("church").gain(.38)
+  .exceptSections("pedal amen")
+
+// A single voice sings above it: a-ve ma-ri-a, gra-ti-a ple-na;
+// the second time it is doubled an octave below
+solo: note("<a4 [bb4 a4] g4 [f4 e4] d4 ~ e4 [f4 g4]>")
+  .s("voice").syl("<a [ve ma] ri [a gra] ti ~ a [ple na]>")
+  .voicetype("alto").mono(1).vglide(.1)
+  .attack(.2).release(1).space("church").gain(.4)
+  .sections("ave").variant(x => x.superimpose(y => y.add(-12).gain(.2)))
+
+// Amen: a plagal cadence over the tonic pedal that brightens to D major
+amen: note("<[g2,d3,bb3,g4] [g2,d3,bb3,g4] [d3,a3,d4,f#4] [d3,a3,d4,f#4]>")
+  .s("choir").syl("<a a men men>")
+  .attack(.8).release(4).space("church").gain(.38)
+  .sections("amen")
+
+// Organ pedal notes underneath
+pedal: note("<d2 bb1 g1 a1>").slow(2).s("sawtooth").timbre("organ")
+  .lpf(500).attack(1).release(3).gain(.28)
+
+// Distant bells and an overtone hum
+bells: note("<d5 ~ a4 ~ ~ f5 ~ ~>").s("sine").fm(3.5).fmh(2.41)
+  .decay(3).sustain(0).release(3).space("church").gain(.15)
+hum: note("d2").slow(8).s("hum").overtone(6).gain(.2)

@@ -1,0 +1,22 @@
+setcpm(76/4)
+
+// Lava hissing: unrelated noise in each ear, wide and all around
+lava: s("pink").slow(8).icorr(.1).hpf(1500).lpf(5000).gain(.03)
+
+// The ground rumbling beneath you, centred
+rumble: s("brown").slow(4).lpf(sine.range(80, 260).slow(8)).gain(.22)
+
+// Fire on the slope to your left
+fire: s("fire").slow(4).intensity(.6).density(14).azimuth(-60).distance(4).gain(.2)
+
+// From about 1 to 30 ms the stabs stay on the leading side but grow wider each bar
+stabs: note("[c3,eb3,g3,bb3]").struct("x ~ ~ x ~ ~ x ~").s("sawtooth").unison(2).detune(.15)
+  .itd("<1 8 15 25>").lpf(2000).decay(.25).sustain(0).room(.4).gain(.2)
+
+// The strings step through the interaural phase: 0 centred, 90 looser, 180 diffuse
+pad: note("<[c3,eb3,g3] [ab2,c3,eb3] [f2,ab2,c3] [g2,b2,d3]>").s("sawtooth").unison(2).detune(.1)
+  .iphase("<0 90 180 90>").lpf(1000).attack(1).sustain(1).release(2).gain(.12)
+
+// Eruption drums, and a bass under the mountain
+drums: s("lt ~ [~ lt] ~, ~ ~ mt ~, <~ ~ ~ cr>").speed(.7).lpf(1200).room(.6).gain(.42)
+bass: note("<c2 ab1 f1 g1>").s("sine").shape(.2).attack(.05).sustain(.7).release(.4).gain(.38)

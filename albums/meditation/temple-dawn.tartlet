@@ -1,0 +1,31 @@
+setcpm(50/4)
+
+// From night to sunrise
+song("night@4 chant@16 bells@8 chant'@16 sunrise@8", "once")
+
+// The second chant slows as the sun comes up
+tempomap("0:12.5 36:12.5 44:10")
+
+// The choir breathes slow, open chords; the second chant rises an octave
+// Each chord lasts two cycles, so each vowel is written twice to change with it
+choir: note("<[c3,g3,c4] [c3,g3,d4] [c3,f3,c4] [c3,g3,c4]>").slow(2)
+  .s("choir").syl("<oh oh ah ah oo oo oh oh>")
+  .attack(2).release(3).space("church")
+  .gain(bysec("sunrise:.24 *:.32"))
+  .variant(x => x.add(12).gain(.24))
+  .sections("chant sunrise")
+
+// A reed drone that never moves, quiet through the night
+drone: note("[c2,g2]").slow(8).s("sawtooth").timbre("reed")
+  .lpf(500).attack(3).sustain(1).release(4)
+  .gain(bysec("night:.08 *:.14"))
+
+// Distant bells
+bells: note("<g4 ~ ~ ~ c5 ~ ~ ~>").s("sine").fm(3).fmh(2.41)
+  .decay(4).sustain(0).release(4).space("church").gain(.14)
+  .sections("bells sunrise")
+
+// Birds outside the walls wake with the bells
+birds: s("bird").slow(4).azimuth(-60).distance(8).occlude(.4)
+  .gain(bysec("sunrise:.22 *:.16"))
+  .sections("bells chant' sunrise")

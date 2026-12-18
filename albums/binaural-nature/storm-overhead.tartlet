@@ -1,0 +1,27 @@
+setcpm(80/4)
+song("calm@4 storm@8 lull@4 storm'@8 clearing@8", "once")
+tempomap("0:20 28:20 32:16")
+
+// A light drizzle in the quiet sections
+drizzle: s("rain").intensity(.2).gain(.2).sections("calm lull clearing")
+breeze: s("pink").icorr(.3).hpf(200).lpf(800).gain(.02).sections("calm lull clearing")
+
+// Each storm is eight bars: the rain swells and fades
+rain: s("rain").intensity("<.25 .35 .55 .8 .8 .6 .4 .25>").gain(.28).sections("storm")
+
+// Thunder moves bar by bar: around you, up overhead and closer, then away
+// The second storm is a variant that crosses from the right
+thunder: s("<[~ lt] ~ [lt ~ ~ lt] lt [lt lt ~ lt] lt ~ [~ lt]>").speed(.5).lpf(300)
+  .azimuth("<-120 -90 -45 0 30 90 140 170>").elevation("<10 20 45 70 70 45 20 10>")
+  .distance("<9 7 4 2 2 4 7 9>").room(.9).size(.95).gain(.5)
+  .sections("storm").variant(x => x.azimuth("<120 90 45 0 -30 -90 -140 -170>"))
+
+// Gusts: unrelated noise in each ear, wide and enveloping, rising and falling with the storm
+wind: s("pink").icorr(.15).hpf(200).lpf(sine.range(400, 2000).slow(8))
+  .gain("<.03 .05 .08 .12 .12 .08 .05 .03>").sections("storm")
+
+// A dark pad and a slow bass underneath: Em, C, Am, B
+pad: note("<[e3,b3,d4] [e3,b3,d4] [c3,g3,b3] [c3,g3,b3] [a2,e3,c4] [a2,e3,c4] [b2,f#3,a3] [e3,b3,d4]>")
+  .s("sawtooth").unison(3).detune(.2).lpf(sine.range(500, 1600).slow(8))
+  .attack(.6).release(1.5).room(.6).gain(.14)
+bass: note("<e2 e2 c2 c2 a1 a1 b1 e2>").s("sine").attack(.3).sustain(.8).release(1).gain(.3)

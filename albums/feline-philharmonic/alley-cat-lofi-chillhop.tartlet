@@ -1,0 +1,20 @@
+setcpm(82/4)
+
+// Open-source cat recordings (see ./clips/open/CREDITS.md)
+importClip("shorthair", "./clips/open/british-shorthair.wav", "eb4")
+importClip("cornish", "./clips/open/cornish-rex.wav", "g4")
+importClip("kitten", "./clips/open/kitten.wav", "bb4")
+importClip("purr", "./clips/open/cat-purr.wav", "eb2")
+importClip("hiss", "./clips/open/cat-hiss.wav")
+
+// Dusty boom-bap beat with percussive Cat Hiss snares
+beat: s("bd ~ [~ bd] ~, ~ hiss ~ hiss").lpf(3600).swing(4).gain(.75)
+
+// Warm Whiskers purr bass
+bass: note("<eb2 c2 f2 bb1>").s("purr").lpf(800).gain(.82)
+
+// Jazzy British Shorthair & Cornish Rex seventh chords
+chords: note("<[eb3,g3,bb3,d4] [c3,eb3,g3,bb3] [f3,ab3,c4,eb4] [bb2,d3,f3,ab3]>").s("<shorthair cornish>").lpf(2200).room(.45).gain(.52)
+
+// Lazy Kitten top melody
+melody: n("0 ~ 2 4 ~ 6 4 ~").scale("Eb4:major pentatonic").s("kitten").delay(.35).delaytime(3/8).room(.4).gain(.6)

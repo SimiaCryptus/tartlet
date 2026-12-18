@@ -1,0 +1,25 @@
+setcpm(68/4)
+song("rain@4 cello@8 piano@8 elk@4 piano'@8 rain'@4", "once")
+tempomap("0:17 32:17 36:13")
+
+// Light rain and wind in the treetops
+rain: s("rain").slow(4).intensity(.25).gain(bysec("rain:.22 *:.16"))
+wind: s("wind").slow(8).intensity(.3).gain(.1)
+
+// A bull elk bugling across the valley
+elk: note("<[d4 a5@4 g5] ~ ~ ~>").s("sawtooth").timbre("reed").mono(1).glide(.2)
+  .lpf(2500).attack(.1).sustain(.6).release(.6).distance(8).room(.7).gain(.12)
+  .sections("elk rain'")
+
+// Larch needles ticking down
+leaves: s("click*16?0.2").hpf(2500).pan(rand).gain(rand.range(.02, .06))
+
+// A cello holds the roots while a piano wanders, higher on its return
+cello: note("<d2 c2 bb1 a1>").slow(2).s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(700).attack(.8).sustain(.7).release(1.5).room(.5).gain(.2)
+  .sections("cello piano elk")
+piano: n("<[0 ~ 2 4] [3 ~ 2 ~] [1 ~ 0 ~] [4@2 3 2]>").scale("D:dorian").transpose(12)
+  .degradeBy(.2).seed("larch")
+  .s("triangle").timbre("soft").attack(.005).decay(1).sustain(.1).release(1.2)
+  .room(.6).gain(.24)
+  .sections("piano").variant(x => x.add(12))

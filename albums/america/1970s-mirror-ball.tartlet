@@ -1,0 +1,36 @@
+setcpm(120/4)
+
+// The hats build, groove and lift twice, a breakdown, the last lift, and out
+song("intro@4 groove@8 lift@8 groove@8 lift@8 break@8 lift'@8 outro@4", "once")
+tempomap("0:30 52:30 56:22")
+
+// The intro: hats rising out of nothing, then the kick
+build: s("hh*16").hpf(8000).gain(env(".02 .25", "section")).sections("intro")
+kickin: s("<~ ~ bd*4 bd*4>").gain(.7).sections("intro")
+
+// Four on the floor with open hats on the off-beat
+drums: stack(
+  s("bd*4").gain(.8),
+  s("[~ oh]*4").gain(.35),
+  s("~ cp ~ cp").room(.3).gain(.45),
+  s("hh*16").hpf(8000).gain("[.18 .08]*8")
+).exceptSections("intro")
+
+// The octave bass: Am7, D9, Fmaj7, E7, filtered down in the breakdown
+bass: note("<[a1 a2]*4 [d2 d3]*4 [f1 f2]*4 [e1 e2]*4>").exceptSections("intro")
+  .s("sawtooth").lpf(bysec("break:450 *:900")).lpenv(1.5).lpdecay(.1)
+  .decay(.12).sustain(.3).release(.05).gain(.45)
+
+// Chicken-scratch guitar and electric piano
+guitar: note("<[c4,e4,g4] [c4,f#4,a4] [c4,f4,a4] [b3,e4,g#4]>")
+  .struct("~ x ~ x ~ x ~ x ~ x ~ x ~ x ~ x").sections("groove lift")
+  .s("square").pw(.2).hpf(900).decay(.05).sustain(0).pan(.35).gain(.12)
+keys: note("<[a3,c4,e4,g4] [c4,e4,f#4,a4] [a3,c4,e4,f4] [g#3,b3,d4,e4]>").struct("x ~ ~ x ~ ~ x ~")
+  .sections("groove lift")
+  .s("sine").fm(1.1).fmh(2).decay(.5).sustain(.3).release(.4).pan(.6).gain(.22)
+
+// Sweeping strings that lift each chorus, an octave higher the last time
+strings: note("<[e5@3 g5 a5@4] [f#5@3 e5 d5@4] [c5@2 e5@2 f5 e5 c5 a4] [g#4@4 b4@4]>")
+  .sections("lift").variant(x => x.add(12))
+  .s("sawtooth").unison(4).detune(.25).lpf(3500)
+  .attack(.1).sustain(.7).release(.4).room(.6).gain(.14)

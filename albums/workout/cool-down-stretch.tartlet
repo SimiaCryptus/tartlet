@@ -1,0 +1,32 @@
+setcpm(64/4)
+song("settle@8 stretch@16 stretch'@16 breathe@16 rest@8", "once")
+// Ease from 72 to 64 BPM, hold, then a ritardando to 52 BPM over the final rest
+tempomap("0:18 8:16 56:16 64:13")
+
+// Soft halftime pulse to ease the heart rate down, gone by the breathing section
+drums: stack(
+  s("bd ~ ~ ~ ~ ~ ~ ~").lpf(220).gain(.45),
+  s("~ ~ ~ ~ rim ~ ~ ~").room(.5).gain(.2),
+  s("hh*8").hpf(7000).gain(.08)
+).exceptSections("breathe rest")
+
+// Warm Rhodes chords: Ebmaj7, Cm9, Abmaj7, Bb6, an octave up for the second stretch
+keys: note("<[eb3,g3,bb3,d4] [c3,eb3,g3,d4] [ab2,c3,eb3,g3] [bb2,d3,f3,g3]>")
+  .s("sine").fm(.9).fmh(2).trem(3).tremdepth(.2)
+  .attack(.05).decay(1.5).sustain(.3).release(1.5)
+  .lpf(1800).room(.7).size(.85).gain(env(".3 .28@4 .12", "song"))
+  .variant(x => x.transpose(12))
+
+// Deep, calm root bass
+bass: note("<eb2 c2 ab1 bb1>").s("sine")
+  .attack(.2).decay(1).sustain(.5).release(1).gain(.35)
+  .exceptSections("rest")
+
+// A gentle chime marks every four-bar stretch change
+chime: note("<bb4 ~ ~ ~>").s("sine").fm(2).fmh(3.5)
+  .decay(3).sustain(0).release(3).room(.8).gain(.16)
+
+// Breathing guide: swell in for two bars, out for two
+breath: note("eb4").s("triangle").timbre("soft")
+  .attack(1.5).release(2).room(.8).gain(env("0 .18 0", 4))
+  .sections("breathe rest")

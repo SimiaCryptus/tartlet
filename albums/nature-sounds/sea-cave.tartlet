@@ -1,0 +1,14 @@
+setcpm(48/4)
+
+// The sea outside, heard through the rock
+surf: s("surf").slow(8).intensity(.55).occlude(.5).space("church").room(.5).gain(.3)
+
+// Water dripping from the roof at points around you, ringing in the stone
+drips: s("drip*8?0.6").azimuth(rand.range(-180, 180)).elevation(rand.range(20, 70))
+  .distance(rand.range(1, 4)).seed("cave").space("church").room(.5).gain(.16)
+
+// A trickle running down the wall to your left
+trickle: s("stream").slow(4).intensity(.15).azimuth(-80).distance(2).space("church").gain(.1)
+
+// The low boom of the cave itself
+boom: s("brown").slow(8).lpf(200).gain(.12)

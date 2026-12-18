@@ -1,0 +1,35 @@
+setcpm(84/4)
+
+// The form: an intonation, the canzona, an echo, the canzona again, a tutti and a coda
+// The repeat group plays canzona, echo, canzona, tutti: 32 bars in all, about a minute and a half
+song("intonation@4 (canzona@8 1.echo@4 2.tutti@4)*2 coda@4", "once")
+// Steady, then a broad ritardando through the coda
+tempomap("0:21 28:21 32:14")
+
+// Two brass choirs face each other across the church, one at each ear, as in the galleries of St Mark's
+// In each canzona they answer each other bar by bar, then join for its last four bars
+const galleryA = "<1 0 1 0 1 1 1 1>"
+const galleryB = "<0 1 0 1 1 1 1 1>"
+
+// One four-bar canzona: C, F, G | Am, F, G | C, F, G | F, G, C
+const canzona = note("<[[c4,e4,g4]@3 [c4,e4,g4] [f4,a4,c5]@2 [g4,b4,d5]@2] [[a3,c4,e4]@2 [f3,a3,c4]@2 [g3,b3,d4]@4] [[c4,e4,g4]@2 [e4,g4,c5]@2 [f4,a4,c5]@2 [g4,b4,d5]@2] [[f4,a4,c5]@2 [g4,b4,d5]@2 [e4,g4,c5]@4]>")
+
+// A brass choir, bright or dark, placed at one side of the church
+const brass = (x, bright, side) => x.s("sawtooth").unison(2).detune(.1).lpf(bright).lpenv(1.5).lpattack(.05)
+  .attack(.04).sustain(.7).release(.3).azimuth(side).distance(4).space("church")
+
+// In the canzona the galleries answer each other: the left bright, the right an octave lower
+left: canzona.mask(galleryA).brass(1600, -70).gain(.18).sections("canzona")
+right: canzona.add(-12).mask(galleryB).brass(1200, 70).gain(.2).sections("canzona")
+
+// The left gallery intones alone, the right gallery has the echo to itself, and both play the tutti and coda in full
+leftFull: canzona.brass(1600, -70).gain(.18).sections("intonation tutti coda")
+rightFull: canzona.add(-12).brass(1200, 70).gain(.2).sections("echo tutti coda")
+
+// The organ pedal holds the centre throughout
+pedal: note("<[c2@3 c2 f2@2 g2@2] [a1@2 f1@2 g1@4] [c2@4 f2@2 g2@2] [f2@2 g2@2 c2@4]>")
+  .s("sawtooth").timbre("organ").lpf(500).attack(.1).sustain(.8).release(.5).space("church").gain(.22)
+
+// Timpani join for the tutti and the coda, and roll in the last bar of each
+timpani: s("lt ~ lt ~").speed(.7).lpf(800).room(.6).gain(.4)
+  .sections("tutti coda").atEnd(1, x => x.ply(2))

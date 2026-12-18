@@ -1,0 +1,6 @@
+setcpm(108/4)
+
+$: s("bd sd [~ bd] sd").every(4, rev)
+$: s("hh*8").every(3, fast(2)).gain(.5)
+$: note("c3 e3 g3 b3").s("triangle").every(2, x => x.add(5)).release(.1)
+$: note("c2 ~ g1 ~").s("sawtooth").every(4, x => { return x.ply(2).lpf(400); }).release(.2)

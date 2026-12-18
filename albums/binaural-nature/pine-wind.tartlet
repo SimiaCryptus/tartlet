@@ -1,0 +1,26 @@
+setcpm(60/4)
+song("calm@4 gusts@16 glade@8 gusts'@16 dusk@4", "once")
+tempomap("0:15 44:15 48:12")
+
+// Wind through the pines: each ear has its own low-pass, sweeping in opposite directions
+// The level stays put; only the brightness of the gusts wanders between the ears
+wind: s("pink*4").hpf(200).attack(.2).release(.4)
+  .lcutoff(saw.range(500, 3000).slow(8)).rcutoff(isaw.range(500, 3000).slow(8))
+  .gain(bysec("gusts:.06 gusts':.06 *:.03"))
+
+// Trunks creaking around you, a woodpecker far to the right, a jay behind
+trunks: s("~ ~ creak ~").mask("<1 0 0 1 0 1 0 0>")
+  .azimuth("<-60 80 -120 30 150 -30 90 -150>").distance(4).gain(.14).exceptSections("calm")
+woodpecker: s("rim*8 ~ ~ ~").mask("<0 1 0 0 0 0 1 0>").speed(2).lpf(3000)
+  .azimuth(80).distance(7).gain(.16).sections("gusts glade")
+jay: s("bird").slow(6).azimuth(-140).elevation(30).distance(6).gain(.14)
+
+// earsplit("harmonics") alternates the partials between the ears: each ear hears a thinner chord
+pad: note("<[e3,b3,e4,g4] [c3,g3,c4,e4] [d3,a3,d4,f#4] [b2,f#3,b3,d4]>").slow(2)
+  .s("sawtooth").earsplit("harmonics").lpf(1600)
+  .attack(2).sustain(1).release(3).room(.6).gain(.12).exceptSections("calm")
+
+// A wooden flute, the same in both ears, in the glade and at dusk
+flute: note("<[b4@3 a4] [g4@2 e4@2] [a4@3 f#4] [e4@4]>")
+  .s("sine").timbre("hollow").vib(4.5).vibdepth(.12)
+  .attack(.3).sustain(.6).release(1).room(.6).gain(.2).sections("glade dusk")

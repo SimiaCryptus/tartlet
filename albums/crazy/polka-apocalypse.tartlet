@@ -1,0 +1,30 @@
+setcpm(220/4)
+
+// Two rounds of polka, broken first by an alarm and then by panic, a last round and the apocalypse
+song("intro@8 (polka@16 1.alarm@8 2.panic@8)*2 polka'@24 apocalypse@8", "once")
+// Steady at 220 BPM, then accelerating into the apocalypse
+tempomap("0:55 80:55 88:70")
+
+// One function for the whole band: on the last bar of every section, everything rushes twice as fast
+const polka = (x) => x.atEnd(1, y => y.hurry(2))
+
+// Accordion oom-pah: two reeds tuned apart, through an a vowel
+oompah: note("<[c2 [e3,g3] g1 [e3,g3]] [g1 [d3,f3,b3] d2 [d3,f3,b3]]>")
+  .s("sawtooth").timbre("reed").unison(2).detune(16).vowel("a").lpf(2000)
+  .decay(.15).sustain(.3).release(.05).polka().gain(.3)
+
+// The tune, far too cheerful, and an octave higher still in the last round
+tune: note("<[e5 g5 e5 c5] [d5 f5 d5 b4] [e5 g5 c6 g5] [d5@2 c5@2]>")
+  .s("sawtooth").timbre("reed").vowel("e").lpf(3000).attack(.01).sustain(.6).release(.05)
+  .polka().gain(.22).sections("polka panic").variant(x => x.add(12))
+
+drums: s("bd sd bd sd, hh*8").polka().gain(.45).exceptSections("intro")
+
+// Meanwhile, the sky is falling: an air-raid siren gliding up and down
+siren: freq(sine.range(500, 1100).slow(2).segment(16)).s("sine").mono(1).glide(.12)
+  .attack(.01).sustain(1).release(.05).gain(.06)
+  .sections("alarm panic apocalypse")
+
+// And a rumble that darkens and swells once over the whole song
+rumble: s("brown*4").lpf(env("100 1200", "song")).gain(env(".02 .2", "song"))
+  .attack(.05).release(.1)

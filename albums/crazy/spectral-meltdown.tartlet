@@ -1,0 +1,25 @@
+setcpm(80/4)
+
+// One theme and three primed variations, then a plain coda with a ritardando
+song("theme@8 theme'@8 theme''@8 theme'''@8 coda@4", "once")
+tempomap("0:20 32:20 36:14")
+
+// One innocent piano phrase
+const phrase = n("<[0 2 4 7] [5 4 2 0] [3 5 7 9] [7@2 4 2]>").scale("F:major").transpose(12)
+  .s("triangle").timbre("soft").decay(.6).sustain(.1).release(.6)
+
+// Plain, then one prime: frozen into a smear, two: blurred into fog, three: combed into metal at 110 Hz
+piano: phrase.variant(
+  x => x.spectral("freeze").samount(.9),
+  x => x.spectral("blur").samount(.8),
+  x => x.spectral("comb").scomb(110).samount(.7)).room(.5).gain(.26)
+
+// The bass, shifted up a fourth, then down a fifth, then flattened into a robot
+bass: note("<f2 d2 bb1 c2>").variant(
+  x => x.spectral("shift").sshift(5).samount(1),
+  x => x.spectral("shift").sshift(-7).samount(1),
+  x => x.spectral("robot").samount(1))
+  .s("sawtooth").lpf(800).attack(.05).sustain(.7).release(.3).gain(.25)
+
+// The drums keep time through the wreckage and sit out the coda
+drums: s("bd ~ ~ bd, ~ rim ~ rim").gain(.35).sections("theme")

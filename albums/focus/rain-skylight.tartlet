@@ -1,0 +1,20 @@
+setcpm(64/4)
+song("intro@4 alone@16 duet@16 bridge@8 duet'@16 outro@8", "once")
+tempomap("0:16 60:16 68:12")
+
+// Rain overhead and a few drips nearby
+rain: s("rain").slow(4).intensity(.5).gain(.3)
+drips: s("drip*8?0.7").pan(rand).gain(rand.range(.05, .15)).space("room")
+
+// Felt piano: slow broken chords through Am, F, C, G.
+// It rests in the bridge and comes back an octave higher.
+piano: note("<[a2 e3 a3 c4 e4 c4 a3 e3] [f2 c3 f3 a3 c4 a3 f3 c3] [c3 g3 c4 e4 g4 e4 c4 g3] [g2 d3 g3 b3 d4 b3 g3 d3]>").slow(2)
+  .s("triangle").timbre("soft")
+  .attack(.01).decay(1).sustain(.1).release(1.4)
+  .lpf(1600).room(.6).size(.8).gain(.3)
+  .sections("alone duet outro").variant(x => x.transpose(12).gain(.22))
+
+// A cello holds the roots once the duet begins
+cello: note("<a2 f2 c3 g2>").slow(2).s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(700).attack(.8).sustain(.7).release(1.5).room(.5).gain(.18)
+  .sections("duet bridge outro")

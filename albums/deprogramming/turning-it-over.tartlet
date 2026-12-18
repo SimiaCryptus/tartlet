@@ -1,0 +1,31 @@
+setcpm(56/4)
+
+// The whole piece, played once: question, answer, the question again (faster), the answer, then open
+song("question@4 answer@4 question'@4 answer'@4 open@4", "once")
+tempomap("0:14 16:14 20:10")
+
+// irate turns the phase between the ears, in turns per second: an idea rolled over slowly
+// All rates stay below 3 Hz, so no pulse warning is needed
+drone: note("[e2,b2]").s("sine").irate("<.2 .2 .4 .4 .8 .8 .4 .4>")
+  .attack(1).sustain(1).release(1).gain(.24)
+
+// Questions in the whole-tone scale, which has no home note
+// variant: the second time, the questions come twice as fast
+questions: n("<[0 1 2 3] [4@3 3] [2 3 4 5] [6@4]>").scale("E:whole tone").transpose(12)
+  .sections("question").variant(x => x.ply(2))
+  .s("sine").timbre("hollow").vib(4.5).vibdepth(.12)
+  .attack(.08).sustain(.6).release(.8).room(.6).gain(.22)
+
+// An answer in lydian that is allowed to stay open
+answers: n("<[0 1 2 4] [5@3 4] [3 2 1 2] [4@4]>").scale("E:lydian").transpose(12)
+  .sections("answer")
+  .s("sine").timbre("hollow").vib(4.5).vibdepth(.12)
+  .attack(.08).sustain(.6).release(.8).room(.6).gain(.22)
+
+// A pad that follows the same sections: an augmented chord for the questions, open chords for the answer
+qpad: note("[e3,g#3,c4]").sections("question")
+  .s("sawtooth").unison(3).detune(.2).lpf(1200)
+  .attack(1.5).sustain(.9).release(2).room(.6).gain(.1)
+apad: note("<[e3,g#3,b3] [a2,c#3,e3,g#3]>").slow(2).sections("answer open")
+  .s("sawtooth").unison(3).detune(.2).lpf(1200)
+  .attack(1.5).sustain(.9).release(2).room(.6).gain(.1)

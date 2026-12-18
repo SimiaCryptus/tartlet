@@ -1,0 +1,9 @@
+setcpm(80/4)
+
+// The patch: a plain square (mostly odd harmonics, like a clarinet), softened by a filter
+const clarinet = (x) => x.s("square").pw(.5).vib(4.5).vibdepth(.06)
+  .attack(.05).sustain(.75).release(.25).lpf(1700).room(.4)
+
+// Reference: the low register, then a run up into the clarion register
+reference: note("<[e3@2 g3 a3 b3@4] [a3 b3 c4 d4 e4 f#4 g4 a4] [b4@3 a4 g4@2 e4@2] [d4@2 e4@6]>")
+  .clarinet().gain(.22)

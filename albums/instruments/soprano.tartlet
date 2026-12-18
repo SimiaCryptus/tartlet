@@ -1,0 +1,10 @@
+setcpm(66/4)
+
+// The patch: one soprano line, gliding between notes, in a hall
+const soprano = (x) => x.s("voice").voicetype("soprano").mono(1).vglide(.1)
+  .attack(.1).release(.9).space("hall")
+
+// Reference: a scale on la, then a phrase; the syllables carry the same weights as the notes
+reference: note("<[c5 d5 e5 f5] [g5 a5 b5 c6] [g5@3 e5 c5@4] [d5@2 f5@2 e5@4]>")
+  .syl("<[la la la la] [la la la la] [a@3 ve ma@4] [ri@2 a@2 _@4]>")
+  .soprano().gain(.3)

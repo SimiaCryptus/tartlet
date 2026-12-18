@@ -1,0 +1,5 @@
+setcpm(124/4)
+
+$: s("bd*4, [~ hh]*4, ~ cp ~ cp").gain(.9)
+$: note("<c2 c2 eb2 g1>*2").s("sawtooth").lpf(500).release(.1)
+$: n("0 ~ 4 ~ 7 ~ 4 ~").scale("C:minor").add(12).s("square").gain(.3).release(.05)

@@ -1,0 +1,14 @@
+setcpm(60/4)
+
+// Steady rain on the new leaves
+rain: s("rain").slow(4).intensity(.4).gain(.28)
+
+// Drops falling from the branches at random points around you, some close, some far
+drips: s("drip*8?0.5").azimuth(rand.range(-180, 180)).elevation(rand.range(0, 50))
+  .distance(rand.range(1, 4)).seed("spring").gain(.14)
+
+// A blackbird singing through the shower, off to the left
+blackbird: s("bird").slow(3).azimuth(-50).distance(5).gain(.18)
+
+// Thunder far away, now and then
+thunder: s("<~ ~ ~ [~ lt] ~ ~ ~ ~>").speed(.4).lpf(250).distance(12).room(.8).size(.95).gain(.4)

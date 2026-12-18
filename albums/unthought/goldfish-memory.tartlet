@@ -1,0 +1,17 @@
+setcpm(72/4)
+
+const tune = n("0 2 4 5 7 5 4 2").scale("E:major").transpose(12)
+
+// subtractive plays one note fewer every bar; degradeBy forgets at random, more and more over sixteen bars
+memory: tune.subtractive(8).degradeBy(env("0 .9", 16)).seed("goldfish")
+  .s("triangle").timbre("glass").decay(.3).sustain(0).release(.5).room(.5).gain(.22)
+
+// The other fish only remembers the first quarter of every bar, and keeps repeating it
+friend: tune.octave(-1).linger(.25)
+  .s("sine").fm(.6).fmh(4).decay(.3).sustain(0).pan(.7).gain(.16)
+
+// The tank: bubbles rising, the filter humming, a little plastic castle
+bubbles: s("drip*8?0.5").speed(rand.range(1.5, 3)).elevation(saw.range(-30, 50))
+  .distance(2).seed("bubbles").gain(.1)
+filter: s("brown").slow(8).lpf(300).gain(.1)
+castle: note("<e2 ~ b1 ~>").s("sine").attack(.5).sustain(.8).release(2).gain(.24)

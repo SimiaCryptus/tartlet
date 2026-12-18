@@ -1,0 +1,26 @@
+setcpm(40/4)
+
+// Settle, descend, rest deep, then fade away
+song("settle@8 descend@16 deep@32 fade@8", "once")
+
+// Everything slows as you fall asleep
+tempomap("0:10 24:10 56:8 64:6")
+
+// A slow binaural drone: each ear is detuned by half the beat
+const tone = note("<a1 a1 f1 g1>").slow(4).s("sine")
+  .attack(4).sustain(1).release(6)
+
+// The beat starts at 4 Hz and steps down to 2 Hz
+drone: tone.binaural(bysec("settle:4 descend:3 *:2")).gain(.32)
+  .exceptSections("fade")
+dronefade: tone.binaural(2).gain(env(".32 0", "section"))
+  .sections("fade")
+
+// A pad that barely moves
+pad: note("<[a2,e3,b3] [f2,c3,g3]>").slow(8)
+  .s("sawtooth").unison(4).detune(.3)
+  .attack(6).release(8).lpf(600).room(.8).size(.95)
+  .gain(bysec("settle:.06 fade:.05 *:.1"))
+
+// Warm brown noise, like a distant waterfall
+bed: s("brown").slow(8).lpf(400).gain(.08)

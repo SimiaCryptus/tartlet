@@ -1,0 +1,38 @@
+setcpm(100/4)
+
+// The repeat group plays twice: turn is the first ending, lift the second
+// In full: intro verse chorus turn verse chorus lift bridge chorus' outro, sixty bars, once
+song("intro@4 (verse@8 chorus@8 1.turn@2 2.lift@2)*2 bridge@8 chorus'@8 outro@4", "once")
+
+// Steady, then a ritardando through the outro
+tempomap("0:25 56:25 60:19")
+
+// The key changes by section: F major in the bridge, E minor in the last chorus
+const key = bysec("bridge:F:major chorus':E:minor *:D:minor")
+
+// The drums rest in the intro and outro and fill the last bar of every section
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8").gain(bysec("verse:.35 bridge:.3 *:.45"))
+  .exceptSections("intro outro").atEnd(1, x => x.ply(2))
+
+// The bass filter opens through every section and starts closed again at the next
+bass: n("<0 0 5 3>").scale(key).octave(-1)
+  .s("sawtooth").lpf(env("300 2000", "section")).attack(.02).decay(.3).sustain(.5).release(.2)
+  .exceptSections("intro").gain(.3)
+
+// The verse melody, written once relative to its section
+melody: n("<[0 ~ 2 4] [3 ~ 2 ~] [1 2 3 ~] [0@4]>").scale(key).transpose(12)
+  .s("sine").vib(5).vibdepth(.1).attack(.03).sustain(.6).release(.3)
+  .sections("verse").room(.4).gain(.22)
+
+// The hook plays in every chorus; variant raises the primed last chorus an octave
+hook: n("0 2 4 2 5 4 2 1").scale(key).transpose(12)
+  .s("triangle").timbre("bright").decay(.25).sustain(.3).release(.2)
+  .sections("chorus").variant(x => x.transpose(12)).room(.4).gain(.22)
+
+// A riser over both endings, rising through each one
+riser: s("hh*16").hpf(6000).gain(env("0 .3", "section")).sections("turn lift")
+
+// The pad plays throughout, shaped by one arc over the whole song
+pad: n("<[0,2,4] [5,7,9] [3,5,7] [4,6,8]>").scale(key)
+  .s("sawtooth").unison(3).detune(.2).attack(.5).release(1.5).lpf(1400).room(.6)
+  .gain(env("0 1@3 .3", "song").mul(.14))

@@ -1,0 +1,10 @@
+setcpm(72/4)
+
+// The patch: a bowed saw with a gentle vibrato, resonating in a violin body
+const violin = (x) => x.s("sawtooth").vib(5.5).vibdepth(.12)
+  .attack(.08).sustain(.75).release(.3)
+  .body("violin").bodymix(.45).lpf(3600).room(.45)
+
+// Reference: a slow harmonic minor scale, then a singing phrase
+reference: note("<[a4 b4 c5 d5] [e5 f5 g#5 a5] [e5@3 d5 c5@2 b4 a4] [b4@2 c5 e5 a5@4]>")
+  .violin().gain(.22)

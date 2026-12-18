@@ -1,0 +1,31 @@
+setcpm(144/4)
+
+// The head, a trade, the head, two more trades, the last head and a tag
+song("intro@4 head@8 trade@8 head'@8 trade'@8 trade''@8 head''@8 tag@4", "once")
+tempomap("0:36 52:36 56:26")
+
+// ild makes the right ear louder; earswap flips the ears on the steps marked 1
+// Through Cmaj7, Am7, Dm7, G7
+vibes: n("0 2 4 6 7 6 4 2").add("<0 5 1 4>").scale("C:major").transpose(12)
+  .s("sine").fm(2).fmh(4).ild(9).earswap("0 1 0 1 1 0 1 0")
+  .decay(.4).sustain(0).release(.5).swing(4).gain(.2).sections("head tag")
+
+// In the trades the vibes improvise with their own ear swaps; every primed trade draws new notes
+vibesolo: n("0 [2 4] 6 [7 9] 8 [6 4] [3 2] 1").add("<0 5 1 4>").scale("C:major").transpose(12)
+  .degradeBy(.2).seed("trade")
+  .s("sine").fm(2).fmh(4).ild(9).earswap("0 0 1 1 0 1 1 0")
+  .decay(.3).sustain(0).release(.4).swing(4).gain(.2).sections("trade")
+
+// A guitar counter-line that swaps ears once per bar
+guitar: n("<[~ 4 ~ 2] [~ 0 ~ 2] [~ 3 ~ 1] [~ 6 ~ 4]>").scale("C:major")
+  .s("triangle").timbre("soft").ild(6).earswap("<0 1>")
+  .decay(.4).sustain(.2).release(.3).gain(.18).exceptSections("intro")
+
+// A centred walking bass and kit, with a fill at the end of every section
+bass: note("<[c2 e2 g2 b2] [a1 c2 e2 g2] [d2 f2 a2 c3] [g1 b1 d2 f2]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.48)
+drums: stack(
+  s("rd [rd@2 rd] rd [rd@2 rd]").gain(.24),
+  s("~ hh ~ hh").gain(.22),
+  s("bd*4").lpf(200).gain(.28)
+).atEnd(1, x => x.ply(2))

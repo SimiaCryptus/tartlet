@@ -1,0 +1,18 @@
+setcpm(112/4)
+
+// The four chords: C, G, Am, F. Every song you know. Probably this one too
+chords: note("<[c3,e3,g3] [b2,d3,g3] [a2,c3,e3] [a2,c3,f3]>").struct("x ~ x x ~ x x ~")
+  .s("triangle").timbre("bright").body("guitar").bodymix(.3)
+  .decay(.3).sustain(.2).release(.2).gain(.24)
+bass: note("<c2 g1 a1 f1>").struct("x ~ ~ x x ~ ~ ~")
+  .s("sine").shape(.15).decay(.3).sustain(.4).release(.1).gain(.45)
+drums: s("bd ~ sd ~ bd bd sd ~, hh*8").gain(.4)
+
+// The singer knows four words and is not afraid to use them
+// The syllables carry the same weights as the notes
+singer: note("<[e4@3 e4 g4@2 e4@2] [d4@4 b3@4] [c4@2 e4@2 a4@2 g4@2] [f4@4 ~@4]>")
+  .s("voice").syl("<[ba@3 bee i@2 nid@2] [yoo@4 _@4] [oh@2 oh@2 yeh@2 ba@2] [bee@4 ~@4]>")
+  .voicetype("tenor").mono(1).vglide(.08).attack(.05).release(.5).room(.3).gain(.3)
+
+// A tambourine, because the producer said so
+tambourine: s("[~ hh]*4").hpf(6000).gain(.18)

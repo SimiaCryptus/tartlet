@@ -1,0 +1,363 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "biomes",
+  "name": "Seasons of the Earth",
+  "description": "Six biomes through four seasons: tundra, boreal forest, temperate forest, grassland, desert and tropical rainforest, each heard in spring, summer, autumn and winter. Every sketch paints its place with ambiences, creatures and weather, and its season with key, tempo and texture: thaw and birdsong, long bright days, falling leaves and storms, then the hush of cold. In the rainforest, the seasons follow flowering, the monsoon, fruiting and the dry season. Each piece is a short journey of one and a half to two and a half minutes: it opens, develops, returns, slows and comes to rest instead of looping.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Nature",
+  "tags": [
+    "nature",
+    "biomes",
+    "seasons",
+    "ambience",
+    "spatial"
+  ],
+  "exportedAt": "2026-11-04T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "tundra-spring",
+      "name": "Tundra · Spring Thaw",
+      "description": "Meltwater drips off the ice, a stream finds its way and geese return far overhead, under glassy D lydian chords. About two minutes: from the first drips to bright light on the ice, then back to the thaw.",
+      "category": "Tundra",
+      "tags": [
+        "tundra",
+        "spring",
+        "66 bpm",
+        "D lydian"
+      ],
+      "file": "biomes/tundra-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "tundra-summer",
+      "name": "Tundra · Midnight Sun",
+      "description": "The sun never sets: insects over the bogs, a plover calling, a herd on the move far off and a lilting folk tune in E major. About two minutes, from a hazy dawn to a dusk that never quite falls.",
+      "category": "Tundra",
+      "tags": [
+        "tundra",
+        "summer",
+        "80 bpm",
+        "E major"
+      ],
+      "file": "biomes/tundra-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "tundra-autumn",
+      "name": "Tundra · First Frost",
+      "description": "The wind rises, cranes leave for the south and footsteps crunch on frozen moss while a choir sings slow A minor chords. About two minutes, with the wind building section by section.",
+      "category": "Tundra",
+      "tags": [
+        "tundra",
+        "autumn",
+        "60 bpm",
+        "A minor"
+      ],
+      "file": "biomes/tundra-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "tundra-winter",
+      "name": "Tundra · Polar Night",
+      "description": "Endless dark: a low drone, hissing snow and a cold wind, the aurora drifting overhead in slow glassy tones and sea ice cracking far away. About two and a half minutes; the drone opens as the aurora rises and closes again with the night.",
+      "category": "Tundra",
+      "tags": [
+        "tundra",
+        "winter",
+        "44 bpm",
+        "C minor"
+      ],
+      "file": "biomes/tundra-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "taiga-spring",
+      "name": "Boreal Forest · Snowmelt Woods",
+      "description": "A stream runs high with snowmelt, a woodpecker drums in the pines and a cuckoo calls while a fiddle greets the returning light. About two minutes: the fiddle tune is played twice with first and second endings, then the woods settle.",
+      "category": "Boreal Forest",
+      "tags": [
+        "taiga",
+        "spring",
+        "84 bpm",
+        "G major"
+      ],
+      "file": "biomes/taiga-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "taiga-summer",
+      "name": "Boreal Forest · Loon Lake",
+      "description": "Long evenings by a northern lake: lapping water, insects in the reeds, a loon wailing across the water and a gentle guitar in A. About two minutes, from evening into the short northern night.",
+      "category": "Boreal Forest",
+      "tags": [
+        "taiga",
+        "summer",
+        "72 bpm",
+        "A major"
+      ],
+      "file": "biomes/taiga-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "taiga-autumn",
+      "name": "Boreal Forest · Larch Gold",
+      "description": "Golden larches in light rain: a bull elk bugles across the valley, leaves tick down, a cello holds the roots and a piano wanders in D dorian. About two minutes, ending with rain and the elk alone.",
+      "category": "Boreal Forest",
+      "tags": [
+        "taiga",
+        "autumn",
+        "68 bpm",
+        "D dorian"
+      ],
+      "file": "biomes/taiga-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "taiga-winter",
+      "name": "Boreal Forest · Snow Under Spruce",
+      "description": "Footsteps in deep snow, wind muffled by the spruce, an owl hooting from the dark and a hushed choir under falling bell-flakes. About two and a half minutes: walking, stopping to listen, then walking on.",
+      "category": "Boreal Forest",
+      "tags": [
+        "taiga",
+        "winter",
+        "54 bpm",
+        "D minor"
+      ],
+      "file": "biomes/taiga-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "temperate-spring",
+      "name": "Temperate Forest · Bluebell Morning",
+      "description": "Headphones on: a dawn chorus placed all around you, a soft shower, a pastoral flute and a harp in C major. About two minutes: the flute tune is heard twice, answered by the harp in the rain, and closes on a cadence before the birds take over again.",
+      "category": "Temperate Forest",
+      "tags": [
+        "temperate forest",
+        "spring",
+        "92 bpm",
+        "C major"
+      ],
+      "file": "biomes/temperate-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "temperate-summer",
+      "name": "Temperate Forest · Green Canopy",
+      "description": "A lazy afternoon under thick leaves: insects, a brook and an oriole flitting overhead, with a soft swung groove and Rhodes chords in F. About a minute and three quarters, with drum fills at the end of each section.",
+      "category": "Temperate Forest",
+      "tags": [
+        "temperate forest",
+        "summer",
+        "96 bpm",
+        "F major"
+      ],
+      "file": "biomes/temperate-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "temperate-autumn",
+      "name": "Temperate Forest · Falling Leaves",
+      "description": "An autumn waltz in A minor: gusting wind, leaves skittering past, a far-off crow and a bowed melody over guitar. About two minutes; the melody returns an octave higher in the rain before the gusts carry it off.",
+      "category": "Temperate Forest",
+      "tags": [
+        "temperate forest",
+        "autumn",
+        "3/4",
+        "A minor"
+      ],
+      "file": "biomes/temperate-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "temperate-winter",
+      "name": "Temperate Forest · Bare Branches",
+      "description": "Inside by the fire while wind moves through bare branches outside: a sparse piano in G minor, soft chords and a winter robin at the window. About two minutes, ending in the embers.",
+      "category": "Temperate Forest",
+      "tags": [
+        "temperate forest",
+        "winter",
+        "58 bpm",
+        "G minor"
+      ],
+      "file": "biomes/temperate-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "grassland-spring",
+      "name": "Grassland · Prairie Bloom",
+      "description": "Wind in the new grass and a meadowlark singing, with a banjo roll, a fiddle and a bouncing bass in D. About a minute and a half: verse and chorus twice, with a turnaround and then a break, and the fiddle closing on the tonic.",
+      "category": "Grassland",
+      "tags": [
+        "grassland",
+        "spring",
+        "108 bpm",
+        "D major"
+      ],
+      "file": "biomes/grassland-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "grassland-summer",
+      "name": "Grassland · Thunderhead",
+      "description": "A summer storm on the plains, about a minute and a half: heat and insects, gathering wind and distant thunder, the downpour as the tempo pushes forward, then the air clearing and settling.",
+      "category": "Grassland",
+      "tags": [
+        "grassland",
+        "summer",
+        "96 bpm",
+        "E minor",
+        "storm"
+      ],
+      "file": "biomes/grassland-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "grassland-autumn",
+      "name": "Grassland · Harvest Moon",
+      "description": "A bonfire after the harvest: crickets in the stubble, a strummed guitar and a harmonica crying the blues in A. About two minutes, with two choruses of harmonica before the fire burns down.",
+      "category": "Grassland",
+      "tags": [
+        "grassland",
+        "autumn",
+        "76 bpm",
+        "A blues"
+      ],
+      "file": "biomes/grassland-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "grassland-winter",
+      "name": "Grassland · Wind over the Steppe",
+      "description": "A frozen steppe: a hard wind and blowing snow, overtone singing, a horse-head fiddle and hooves trotting through the drifts. About two minutes, from blizzard to blizzard, with a rider passing through.",
+      "category": "Grassland",
+      "tags": [
+        "grassland",
+        "winter",
+        "64 bpm",
+        "steppe",
+        "overtones"
+      ],
+      "file": "biomes/grassland-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "desert-spring",
+      "name": "Desert · Superbloom",
+      "description": "After rare rain the desert flowers: drips from the cactus, bees in the blossoms, a wren, and an oud and flute in bright E lydian. About a minute and three quarters; the flute closes on the tonic at dusk.",
+      "category": "Desert",
+      "tags": [
+        "desert",
+        "spring",
+        "88 bpm",
+        "E lydian"
+      ],
+      "file": "biomes/desert-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "desert-summer",
+      "name": "Desert · Mirage",
+      "description": "Midday heat: hot wind and cicadas, a darbuka in maqsum, a wavering pad like heat over sand and an ornamented ney. About a minute and a half, the ney returning an octave higher before the haze swallows it.",
+      "category": "Desert",
+      "tags": [
+        "desert",
+        "summer",
+        "100 bpm",
+        "E phrygian dominant"
+      ],
+      "file": "biomes/desert-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "desert-autumn",
+      "name": "Desert · Dust Devils",
+      "description": "Headphones on: gusts across the mesa, a dust devil spinning around your head, a coyote far away and a twangy guitar in A minor. About a minute and three quarters, ending with the coyote alone.",
+      "category": "Desert",
+      "tags": [
+        "desert",
+        "autumn",
+        "84 bpm",
+        "A minor",
+        "spatial"
+      ],
+      "file": "biomes/desert-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "desert-winter",
+      "name": "Desert · Cold Stars",
+      "description": "A clear, freezing desert night: a small fire, a still drone, stars twinkling in random high notes and a slow oud in D. About two minutes; the stars come out, the oud plays by the fire and the stars have the last word.",
+      "category": "Desert",
+      "tags": [
+        "desert",
+        "winter",
+        "52 bpm",
+        "D minor"
+      ],
+      "file": "biomes/desert-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "rainforest-spring",
+      "name": "Rainforest · Canopy in Flower",
+      "description": "The flowering season: birds and parrots high in the canopy, frogs clicking below, a bright marimba and hand drums in G. About a minute and a half, the marimba climbing an octave in the second half.",
+      "category": "Tropical Rainforest",
+      "tags": [
+        "rainforest",
+        "spring",
+        "flowering",
+        "104 bpm",
+        "G major"
+      ],
+      "file": "biomes/rainforest-spring.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "rainforest-summer",
+      "name": "Rainforest · Monsoon",
+      "description": "The wet season: a downpour on the leaves, water dripping everywhere, rolling thunder and a deep, slow groove in D minor. About a minute and a half, from gathering clouds to a last drizzle.",
+      "category": "Tropical Rainforest",
+      "tags": [
+        "rainforest",
+        "summer",
+        "monsoon",
+        "90 bpm",
+        "D minor"
+      ],
+      "file": "biomes/rainforest-summer.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "rainforest-autumn",
+      "name": "Rainforest · Fruiting Season",
+      "description": "Trees heavy with fruit: howler monkeys roaring at dusk, a toucan, insects, and a playful marimba over hand drums in A minor. About a minute and a half, with the howlers breaking into the groove before night falls.",
+      "category": "Tropical Rainforest",
+      "tags": [
+        "rainforest",
+        "autumn",
+        "fruiting",
+        "112 bpm",
+        "A minor"
+      ],
+      "file": "biomes/rainforest-autumn.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": "rainforest-winter",
+      "name": "Rainforest · Dry Season Dawn",
+      "description": "The dry season: morning mist, a low stream, gibbons singing their rising duet and a plucked line in E minor pentatonic. About two minutes, from mist back into mist.",
+      "category": "Tropical Rainforest",
+      "tags": [
+        "rainforest",
+        "winter",
+        "dry season",
+        "70 bpm",
+        "E minor"
+      ],
+      "file": "biomes/rainforest-winter.tartlet",
+      "savedAt": "2026-11-04T12:00:00.000Z"
+    }
+  ]
+}

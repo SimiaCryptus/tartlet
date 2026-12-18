@@ -1,0 +1,185 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "shrinkwrapped",
+  "name": "Shrinkwrapped Insanity",
+  "description": "Crazy Shit, vacuum-sealed and shipped straight into your skull: breaks scrambled while the hats hop between your ears, bubble wrap popping all around your head, a cat opera with a tomcat circling you, a microwave choir whose robot rides a turntable around you, a polka split by partials under a circling air-raid siren, Chebyshev curves with a different filter in each ear, fractal melodies hopping on Thue-Morse, five tempos placed around the room, a hook hidden in noise, a talking toaster in surround and a delta-wave meltdown to finish. Every sketch is now a whole piece of roughly a minute and a half to two minutes: one song line names its sections, each track says where it plays, fills land at the ends of sections and the piece stops on its own. Nothing here is tasteful, and almost nothing stays in the middle. Each sketch explains its trick in the comments. Headphones on, volume sensible.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "experimental",
+    "binaural",
+    "headphones",
+    "glitch",
+    "absurd"
+  ],
+  "exportedAt": "2026-11-18T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "vacuum-sealed",
+      "name": "Vacuum Sealed",
+      "description": "One break, scrambled, hurried and bit-crushed differently every bar, while hats hop between your ears on a seeded coin flip, a ring-modulated bass swings from side to side on tiny delays and keyless bells strike from random places around your head. Seven sections, about 1 min 50 s, with a doubled fill at the end of every section and the bass jumping an octave in the primed seals.",
+      "category": "Glitch",
+      "tags": [
+        "140 bpm",
+        "C minor",
+        "earswap",
+        "itd",
+        "ringmod"
+      ],
+      "file": "shrinkwrapped/vacuum-sealed.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "bubble-wrap",
+      "name": "Bubble Wrap",
+      "description": "Pops at random places all around your head, near and far, while a roll of plastic unspools from a point into a wide wash and a cheerful tune drifts apart between the ears in cents, wider every bar. Seven sections, about 1 min 45 s: the tune only drifts in the drift and wash sections, and the primed drift moves it up a fifth.",
+      "category": "Space",
+      "tags": [
+        "110 bpm",
+        "C major",
+        "azimuth",
+        "icorr",
+        "earsh"
+      ],
+      "file": "shrinkwrapped/bubble-wrap.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "cat-in-a-box",
+      "name": "Cat in a Box",
+      "description": "Headphones on: a soprano who can only say meow sings straight ahead, a gravelly tomcat prowls in a slow circle around your head, the pizzicato sends its lows and highs to different ears and the purr sits diffusely all around your skull. An overture, aria, duet, a wilder second aria and a coda, about 1 min 50 s.",
+      "category": "Voices",
+      "tags": [
+        "66 bpm",
+        "C major",
+        "azimuth",
+        "earsplit",
+        "iphase"
+      ],
+      "file": "shrinkwrapped/cat-in-a-box.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "microwave-orbit",
+      "name": "Microwave Orbit",
+      "description": "The choir that thinks it is a kitchen appliance, now with a turntable: a robot tenor rides once around your head every two bars, the magnetron hum rolls inside your skull and the timer dings hop from ear to ear. Preheat, defrost, two rounds of cooking and a final ding, about 1 min 50 s.",
+      "category": "Voices",
+      "tags": [
+        "70 bpm",
+        "C major",
+        "azimuth",
+        "irate",
+        "ild"
+      ],
+      "file": "shrinkwrapped/microwave-orbit.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "polka-between-the-ears",
+      "name": "Polka Between the Ears",
+      "description": "The world's fastest polka, with its accordion split by partials so neither ear hears the whole thing, a tune that hops between your ears, an air-raid siren circling overhead and a rumble that opens from a point into a wash as the sky falls. A repeated oom-pah with two endings, the sky, a last polka and a fall that slows to a crawl, about 1 min 45 s. The phase rotation reaches 2.9 Hz in the last bar, so the player asks before playing, as with any steady pulse.",
+      "category": "Absurd",
+      "tags": [
+        "220 bpm",
+        "C major",
+        "earsplit",
+        "earswap",
+        "elevation"
+      ],
+      "file": "shrinkwrapped/polka-between-the-ears.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "chebyshevs-headache",
+      "name": "Chebyshev's Headache",
+      "description": "A sine tune leaps up the harmonic series through a new Chebyshev curve each bar while each ear has its own low-pass sweeping the other way, over a folded bass whose phase rolls inside your head and rectified drums split lows from highs. Lead and fold sections take turns, the primed lead is driven harder, about 1 min 40 s.",
+      "category": "Distortion",
+      "tags": [
+        "96 bpm",
+        "A minor",
+        "curve",
+        "lcutoff",
+        "rcutoff"
+      ],
+      "file": "shrinkwrapped/chebyshevs-headache.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "fractal-ears",
+      "name": "Fractal Ears",
+      "description": "A melody grown by rewriting rules hops between your ears on the Thue-Morse sequence, the hats are placed evenly around your head by the van der Corput sequence, toms on the primes step around you by the ruler sequence and a Collatz bass has a different brightness in each ear. Seed, grow, prune, grow again, bloom and stop, about 1 min 35 s.",
+      "category": "Generators",
+      "tags": [
+        "140 bpm",
+        "C phrygian dominant",
+        "lsys",
+        "ints",
+        "azimuth"
+      ],
+      "file": "shrinkwrapped/fractal-ears.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "tempo-soup-in-the-round",
+      "name": "Tempo Soup in the Round",
+      "description": "One figure at five speeds at once, every note struck from its own place around the room, all crashing into the same note every sixteen bars, while two drummers who disagree stand at either ear and drift apart. The drummers start alone, two rounds of soup meet under a crash and the room slows to a stop, about 1 min 50 s.",
+      "category": "Processes",
+      "tags": [
+        "100 bpm",
+        "C minor pentatonic",
+        "converge",
+        "phase",
+        "azimuth"
+      ],
+      "file": "shrinkwrapped/tempo-soup-in-the-round.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "ghost-in-the-shrinkwrap",
+      "name": "Ghost in the Shrinkwrap",
+      "description": "The off-beat hiss carries a hook that exists only between your ears (Huggins pitch), a frozen synth hints at it, a pad steps from the centre of your head to all around it and crushed clicks wander around the room. The hiss starts alone, the hint section tells you what to listen for, and the ghost returns twice more before the hiss is left on its own, about 1 min 35 s. The hidden hook is faint and differs between listeners.",
+      "category": "Dichotic",
+      "tags": [
+        "120 bpm",
+        "A minor",
+        "dichotic",
+        "iphase",
+        "spectral"
+      ],
+      "file": "shrinkwrapped/ghost-in-the-shrinkwrap.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "talking-toaster-surround",
+      "name": "Talking Toaster, Surround",
+      "description": "Breakfast in surround: a saw bass that talks in syllables in front of you, a radio muttering behind the bread bin on your right, a kettle on your left whose whistle throbs five times a second, a toaster popping right behind you and a robot announcing from above that the toast is ready. The morning starts with the radio alone, the kettle and the toaster take turns, and the announcement ends it, about 1 min 35 s. The kettle pulses at 5 Hz, so the player asks before playing, as with any steady pulse.",
+      "category": "Absurd",
+      "tags": [
+        "110 bpm",
+        "C minor",
+        "azimuth",
+        "isochronic",
+        "occlude"
+      ],
+      "file": "shrinkwrapped/talking-toaster-surround.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    },
+    {
+      "id": "delta-meltdown",
+      "name": "Delta Meltdown",
+      "description": "The end of the album: one innocent piano phrase melted four ways, four bars each, over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning. The phrase returns plain once more, then the piano falls silent and the room slows down around the drone and a clock ticking somewhere behind you, about 1 min 40 s. The air of the room is wide and diffuse.",
+      "category": "Spectral",
+      "tags": [
+        "60 bpm",
+        "F major",
+        "binaural",
+        "delta",
+        "spectral"
+      ],
+      "file": "shrinkwrapped/delta-meltdown.tartlet",
+      "savedAt": "2026-11-18T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+setcpm(40/4)
+
+// In his house at R'lyeh dead Cthulhu waits dreaming: a 2 Hz binaural drone, below the 3-30 Hz warning range
+drone: note("<c1 c1 ab0 bb0>").slow(4).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.26)
+
+// A drowned choir breathing slowly, heard through stone and water
+choir: note("<[c3,eb3,g3] [ab2,c3,eb3] [f2,ab2,c3] [g2,b2,d3]>").slow(2)
+  .s("choir").syl("<oo ah oo oh>").occlude(.5).attack(3).release(4).space("church").gain(.22)
+
+// His dreams reach out: glass notes circling your head once every sixteen bars, a little below
+dreams: n(irand(6).segment(4)).scale("C:phrygian").transpose(12)
+  .degradeBy(.6).seed("dreams")
+  .s("triangle").timbre("glass").decay(1.5).sustain(0).release(2)
+  .azimuth(saw.range(-180, 180).slow(16)).elevation(-20).distance(3).posglide(.5).room(.6).gain(.08)
+
+// The water pressing in on every side: unrelated brown noise in each ear
+pressure: s("brown").slow(8).icorr(.1).lpf(500).gain(.08)
+
+// A sleeper's breath, very slow
+breath: s("pink").slow(2).hpf(200).lpf(600).attack(4).release(5).gain(.03)

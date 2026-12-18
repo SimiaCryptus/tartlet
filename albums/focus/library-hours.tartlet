@@ -1,0 +1,27 @@
+setcpm(60/4)
+song("intro@8 reading@24 lull@8 reading'@24 outro@8", "once")
+tempomap("0:15 64:15 72:12")
+
+// The hush of a big reading room: soft brown noise and a slow clock
+air: s("brown").slow(8).lpf(600).gain(.08)
+clock: s("tick*2").lpf(4000).pan(.7).gain(.1)
+
+// Sparse piano: a few seeded notes from the pentatonic, never the same twice.
+// It plays only while reading; the primed section draws a fresh set of phrases.
+piano: n(irand(8).segment(4)).scale("D:minor pentatonic").transpose(12)
+  .degradeBy(.5).seed("library")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(1.2).sustain(.1).release(1.5)
+  .room(.6).size(.8).gain(.28)
+  .sections("reading")
+
+// Warm chords, two bars each: Fmaj7, Dm9, Bbmaj7, Cadd9.
+// One long swell over the whole piece: in through the intro, away in the outro.
+chords: note("<[f3,a3,c4,e4] [d3,f3,a3,e4] [bb2,d3,f3,a3] [c3,e3,g3,d4]>").slow(2)
+  .s("sine").fm(.6).fmh(2)
+  .attack(1).release(3).lpf(1400).room(.7)
+  .gain(env("0 .2@6 0", "song"))
+
+// Now and then a chair creaks in the next aisle, clearer in the lull
+chair: s("~ ~ ~ creak").mask("<0 0 1 0 0 0 0 1>").occlude(.5)
+  .gain(bysec("lull:.16 *:.12"))

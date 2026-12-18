@@ -1,0 +1,21 @@
+setcpm(60/4)
+
+// The sea, wide and heavy
+surf: s("surf").slow(8).intensity(.6).gain(.32)
+
+// The earthshaker: a deep bass swell rising and falling like a wave
+deep: note("<d1 d1 bb0 c1>").slow(2).s("sawtooth").unison(3).detune(.3)
+  .lpf(sine.range(150, 600).slow(8)).attack(2).sustain(1).release(3).gain(.3)
+
+// A conch horn calling across the water
+conch: note("<[a3@3 d4] ~ [c4@3 a3] ~>").s("sawtooth").timbre("reed").vowel("o")
+  .attack(.3).sustain(.7).release(1).lpf(1500).space("hall").gain(.22)
+
+// Light dancing on the waves
+glints: n("<[0 ~ 4 ~] [~ 2 ~ 5] [7 ~ ~ 4] [~ 2 ~ ~]>").scale("D:dorian").transpose(12)
+  .s("triangle").timbre("glass").decay(.5).sustain(0).release(1)
+  .pan(sine.slow(8)).delay(.4).delaytime(3/8).delayfeedback(.5).gain(.16)
+
+pad: note("<[d3,a3,e4] [d3,a3,f4] [bb2,f3,d4] [c3,g3,e4]>").slow(2)
+  .s("sawtooth").unison(4).detune(.3)
+  .attack(2).release(4).lpf(1100).room(.8).size(.9).gain(.14)

@@ -1,0 +1,19 @@
+setcpm(116/4)
+
+// Open-source stock audio clips (see ./clips/open/CREDITS.md)
+importClip("horn", "./clips/open/matatu-horn.wav", "d4")
+importClip("cowbell", "./clips/open/cowbell.wav")
+importClip("applause", "./clips/open/applause.wav")
+
+song("groove@3 ovation")
+
+// Polyrhythmic cowbell & drum groove
+drums: s("bd ~ [~ bd] ~, ~ sd ~ [sd ~], hh*8").gain(.8)
+bell: s("cowbell(5,8)").gain(.55)
+
+// Calibrated Pararira Matatu horn melodies & bass stabs
+lead: n("0 ~ 2 3 5 ~ 3 2").scale("D4:dorian").s("horn").room(.35).gain(.72)
+bass: note("d2 ~ f2 g2").s("horn").lpf(900).gain(.75)
+
+// Concert hall applause on the turnaround
+crowd: s("applause ~ ~ ~").gain(.5).sections("ovation")

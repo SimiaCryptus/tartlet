@@ -1,0 +1,17 @@
+setcpm(60/4)
+
+// The wind through the bones: the same noise in both ears, one ear phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear the old theme
+bones: s("white*4").dichotic("<[440 523 659 523] [392 494 587 494] [349 440 523 440] [330 415 494 415]>")
+  .dichoticq(30).attack(.02).sustain(1).release(.05).gain(.14)
+
+// A quiet hint: the first bar hummed, once every four bars
+hint: note("<[a4 c5 e5 c5] ~ ~ ~>").s("hum").attack(.05).release(.3).gain(.08)
+
+// The hall at night: a ticking clock on the right, a guard's footsteps beyond the wall
+clock: s("tick ~ tick ~").azimuth(70).distance(5).space("church").gain(.05)
+guard: s("step ~ ~ ~ step ~ ~ ~").azimuth(-110).distance(6).occlude(.6).gain(.1)
+creak: s("~ ~ ~ creak").mask("<0 0 1 0 0 0 0 1>").elevation(40).distance(4).gain(.1)
+
+// A low, still drone for the skeletons
+drone: note("[a1,e2]").slow(8).s("sine").attack(4).sustain(1).release(6).gain(.18)

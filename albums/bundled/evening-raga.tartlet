@@ -1,0 +1,42 @@
+setcpm(72/4)
+song("alap@8 jor@8 gat@16 jhala@8 tihai@2", "once")
+// The raga gathers speed from the slow alap to the racing jhala
+tempomap("0:14 8:16 16:18 32:20 40:24 42:18")
+
+// Raga Yaman: the lydian colour of the raised fourth
+// Tanpura: pa, sa, sa, low sa, ringing on and on
+tanpura: note("g2 c3 c3 c2").slow(2).s("sawtooth").timbre("bright")
+  .unison(2).detune(.08).attack(.01).decay(2).sustain(.4).release(2.5)
+  .lpf(1800).room(.6).gain(.22)
+
+// Alap: the sitar explores the phrases slowly, without a pulse
+alap: n("<[-1 1 2@2 1 2 3@2] [4@4 3 2 1 2] [3 4 5 6 7@2 6 5] [4 3 2 1 0@4]>").slow(2)
+  .scale("C:lydian").transpose(12)
+  .s("sawtooth").timbre("bright").mono(1).glide(.15)
+  .vib(6).vibdepth(.2).penv(1).pdecay(.03)
+  .attack(.003).decay(.8).sustain(.4).release(.5)
+  .lpf(3200).pan(.55).room(.6).gain(.26)
+  .sections("alap")
+
+// Sitar: phrases that climb ni re ga, then fall back home; doubled in the jhala
+sitar: n("<[-1 1 2@2 1 2 3@2] [4@4 3 2 1 2] [3 4 5 6 7@2 6 5] [4 3 2 1 0@4]>")
+  .scale("C:lydian").transpose(12)
+  .ply(bysec("jhala:2 *:1"))
+  .s("sawtooth").timbre("bright").mono(1).glide(.1)
+  .vib(6).vibdepth(.15).penv(1).pdecay(.03)
+  .attack(.003).decay(.5).sustain(.4).release(.3)
+  .lpf(3500).pan(.55).room(.5).gain(.28)
+  .sections("jor gat jhala")
+
+// Tihai: one phrase played three times, landing on sa
+tihai: n("<[[2 1 0] [2 1 0] [2 1 0] ~] 0>")
+  .scale("C:lydian").transpose(12)
+  .s("sawtooth").timbre("bright").penv(1).pdecay(.03)
+  .attack(.003).decay(.5).sustain(.4).release(1.5)
+  .lpf(3500).pan(.55).room(.5).gain(.3)
+  .sections("tihai")
+
+// Tabla: bayan below, dayan and rim above, from the gat onward
+tabla: s("lt ht [~ ht] ht, ~ ~ rim ~, ~ [~ lt] ~ ~")
+  .speed(1.2).sometimesBy(.2, x => x.ply(2)).room(.3).gain(.42)
+  .sections("gat jhala tihai")

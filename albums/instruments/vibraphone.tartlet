@@ -1,0 +1,9 @@
+setcpm(92/4)
+
+// The patch: FM bars with a long ring and a motor tremolo
+const vibes = (x) => x.s("sine").fm(2).fmh(4).trem(5.5).tremdepth(.35)
+  .attack(.002).decay(2).sustain(0).release(1.6).room(.4)
+
+// Reference: a pentatonic run, a broken chord, two ringing dyads and a falling line
+reference: note("<[f4 g4 a4 c5 d5 f5 d5 c5] [a4 c5 e5 g5 e5 c5 a4 g4] [[f4,a4]@4 [g4,c5]@4] [f5 ~ d5 ~ c5 ~ a4 ~]>")
+  .vibes().gain(.24)

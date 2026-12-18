@@ -1,0 +1,22 @@
+setcpm(110/4)
+song("intro@4 pop@8 drift@8 pop'@8 drift'@8 wash@8 outro@4", "once")
+
+// Bubble wrap: pops at random places all around your head, some close, some far
+pops: s("click*16?0.6").speed(rand.range(.6, 2))
+  .azimuth(rand.range(-180, 180)).elevation(rand.range(-30, 60)).distance(rand.range(.6, 3))
+  .seed("pop").gain(bysec("intro:.2 outro:.2 *:.3"))
+
+// The roll unspooling: identical noise in both ears, a point, opening over each section into a wash
+unroll: s("pink").icorr(env("1 .05", "section")).hpf(saw.range(400, 5000)).gain(.05)
+  .sections("intro drift wash")
+
+// A cheerful tune whose ears drift apart in cents: 4, 12, 30, then a seasick 60
+// The primed drift lifts it a fifth
+tune: n("0 2 4 7 4 2 0 -1").scale("C:major").transpose(12).s("triangle").timbre("glass")
+  .earsh("<4 12 30 60>").decay(.2).sustain(0).delay(.3).delaytime(3/16).gain(.2)
+  .sections("drift wash").variant(x => x.add(7))
+
+// The kick and bass stay in the middle, pretending nothing is wrong
+kick: s("bd ~ [~ bd] ~").shape(.2).gain(.6).exceptSections("intro outro").atEnd(1, x => x.ply(2))
+bass: note("<c2 a1 f1 g1>").struct("x ~ x ~").s("sine").shape(.2).decay(.3).sustain(.3).gain(.4)
+  .exceptSections("intro")

@@ -1,0 +1,28 @@
+setcpm(108/4)
+
+// The form: the manual alone, the toccata with pedal, the split chords, the toccata again with everything, and a final chord
+song("intro@4 toccata@12 chords@8 toccata'@12 finale@4", "once")
+// The final chord broadens
+tempomap("0:27 36:27 40:18")
+
+// earsplit("harmonics") alternates the partials between the ears: each ear hears a thinner, hollow organ
+// In the primed toccata every note is struck twice
+manual: n("0 4 9 4 7 4 9 4").add("<0 -1 -2 -3>").scale("D:minor").transpose(12)
+  .s("sawtooth").timbre("organ").earsplit("harmonics")
+  .attack(.005).decay(.15).sustain(.4).release(.1).lpf(3000).space("church").gain(.18)
+  .exceptSections("finale").variant(x => x.ply(2))
+
+// earsplit("bands") sends the chords' lows to one ear and highs to the other
+chords: note("<[d4,f4,a4,d5] [c4,e4,g4,c5] [bb3,d4,f4,bb4] [a3,c4,e4,a4]>").struct("x ~ ~ ~ ~ ~ x ~")
+  .s("sawtooth").timbre("organ").earsplit("bands").splitfreq(600)
+  .attack(.02).sustain(.6).release(.5).lpf(2400).space("church").gain(.14)
+  .sections("chords toccata'")
+
+// The pedal, the same in both ears
+pedal: note("<d2 c2 bb1 a1>").s("sawtooth").timbre("organ").lpf(500)
+  .attack(.05).sustain(.8).release(.6).space("church").gain(.26)
+  .sections("toccata chords")
+
+// The finale: full organ on D major, still split by partials, whole again between your ears
+final: note("[d2,a2,d3,f#3,a3,d4]").slow(4).s("sawtooth").timbre("organ").earsplit("harmonics")
+  .attack(.05).sustain(.8).release(3).lpf(2400).space("church").gain(.12).sections("finale")

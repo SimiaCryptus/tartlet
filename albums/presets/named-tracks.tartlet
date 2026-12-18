@@ -1,0 +1,6 @@
+setcpm(104/4)
+
+drums: s("bd*2, ~ sd, hh*4")
+bass: note(cat("c2 c2", "eb2 eb2", "f2 g2")).s("sawtooth").lpf(600).release(.15)
+lead: seq(note("g3"), note("bb3 c4"), note("~ d4")).s("square").gain(.25).release(.05)
+$: s(cat("rim*2", silence, "cp")).gain(.5).label("fills")

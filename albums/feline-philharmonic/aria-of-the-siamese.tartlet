@@ -1,0 +1,22 @@
+setcpm(96/3)
+
+// Open-source cat recordings from Wikimedia Commons (see ./clips/open/CREDITS.md)
+importClip("siamese", "./clips/open/siamese.wav", "g4")
+importClip("shorthair", "./clips/open/british-shorthair.wav", "c4")
+importClip("pleading", "./clips/open/pleading-cat.wav", "eb4")
+importClip("purr", "./clips/open/cat-purr.wav", "c3")
+importClip("applause", "./clips/open/applause.wav")
+
+song("overture aria climax brava")
+
+// Siamese soprano lead aria
+aria: note("<g4 ab4 g4> <f4 eb4 d4> <eb4 g4 c5> <b4 ~ g4>").s("siamese").room(.55).gain(.75).sections("aria climax brava")
+
+// British Shorthair & Pleading Cat waltz accompaniment (oom-pah-pah)
+chords: note("~ [c4,eb4] [c4,eb4]").s("<shorthair pleading>").room(.5).gain(.55)
+
+// Whiskers purr continuo bass
+bass: note("<c3 f2 g2 c3> ~ ~").s("purr").lpf(1100).room(.4).gain(.8)
+
+// Curtain call applause
+curtain: s("applause ~ ~").gain(.45).sections("brava")

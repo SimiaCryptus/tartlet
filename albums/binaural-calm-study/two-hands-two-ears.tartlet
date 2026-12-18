@@ -1,0 +1,25 @@
+setcpm(66/4)
+
+// About four minutes; each primed pass reseeds the melody, so the hands never repeat a phrase
+song("intro@4 hands@16 hands'@16 rest@8 hands''@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:16.5 60:16.5 68:12")
+
+// One seeded melody, and a soft felt touch, named once
+const melody = n(irand(8).segment(8)).scale("A:minor pentatonic")
+const felt = (x) => x.s("triangle").timbre("soft")
+  .attack(.005).decay(1).sustain(.05).release(1.2).room(.6)
+
+// ild makes the right ear louder; earswap flips it, so the hands trade ears every four bars
+// The right hand joins after the intro and leaves before the outro
+right: melody.transpose(12).degradeBy(.6).felt()
+  .ild(6).earswap("<0 0 0 0 1 1 1 1>").seed("hands").gain(.22)
+  .exceptSections("intro rest outro")
+// The left hand plays throughout, resting with the right in the middle
+left: melody.transpose(-12).undegradeBy(.3).felt()
+  .ild(6).earswap("<1 1 1 1 0 0 0 0>").seed("hands").gain(.2)
+  .exceptSections("rest")
+
+// A held fifth, the same in both ears, and a stream far off
+drone: note("[a1,e2]").slow(8).s("sine").attack(3).sustain(1).release(4).gain(.14)
+stream: s("stream").slow(4).distance(5).gain(.12)

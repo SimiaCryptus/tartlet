@@ -1,0 +1,18 @@
+setcpm(96/4)
+
+// Every two bars the song lifts a half step, whether it needs to or not
+// After sixteen bars it is a fifth higher, then loops back down as if nothing happened
+const lift = "<0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7>"
+
+// The ballad itself: one phrase over C and F, which is all it ever had
+melody: note("<[g4@3 a4 c5@4] [a4@2 g4@2 e4@4]>").add(lift)
+  .s("sawtooth").unison(2).detune(10).lpf(2400).vib(5).vibdepth(.1)
+  .attack(.04).sustain(.7).release(.4).room(.4).gain(.2)
+chords: note("<[c3,e3,g3] [f3,a3,c4]>").add(lift)
+  .s("sawtooth").unison(4).detune(20).lpf(1500).attack(.4).sustain(.9).release(1).room(.5).gain(.12)
+bass: note("<c2 f2>").add(lift).s("sine").attack(.05).sustain(.8).release(.5).gain(.36)
+
+// A drum fill announces every change, and a crash confirms it
+drums: s("bd ~ sd ~, hh*8").gain(.4)
+fill: s("<~ [~ ~ ~ [lt mt ht ht]]>").gain(.4)
+crash: s("<cr ~>").room(.5).gain(.32)

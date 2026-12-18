@@ -1,0 +1,33 @@
+setcpm(56/4)
+
+// An intro on the drone and chords, two choruses, a coda and one last chord, slowing at the end
+song("intro@4 ballad@8 ballad'@8 coda@3 last@1", "once")
+tempomap("0:14 20:14 24:9")
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, so a slow beat forms between them
+// One arc over the whole song: it rises, holds and fades out by the end
+// Fmaj7, Dm7, Gm7, C7
+drone: note("<f1 d1 g1 c1>").s("sine").binaural(2)
+  .attack(3).sustain(1).release(4).gain(env("0 .24@6 0", "song"))
+
+// Sparse piano, a few notes gently left out
+piano: n("<[2 ~ 4 ~] [~ 6 ~ 4] [3 ~ ~ 5] [~ 4 ~ 2]>").scale("F:major").transpose(12)
+  .degradeBy(.25).seed("last-call")
+  .s("triangle").timbre("soft").attack(.005).decay(1.5).sustain(.1).release(2)
+  .room(.6).size(.85).gain(.24).sections("ballad")
+
+// The chords play throughout; each section restarts them, so the last bar is Fmaj7
+chords: note("<[e3,a3,c4] [c3,f3,a3] [f3,bb3,d4] [e3,bb3,d4]>")
+  .s("triangle").timbre("soft").attack(1).sustain(.5).release(3).lpf(900)
+  .room(bysec("intro:.7 coda:.75 last:.85 *:.6")).gain(.16)
+
+// Soft brushes, centred
+brushes: s("pink*4").hpf(2500).lpf(6000).decay(.15).sustain(0).swing(4).gain(.04)
+  .sections("ballad")
+
+// A tenor sax far across the empty room; on the second chorus it walks closer
+sax: note("<[a4@3 g4 f4@4] ~ [d5@2 c5 a4 g4@4] ~>")
+  .s("sawtooth").timbre("reed").vowel("o").lpf(1600).mono(1).glide(.08)
+  .vib(4.5).vibdepth(.15).attack(.1).sustain(.7).release(1)
+  .azimuth(-20).distance(7).room(.8).size(.9).gain(.16)
+  .sections("ballad").variant(x => x.azimuth(-10).distance(3))

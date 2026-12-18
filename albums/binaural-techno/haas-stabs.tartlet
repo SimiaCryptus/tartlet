@@ -1,0 +1,22 @@
+setcpm(130/4)
+
+// 52 cycles, about 1 min 35 s, then a real stop
+song("intro@4 groove@16 break@8 groove'@16 outro@8", "once")
+
+// A centred kick, clap and bass, with no delay at all
+kick: s("bd*4").shape(.2).gain(.8).exceptSections("intro break")
+clap: s("~ cp ~ cp").room(.2).gain(.45).sections("groove")
+  .atEnd(1, x => x.ply(2))
+bass: note("c2 ~ ~ c2 ~ ~ c2 eb2").s("sawtooth").lpf(650).lpq(3)
+  .decay(.15).sustain(.3).release(.05).gain(.45).sections("groove")
+
+// From about 1 to 30 ms the stabs stay on the leading side but grow wider each bar
+// In groove' the order flips and they narrow again
+stabs: note("[c3,eb3,g3,bb3]").struct("~ x ~ ~ ~ x ~ x")
+  .s("sawtooth").unison(2).detune(.15).itd("<1 8 15 25>")
+  .lpf(2200).decay(.2).sustain(0).room(.3).gain(.22)
+  .sections("groove break").variant(x => x.itd("<25 15 8 1>"))
+
+// Under about 0.7 ms the delay moves a sound sideways: the rims swing twice a bar
+rims: s("rim*8").itd(sine.range(-.6, .6).slow(.5)).hpf(1500).gain(.22)
+hats: s("[~ hh]*4").hpf(7000).gain(.25).exceptSections("intro")

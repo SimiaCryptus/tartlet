@@ -1,0 +1,33 @@
+setcpm(116/4)
+song("intro@4 a@16 b@8 a'@16 b'@8 coda@4", "once")
+tempomap("0:29 52:29 56:20")
+
+// Bandoneon chords on the 3-3-2: Dm, Gm, A7, Dm
+bandoneon: note("<[d3,f3,a3] [d3,g3,bb3] [c#3,e3,g3,a3] [d3,f3,a3]>")
+  .struct("x ~ ~ x ~ ~ x ~")
+  .s("sawtooth").timbre("reed").unison(2).detune(.15)
+  .attack(.01).decay(.2).sustain(.3).release(.1)
+  .lpf(2000).pan(.4).gain(.3)
+
+// Marcato bass with a chromatic climb home
+bass: note("<[d2 ~ a1 ~ d2 ~ a1 ~] [g1 ~ d2 ~ g1 ~ d2 ~] [a1 ~ e2 ~ a1 ~ c#2 ~] [d2 ~ a1 ~ d2 [a1 bb1] [b1 c#2] d2]>")
+  .s("triangle").attack(.003).decay(.2).sustain(.2).release(.1).gain(.55)
+  .exceptSections("intro")
+
+// The violin: long, aching notes and a flattened ninth over the A7;
+// it returns an octave higher
+violin: note("<[a4@3 bb4 a4@2 g#4 a4] [d5@4 c5 bb4 a4 g4] [f4@2 e4 f4 g4@2 a4 bb4] [a4@6 ~@2]>")
+  .s("sawtooth").vib(6).vibdepth(.2)
+  .attack(.08).sustain(.7).release(.3)
+  .lpf(3500).pan(.6).room(.5).gain(.28)
+  .sections("a").variant(x => x.add(12))
+
+// The B section: the bandoneon takes the melody
+solo: note("<[d4 e4 f4 g4 a4@2 bb4 a4] [g4@2 bb4 d5 c5@2 bb4 a4] [g4 a4 bb4 c#5 e5@2 d5 c#5] [d5@4 a4@2 f4 d4]>")
+  .s("sawtooth").timbre("reed").vib(5).vibdepth(.15)
+  .attack(.02).sustain(.6).release(.15)
+  .lpf(2600).pan(.45).room(.4).gain(.28)
+  .sections("b").variant(x => x.add(12))
+
+// Knocks on the body of the bandoneon
+knocks: s("rim ~ ~ rim ~ ~ rim ~").lpf(1500).gain(.2)

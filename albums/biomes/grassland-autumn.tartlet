@@ -1,0 +1,25 @@
+setcpm(76/4)
+song("bonfire@4 strum@8 (blues@8)*2 strum'@4 embers@4", "once")
+tempomap("0:19 32:19 36:14")
+
+// Crickets in the stubble, a bonfire crackling
+crickets: s("insect").slow(4).distance(5).gain(.1)
+fire: s("fire").slow(4).intensity(.3).density(8).gain(bysec("bonfire:.22 embers:.14 *:.18"))
+
+// A strummed guitar: A, D, A, E
+guitar: note("<[a2,e3,a3,c#4] [d3,a3,d4,f#4] [a2,e3,a3,c#4] [e2,b2,e3,g#3]>")
+  .struct("x ~ [~ x] ~ x ~ [~ x] ~")
+  .s("triangle").timbre("bright").decay(.3).sustain(0).release(.3).pan(.4)
+  .gain(env(".24 .24@3 .12", "song"))
+  .exceptSections("bonfire")
+bass: note("<a1 d2 a1 e2>").struct("x ~ x ~")
+  .s("sine").decay(.4).sustain(.3).release(.2).gain(.4)
+  .sections("blues strum'")
+
+// The harmonica under the harvest moon
+harp: n("<[~ 4 [5 4] 3] [2 0 ~ ~] [~ 3 [4 3] 2] [0 ~ ~ ~]>").scale("A:blues").transpose(12)
+  .s("sawtooth").timbre("reed").vowel("o")
+  .mono(1).glide(.05).vib(5.5).vibdepth(.3)
+  .attack(.03).sustain(.6).release(.2)
+  .lpf(2600).pan(.65).room(.4).gain(.24)
+  .sections("blues")

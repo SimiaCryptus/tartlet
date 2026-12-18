@@ -1,0 +1,12 @@
+setcpm(100/4)
+
+// The patch: a reedy, never-breathing tone through a narrow vowel
+const pipes = (x) => x.s("sawtooth").timbre("reed").vowel("e")
+  .attack(.02).sustain(1).release(.1).lpf(3200)
+
+// Reference: a tune on the chanter, with a quick grace note in the first bar
+chanter: note("<[a4 ~ [g5 a4] b4 c#5@2 e5@2] [d5@2 c#5 b4 a4@4] [e5 f#5 e5 c#5 b4@2 a4 b4] [c#5@2 b4@2 a4@4]>")
+  .pipes().gain(.2)
+
+// The drones: the same patch, darker, on A and E
+drones: note("[a2,a3,e4]").pipes().lpf(1200).gain(.12)

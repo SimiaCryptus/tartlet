@@ -1,0 +1,13 @@
+setcpm(100/4)
+// one line names the whole structure; "once" stops at the end
+song("intro@4 verse@8 chorus@8 verse'@8 chorus@8 outro@4", "once")
+
+const key = "D:minor"
+
+// each track says where it plays, written relative to its section
+drums: s("bd*2 sd, hh*8").gain(.8).exceptSections("intro outro")
+bass: note("<d2 d2 f2 c2>").s("sawtooth").lpf(600).release(.2).exceptSections("intro")
+pad: note("<[d3,f3,a3] [c3,e3,g3]>").s("triangle").room(.5).gain(.4).sections("intro outro")
+// sections("verse") also plays in verse'
+melody: n("<0 ~ 2 4>").scale(key).s("sine").release(.3).sections("verse")
+lead: n("0 2 4 2 5 4 2 1").scale(key).s("square").gain(.25).release(.05).sections("chorus")

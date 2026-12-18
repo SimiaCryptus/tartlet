@@ -1,0 +1,48 @@
+setcpm(216/4)
+
+// Intro, choruses, breaks, a stride piano solo, choruses, breaks, a faster last chorus up the octave, and a tag
+song("intro@4 (chorus@8)*2 breaks@8 (stride@8)*2 (chorus@8)*2 breaks@8 (chorus'@8)*2 tag@2", "once")
+tempomap("0:54 68:54 68:58 84:58 86:42")
+
+// The changes: C, C, E7, E7, A7, D7, G7, C
+const chords = "<[c3,e3,g3] [c3,e3,g3] [e3,g#3,b3,d4] [e3,g#3,b3,d4] [a2,c#3,e3,g3] [d3,f#3,a3,c4] [g2,b2,d3,f3] [c3,e3,g3,c4]>"
+
+// Piano and claps on the Charleston rhythm
+piano: stack(
+  note("[g2,b2,d3,f3]").struct("x@3 x@5").sections("intro"),
+  note(chords).struct("x@3 x@5").sections("chorus breaks"),
+  note("[c3,e3,g3,a3,c4]").struct("<[x@3 x@5] [x ~ x@2 ~@4]>").sections("tag")
+).s("triangle").timbre("bright")
+  .decay(.3).sustain(.1).release(.2).lpf(2600).gain(.28)
+claps: s("cp").struct("x@3 x@5").room(.2).gain(.25).exceptSections("stride tag")
+
+// Banjo on every beat, tuba on one and three
+banjo: note(chords).struct("x x x x").sections("chorus")
+  .s("triangle").timbre("bright").decay(.1).sustain(0).pan(.3).gain(.14)
+tuba: stack(
+  note("<[g1 d2] [g1 d2] [g1 d2] [g1 b1]>").sections("intro"),
+  note("<[c2 g1] [c2 g1] [e2 b1] [e2 b1] [a1 e2] [d2 a1] [g1 d2] [c2 g1]>").sections("chorus")
+).s("sawtooth").lpf(600).decay(.25).sustain(.3).release(.1).gain(.45)
+
+// Hot cornet with a growl: breaks in the stop-time, up the octave on the last chorus
+cornet: stack(
+  note("<[d5@3 f5@5] [b4@3 d5@5] [g4@3 b4@5] [d5 c5 b4 a4 g4@4]>").sections("intro"),
+  note("<[e5 g5 ~ e5 c5@2 ~@2] [g4 a4 c5 e5 d5@4] [g#4 b4 ~ d5 e5@2 ~@2] [d5 b4 g#4 e4 g#4@4] [a4 c#5 ~ e5 g5@2 e5 c#5] [d5@2 c5 a4 f#4@4] [g4 b4 d5 f5 e5@2 d5 b4] [c5@4 ~@4]>")
+    .sections("chorus").variant(x => x.add(12)),
+  note("<[c5 e5 g5 a5 g5 e5 c5 ~] ~ [e5 g#5 b5 d6 b5 g#5 e5 ~] ~ [a4 c#5 e5 g5 e5 c#5 a4 ~] [d5 f#5 a5 c6 a5 f#5 d5 ~] [g4 b4 d5 f5 g5 f5 d5 b4] [c5@2 ~@6]>").sections("breaks"),
+  note("<[e5 g5 e5 c5 a4 g4 ~ ~] [c5 ~ c6@2 ~@4]>").sections("tag")
+).s("sawtooth").timbre("bright").vowel("a").lpf(3000).vib(6).vibdepth(.12)
+  .attack(.02).sustain(.6).release(.1).pan(.6).room(.3).gain(.24)
+
+// The stride piano solo: bass on one and three, chords on two and four, a running right hand
+strideleft: stack(
+  note("<c2 c2 e2 e2 a1 d2 g1 c2>").struct("x ~ x ~"),
+  note(chords).struct("~ x ~ x")
+).sections("stride")
+  .s("triangle").timbre("bright").decay(.3).sustain(.1).release(.2).lpf(2400).gain(.28)
+strideright: note("<[e5 g5 c6 g5 e5 c5 g4 e5] [g5 a5 g5 e5 c5@4] [g#5 b5 d6 b5 g#5 e5 d5 b4] [d5 e5 d5 b4 g#4@4] [a4 c#5 e5 g5 a5 g5 e5 c#5] [d5 f#5 a5 c6 a5 f#5 d5 c5] [b4 d5 f5 g5 f5 d5 b4 g4] [c5@4 ~@4]>")
+  .sections("stride")
+  .s("triangle").timbre("bright").decay(.25).sustain(.15).release(.15).lpf(3500).gain(.26)
+
+// A crisp kit, brushed under the piano solo
+drums: s("bd ~ bd ~, ~ sd ~ sd, hh*4").gain(bysec("stride:.25 *:.4")).exceptSections("breaks tag")

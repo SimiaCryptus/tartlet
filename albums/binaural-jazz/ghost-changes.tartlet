@@ -1,0 +1,24 @@
+setcpm(96/4)
+
+// Listen first, then the ghosts; the first time the vibraphone reveals them,
+// the second time the bass and ride drop out and the noise is left alone with the kick
+song("intro@4 (ghost@8 1.reveal@8 2.alone@8)*2 coda@3", "once")
+tempomap("0:24 36:24 39:16")
+
+// A centred walking bass and kick: Dm7, G7, Cmaj7, A7
+bass: note("<[d2 f2 a2 c3] [g1 b1 d2 f2] [c2 e2 g2 b2] [a1 c#2 e2 g2]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.46).exceptSections("alone")
+kick: s("bd*4").lpf(200).gain(.26)
+ride: s("rd [rd@2 rd] rd [rd@2 rd]").gain(.18).exceptSections("intro alone")
+
+// The brushes: the same noise in both ears, but one ear is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear the chord tones
+ghost: s("[~ white]*4").dichotic("<[349 440 523 440] [349 494 587 494] [330 392 494 392] [277 330 392 330]>")
+  .dichoticq(30).attack(.005).sustain(1).release(.05).gain(.14)
+  .sections("ghost reveal alone")
+
+// The hint: the same tones on a vibraphone, quieter when it plays alongside the ghosts
+// The coda restarts the changes and stops on Cmaj7
+hint: note("<[~ f4 ~ a4 ~ c5 ~ a4] [~ f4 ~ b4 ~ d5 ~ b4] [~ e4 ~ g4 ~ b4 ~ g4] [~ c#4 ~ e4 ~ g4 ~ e4]>")
+  .s("sine").fm(2).fmh(4).decay(.3).sustain(0).release(.4)
+  .gain(bysec("reveal:.06 *:.1")).sections("intro reveal coda")

@@ -1,0 +1,39 @@
+setcpm(116/4)
+
+// A contra dance: a pickup, the reel and its turn twice through, once more up the octave, and a final chord
+song("call@2 (reel@8 turn@8)*2 reel'@8 turn'@8 out@2", "once")
+tempomap("0:29 50:29 52:22")
+
+// The fiddle calls, the dancers answer with their feet
+fiddle: stack(
+  note("<~ [~ ~ ~ ~ ~ ~ e4 g#4]>").sections("call"),
+  note("<[a4 c#5 e5 c#5 a4 c#5 e5 a5] [f#5 e5 d5 c#5 b4 a4 b4 c#5] [d5 f#5 a5 f#5 e5 c#5 a4 c#5] [b4 g#4 e4 g#4 a4@2 ~ e4]>").sections("reel"),
+  note("<[e5 f#5 e5 c#5 a4 c#5 e5 f#5] [a5 f#5 e5 c#5 d5 c#5 b4 a4] [b4 c#5 d5 b4 a4 b4 c#5 e5] [a4@2 c#5 b4 a4@2 ~ e4]>").sections("turn"),
+  note("<[a4,e5] ~>").sections("out")
+).variant(x => x.add(12))
+  .s("sawtooth").timbre("reed").lpf(3000)
+  .vib(6).vibdepth(.1).attack(.02).decay(.15).sustain(.5).release(.08)
+  .room(.3).gain(.28)
+
+// A second fiddle drones the open strings
+drone: note("[a3,e4]").s("sawtooth").timbre("reed").lpf(1400)
+  .attack(.1).sustain(1).release(.3).gain(.1)
+
+// A keyboard vamping: A, D, A, E for the reel, A, D, E, A for the turn
+vamp: stack(
+  note("<a2 d2 a2 e2>").sections("reel"),
+  note("<a2 d2 e2 a2>").sections("turn")
+).struct("x ~ x ~ x ~ x ~")
+  .s("triangle").timbre("soft").decay(.2).sustain(0).gain(.3)
+chords: stack(
+  note("<[c#4,e4,a4] [d4,f#4,a4] [c#4,e4,a4] [b3,e4,g#4]>").sections("reel"),
+  note("<[c#4,e4,a4] [d4,f#4,a4] [b3,e4,g#4] [c#4,e4,a4]>").sections("turn")
+).struct("~ x ~ x ~ x ~ x")
+  .s("triangle").timbre("soft").decay(.15).sustain(0).gain(.2)
+
+// The last chord
+final: note("<[a2,e3,a3,c#4,e4] ~>").sections("out")
+  .s("triangle").timbre("soft").decay(.8).sustain(0).gain(.3)
+
+// Feet on the wooden floor
+feet: s("step ~ step ~ step ~ step step").lpf(1500).gain(.25).exceptSections("out")

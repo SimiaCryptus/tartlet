@@ -1,0 +1,42 @@
+setcpm(136/8)
+song("intro@4 head@8 solo@8 head'@8 solo'@8 outro@4 fine@2", "once")
+tempomap("0:17 36:17 42:12")
+
+// One cycle is two bars. Bossa clave on the rim, brushed shaker, soft surdo kick
+perc: stack(
+  s("rim ~ ~ rim ~ ~ rim ~ ~ ~ rim ~ ~ rim ~ ~").gain(.45),
+  s("hh*16").hpf(6000).gain(saw.range(.12, .28).fast(8)),
+  s("bd ~ ~ bd bd ~ ~ bd bd ~ ~ bd bd ~ ~ bd").lpf(260).gain(.55)
+).exceptSections("fine")
+
+// Nylon-string comping: Dm9, G13, Cmaj9, A7b9
+guitar: note("<[f3,a3,c4,e4] [f3,b3,e4,a4] [e3,g3,b3,d4] [g3,bb3,c#4,e4]>")
+  .struct("~ ~ x ~ x ~ ~ x ~ ~ x ~ x ~ ~ x")
+  .s("triangle").timbre("soft")
+  .attack(.003).decay(.35).sustain(0).release(.3)
+  .lpf(2400).pan(.4).room(.35).gain(.3)
+  .exceptSections("fine")
+
+// Upright bass: root on the dotted quarter, fifth on the and
+bass: note("<[d2@3 a1]*4 [g1@3 d2]*4 [c2@3 g1]*4 [a1@3 e2]*4>")
+  .s("sine").shape(.15).decay(.4).sustain(.3).release(.15).gain(.6)
+  .exceptSections("intro fine")
+
+// A breathy flute plays the head; the second time it is doubled an octave down
+flute: note("<[e5@2 d5 c5 a4@3 ~] [f5@2 e5 d5 b4@3 ~] [e5@3 d5 b4@2 g4 a4] [bb4@2 a4 g4 c#5@3 ~]>")
+  .s("sine").timbre("hollow")
+  .vib(5).vibdepth(.12).attack(.05).sustain(.6).release(.4)
+  .pan(.6).delay(.3).delaytime(3/16).room(.5).gain(.32)
+  .sections("head").variant(x => x.superimpose(y => y.add(-12).gain(.14)))
+
+// Vibraphone solo through the chord tones; the prime gives the second solo new choices
+vibes: note("<[a4 c5 e5 f5 e5 c5 a4 g4] [b4 d5 f5 a5 g5 f5 d5 b4] [g4 b4 d5 e5 d5 b4 g4 e4] [c#5 e5 g5 bb5 a5 g5 e5 c#5]>")
+  .s("sine").fm(1.5).fmh(4).decay(.5).sustain(0).release(.6)
+  .degradeBy(.3).seed("vibes")
+  .pan(.6).room(.4).gain(.26)
+  .sections("solo")
+
+// The last chord: Dm9 over a low D, left to ring
+lastchord: note("[d2,f3,a3,c4,e4]").s("triangle").timbre("soft")
+  .attack(.01).decay(2).sustain(.3).release(3).room(.5).gain(.32)
+  .mask("<1 0>").sections("fine")

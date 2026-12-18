@@ -1,0 +1,29 @@
+setcpm(40/4)
+
+// One region of the body every eight cycles, from the feet to the crown, then rest
+song("feet@8 legs@8 belly@8 chest@8 throat@8 crown@8 rest@8", "once")
+
+// The rest slows down
+tempomap("0:10 48:10 56:8")
+
+// A guiding hum that circles you twice in every region
+// It rises in pitch and height as your attention moves up the body
+guide: note("<a3 e4>").slow(4)
+  .add(bysec("feet:0 legs:2 belly:3 chest:5 throat:7 crown:12"))
+  .s("hum")
+  .azimuth(saw.range(-180, 180).slow(4))
+  .elevation(bysec("feet:-40 legs:-25 belly:-10 chest:5 throat:20 crown:45"))
+  .distance(2).posglide(.5).attack(2).release(3).gain(.3)
+  .exceptSections("rest")
+
+// A still drone at the centre
+drone: note("[a1,e2]").slow(8).s("sine").attack(4).sustain(1).release(6)
+  .gain(bysec("rest:.18 *:.22"))
+
+// Soft air all around
+air: s("pink").slow(8).lpf(500).gain(.03)
+
+// A small bell as each region begins: every section restarts it at its first cycle
+bell: note("<a4 ~ ~ ~ ~ ~ ~ ~>").s("sine").fm(2).fmh(2.76)
+  .decay(5).sustain(0).release(5).space("hall").gain(.12)
+  .sections("feet legs belly chest throat crown rest")

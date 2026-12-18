@@ -1,7 +1,7 @@
 // Bundled album catalog: discovers albums through albums/manifest.json and shows them in the
 // Albums window with album, category, search and tag filters. Extra albums can be mounted from
 // any URL (the playground passes the ?album= parameters), which makes them shareable as links.
-import { parseAlbum, slugify, type ParsedAlbum } from './album-schema';
+import { resolveAlbum, slugify, type ParsedAlbum } from './album-schema';
 import { hasRating, starText, type Rating } from './ratings';
 
 export interface CatalogSketch {
@@ -12,6 +12,7 @@ export interface CatalogSketch {
   readonly tags: readonly string[];
   readonly author: string;
   readonly source: string;
+  readonly file?: string;
   readonly seed?: string;
   /** Rating and comment stored in the album file (the user's own ratings take precedence). */
   readonly rating?: number;
@@ -121,6 +122,12 @@ async function fetchJson(url: string): Promise<unknown> {
   return (await res.json()) as unknown;
 }
 
+async function fetchText(url: string): Promise<string> {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
+  return await res.text();
+}
+
 function unique(base: string, used: Set<string>): string {
   let id = base;
   for (let n = 2; used.has(id); n++) id = `${base}-${String(n)}`;
@@ -162,6 +169,7 @@ function buildAlbum(
       tags: s.tags ?? [],
       author: s.author ?? album.author,
       source: s.source,
+      ...(s.file ? { file: s.file } : {}),
       ...(s.seed ? { seed: s.seed } : {}),
       ...(s.rating ? { rating: s.rating } : {}),
       ...(s.comment ? { comment: s.comment } : {}),
@@ -196,7 +204,10 @@ export async function loadCatalog(
   const loaded = await Promise.all(
     sources.map(async (src) => {
       try {
-        return { src, parsed: parseAlbum(await fetchJson(src.url)) };
+        return {
+          src,
+          parsed: await resolveAlbum(await fetchJson(src.url), (file) => fetchText(new URL(file, src.url).href)),
+        };
       } catch (e) {
         errors.push(`Could not load ${src.mounted ? src.url : src.file}: ${message(e)}.`);
         return null;

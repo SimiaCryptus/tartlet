@@ -1,0 +1,8 @@
+setcpm(110/4)
+
+const drums = s("bd [~ bd] sd ~, hh*8")
+const bass = note("<a1 a1 f1 g1>").s("sawtooth").lpf(700).release(.2)
+
+$: drums
+$: bass
+$: n("0 2 4 2").scale("A:minor").s("sine").sometimesBy(.3, x => x.add(7)).gain(.5)

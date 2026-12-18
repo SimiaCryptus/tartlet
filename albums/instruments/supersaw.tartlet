@@ -1,0 +1,9 @@
+setcpm(128/4)
+
+// The patch: seven detuned saws stacked into one wide, bright voice
+const supersaw = (x) => x.s("sawtooth").unison(7).detune(35)
+  .attack(.01).sustain(.8).release(.3).lpf(5000).room(.35)
+
+// Reference: an anthem lead
+reference: note("<[f4@3 ab4 c5@2 eb5@2] [db5@4 c5@2 ab4@2] [ab4@2 bb4 c5 eb5@2 f5@2] [g5@6 ~@2]>")
+  .supersaw().gain(.18)

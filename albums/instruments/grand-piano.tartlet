@@ -1,0 +1,14 @@
+setcpm(84/4)
+
+// The patch: a soft triangle with a hammer-quick attack and a long, falling decay
+// Copy the const line into your own sketch and call .grand() on any note pattern
+const grand = (x) => x.s("triangle").timbre("soft")
+  .attack(.003).decay(1.8).sustain(.06).release(1.5).envcurve("exp")
+  .lpf(3400).room(.4).size(.75)
+
+// Reference: a scale up and down, a broken chord, then block chords
+right: note("<[c4 d4 e4 f4 g4 a4 b4 c5] [c5 b4 a4 g4 f4 e4 d4 c4] [c4 e4 g4 c5 e5 c5 g4 e4] [[c4,e4,g4]@2 [f4,a4,c5]@2 [g4,b4,d5]@2 [e4,g4,c5]@2]>")
+  .grand().gain(.32)
+
+// The left hand holds the roots
+left: note("<c3 g2 c3 [c3@2 f2@2 g2@2 c2@2]>").grand().gain(.28)

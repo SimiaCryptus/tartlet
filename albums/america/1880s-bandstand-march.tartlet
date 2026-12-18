@@ -1,0 +1,46 @@
+setcpm(120/2)
+
+// One cycle is a bar of 6/8. Intro, two strains, the trio, the dogfight, the trio grandioso, the stinger
+song("intro@4 (first@8)*2 (second@8)*2 trio@16 dogfight@8 trio'@32 stinger@2", "once")
+tempomap("0:60 90:60 94:48")
+
+// Oom-pah tuba. The trio is the first strain's music moved up a fourth, into Ab
+tuba: stack(
+  note("<[bb1 ~ ~ bb1 ~ ~] [c2 ~ ~ d2 ~ ~] [eb2 ~ ~ f2 ~ ~] [g2@3 bb1@3]>").sections("intro"),
+  note("<[eb2 ~ ~ bb1 ~ ~] [eb2 ~ ~ bb1 ~ ~] [bb1 ~ ~ f2 ~ ~] [eb2 ~ ~ bb1 ~ ~] [ab1 ~ ~ eb2 ~ ~] [eb2 ~ ~ bb1 ~ ~] [bb1 ~ ~ f2 ~ ~] [eb2 ~ ~ ~ ~ ~]>")
+    .sections("first trio").add(bysec("trio:5 trio':5 *:0")),
+  note("<[bb1 ~ ~ f2 ~ ~] [bb1 ~ ~ f2 ~ ~] [f1 ~ ~ c2 ~ ~] [f1 ~ ~ c2 ~ ~] [eb2 ~ ~ bb1 ~ ~] [bb1 ~ ~ f2 ~ ~] [f1 ~ ~ c2 ~ ~] [bb1 ~ ~ ~ ~ ~]>").sections("second"),
+  note("<[c2 ~ db2 d2 ~ eb2] [f2 ~ e2 eb2 ~ d2] [c2 ~ db2 d2 ~ eb2] [eb2@3 bb1@3]>").sections("dogfight"),
+  note("<[~@3 eb2@3] [ab1@2 ~@4]>").sections("stinger")
+).s("sawtooth").lpf(500).attack(.01).decay(.2).sustain(.4).release(.1).gain(.45)
+
+// Horns on the after-beats
+horns: stack(
+  note("<[eb3,g3,bb3] [eb3,g3,bb3] [d3,f3,ab3,bb3] [eb3,g3,bb3] [eb3,ab3,c4] [eb3,g3,bb3] [d3,f3,ab3,bb3] [eb3,g3,bb3]>")
+    .struct("~ ~ x ~ ~ x").sections("first trio").add(bysec("trio:5 trio':5 *:0")),
+  note("<[bb2,d3,f3] [bb2,d3,f3] [a2,c3,eb3,f3] [a2,c3,eb3,f3] [bb2,eb3,g3] [bb2,d3,f3] [a2,c3,eb3,f3] [bb2,d3,f3]>")
+    .struct("~ ~ x ~ ~ x").sections("second"),
+  note("<[~@3 [g3,bb3,db4]@3] [[ab3,c4,eb4]@2 ~@4]>").sections("stinger")
+).s("sawtooth").unison(2).detune(.1).lpf(1500).decay(.15).sustain(.2).release(.1).gain(.2)
+
+// Cornets carry the tune: soft the first time through the trio, full on the grandioso
+cornet: stack(
+  note("<[bb4 ~ ~ bb4 ~ ~] [c5 ~ ~ d5 ~ ~] [eb5 ~ ~ f5 ~ ~] [g5@3 bb4@3]>").sections("intro"),
+  note("<[bb4@2 g4 eb5@2 bb4] [c5@2 bb4 g4@3] [ab4@2 f4 d5@2 bb4] [eb5@6] [c5@2 eb5 ab5@2 g5] [g5@2 f5 eb5@3] [d5@2 eb5 f5@2 ab5] [g5@3 eb5@3]>")
+    .sections("first trio").add(bysec("trio:5 trio':5 *:0")),
+  note("<[d5@3 c5@3] [bb4@2 a4 bb4@3] [c5@3 a4@3] [a4@2 g4 f4@3] [g4@2 a4 bb4@2 c5] [d5@2 eb5 f5@3] [eb5@2 c5 a4@2 c5] [bb4@6]>").sections("second"),
+  note("<~ [c5 ~ db5 d5 ~ eb5] ~ [eb5 ~ f5 g5 ~ bb5]>").sections("dogfight"),
+  note("<[~@3 eb5@3] [ab5@2 ~@4]>").sections("stinger")
+).s("sawtooth").timbre("bright").lpf(3000).vib(5).vibdepth(.05)
+  .attack(.02).sustain(.7).release(.1).room(.4).gain(bysec("trio:.18 trio':.3 *:.26"))
+
+// Piccolo trills at the ends of the first strain, and an obbligato over the grandioso
+piccolo: stack(
+  note("<~ ~ ~ [g6 ab6 g6 ab6 g6 ab6] ~ ~ ~ [eb6 f6 eb6 f6 eb6 f6]>").sections("first"),
+  note("<[c6 eb6 ab6 eb6 c6 eb6] [c6 eb6 ab6 eb6 c6 eb6] [db6 eb6 g6 eb6 db6 eb6] [c6 eb6 ab6 eb6 c6 eb6] [db6 f6 ab6 f6 db6 f6] [c6 eb6 ab6 eb6 c6 eb6] [db6 eb6 g6 eb6 bb5 g5] [ab5 c6 eb6 ab6@3]>").sections("trio'")
+).s("sine").decay(.1).sustain(.3).release(.05).gain(.12)
+
+// Bass drum, snare and cymbals, and the final hit
+drums: s("bd ~ ~ bd ~ ~, sd ~ sd sd ~ sd").gain(.45).exceptSections("stinger")
+cymbals: s("cr ~ ~ ~ ~ ~").gain(.12).sections("first trio'")
+hit: s("<[~ ~ ~ bd ~ ~] [[bd,cr] ~ ~ ~ ~ ~]>").gain(.5).sections("stinger")

@@ -1,0 +1,20 @@
+setcpm(72/4)
+
+// Ah... ah... ah...: three chords, each swelling higher and slower to arrive
+choir: note("<[c4,e4,g4] [d4,f#4,a4] [e4,g#4,b4] ~>").s("choir").syl("ah")
+  .attack("<1 1.5 2.5 0>").release(.2).space("church").gain(.3)
+
+// The sneeze: a burst of noise and a whispered shoo
+burst: s("<~ ~ ~ [white ~ ~ ~]>").hpf(1500).decay(.25).sustain(0).room(.5).gain(.3)
+shoo: s("<~ ~ ~ [whisper ~ ~ ~]>").syl("shoo").gain(.4)
+
+// Bless you, from the back row
+bless: note("<~ ~ ~ [~ ~ ~ ~ ~ ~ c3 g2]>").s("voice").syl("<~ ~ ~ [~ ~ ~ ~ ~ ~ ble su]>")
+  .voicetype("bass").mono(1).vglide(.05).release(.4).azimuth(150).distance(4).gain(.26)
+
+// The organ pretends nothing happened
+organ: note("<c2 d2 e2 c2>").s("sawtooth").timbre("organ").lpf(500)
+  .attack(.3).sustain(.8).release(1).space("church").gain(.2)
+
+// A tissue, pulled from the box
+tissue: s("<~ ~ ~ [~ ~ ~ ~ pink ~ ~ ~]>").hpf(3000).decay(.15).sustain(0).gain(.05)

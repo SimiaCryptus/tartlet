@@ -1,0 +1,28 @@
+setcpm(160/4)
+song("intro@4 (cruise@16 lift@8)*2 cruise'@16 lift'@8 outro@4", "once")
+
+// Every beat is a footstrike at 160 steps per minute, start to finish
+kick: s("bd*4").shape(.2).gain(.8)
+
+// Backbeat and off-beat hats join after the intro, with a snare fill into each section
+drums: stack(
+  s("~ sd ~ sd").room(.3).gain(.55).atEnd(1, x => x.ply(2)),
+  s("[~ hh]*4").hpf(6000).gain(.35)
+).exceptSections("intro")
+
+// Driving eighth-note octave bass: Am, F, C, G
+bass: note("<[a1 a2]*4 [f1 f2]*4 [c2 c3]*4 [g1 g2]*4>")
+  .s("sawtooth").lpf(env("700 1500", "section")).lpq(3)
+  .decay(.12).sustain(.3).release(.05).gain(.48)
+  .exceptSections("intro outro")
+
+// Forward-moving arpeggio for the lifts, an octave higher on the last one
+arp: n("0 2 4 7 4 2 0 4").add("<0 5 2 6>").scale("A:minor").transpose(12)
+  .s("square").pw(.3).lpf(2400).decay(.1).sustain(0)
+  .delay(.3).delaytime(3/16).gain(.2)
+  .sections("lift").variant(x => x.transpose(12))
+
+// Wide horizon pad arcing over the whole run
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.25)
+  .attack(.3).release(1).lpf(1800).room(.6).gain(env(".1 .2@4 .1", "song"))

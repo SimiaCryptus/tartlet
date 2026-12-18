@@ -1,0 +1,9 @@
+setcpm(60/4)
+
+// The patch: a hollow sine, slow to speak, with a wide vibrato and long glides
+const shakuhachi = (x) => x.s("sine").timbre("hollow").mono(1).glide(.15)
+  .vib(4.5).vibdepth(.25).attack(.3).sustain(.7).release(1.2).room(.8).size(.9)
+
+// Reference: long breaths that bend from note to note
+reference: n("<[3@3 2] [1@2 0@2] [2@3 4] [3@4] [4@2 3 2] [1@4] [0@3 1] [0@4]>").scale("D:in sen").transpose(12)
+  .shakuhachi().gain(.28)

@@ -1,0 +1,23 @@
+setcpm(88/4)
+song("rain@4 bloom@8 oud@8 flute@8 oud'@8 dusk@4", "once")
+tempomap("0:22 36:22 40:17")
+
+// The last drops of a rare rain, bees in the blossoms, a cactus wren
+drips: s("drip*8?0.4").pan(rand).gain(rand.range(.04, .12)).sections("rain bloom")
+bees: s("insect").slow(4).azimuth(40).distance(2).gain(.1).exceptSections("rain")
+wren: s("bird").slow(3).azimuth(-50).distance(4).gain(.24)
+
+// A reedy drone and a bright oud figure, up an octave when it returns
+drone: note("[e2,b2]").slow(4).s("sawtooth").timbre("reed")
+  .lpf(600).attack(1).sustain(1).release(2).gain(.14)
+oud: note("<[e3 f#3 g#3 a#3 b3 a#3 g#3 f#3] [e3 ~ b3 ~ g#3 f#3 e3 ~]>")
+  .s("triangle").timbre("bright").attack(.002).decay(.3).sustain(0).release(.2)
+  .pan(.4).gain(.26)
+  .sections("oud flute").variant(x => x.add(12))
+
+// A flute opening like a flower
+flute: n("<[4@3 5] [6@2 4 2] [7@4] [4@2 2 0]>").scale("E:lydian").transpose(12)
+  .s("sine").timbre("hollow").vib(5).vibdepth(.15)
+  .attack(.06).sustain(.6).release(.4)
+  .delay(.3).delaytime(3/8).room(.5).gain(.2)
+  .sections("flute dusk")

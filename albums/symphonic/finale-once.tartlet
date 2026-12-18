@@ -1,0 +1,33 @@
+setcpm(104/4)
+
+// One song line, played once: eight bars of the motif, eight of the climb, four of the variant, then silence
+song("opening@8 climb@8 opening'@4", "once")
+
+// A ritardando over the last four bars
+tempomap("0:26 16:26 20:20")
+
+// The motif thins itself a little at random, so the primed opening' draws differently
+const motif = n("<[0 2 4 2] [3 2 1 ~] [4 5 6 4] [7@4]>").degradeBy(.1)
+const voiced = (x) => x.scale("C:major").transpose(12)
+  .s("sawtooth").timbre("bright").lpf(2800).attack(.02).sustain(.6).release(.2)
+  .room(.4).gain(.22)
+
+// sections("opening") covers both openings; the climb is the motif inverted and sequenced upward
+lead: motif.sections("opening").voiced()
+climb: motif.invert(4).sequence(1, 4).sections("climb").voiced()
+
+bass: note("<c2 f2 g2 c2>").sections("opening")
+  .s("sawtooth").lpf(700).attack(.02).decay(.3).sustain(.5).release(.2).gain(.3)
+climbbass: note("<a1 e2 f2 g2>").sections("climb")
+  .s("sawtooth").lpf(700).attack(.02).decay(.3).sustain(.5).release(.2).gain(.3)
+
+// atEnd puts a two-bar fill at the end of each long section and a crash on the final bar
+const groove = s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8?0.2")
+const fill = s("[lt lt mt mt] [ht ht ht ht]")
+const crash = s("[bd,cr] ~ ~ ~")
+drums: groove.atEnd(2, x => fill).exceptSections("opening'").gain(.5)
+coda: groove.atEnd(1, x => crash).sections("opening'").gain(.5)
+
+// The pad fades out over the last four bars
+pad: note("<[c3,e3,g3] [f3,a3,c4] [g3,b3,d4] [c3,e3,g3]>").s("sawtooth").unison(3).detune(.2)
+  .attack(.5).release(1.5).lpf(1500).room(.6).gain(.12).fadeout(4, 16)

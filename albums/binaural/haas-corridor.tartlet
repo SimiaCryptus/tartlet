@@ -1,0 +1,18 @@
+setcpm(80/4)
+
+// The pad's delay steps from near to wide and back, two bars at a time
+song("near@2 wide@2 wider@2 near@2")
+
+// Under about 0.7 ms, a delay between the ears moves the sound sideways
+// Negative values delay the right ear, so the pluck leans left; positive values lean right
+pluck: n("0 2 4 7 4 2 0 -1").scale("E:minor").s("triangle").timbre("bright")
+  .itd(sine.range(-.6, .6).slow(4))
+  .decay(.25).sustain(0).release(.3).gain(.3)
+
+// From about 1 to 30 ms the sound stays on the leading side but grows wider
+pad: note("<[e3,g3,b3] [c3,e3,g3]>").s("sawtooth").unison(2).detune(.1)
+  .itd(bysec("wide:8 wider:20 *:1")).lpf(1400)
+  .attack(.5).sustain(1).release(1).gain(.14)
+
+// A centred bass, with no delay at all
+bass: note("<e2 c2>").s("sine").attack(.2).sustain(.8).release(.5).gain(.3)

@@ -1,0 +1,22 @@
+setcpm(90/4)
+
+// One interface sound per bar, five bars in a loop, named once here
+song("click toggle notify success error")
+
+// Bar 1: two soft clicks, short and high
+click: s("click ~ click ~").hpf(2500).decay(.03).sustain(0).gain(.35).sections("click")
+
+// Bar 2: a toggle, a short square blip up a fifth
+toggle: note("c6 ~ g6 ~").s("square").pw(.3).decay(.04).sustain(0).gain(.12).sections("toggle")
+
+// Bar 3: a notification, two bell-like FM notes
+notify: note("e5 b5 ~ ~").s("sine").fm(2).fmh(3.5)
+  .decay(.6).sustain(0).release(.6).room(.3).gain(.2).sections("notify")
+
+// Bar 4: success, a quick major arpeggio on glass
+success: note("c5 e5 g5 c6").s("triangle").timbre("glass")
+  .decay(.3).sustain(0).release(.4).gain(.2).sections("success")
+
+// Bar 5: an error, a low semitone cluster buzzing twice
+error: note("[a2,bb2] ~ [a2,bb2] ~").s("square").pw(.5).lpf(1200)
+  .decay(.15).sustain(.3).release(.05).gain(.14).sections("error")

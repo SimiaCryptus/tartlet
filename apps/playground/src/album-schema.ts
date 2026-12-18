@@ -2,8 +2,9 @@
 // and the personal library's import/export.
 //
 // Version 2 adds optional metadata. Albums: id, description, author, license, category, tags.
-// Sketches: id, description, category, tags, author. Version 1 files still load; `blurb` and
-// `group` are read as aliases of `description` and `category`.
+// Sketches: id, description, category, tags, author, and optional external `file` references
+// (relative paths or URLs to dedicated .tartlet source files) in place of inline `source`.
+// Version 1 files still load; `blurb` and `group` are read as aliases of `description` and `category`.
 // Sketches may also carry the user's `rating` (1-5 stars) and `comment`.
 
 export const ALBUM_FORMAT = 'tartlet-album';
@@ -32,6 +33,8 @@ export interface SketchData extends SketchMeta {
   readonly id?: string;
   readonly name: string;
   readonly source: string;
+  /** Optional relative path or URL to an external .tartlet source file. */
+  readonly file?: string;
   readonly seed?: string;
   /** ISO 8601 timestamp of the last save. */
   readonly savedAt: string;
@@ -54,7 +57,8 @@ export interface SketchJson {
   category?: string;
   tags?: string[];
   author?: string;
-  source: string;
+  source?: string;
+  file?: string;
   seed?: string;
   savedAt: string;
   rating?: number;
@@ -136,11 +140,25 @@ function readComment(v: unknown): string | undefined {
   return s ? s : undefined;
 }
 
-export function parseSketch(v: unknown): SketchData | null {
+interface RawSketchEntry extends SketchMeta {
+  readonly id?: string;
+  readonly name: string;
+  readonly source?: string;
+  readonly file?: string;
+  readonly seed?: string;
+  readonly savedAt: string;
+  readonly rating?: number;
+  readonly comment?: string;
+}
+
+function parseSketchEntry(v: unknown): RawSketchEntry | null {
   if (typeof v !== 'object' || v === null) return null;
   const r = v as Record<string, unknown>;
-  const source = str(r.source) ?? str(r.code);
-  if (source === undefined || !source.trim()) return null;
+  const rawSource = str(r.source) ?? str(r.code);
+  const source = rawSource !== undefined && rawSource.trim() ? rawSource : undefined;
+  const rawFile = str(r.file)?.trim();
+  const file = rawFile ? rawFile : undefined;
+  if (source === undefined && file === undefined) return null;
   const name = cleanName(str(r.name) ?? str(r.title) ?? '') || 'Untitled';
   const seed = str(r.seed)?.trim();
   const at = str(r.savedAt);
@@ -152,7 +170,8 @@ export function parseSketch(v: unknown): SketchData | null {
   return {
     ...(id ? { id } : {}),
     name,
-    source,
+    ...(source !== undefined ? { source } : {}),
+    ...(file !== undefined ? { file } : {}),
     ...(seed ? { seed } : {}),
     savedAt,
     ...readMeta(r),
@@ -161,8 +180,13 @@ export function parseSketch(v: unknown): SketchData | null {
   };
 }
 
-/** Reads an album file. Also accepts a bare array of sketches or a single { name, source } object. */
-export function parseAlbum(data: unknown): ParsedAlbum {
+export function parseSketch(v: unknown): SketchData | null {
+  const entry = parseSketchEntry(v);
+  if (!entry || entry.source === undefined) return null;
+  return { ...entry, source: entry.source };
+}
+
+function extractAlbumRaw(data: unknown): { name: string; meta: AlbumMeta; items: unknown[] } {
   let name = '';
   let meta: AlbumMeta = {};
   let items: unknown[] = [];
@@ -180,7 +204,51 @@ export function parseAlbum(data: unknown): ParsedAlbum {
       items = [data];
     }
   }
+  return { name, meta, items };
+}
+
+/** Reads an album file with inline sources. Also accepts a bare array of sketches or a single { name, source } object. */
+export function parseAlbum(data: unknown): ParsedAlbum {
+  const { name, meta, items } = extractAlbumRaw(data);
   const sketches = items.map((v) => parseSketch(v)).filter((s): s is SketchData => s !== null);
+  if (sketches.length === 0) throw new Error('No sketches were found in that file.');
+  return { name, meta, sketches };
+}
+
+/**
+ * Reads an album file and resolves any sketches that reference external `.tartlet` files via `file`.
+ * Sketches with inline `source` are kept as-is; sketches with only `file` are loaded via `loadFile`.
+ */
+export async function resolveAlbum(
+  data: unknown,
+  loadFile: (file: string) => Promise<string>,
+  concurrency = 16,
+): Promise<ParsedAlbum> {
+  const { name, meta, items } = extractAlbumRaw(data);
+  const entries = items.map((v) => parseSketchEntry(v)).filter((s): s is RawSketchEntry => s !== null);
+  const resolved: (SketchData | null)[] = new Array<SketchData | null>(entries.length).fill(null);
+
+  let next = 0;
+  const workerCount = Math.min(Math.max(1, concurrency), entries.length);
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (next < entries.length) {
+        const idx = next++;
+        const entry = entries[idx];
+        if (!entry) continue;
+        if (entry.source !== undefined) {
+          resolved[idx] = { ...entry, source: entry.source };
+        } else if (entry.file !== undefined) {
+          const source = await loadFile(entry.file);
+          if (source.trim()) {
+            resolved[idx] = { ...entry, source };
+          }
+        }
+      }
+    }),
+  );
+
+  const sketches = resolved.filter((s): s is SketchData => s !== null);
   if (sketches.length === 0) throw new Error('No sketches were found in that file.');
   return { name, meta, sketches };
 }

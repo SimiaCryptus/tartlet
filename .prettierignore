@@ -10,7 +10,7 @@ terraform/
 **/__snapshots__/**
 test/**/*.md
 test/**/*.html
-apps/playground/albums/
+albums/
 docs/
 demo/
 e2e/demos/

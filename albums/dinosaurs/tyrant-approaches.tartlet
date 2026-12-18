@@ -1,0 +1,25 @@
+setcpm(84/4)
+
+// The roar: a gritty saw sliding down, through a tube curve and an ah vowel
+const roar = (x) => x.s("sawtooth").unison(3).detune(25).mono(1).glide(.3)
+  .vowel("ah").curve("tube").drive(12).lpf(1400).attack(.1).sustain(.8).release(1.5)
+
+// Footsteps: over eight bars the distance falls from 30 to 1.5
+// and the direction swings from behind you (160 degrees) round to straight ahead
+steps: s("lt ~ ~ ~ lt ~ ~ ~").speed(.3).lpf(250).shape(.3)
+  .azimuth(isaw.range(0, 160).slow(8)).distance(isaw.range(1.5, 30).slow(8)).posglide(.3)
+  .gain(saw.range(.2, .7).slow(8))
+
+// The ferns rustle along the same path
+ferns: s("pink*8?0.4").hpf(3000).decay(.05).sustain(0)
+  .azimuth(isaw.range(0, 160).slow(8)).distance(isaw.range(1.5, 30).slow(8)).seed("ferns").gain(.05)
+
+// Your heartbeat, in the middle of your head, doubling for the last bars
+heart: s("bd ~ bd ~ ~ ~ ~ ~").lpf(150).fast("<1 1 1 1 1 2 2 2>").gain(.4)
+
+// Strings climbing in tremolo as it gets closer
+strings: note("d2*8").add("<0 0 1 1 3 3 5 6>").s("sawtooth").unison(2).detune(15)
+  .lpf(saw.range(600, 2600).slow(8)).decay(.1).sustain(.4).release(.05).room(.4).gain(.16)
+
+// The roar on the eighth bar, close and dead centre
+trex: note("<~ ~ ~ ~ ~ ~ ~ [g1@2 d2@3 a1@3]>").roar().distance(1).room(.5).gain(.24)

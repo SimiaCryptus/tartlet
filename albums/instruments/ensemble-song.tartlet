@@ -1,0 +1,40 @@
+setcpm(96/4)
+
+// The structure, once for every track; the verse repeats with two different endings
+// Plays: intro verse turn verse cadence chorus chorus' outro, then stops
+song("intro@2 (verse@4 1.turn@1 2.cadence@1)*2 chorus@4 chorus'@4 outro@2", "once")
+
+// Steady, then a ritardando across the two-cycle outro
+tempomap("0:24 20:24 22:18")
+
+// The patches, copied unchanged from their reference sketches
+const grand = (x) => x.s("triangle").timbre("soft")
+  .attack(.003).decay(1.8).sustain(.06).release(1.5).envcurve("exp")
+  .lpf(3400).room(.4).size(.75)
+const upright = (x) => x.s("sine").shape(.15)
+  .attack(.004).decay(.4).sustain(.3).release(.15)
+  .body("box").bodymix(.2)
+const strings = (x) => x.s("sawtooth").unison(5).detune(18)
+  .attack(.6).sustain(1).release(1.5).lpf(2200).room(.7).size(.9)
+const vibes = (x) => x.s("sine").fm(2).fmh(4).trem(5.5).tremdepth(.35)
+  .attack(.002).decay(2).sustain(0).release(1.6).room(.4)
+
+// Piano chords everywhere, softer in the intro and outro
+keys: note("<[c4,e4,g4] [a3,c4,e4] [f3,a3,c4] [g3,b3,d4]>").struct("x ~ x ~")
+  .grand().gain(bysec("intro:.22 outro:.22 *:.3"))
+
+// The bass enters with the first verse
+bass: note("<c2 a1 f1 g1>").struct("x ~ x x").upright().gain(.45)
+  .exceptSections("intro")
+
+// Strings frame the piece, with one swell across the whole song
+pad: note("<[c3,g3,e4] [a2,e3,c4] [f2,c3,a3] [g2,d3,b3]>").strings()
+  .gain(env("0 .14@3 .06", "song")).sections("intro chorus outro")
+
+// Drums in the middle, with a fill in the last cycle of every section
+drums: s("bd ~ sd ~, hh*4").gain(.4)
+  .exceptSections("intro outro").atEnd(1, x => x.ply(2))
+
+// The vibraphone sings the chorus, an octave higher the second time
+lead: n("<[0 2 4 2] [5 4 2 0] [3 2 1 3] [4@3 ~]>").scale("C:major").transpose(12)
+  .vibes().gain(.22).sections("chorus").variant(x => x.add(12))

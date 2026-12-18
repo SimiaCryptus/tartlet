@@ -1,0 +1,23 @@
+setcpm(140/4)
+
+// A raptor call: a short, reedy chirp sliding between notes
+const raptor = (x) => x.s("sine").timbre("reed").mono(1).glide(.04)
+  .attack(.01).decay(.1).sustain(.5).release(.1).room(.3)
+
+// The kick and bass hold the centre while the pack circles
+kick: s("bd*4").shape(.2).gain(.75)
+bass: note("<a1 a1 c2 g1>").struct("x ~ x x ~ x ~ x").s("sawtooth").lpf(700).lpq(4)
+  .decay(.15).sustain(.3).release(.05).gain(.42)
+hats: s("[~ hh]*4").hpf(7000).gain(.2)
+
+// Claws on stone: ild leans them right, a seeded coin flip throws some to the left
+claws: s("click*16").hpf(2500).ild(10).earswap(irand(2).segment(16)).seed("claws").gain(.18)
+
+// Three raptors: one on your left, one on your right, and one behind you
+left: note("<[a5 e6 ~ ~] ~ [c6 a5 ~ ~] ~>").raptor().azimuth(-80).distance(3).gain(.12)
+right: note("<~ [e6 a5 ~ ~] ~ [g5 c6 ~ ~]>").raptor().azimuth(80).distance(3).gain(.12)
+behind: note("<~ ~ ~ [~ ~ a6 e6]>").raptor().azimuth(170).distance(2).gain(.1)
+
+// Stabbing strings in the middle
+stabs: note("<[a3,c4,e4] [a3,c4,e4] [c4,e4,g4] [g3,b3,d4]>").struct("x ~ ~ x ~ ~ x ~")
+  .s("sawtooth").unison(2).detune(.15).lpf(2400).decay(.15).sustain(0).gain(.18)

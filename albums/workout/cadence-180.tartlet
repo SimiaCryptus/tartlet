@@ -1,0 +1,31 @@
+setcpm(180/4)
+song("intro@4 (push@8 anthem@8)*3 push'@8 anthem'@8 outro@4", "once")
+
+// 180 SPM: three steps every second, locked to the four-on-the-floor
+kick: s("bd*4").shape(.25).gain(.82)
+
+// Backbeat and hats, with a snare fill into every section
+drums: stack(
+  s("~ [sd,cp] ~ [sd,cp]").room(.2).gain(.6).atEnd(1, x => x.ply(2)),
+  s("[~ oh]*4").gain(.32),
+  s("hh*8").hpf(7500).gain(.25)
+).exceptSections("intro outro")
+
+// Galloping bass on Fm, Db, Ab, Eb
+bass: note("<f1 db1 ab1 eb1>").ply(8)
+  .s("sawtooth").lpf(1200).lpenv(1.5).lpdecay(.08)
+  .decay(.1).sustain(.25).release(.04).gain(.48)
+  .exceptSections("intro")
+
+// High-energy arpeggiator, doubling to sixteenths in the final push
+arp: n("[0 2 4 7]*2").add("<0 5 2 6>").scale("F:minor").transpose(12)
+  .s("square").pw(.25).decay(.08).sustain(0)
+  .delay(.25).delaytime(3/16).gain(.22)
+  .sections("push").variant(x => x.ply(2))
+
+// Anthem lead, an octave higher on the last chorus
+lead: note("<[f4@3 g4 ab4@2 bb4 c5] [db5@3 c5 bb4@2 ab4 g4] [ab4@3 bb4 c5@2 db5 eb5] [c5@4 bb4@2 g4@2]>")
+  .s("sawtooth").unison(3).detune(.2).lpf(3200)
+  .attack(.01).decay(.2).sustain(.6).release(.15)
+  .room(.4).gain(.26)
+  .sections("anthem").variant(x => x.transpose(12))

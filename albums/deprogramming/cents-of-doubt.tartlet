@@ -1,0 +1,20 @@
+setcpm(50/4)
+
+// The whole piece, played once: one full drift and return, then the start of another
+song("drift@16 again@8", "once")
+tempomap("0:12.5 20:12.5 24:9")
+
+// One certainty in unison, then the ears drift apart in cents, two bars at a time, and back
+// earsh raises the right ear and lowers the left by half the value each
+// 0 cents is one point; 3 beats slowly; 8 and 15 shimmer; 30 opens into two views at once
+drone: note("[d2,a2,d3]").s("sawtooth").earsh("<0 0 3 3 8 8 15 15 30 30 15 15 8 8 3 3>")
+  .lpf(900).attack(1.5).sustain(1).release(1.5).gain(.16)
+
+// A piano in the middle of your head, asking and answering: D, Bm, G, A
+piano: note("<[f#4@3 e4] [d4@4] [d4@2 f#4 b4] [a4@4] [b4@3 a4] [g4@2 d4@2] [e4@2 f#4 a4] [a4@4]>")
+  .s("triangle").timbre("soft").attack(.005).decay(1.4).sustain(.1).release(1.6)
+  .room(.6).gain(.24)
+
+// Low chords holding the key, ending on an open A
+chords: note("<[d3,f#3,a3] [b2,d3,f#3] [g2,b2,d3] [a2,c#3,e3]>").slow(2)
+  .s("triangle").timbre("soft").attack(1).sustain(.6).release(2).lpf(1000).room(.6).gain(.14)

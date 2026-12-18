@@ -1,0 +1,25 @@
+setcpm(60/4)
+song("mist@4 koto@8 duet@8 duet'@8 dusk@4", "once")
+tempomap("0:15 28:15 32:10")
+
+// Koto plucks in the in scale: d eb g a bb; the second duet lifts an octave
+koto: note("<[d4 eb4 g4 a4 bb4@2 a4 g4] [d5@2 bb4 a4 g4@2 eb4 d4] [a3 bb3 d4 eb4 g4@3 ~] [eb4 d4 bb3 a3 d4@4]>")
+  .s("triangle").timbre("bright")
+  .attack(.002).decay(.5).sustain(0).release(.6)
+  .pan(.35).delay(.25).delaytime(3/8).room(.6).gain(.38)
+  .sections("koto duet").variant(x => x.add(12))
+
+// Shakuhachi: long breathy notes that bend between pitches
+flute: note("<a4 [g4@3 eb4] d4 ~ bb4 [a4@3 g4] a4 ~>")
+  .s("sine").timbre("hollow").mono(1).glide(.15)
+  .vib(4.5).vibdepth(.25).attack(.3).sustain(.7).release(1.2)
+  .pan(.65).room(.8).size(.9).gain(.32)
+  .sections("duet dusk")
+
+// A low open fifth and a distant temple bell
+drone: note("[d2,a2]").slow(4).s("sine").attack(2).sustain(1).release(3).gain(.2)
+bell: note("<d3 ~ ~ ~ ~ ~ ~ ~>").s("sine").fm(3).fmh(2.76)
+  .decay(4).sustain(0).release(4).room(.9).size(.95).gain(.22)
+
+// Water over stones, louder in the stillness at either end
+stream: s("stream").slow(4).gain(env(".3 .2@3 .3", "song"))

@@ -12,11 +12,14 @@
   },
   "dependencies": {
     "@tartlet/time": "workspace:*",
+    "@tartlet/syntax": "workspace:*",
     "@tartlet/ir": "workspace:*",
     "@tartlet/registry": "workspace:*",
     "@tartlet/check": "workspace:*",
     "@tartlet/core": "workspace:*",
+    "@tartlet/schedule": "workspace:*",
     "@tartlet/resources": "workspace:*",
-    "@tartlet/samples": "workspace:*"
+    "@tartlet/samples": "workspace:*",
+    "@tartlet/webaudio": "workspace:*"
   }
 }

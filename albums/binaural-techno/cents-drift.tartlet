@@ -1,0 +1,35 @@
+setcpm(118/4)
+
+// 64 cycles, about 2 min 15 s, then a real stop
+song("intro@8 dub@16 drift@16 dub'@16 outro@8", "once")
+
+// Steady, then a ritardando over the last eight cycles
+tempomap("0:29.5 56:29.5 64:25")
+
+// A soft, centred kit
+drums: stack(
+  s("bd*4").lpf(300).gain(.75),
+  s("~ rim ~ rim").room(.4).gain(.2),
+  s("[~ hh]*4").hpf(7000).gain(.2)
+).sections("dub")
+
+// earsh raises the right ear and lowers the left by half the value each
+// 2 cents beats slowly; 30 cents widens into a chorus. In the drift it holds the bloom
+chord: note("[d3,f3,a3,c4]").struct("~ x ~ ~ ~ ~ x ~")
+  .s("sawtooth").earsh("<2 6 12 30>").lpf(sine.range(600, 1800).slow(8))
+  .decay(.3).sustain(0).delay(.5).delaytime(3/16).delayfeedback(.55).room(.6).gain(.22)
+  .variant(x => x.delayfeedback(.65))
+driftchord: note("[d3,f3,a3,c4]").struct("~ x ~ ~ ~ ~ x ~")
+  .s("sawtooth").earsh(30).lpf(env("500 2000", "section"))
+  .decay(.3).sustain(0).delay(.5).delaytime(3/16).delayfeedback(.6).room(.7).gain(.2)
+  .sections("drift")
+
+chord: chord.exceptSections("drift")
+
+// A deep, centred bass
+bass: note("<d1 d1 bb0 c1>").struct("x ~ ~ x ~ ~ x ~")
+  .s("sine").shape(.1).decay(.4).sustain(.4).release(.2).gain(.45)
+  .exceptSections("intro outro")
+
+// Hiss: unrelated pink noise in each ear, wide and around you, in one arc over the piece
+hiss: s("pink").slow(8).icorr(.15).hpf(2000).lpf(6000).gain(env("0 .03@3 .01", "song"))

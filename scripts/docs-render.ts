@@ -23,6 +23,14 @@ export const DOCS: readonly DocSpec[] = [
     navLabel: 'Agent Onboarding',
   },
   {
+    slug: 'cli',
+    sourceFile: 'cli.md',
+    title: 'Tartlet — Node.js CLI Reference',
+    description:
+      'Standalone zero-dependency Node.js CLI (tartlet.mjs) reference: parse, validate, check, offline WAV/MP3 render, sanity, events, IR, share links, and sample banks.',
+    navLabel: 'Node.js CLI',
+  },
+  {
     slug: 'model',
     sourceFile: 'model.md',
     title: 'Tartlet — Synthesis, Timing & Determinism Model',
@@ -571,6 +579,7 @@ export function renderDocHtml(doc: DocSpec, md: string): string {
           ${navLinks}
         </nav>
       </details>
+      <a class="raw-md" href="./tartlet.mjs" download="tartlet.mjs" title="Download standalone zero-dependency Node.js CLI (tartlet.mjs)">⬇ CLI (.mjs)</a>
       <a class="raw-md" href="./${doc.slug}.md" title="Raw Markdown source (ideal for AI agents)">Raw .md</a>
     </div>
   </header>

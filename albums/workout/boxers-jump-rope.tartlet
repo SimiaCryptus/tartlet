@@ -1,0 +1,30 @@
+setcpm(112/4)
+song("intro@4 (round@8 1.combo@4 2.drill@4)*2 round'@8 combo'@4 outro@4", "once")
+
+// Skip-rope sixteenth-note hat from first bar to last
+rope: s("hh*16").hpf(7500).swing(3).gain("[.35 .15 .25 .15]*4")
+
+// Tight breakbeat with a snare fill into each section
+drums: stack(
+  s("bd ~ ~ bd ~ ~ bd ~ ~ ~ bd ~ ~ ~ ~ ~").shape(.15).gain(.8),
+  s("~ ~ ~ ~ sd ~ ~ sd?0.3 ~ sd?0.2 ~ ~ sd ~ ~ ~").gain(.65).atEnd(1, x => x.ply(2))
+).exceptSections("intro")
+
+// Bouncy slap-style bass
+bass: note("e1 ~ e2 ~ g1 a1 b1 ~ e1 ~ d2 ~ b1 a1 g1 ~").swing(3)
+  .s("sawtooth").lpf(950).lpenv(2.5).lpdecay(.08)
+  .decay(.14).sustain(.2).release(.05).gain(.55)
+  .exceptSections("intro")
+
+// Percussive clavinet comping
+clav: note("~ [e3,g3,b3] ~ [e3,g3,b3] [f#3,a3,c#4] ~ ~ [e3,g3,b3] ~ [e3,g3,b3] ~ [f#3,a3,c#4] ~ ~ [g3,b3,d4] ~").swing(3)
+  .s("square").pw(.2).lpf(2600).lpq(5)
+  .attack(.002).decay(.09).sustain(0).pan(.35).gain(.22)
+  .exceptSections("intro outro")
+
+// Brass section punches on the combos, drill and outro, doubled on the last combo
+horns: note("<[~ ~ ~ [b4,d5,g5] ~ [a4,c#5,f#5] ~ ~] [~ ~ ~ [g4,b4,e5]@2 ~ ~ ~]>")
+  .s("sawtooth").unison(3).detune(.15)
+  .lpf(1800).lpenv(2).lpattack(.02).lpdecay(.15)
+  .attack(.01).decay(.2).sustain(.3).release(.1).pan(.65).room(.3).gain(.3)
+  .sections("combo drill outro").variant(x => x.ply(2))

@@ -1,0 +1,31 @@
+setcpm(96/4)
+song("vents@4 (patrol@8 1.hide@4 2.alert@4)*2 escape@8 outro@4", "once")
+tempomap("0:24 36:24 40:18")
+
+// The form: the vents, two patrols (you hide after the first and trip an alert after the second),
+// an escape and an outro that slows to a stop (about 1 min 40 s)
+
+// The vents: unrelated noise in each ear, a wide hush all around
+air: s("pink").slow(8).icorr(.1).hpf(300).lpf(2500).gain(.04)
+
+// A sonar ping from a new direction each bar: ahead, right, behind, left
+sonar: note("e5 ~ ~ ~").s("sine").fm(1.5).fmh(2).decay(1.5).sustain(0).release(2)
+  .azimuth("<0 90 180 -90>").distance(4).room(.5).gain(.1)
+
+// Guards pacing beyond the walls, left and right, until you escape
+guard1: s("step ~ step ~").azimuth(-100).distance(4).occlude(.6).gain(.14)
+  .sections("patrol hide alert")
+guard2: s("~ step ~ step").azimuth(110).distance(6).occlude(.6).gain(.1)
+  .sections("patrol hide alert")
+
+// A low-pass on each ear alone, sweeping in opposite directions every four bars
+bass: note("e1 ~ e1 ~ g1 ~ e1 [~ f1]").s("sawtooth").lpq(5)
+  .lcutoff(saw.range(200, 1600).slow(4)).rcutoff(isaw.range(200, 1600).slow(4))
+  .decay(.2).sustain(.3).release(.1).gain(.38).exceptSections("vents hide outro")
+
+// A muted, centred kit that falls silent while you hide, and a tense pad with a high-pass
+// on the right ear only
+drums: s("bd ~ ~ bd ~ ~ ~ ~, ~ ~ rim ~ ~ ~ rim ~").lpf(3000).gain(bysec("escape:.4 *:.32"))
+  .exceptSections("vents hide outro").atEnd(1, x => x.ply(2))
+pad: note("<[e3,g3,b3] [c3,e3,a3]>").slow(2).s("triangle").rhcutoff(1200)
+  .attack(1).sustain(1).release(2).room(.5).gain(.14)

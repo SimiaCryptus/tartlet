@@ -1,0 +1,21 @@
+setcpm(64/4)
+song("blizzard@4 throat@8 fiddle@8 ride@8 blizzard'@4", "once")
+tempomap("0:16 28:16 32:12")
+
+// A hard wind and blowing snow, fiercest at either end
+wind: s("wind").slow(8).intensity(.6).gain(bysec("blizzard:.22 *:.16"))
+snow: s("white").slow(8).hpf(4000).lpf(8000).pan(sine.slow(6)).gain(.02)
+
+// Overtone singing over the open steppe
+throat: note("a1").slow(8).s("hum").overtone(8).gain(.22)
+  .sections("throat fiddle ride")
+
+// A horse-head fiddle, long and reedy
+fiddle: note("<[e3@3 d3] [e3@2 a3 g3] [e3@3 d3] [a2@4]>")
+  .s("sawtooth").timbre("reed").vib(5).vibdepth(.15).lpf(1600)
+  .attack(.1).sustain(.7).release(.5).room(.5).gain(.18)
+  .sections("fiddle ride")
+
+// A horse trotting through the snow, and away into the blizzard
+hooves: s("lt [~ lt] lt [~ lt]").speed(.8).lpf(500).distance(4).gain(.2)
+  .sections("ride blizzard'")

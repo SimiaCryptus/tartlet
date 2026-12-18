@@ -1,0 +1,21 @@
+setcpm(96/4)
+
+// One sentence, read aloud by the whole committee at four speeds at once
+// converge shifts the copies so they all start the sentence together every eight bars
+committee: n("0 2 1 3 2 4 3 1").scale("D:dorian").transpose(12)
+  .s("voice").syl("<[wa ra ba la ma da na po] [mo re ko re ti me nu to]>").voicetype("tenor")
+  .converge(8, 1, 9/8, 5/4, 4/3).attack(.02).release(.2).room(.4).gain(.12)
+
+// The rare moment of consensus
+consensus: note("<[d3,f3,a3,c4] ~ ~ ~ ~ ~ ~ ~>").s("choir").syl("ah")
+  .attack(.2).release(2).space("hall").gain(.3)
+
+// The chair brings the gavel down just before it
+gavel: s("<~ ~ ~ ~ ~ ~ ~ [~ ~ lt lt]>").speed(1.8).lpf(2000).room(.4).gain(.5)
+
+// Someone takes the minutes on your left; the projector hums behind you
+minutes: s("click*16?0.6").hpf(2500).azimuth(-70).distance(2).seed("minutes").gain(.1)
+projector: s("engine").slow(8).lpf(500).azimuth(170).distance(4).gain(.08)
+
+// Quiet hold music under it all
+bass: note("<d2 c2 bb1 c2>").s("sine").attack(.05).sustain(.6).release(.5).gain(.28)

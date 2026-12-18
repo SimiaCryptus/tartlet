@@ -1,0 +1,9 @@
+setcpm(40/4)
+
+// icorr 1: the same noise in both ears, a point in the middle
+// icorr near 0: unrelated noise in each ear, wide and all around
+noise: s("pink").icorr("<1 .7 .4 .1>").lpf(3000)
+  .attack(.3).sustain(1).release(.3).gain(.18)
+
+// A soft click at the start of each step
+click: s("tick ~ ~ ~").gain(.12)

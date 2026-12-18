@@ -1,0 +1,27 @@
+setcpm(120/4)
+
+// Six game sounds, one bar each
+song("coin jump laser powerup boom gameover")
+
+// Bar 1: a coin, two square notes a fourth apart
+coin: note("b5 e6@3").s("square").pw(.5).decay(.3).sustain(0).gain(.14).sections("coin")
+
+// Bar 2: a jump; penv starts the note an octave low and slides it up into place
+jump: note("c5 ~ ~ ~").s("square").pw(.25).penv(-12).pdecay(.15)
+  .decay(.2).sustain(0).gain(.14).sections("jump")
+
+// Bar 3: three laser shots; penv starts two octaves high and falls fast
+laser: note("c6 c6 c6 ~").s("square").pw(.2).penv(24).pdecay(.08)
+  .decay(.1).sustain(0).gain(.1).sections("laser")
+
+// Bar 4: a power-up, a fast run up the scale
+powerup: n("0 2 4 7 9 11 14 16").scale("C:major").transpose(12)
+  .s("square").pw(.3).decay(.06).sustain(0).gain(.12).sections("powerup")
+
+// Bar 5: an explosion, noise crushed to four bits, over a falling sub thump
+boom: s("white ~ ~ ~").crush(4).lpf(1500).decay(.8).sustain(0).release(.4).gain(.4).sections("boom")
+thump: note("c1 ~ ~ ~").s("sine").penv(24).pdecay(.2).decay(.8).sustain(0).gain(.5).sections("boom")
+
+// Bar 6: game over, a sad chromatic slide down
+gameover: note("g4 f#4 f4 e4@4").s("square").pw(.5)
+  .decay(.2).sustain(.5).release(.1).gain(.12).sections("gameover")

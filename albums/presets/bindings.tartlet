@@ -1,0 +1,10 @@
+setcps(.45)
+
+const lag = 1/16
+const bars = 2 * 2
+const kick = s("bd [~ bd] ~ bd")
+const snare = s("~ sd").late(lag)
+
+$: stack(...[kick, snare])
+$: s("hh*8").gain(.5).late(lag / 2)
+$: n("0 2 4 6").scale("F:lydian").s("triangle").slow(bars).release(.3)

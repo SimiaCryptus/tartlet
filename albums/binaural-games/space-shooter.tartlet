@@ -1,0 +1,34 @@
+setcpm(128/4)
+song("launch@4 (wave@8 1.warp@4 2.swarm@4)*2 boss@8 wave'@8 landing@8", "once")
+tempomap("0:32 44:32 52:22")
+
+// The form: a launch, two waves with a warp and a swarm, a boss, a last wave an octave up
+// and a landing that slows to a stop (about 1 min 40 s)
+
+// Lasers: a falling pitch, and a delay under a millisecond that throws each shot to one side
+lasers: note("c6*8?0.5").s("square").pw(.2).penv(-24).pdecay(.08).decay(.1).sustain(0)
+  .itd("[-0.6 0.6]*4").seed("lasers").gain(.08).sections("wave swarm boss")
+
+// The starfield: 0 degrees centred, 90 looser, 180 diffuse and nearly gone in mono
+pad: note("<[c3,g3,d4] [ab2,eb3,c4] [bb2,f3,d4] [g2,d3,b3]>").s("sawtooth").unison(3).detune(.2)
+  .iphase("<0 90 180 90>").lpf(1400).attack(.5).sustain(.8).release(1).gain(.12)
+
+// Enemy formations swoop overhead, crossing from left to right each bar
+enemies: note("[g4 f4 eb4 d4]*2").s("triangle").timbre("bright").decay(.08).sustain(0)
+  .azimuth(saw.range(-90, 90)).elevation(40).distance(3).posglide(.1).gain(.1)
+  .sections("wave swarm")
+
+// A centred kit and bass
+drums: stack(
+  s("bd*4").shape(.2).gain(.75),
+  s("~ cp ~ cp").gain(.4),
+  s("[~ hh]*4").hpf(7000).gain(.25)
+).exceptSections("launch landing").atEnd(1, x => x.ply(2))
+bass: note("<c2 ab1 bb1 g1>").struct("x ~ x x ~ x x ~").s("square").pw(.3).lpf(800)
+  .decay(.1).sustain(.3).release(.05).gain(.4).exceptSections("launch")
+
+// The pilot's theme, straight ahead; the last wave an octave up
+lead: n("<[0 2 4 7] [5 4 2 ~] [4 5 7 9] [7@4]>").scale("C:minor").transpose(12)
+  .s("square").pw(.25).vib(6).vibdepth(.05).decay(.1).sustain(.6).release(.05)
+  .delay(.25).delaytime(3/16).gain(.16)
+  .sections("wave boss").variant(x => x.add(12).gain(.12))

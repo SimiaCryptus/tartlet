@@ -1,0 +1,10 @@
+setcpm(60/4)
+
+// The same noise feeds both ears, but one ear's noise is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they hear a faint pitch at that band
+tune: s("white*4").dichotic("<[440 523 659 523] [392 494 587 494] [349 440 523 440] [392 494 587 784]>")
+  .dichoticq(30).attack(.02).sustain(1).release(.05).gain(.16)
+
+// A quiet hint: the first phrase on a sine, once every four bars
+hint: note("<[a4 c5 e5 c5] ~ ~ ~>").s("sine")
+  .decay(.3).sustain(.3).release(.2).gain(.1)

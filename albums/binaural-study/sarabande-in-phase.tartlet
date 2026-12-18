@@ -1,0 +1,30 @@
+setcpm(54/3)
+
+// One cycle is a bar of 3/4; the long second beat is the sarabande's lean
+// The pad alone, the sarabande with its repeat, a double, the sarabande again and a last chord
+song("intro@2 (sarabande@8)*2 sarabande'@8 sarabande@8 coda@2", "once")
+// Steady, then a ritardando into the last chord
+tempomap("0:18 32:18 36:12")
+
+// Dm, Bb, Gm, A, Dm, Bb, A7, Dm
+const harpsichord = (x) => x.s("square").pw(.15)
+  .attack(.002).decay(.4).sustain(0).release(.2).lpf(3200).room(.4)
+
+// In the double (the primed pass) every note is struck twice
+right: note("<[a4 d5@2] [f5 d5@2] [bb4 g4@2] [c#5@3] [e5 f5@2] [d5 bb4@2] [g4 e4@2] [d4@3]>")
+  .harpsichord().gain(.18).sections("sarabande").variant(x => x.ply(2))
+left: note("<d3 bb2 g2 a2 d3 bb2 a2 d2>").harpsichord().gain(.16)
+  .sections("sarabande")
+
+// The strings step through the interaural phase, two bars at a time
+// 0 degrees: centred. 90: looser. 180: diffuse and all around, and nearly gone in mono
+pad: note("<[d3,f3,a3] [bb2,d3,f3] [g2,bb2,d3] [a2,c#3,e3] [d3,f3,a3] [bb2,d3,f3] [a2,c#3,g3] [d3,f3,a3]>")
+  .s("sawtooth").unison(2).detune(.1).iphase("<0 0 90 90 180 180 90 90>")
+  .lpf(1000).attack(1).sustain(1).release(2).gain(.1)
+  .exceptSections("coda")
+
+// The last chord: the harpsichord rings and the pad returns to a point, in phase
+final: note("[d2,a2,d3,f3,a3,d4]").harpsichord().decay(2.5).release(2).gain(.14)
+  .sections("coda")
+codapad: note("[d3,f3,a3]").slow(2).s("sawtooth").unison(2).detune(.1).iphase(0)
+  .lpf(1000).attack(.5).sustain(1).release(3).gain(.1).sections("coda")

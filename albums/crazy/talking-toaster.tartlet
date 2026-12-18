@@ -1,0 +1,28 @@
+setcpm(110/4)
+
+// Dawn, breakfast, the kettle, more breakfast, and the toast
+song("dawn@4 breakfast@16 kettle@8 breakfast'@12 toast@4", "once")
+
+// A saw bass with something to say: talk puts a syllable track on it.
+// After the kettle it has more to say, an octave up.
+bass: note("c2 c2 eb2 c2 g1 c2 bb1 c2").s("sawtooth")
+  .syl("<[wa wa wo wi] [ya ya yo yu] [ba ba bo bi] [na na no neng]>").talk(1)
+  .lpf(2400).decay(.2).sustain(.4).gain(.35)
+  .exceptSections("dawn toast").variant(x => x.add(12))
+
+// A crunchy, swung breakfast beat, with a doubled fill at the end of each section
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8").swing(4).crush(10).gain(.45)
+  .sections("breakfast kettle").atEnd(1, x => x.ply(2))
+
+// The radio mutters in the corner all morning
+radio: s("whisper*8?0.5").syl("<sha ko ta ri>").crush(4).hpf(1000).seed("static").pan(.8).gain(.14)
+
+// The kettle works up to a whistle over its whole section
+kettle: note("c7").s("sine").vib(8).vibdepth(.3).attack(1).sustain(1).release(.5)
+  .gain(env("0 .06", "section")).sections("kettle")
+
+// The toaster pops once, and the robot announces it: toast is ready
+pop: s("<[click ~ ~ ~] ~ ~ ~>").speed(.5).gain(.5).sections("toast")
+robot: note("<c4 eb4 g4 bb4>").s("voice").syl("<toast is re_a dee>").voicetype("bass")
+  .spectral("robot").samount(.7).mono(1).vglide(.04).gain(.26)
+  .sections("toast")

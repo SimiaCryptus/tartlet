@@ -1,0 +1,7 @@
+setcpm(100/4)
+
+// signals glide between 0 and 1; range maps them onto any interval
+$: s("hh*16").gain(saw.range(.2, .8)).pan(sine.slow(2))
+$: note("c2*8").s("sawtooth").lpf(tri.range(300, 3000).slow(4)).resonance(6).release(.1)
+$: n("0*8").add(square.range(0, 7)).scale("C:minor").s("square").gain(.25).release(.05)
+$: s("rim*8").gain(rand.range(.2, .7)).pan(cosine)

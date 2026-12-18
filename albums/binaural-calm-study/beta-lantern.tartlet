@@ -1,0 +1,28 @@
+setcpm(72/4)
+
+// Four minutes of focus in three passes, with a quiet lift between them
+song("intro@4 focus@16 lift@8 focus'@16 lift@8 focus''@16 outro@4", "once")
+// Steady, then slowing over the last four bars
+tempomap("0:18 68:18 72:14")
+
+// A 14 Hz binaural beat in the beta range: each ear is detuned by 7 Hz. Keep it very quiet
+drone: note("[a2,e3]").slow(4).s("sine").binaural(14)
+  .attack(3).sustain(1).release(4).gain(.07)
+
+// earsplit("harmonics") alternates the pad's partials between the ears: Am, F, C, G
+pad: note("<[a2,e3,c4] [f2,c3,a3] [c3,g3,e4] [g2,d3,b3]>")
+  .s("sawtooth").earsplit("harmonics").lpf(1400)
+  .attack(1).sustain(.8).release(2).room(.5).gain(.1)
+
+// A gentle marimba figure, the same in both ears, only while focusing
+// Later passes play the figure backwards
+marimba: n("0 2 4 2 5 4 2 4").add("<0 -2 2 -1>").scale("A:minor").transpose(12)
+  .s("sine").fm(.6).fmh(4).decay(.35).sustain(0).room(.3).gain(.18)
+  .sections("focus").variant(x => x.rev())
+
+// A soft kick on the downbeat, doubled in the last bar of each pass as a pickup
+kick: s("bd ~ ~ ~").lpf(200).gain(.3).sections("focus").atEnd(1, x => x.ply(2))
+
+// A centred root once the intro is over
+bass: note("<a1 f1 c2 g1>").s("sine").attack(.1).sustain(.6).release(.8).gain(.26)
+  .exceptSections("intro")

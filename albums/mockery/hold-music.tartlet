@@ -1,0 +1,18 @@
+setcpm(110/4)
+
+// Your call is important: an original tune of no importance, played down a phone line
+const line = (x) => x.body("phone").bodymix(.8).crush(7).hpf(300).lpf(3400)
+
+// Bar seven is the robot; the music returns from somewhere in the middle, as hold music does
+const hold = "<1 1 1 1 1 1 0 1>"
+
+tune: note("<[c5 e5 g5 e5 c5@2 d5 e5] [f5 e5 d5 c5 b4@4] [a4 c5 f5 e5 d5@2 c5 b4] [c5@4 g4@4]>")
+  .s("triangle").timbre("bright").decay(.2).sustain(.4).release(.1).mask(hold).line().gain(.22)
+chords: note("<[c4,e4] [d4,g4] [c4,f4] [e4,g4]>").struct("x ~ x ~ x ~ x ~")
+  .s("square").pw(.3).decay(.1).sustain(.1).mask(hold).line().gain(.1)
+bass: note("<c3 g2 f2 c3>").struct("x ~ ~ ~ x ~ ~ ~").s("sine").mask(hold).line().gain(.3)
+
+// The robot reassures you, and will reassure you again in eight bars
+robot: note("<~ ~ ~ ~ ~ ~ [c4 c4 c4 c4 c4 c4 bb3 c4] ~>")
+  .s("voice").syl("yor kol iz im por tant too us").voicetype("alto")
+  .spectral("robot").samount(.8).mono(1).vglide(.03).line().gain(.26)

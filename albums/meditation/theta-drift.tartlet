@@ -1,0 +1,20 @@
+setcpm(44/4)
+
+// Arrive, drift twice through two answering halves, then return
+song("arrive@8 (drift@16 drift'@16)*2 return@8", "once")
+
+// The binaural beat: 8 Hz to arrive, 6 Hz to drift, 10 Hz to return. Keep the volume low
+drone: note("<d2 d2 bb1 c2>").slow(4).s("sine")
+  .binaural(bysec("arrive:8 return:10 *:6"))
+  .attack(4).sustain(1).release(6).gain(.3)
+
+// Slow, breathing choir chords, answered an octave higher
+// Each chord lasts two cycles, so each vowel is written twice to change with it
+choir: note("<[d3,a3,f4] [bb2,f3,d4] [g2,d3,bb3] [a2,e3,c#4]>").slow(2)
+  .s("choir").syl("<oo oo ah ah oh oh oo oo>")
+  .attack(3).release(4).space("hall").gain(.24)
+  .variant(x => x.syl("<ah ah oo oo oo oo ah ah>").add(12).gain(.18))
+  .sections("drift")
+
+// A stream nearby, closer as you return
+stream: s("stream").slow(4).distance(4).gain(bysec("return:.26 *:.18"))

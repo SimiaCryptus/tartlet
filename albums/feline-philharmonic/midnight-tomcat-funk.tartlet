@@ -1,0 +1,23 @@
+setcpm(116/4)
+
+// Open-source cat & percussion clips (see ./clips/open/CREDITS.md)
+importClip("siamese", "./clips/open/siamese.wav", "e4")
+importClip("shorthair", "./clips/open/british-shorthair.wav", "e3")
+importClip("cornish", "./clips/open/cornish-rex.wav", "b3")
+importClip("kitten", "./clips/open/kitten.wav", "e4")
+importClip("purr", "./clips/open/cat-purr.wav", "e2")
+importClip("hiss", "./clips/open/cat-hiss.wav")
+importClip("cowbell", "./clips/open/cowbell.wav")
+
+// Tight disco-funk beat + cowbell + Cat Hiss offbeats
+drums: s("bd*4, ~ sd ~ sd, [~ hiss]*4").gain(.8)
+bell: s("cowbell ~ [~ cowbell] ~ cowbell ~ ~ ~").gain(.45)
+
+// Funky Purr & British Shorthair bassline
+bass: note("e2 ~ [e2 g2] a2 ~ b2 [a2 g2] e2").s("<purr shorthair>").lpf(1300).gain(.82)
+
+// Staccato Kitten & Cornish Rex clavinet-style funk riffs
+clav: n("0 ~ 3 4 ~ 6 4 3").scale("E4:dorian").s("<kitten cornish>").gain(.65)
+
+// Siamese diva chorus hook
+diva: note("~ ~ b4 [a4 g4] e4 ~ ~ ~").s("siamese").room(.4).gain(.72)

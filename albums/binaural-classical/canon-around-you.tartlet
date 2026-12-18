@@ -1,0 +1,31 @@
+setcpm(72/4)
+
+// The form: a prelude on the pedal, the canon, its double, and a held final chord
+song("prelude@2 canon@12 canon'@12 coda@4", "once")
+// A ritardando into the last chord
+tempomap("0:18 26:18 30:12")
+
+// One theme, three entries a bar apart, each from its own place around your head
+// Every strong beat of the theme lands on D, F# or A, so the entries fit over the pedal
+const theme = n("<[0 2 4 2] [4 5 4 2] [7 6 7 4] [2@2 1 0]>").scale("D:major")
+const bowed = (x, bright = 2600) => x.s("sawtooth").vib(5.5).vibdepth(.1).attack(.04).sustain(.6).release(.25).lpf(bright)
+
+// Each canon restarts the theme, and atStart holds back the later voices, so they enter a bar apart every time
+// First violin ahead-left, second violin ahead-right, viola behind you
+// In the primed canon every voice plays its double: each note repeated
+first: theme.transpose(12).bowed(3200).azimuth(-60).distance(2).room(.4).gain(.2)
+  .sections("canon").variant(x => x.ply(2))
+second: theme.late(1).bowed().azimuth(60).distance(2).room(.4).gain(.18)
+  .sections("canon").atStart(1, x => x.mask("0")).variant(x => x.ply(2))
+third: theme.late(2).transpose(-12).bowed(1600).azimuth(180).distance(3).room(.4).gain(.18)
+  .sections("canon").atStart(2, x => x.mask("0")).variant(x => x.ply(2))
+
+// The cello holds a D pedal in front of you, and a harpsichord marks the off-beats
+cello: note("d2 a1").s("sawtooth").lpf(600).attack(.05).sustain(.6).release(.3).room(.4).gain(.26)
+  .exceptSections("coda")
+harpsichord: note("[d4,f#4,a4]").struct("~ x ~ x").s("square").pw(.15)
+  .decay(.15).sustain(0).lpf(3000).gain(.08).exceptSections("coda")
+
+// The coda: the whole consort on one held D major chord
+final: note("[d2,a2,d3,f#3,a3,d4]").slow(4).bowed(1800)
+  .attack(.6).release(3).room(.5).gain(.1).sections("coda")

@@ -45,22 +45,45 @@ const alias = Object.fromEntries(
     .filter((name) => existsSync(`${pkgs}${name}/src/index.ts`))
     .map((name) => [`@tartlet/${name}`, `${pkgs}${name}/src/index.ts`]),
 );
-// Album catalog: albums/manifest.json lists the album files the playground fetches at runtime.
-// The dev server serves them from the project root; this copies them into the build output.
-const albumsDir = fileURLToPath(new URL('./albums/', import.meta.url));
+// Album catalog: repo-root albums/manifest.json lists the album files the playground fetches at
+// runtime, along with dedicated .tartlet files referenced by album JSON entries.
+const albumsDir = fileURLToPath(new URL('../../albums/', import.meta.url));
+function albumFile(rel: string): string | undefined {
+  if (rel.split('/').includes('..')) return undefined;
+  const file = `${albumsDir}${rel}`;
+  return existsSync(file) && statSync(file).isFile() ? file : undefined;
+}
 function albums(): Plugin {
   return {
     name: 'tartlet-albums',
-    apply: 'build',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url ?? '').split('?')[0] ?? '';
+        const rel = /\/albums\/([\w./-]+)$/.exec(path)?.[1];
+        const file = rel === undefined ? undefined : albumFile(rel);
+        if (rel === undefined || file === undefined) {
+          next();
+          return;
+        }
+        res.setHeader(
+          'Content-Type',
+          rel.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8',
+        );
+        res.end(readFileSync(file, 'utf8'));
+      });
+    },
     generateBundle() {
       if (!existsSync(albumsDir)) return;
-      for (const name of readdirSync(albumsDir)) {
-        if (!name.endsWith('.json')) continue;
-        this.emitFile({
-          type: 'asset',
-          fileName: `albums/${name}`,
-          source: readFileSync(`${albumsDir}${name}`, 'utf8'),
-        });
+      for (const rel of walkFiles(albumsDir)) {
+        if (!rel.endsWith('.json') && !rel.endsWith('.tartlet')) continue;
+        const file = albumFile(rel);
+        if (file) {
+          this.emitFile({
+            type: 'asset',
+            fileName: `albums/${rel}`,
+            source: readFileSync(file, 'utf8'),
+          });
+        }
       }
     },
   };
@@ -254,7 +277,8 @@ function pwa(): Plugin {
           fileName === 'tartlet.mjs' ||
           fileName === 'tartlet-player.mjs' ||
           fileName.startsWith('samples/') ||
-          fileName.startsWith('clips/open/')
+          fileName.startsWith('clips/open/') ||
+          fileName.endsWith('.tartlet')
         )
           continue;
         files.push(fileName === 'index.html' ? './' : fileName);

@@ -1,0 +1,25 @@
+setcpm(60/4)
+
+// Two bars each for the siren, smoke detector and alarm clock, then one each for the rest
+song("siren@2 smoke@2 clock@2 foghorn caralarm")
+
+// A siren, a sine gliding up and down, passing from your left to your right across its section
+siren: freq(sine.range(600, 1200).slow(2).segment(16)).s("sine").mono(1).glide(.12)
+  .azimuth(saw.range(-90, 90).slow(2)).distance(4).posglide(.3)
+  .sustain(1).release(.05).gain(.06).sections("siren")
+
+// A smoke detector, three piercing beeps
+smoke: note("f7 f7 f7 ~").s("square").pw(.5).decay(.15).sustain(.6).release(.02)
+  .gain(.03).sections("smoke")
+
+// An alarm clock, beeping in bursts of four
+clock: note("[a5 a5 a5 a5 ~ ~ ~ ~]*2").s("square").pw(.5).decay(.05).sustain(.5).release(.02)
+  .gain(.05).sections("clock")
+
+// A foghorn far out at sea
+foghorn: note("a1").s("sawtooth").vowel("o").lpf(500)
+  .attack(.3).sustain(1).release(1).distance(10).space("outdoor").gain(.3).sections("foghorn")
+
+// A car alarm, a fast rising whoop
+caralarm: freq(saw.range(800, 1600).fast(4).segment(32)).s("square").pw(.4).mono(1).glide(.02)
+  .lpf(3000).sustain(1).release(.02).azimuth(40).distance(5).gain(.05).sections("caralarm")

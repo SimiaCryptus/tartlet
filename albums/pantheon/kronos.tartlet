@@ -1,0 +1,18 @@
+setcpm(84/4)
+
+// Time devours its children: three clocks of five, six and seven ticks
+clock1: s("{tick tick tick tick tick}%8").pan(.25).gain(.18)
+clock2: s("{rim ~ rim ~ rim ~}%8").pan(.75).gain(.14)
+clock3: s("{click ~ ~ click ~ click ~}%8").hpf(2000).gain(.12)
+
+// A heavy pendulum swinging between two low notes
+pendulum: note("c2 g1").s("sawtooth").lpf(500)
+  .attack(.05).decay(.8).sustain(.3).release(.6).gain(.32)
+
+// A falling line that rotates its starting point, like an hourglass turned over
+sand: n("7 6 5 4 3 2 1 0").scale("C:minor").s("triangle").timbre("glass")
+  .iter(4).decay(.3).sustain(0).release(.4).delay(.3).delaytime(3/16).gain(.2)
+
+// The scythe: a dark swell every four bars
+scythe: note("<[c3,eb3,gb3] ~ ~ ~>").s("sawtooth").unison(3).detune(.3)
+  .lpf(800).lpenv(2).attack(1).release(3).room(.7).gain(.18)

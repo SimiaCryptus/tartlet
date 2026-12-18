@@ -1,0 +1,16 @@
+setcpm(50/4)
+
+// Four settings, two bars each, named by their detune in cents
+song("two@2 six@2 twelve@2 thirty@2")
+
+// earsh raises the right ear and lowers the left by half the value each
+// 2 cents beats slowly; 30 cents widens into a chorus
+drone: note("[d2,a2]").s("sawtooth").earsh(bysec("two:2 six:6 twelve:12 thirty:30"))
+  .lpf(700).attack(1.5).sustain(1).release(1.5).gain(.22)
+
+// A plain sine, the same in both ears, as a fixed point
+centre: note("d3").s("sine").attack(1).sustain(1).release(1).gain(.12)
+
+// A bell marks each new setting
+bell: note("<a4 ~>").s("sine").fm(2).fmh(2.76)
+  .decay(3).sustain(0).release(3).room(.6).gain(.1)

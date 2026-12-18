@@ -1,0 +1,24 @@
+setcpm(56/4)
+
+// Kindling, then the tune twice with two endings, a slower pass, humming and embers
+song("kindling@4 (glow@8 1.turn@4 2.hum@8)*2 glow'@8 hum@8 embers@8", "once")
+
+// Slowing as the fire burns down
+tempomap("0:14 48:14 56:10")
+
+// The fire
+fire: s("fire").slow(4).intensity(.3).density(6).gain(env(".18 .24@4 .2", "song"))
+
+// Slow arpeggios: D, Bm, G, A; half speed on the last glow, darker in the embers
+guitar: note("<[d3 a3 d4 f#4 a4 f#4 d4 a3] [b2 f#3 b3 d4 f#4 d4 b3 f#3] [g2 d3 g3 b3 d4 b3 g3 d3] [a2 e3 a3 c#4 e4 c#4 a3 e3]>")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(.9).sustain(0).release(1.2)
+  .lpf(bysec("embers:900 *:1600")).pan(.4).room(.5).gain(.2)
+  .exceptSections("kindling").variant(x => x.slow(2))
+
+// A tune hummed by the fire
+hum: note("<f#4 d4 d4 c#4>").s("hum").attack(1).release(2).pan(.6).gain(.11)
+  .sections("hum glow' embers")
+
+// The clock on the mantel
+clock: s("tick*4").lpf(3000).gain(bysec("kindling:.04 embers:.03 *:.05"))

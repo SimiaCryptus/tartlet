@@ -1,0 +1,35 @@
+setcpm(50)
+song("(theme@7 1.again@1 2.onward@1)*2 (episode@8 theme@7 1.onward@1 2.home@1)*2 storm@8 storm'@8 descent@4 theme@7 last@2", "once")
+tempomap("0:50 72:50 77:32")
+
+// 3/8: one cycle is a bar of six sixteenths. The repeats and endings are written in the song line, as in the score:
+// the theme twice, then episode and theme twice, the stormy section over an A pedal, the fall back and the theme to close
+const keys = (x) => x.s("triangle").timbre("soft").attack(.003).decay(.5).sustain(.05).release(.5).lpf(3200).room(.4)
+
+// The theme's seven bars; its eighth bar is an ending: the pickup back (again), the climb into the episode (onward)
+// or a plain A (home)
+const theme = note("<[e5 d#5 e5 b4 d5 c5] [a4@2 ~ c4 e4 a4] [b4@2 ~ e4 g#4 b4] [c5@2 ~ e4 e5 d#5] [e5 d#5 e5 b4 d5 c5] [a4@2 ~ c4 e4 a4] [b4@2 ~ e4 c5 b4]>")
+const again = note("[a4@4 e5 d#5]")
+const onward = note("[a4@2 ~ b4 c5 d5]")
+const home = note("[a4@6]")
+// The episode steps down through C, G and A minor, then the E and D# trill lead back
+const episode = note("<[e5@3 g4 f5 e5] [d5@3 f4 e5 d5] [c5@3 e4 d5 c5] [b4@2 ~ e4 e5 ~] [~ e5 e6 ~ ~ d#5] [e5 ~ ~ d#5 e5 d#5] [e5 d#5 e5 d#5 e5 d#5] [e5@2 ~@2 e5 d#5]>")
+// The storm: D minor and B-flat chords over the A pedal, ending on E
+const storm = note("<[[d5,f5]@3 [c#5,e5] [d5,f5] [e5,g5]] [[f5,a5]@6] [[d5,f5]@3 [c#5,e5] [d5,f5] [e5,g5]] [[f5,a5]@3 [e5,g5] [d5,f5] [c#5,e5]] [[bb4,d5,f5]@3 [bb4,d5,f5] [bb4,d5,g5] [bb4,d5,f5]] [[bb4,d5,f5]@6] [[a4,c#5,e5]@3 [a4,c#5,g5] [a4,c#5,f5] [a4,c#5,e5]] [[a4,d5,f5]@3 [g#4,b4,e5]@3]>")
+// A diminished arpeggio up, a chromatic fall and the trill into the theme
+const descent = note("<[g#4 b4 d5 f5 g#5 b5] [e6 d#6 d6 c#6 c6 b5] [bb5 a5 g#5 g5 f#5 f5] [e5 d#5 e5 d#5 e5 d#5]>")
+const last = note("<[a4@6] ~>")
+// The second storm (storm') is doubled an octave higher
+theme_r: stack(theme.sections("theme"), again.sections("again"), onward.sections("onward"), home.sections("home"), episode.sections("episode"), storm.sections("storm"), descent.sections("descent"), last.sections("last"))
+  .variant(x => x.superimpose(y => y.add(12)))
+  .keys().gain(bysec("storm:.32 storm':.34 descent:.3 *:.27"))
+
+// The left hand: rising arpeggios on A minor and E, broken chords under the episode, the hammered A under the storm
+const leftTheme = note("<~ [~@2 a2 e3 a3 ~] [~@2 e2 e3 g#3 ~] [~@2 a2 e3 a3 ~] ~ [~@2 a2 e3 a3 ~] [~@2 e2 e3 g#3 ~]>")
+const leftCadence = note("[~@2 a2 e3 a3 ~]")
+const leftEpisode = note("<[c3 g3 c4 ~@3] [g2 g3 b3 ~@3] [a2 e3 a3 ~@3] [e2 e3 e4 ~@3] ~ ~ ~ ~>")
+const leftStorm = note("a2*6")
+const leftDescent = note("<[e2,e3] ~ ~ ~>")
+const leftLast = note("<[a2,e3,a3] ~>")
+left: stack(leftTheme.sections("theme"), leftCadence.sections("again onward home"), leftEpisode.sections("episode"), leftStorm.sections("storm"), leftDescent.sections("descent"), leftLast.sections("last"))
+  .keys().gain(bysec("storm:.26 storm':.28 *:.22"))

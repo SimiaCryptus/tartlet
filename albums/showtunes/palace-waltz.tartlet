@@ -1,0 +1,26 @@
+setcpm(180/3)
+
+// One cycle is a bar of 3/4, at a quick Viennese lilt
+// The strings play oom-pah-pah: D, D, A7, A7, A7, A7, D, D
+waltz: note("<[d2 [f#3,a3] [f#3,a3]] [d2 [f#3,a3] [f#3,a3]] [a1 [e3,g3] [e3,g3]] [a1 [e3,g3] [c#3,g3]] [a1 [e3,g3] [e3,g3]] [e2 [e3,g3] [c#3,g3]] [d2 [f#3,a3] [f#3,a3]] [d2 [f#3,a3] ~]>")
+  .s("sawtooth").lpf(1200).attack(.01).decay(.25).sustain(.3).release(.2).room(.5).gain(.22)
+
+// The violins sweep the tune
+violins: note("<[a4@2 f#5] [f#5@3] [e5 d5 c#5] [e5@3] [g5@2 e5] [c#5 b4 a4] [d5 f#5 a5] [d6@2 ~]>")
+  .s("sawtooth").unison(3).detune(12).vib(5.5).vibdepth(.12).lpf(3200)
+  .attack(.06).sustain(.7).release(.3).room(.6).gain(.18)
+
+// Horns hold the harmony
+horns: note("<[d4,f#4] [d4,f#4] [c#4,e4] [c#4,g4] [c#4,g4] [c#4,e4] [d4,f#4] [d4,f#4]>")
+  .s("sawtooth").lpf(900).attack(.3).sustain(.8).release(.6).room(.5).gain(.12)
+
+// A harp sweeps up into the last bar, and a triangle rings every four bars
+harp: note("<~ ~ ~ ~ ~ ~ [d4 f#4 a4 d5 f#5 a5 d6 f#6 a6] ~>")
+  .s("triangle").timbre("soft").decay(.8).sustain(0).release(.8).room(.6).gain(.18)
+ding: note("a6 ~ ~").mask("<1 0 0 0 1 0 0 0>").s("sine").fm(3).fmh(3.5)
+  .decay(1).sustain(0).release(1).gain(.08)
+
+// Skirts swishing across the floor, and the guests watching
+swish: s("pink ~ ~").hpf(2500).lpf(7000).attack(.15).decay(.3).sustain(0).release(.2)
+  .pan(sine.slow(2)).gain(.03)
+guests: s("crowd").slow(8).intensity(.2).gain(.06)

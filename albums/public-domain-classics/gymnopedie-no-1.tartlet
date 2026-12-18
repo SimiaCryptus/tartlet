@@ -1,0 +1,26 @@
+setcpm(60/3)
+song("intro@4 first@8 answer@8 rise@8 first@8 interlude@4 first'@8 answer'@8 rise'@8 close@8", "once")
+tempomap("0:20 64:20 72:14")
+
+// One cycle is a bar of 3/4. Lent et douloureux. Two halves: the accompaniment alone, the first phrase, its answer,
+// a higher phrase over new chords, the first phrase again; a pause; then the same once more, doubled, and a close on D.
+// Every section is an even number of bars, so the melody stays in step with the two-bar accompaniment
+const felt = (x) => x.s("triangle").timbre("soft").attack(.01).decay(2.5).sustain(.1).release(2).lpf(1800).room(.6).size(.85)
+
+// The accompaniment: a low note on the first beat, a chord on the second. Gmaj7 and Dmaj7 everywhere except under the
+// higher phrase, which moves through Bm, A, D and G, and the close, which settles on D
+const sway = note("<[g2 [b3,d4,f#4]@2] [d2 [a3,c#4,f#4]@2]>")
+const turn = note("<[b1 [a3,d4,f#4]@2] [a1 [g3,c#4,e4]@2] [d2 [a3,d4,f#4]@2] [g2 [b3,d4,f#4]@2] [a1 [g3,c#4,e4]@2] [d2 [a3,d4,f#4]@2] [g2 [b3,d4,f#4]@2] [d2 [a3,c#4,f#4]@2]>")
+const settle = note("<[g2 [b3,d4,f#4]@2] [d2 [a3,c#4,f#4]@2] [g2 [b3,d4,f#4]@2] [d2 [a3,c#4,f#4]@2] [e2 [g3,b3,d4]@2] [d2 [a3,d4,f#4]@2] [d2,a2,d3,f#3] ~>")
+left: stack(sway.exceptSections("rise close"), turn.sections("rise"), settle.sections("close"))
+  .felt().gain(.3)
+
+const phrase1 = note("<[f#5@2 a5] [g5@2 f#5] [c#5@2 b4] [c#5@2 d5] a4 ~ f#4 ~>")
+const phrase2 = note("<[f#5@2 a5] [g5@2 f#5] [c#5@2 b4] [c#5@2 d5] a4 ~ [c#5@2 d5] e5>")
+const phrase3 = note("<[f#5@2 g5] [a5@2 e5] [d5@2 c#5] [b4@2 a4] [b4@2 c#5] d5 ~ ~>")
+const ending = note("<[f#5@2 a5] [g5@2 f#5] [c#5@2 b4] [c#5@2 d5] [f#4@2 e4] d4 ~ ~>")
+
+// The second time through (the primed sections) the melody is doubled an octave below
+melody: stack(phrase1.sections("first"), phrase2.sections("answer"), phrase3.sections("rise"), ending.sections("close"))
+  .variant(x => x.superimpose(y => y.add(-12)))
+  .s("sine").fm(.5).fmh(2).attack(.02).decay(2).sustain(.2).release(2).room(.6).gain(.26)

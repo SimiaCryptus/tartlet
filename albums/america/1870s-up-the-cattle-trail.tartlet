@@ -1,0 +1,36 @@
+setcpm(96/4)
+
+// Dawn, the trail twice, fording the river, the trail once more, and the night camp
+song("dawn@4 (trail@8)*2 river@8 trail'@8 camp@4", "once")
+tempomap("0:24 36:24 40:16")
+
+// A horse's lope, wading slowly through the river
+hooves: s("[rim@2 rim]*4").speed(.7).lpf(1800).pan(.4)
+  .gain(bysec("river:.1 *:.25")).exceptSections("dawn camp")
+
+// A guitar strumming in the lope rhythm: G, C, G, D7 on the trail, Em, C, G, D at the river
+guitar: stack(
+  note("<[g2,d3,g3,b3] [c3,e3,g3,c4] [g2,d3,g3,b3] [d3,f#3,a3,c4]>").sections("dawn trail"),
+  note("<[e2,b2,e3,g3] [c3,e3,g3,c4] [g2,d3,g3,b3] [d3,f#3,a3,d4]>").sections("river"),
+  note("[g2,d3,g3,b3,d4]").sections("camp")
+).struct("[x@2 x]*4")
+  .s("triangle").timbre("bright").attack(.003).decay(.25).sustain(0).release(.2)
+  .lpf(2400).gain(.24)
+bass: stack(
+  note("<[g1 d2] [c2 g1] [g1 d2] [d2 a1]>").sections("trail"),
+  note("<[e2 b1] [c2 g1] [g1 d2] [d2 a1]>").sections("river")
+).s("triangle").decay(.3).sustain(.3).gain(.4)
+
+// A harmonica sings over the herd, down low on the last stretch of trail
+harmonica: stack(
+  note("<[d5@2 b4 g4 b4@2 d5@2] [e5@4 c5@2 g4@2] [d5@2 b4 d5 g5@2 e5 d5] [c5@2 a4@2 f#4@2 d4@2]>").sections("trail"),
+  note("<[b4@2 g4 e4 g4@2 b4@2] [c5@4 e5@2 c5@2] [b4@2 d5 b4 g4@4] [a4@2 f#4@2 d4@4]>").sections("river"),
+  note("<[d5@2 b4 g4 b4@4] [g4@8] ~ ~>").sections("camp")
+).variant(x => x.add(-12))
+  .s("sawtooth").timbre("reed").vowel("o").mono(1).glide(.04)
+  .vib(5).vibdepth(.2).attack(.04).sustain(.6).release(.2)
+  .lpf(2400).room(.4).gain(.24)
+
+// The river, and the prairie wind
+water: s("stream").slow(4).distance(2).gain(.15).sections("river")
+wind: s("wind").slow(8).intensity(.25).gain(.08)

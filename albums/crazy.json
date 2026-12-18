@@ -1,0 +1,173 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "crazy",
+  "name": "Crazy Shit",
+  "description": "The album where the language gets loose: breaks fed through a shredder, a choir that thinks it is a microwave, a soprano who can only say meow, sines bent into their own harmonics, melodies grown by rewriting rules, the world's fastest polka, five tempos colliding, a swarm of bees inside your skull, a piano melted four different ways and a toaster with opinions. Nothing here is tasteful. Every sketch is a whole piece with a song structure that ends on its own, and every sketch explains its trick in the comments.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Experimental",
+  "tags": [
+    "experimental",
+    "weird",
+    "glitch",
+    "absurd",
+    "showcase",
+    "song"
+  ],
+  "exportedAt": "2026-11-24T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "gremlin-factory",
+      "name": "Gremlin Factory",
+      "description": "One drum break, scrambled, ratcheted, hurried and bit-crushed differently almost every bar, over a bass ring-modulated into a gargling metal lump and bells that never know their key. The break comes round twice with a different ending each time, then once more backwards.",
+      "category": "Glitch",
+      "tags": [
+        "150 bpm",
+        "C minor",
+        "scramble",
+        "ringmod",
+        "song"
+      ],
+      "file": "crazy/gremlin-factory.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "microwave-choir",
+      "name": "Microwave Choir",
+      "description": "A church choir that thinks it is a kitchen appliance: ring-modulated, frequency-shifted and humming like a turntable, while a robot sings beep boop and the timer dings three times at the end of every section.",
+      "category": "Voices",
+      "tags": [
+        "70 bpm",
+        "C major",
+        "ringmod",
+        "spectral robot",
+        "song"
+      ],
+      "file": "crazy/microwave-choir.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "cat-opera",
+      "name": "Cat Opera",
+      "description": "A soprano who can only say meow, gliding three vowels across every note with a dramatic scoop, a tenor tomcat answering from the fence, pizzicato strings in a violin body and a purr underneath. The reprise goes up an octave, as cats do, and the finale slows to a halt.",
+      "category": "Voices",
+      "tags": [
+        "66 bpm",
+        "C major",
+        "syllables",
+        "opera",
+        "song"
+      ],
+      "file": "crazy/cat-opera.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "chebyshevs-revenge",
+      "name": "Chebyshev's Revenge",
+      "description": "A plain sine pushed through a different Chebyshev curve each bar, so the tune leaps up the harmonic series, over a bass folded onto itself harder through every section until it tears and drums run through a rectifier. The riff comes round twice, once ending in a fold, once in a rectifier.",
+      "category": "Distortion",
+      "tags": [
+        "96 bpm",
+        "A minor",
+        "curve",
+        "drive",
+        "song"
+      ],
+      "file": "crazy/chebyshevs-revenge.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "fractal-panic",
+      "name": "Fractal Panic",
+      "description": "A melody grown for seven generations of rewriting, in phrygian dominant, over kicks and snares from residue-class sieves, Thue-Morse hats, toms on the primes and a bass counting Collatz steps through a screaming filter. Each number-theory layer gets its own section before they all pile up.",
+      "category": "Generators",
+      "tags": [
+        "140 bpm",
+        "C phrygian dominant",
+        "lsys",
+        "sieve",
+        "song"
+      ],
+      "file": "crazy/fractal-panic.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "polka-apocalypse",
+      "name": "Polka Apocalypse",
+      "description": "The world's fastest polka at 220 BPM, which rushes to double speed on the last bar of every section and accelerates into the end of the world, while an air-raid siren wails and a rumble grows louder across the whole piece as the sky falls.",
+      "category": "Absurd",
+      "tags": [
+        "220 bpm",
+        "C major",
+        "polka",
+        "hurry",
+        "song",
+        "tempomap"
+      ],
+      "file": "crazy/polka-apocalypse.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "tempo-soup",
+      "name": "Tempo Soup",
+      "description": "One figure at five speeds at once, aligned so they all crash into the same note at the end of every sixteen-bar section, while two drummers who disagree drift apart and meet again, and the whole kitchen slows down to finish.",
+      "category": "Processes",
+      "tags": [
+        "100 bpm",
+        "C minor pentatonic",
+        "converge",
+        "phase",
+        "song"
+      ],
+      "file": "crazy/tempo-soup.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "bees-in-your-skull",
+      "name": "Bees in Your Skull",
+      "description": "Headphones on: three insects circling your head at different speeds and heights, hats hopping between your ears in a seeded random order, and a drone whose interaural phase spins faster in every section, staying just below the rates that trigger a pulse warning. Only the kick stays in the middle, and the swarm leaves at the end.",
+      "category": "Headphones",
+      "tags": [
+        "120 bpm",
+        "E",
+        "azimuth",
+        "earswap",
+        "irate",
+        "song"
+      ],
+      "file": "crazy/bees-in-your-skull.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "spectral-meltdown",
+      "name": "Spectral Meltdown",
+      "description": "One innocent piano phrase and four ways to wreck it, eight bars each: played plainly, frozen into a smear, blurred into fog and combed into metal, while the bass is pitch-shifted further each section until it turns into a robot. A plain coda slows to a stop.",
+      "category": "Spectral",
+      "tags": [
+        "80 bpm",
+        "F major",
+        "spectral",
+        "variant",
+        "song"
+      ],
+      "file": "crazy/spectral-meltdown.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "id": "talking-toaster",
+      "name": "Talking Toaster",
+      "description": "A kitchen at breakfast: a saw bass that talks in syllables, a radio muttering through a bit-crusher, a kettle working up to a whistle, and at the end a toaster pop and a robot voice announcing that the toast is ready.",
+      "category": "Absurd",
+      "tags": [
+        "110 bpm",
+        "C minor",
+        "talk",
+        "syllables",
+        "song"
+      ],
+      "file": "crazy/talking-toaster.tartlet",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+setcpm(72/4)
+
+// A low-pass on each ear alone, sweeping in opposite directions
+// The level stays the same; only the brightness wanders between the ears
+arp: n("0 2 4 6 7 6 4 2").scale("D:dorian").s("sawtooth")
+  .lcutoff(saw.range(400, 5000).slow(8)).rcutoff(isaw.range(400, 5000).slow(8))
+  .decay(.2).sustain(.2).release(.2).gain(.18)
+
+// A high-pass on the right ear only: the pad sounds fuller on the left
+pad: note("<[d3,f3,a3,c4] [g2,b2,d3,f3]>").slow(2).s("triangle")
+  .rhcutoff(1200).attack(1).sustain(1).release(2).room(.5).gain(.16)

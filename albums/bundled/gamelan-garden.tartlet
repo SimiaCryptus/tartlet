@@ -1,0 +1,30 @@
+setcpm(100/4)
+song("buka@4 pengawak@16 ngecet@16 pengawak'@8 suwuk@4", "once")
+// The tempo quickens into the ngecet, eases back, then slows for the end
+tempomap("0:20 4:20 20:25 36:32 44:25 48:14")
+
+// A pelog-flavoured scale: e f g b c
+// The gong marks each four-cycle phrase
+gong: note("<e2 ~ ~ ~>").s("sine").fm(1.4).fmh(1.41)
+  .decay(4).sustain(0).release(4).room(.7).size(.9).gain(.45)
+
+// Balungan: the core melody on the metallophones, doubled in speed when it returns
+balungan: note("<[e4 f4 g4 f4] [e4 c4 b3 e4] [g4 b4 c5 b4] [g4 f4 e4 ~]>")
+  .s("sine").fm(2.2).fmh(3.5).decay(.9).sustain(0).release(1)
+  .room(.5).gain(.35)
+  .variant(x => x.ply(2))
+
+// Kotekan: polos and sangsih fill each other's gaps exactly
+polos: note("e5 ~ f5 e5 ~ e5 ~ f5 e5 ~ f5 e5 ~ e5 ~ f5")
+  .s("sine").fm(3).fmh(5.4).decay(.25).sustain(0).release(.3)
+  .pan(.3).gain(.22)
+  .sections("ngecet pengawak'")
+sangsih: note("~ g5 ~ ~ g5 ~ b5 ~ ~ g5 ~ ~ g5 ~ b5 ~")
+  .s("sine").fm(3).fmh(5.4).decay(.25).sustain(0).release(.3)
+  .pan(.7).gain(.22)
+  .sections("ngecet pengawak'")
+
+// Kendang drums and the kempli time-keeper
+kendang: s("lt ~ [~ lt] mt, ~ ~ ht ~, ~ rim ~ rim")
+  .every(4, fast(2)).room(.3).gain(.4)
+  .exceptSections("buka")

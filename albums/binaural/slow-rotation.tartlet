@@ -1,0 +1,14 @@
+setcpm(50/4)
+
+// irate rotates the interaural phase, in turns per second
+// All rates stay below 3 Hz, so no pulse warning is needed
+drone: note("[e2,b2]").s("sine").irate("<.25 .5 1 2>")
+  .attack(1).sustain(1).release(1).gain(.3)
+
+// A still pad above, the same in both ears
+pad: note("[e3,g#3,b3]").slow(4).s("triangle").timbre("soft")
+  .attack(2).sustain(1).release(3).lpf(1000).room(.6).gain(.12)
+
+// A bell at each change of rate
+bell: note("b4").s("sine").fm(2).fmh(2.76)
+  .decay(3).sustain(0).release(3).room(.6).gain(.1)

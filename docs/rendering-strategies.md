@@ -183,7 +183,7 @@ pad: note('<[d3,f3,a3] [c3,e3,g3]>').slow(2).s('triangle').timbre('soft')
 
 ### Psychoacoustic Regimes
 
-Layer 3 treats the left and right ears as independent channels, exposing seven well-established auditory phenomena (detailed in [binaural.md](binaural.md) and demonstrated in `apps/playground/albums/binaural.json`):
+Layer 3 treats the left and right ears as independent channels, exposing seven well-established auditory phenomena (detailed in [binaural.md](binaural.md) and demonstrated in `albums/binaural.json`):
 
 1. **Binaural Beats (`binaural`, `irate`) & Interaural Pitch Shift (`earsh`)**:
    - `binaural(f)` lowers the left oscillator by $f/2$ Hz and raises the right by $f/2$ Hz, producing a constant-rate beat regardless of note pitch. `irate(r)` adds a slow interaural phase rotation (in Hz) onto the beat rate for oscillator voices.
@@ -430,7 +430,7 @@ Organized as a dual-channel (**Left Ear / Right Ear**) interactive schematic:
   - `ild` slider (`-12..+12 dB`) with equal-power L/R dB meters showing the ±12 dB comfort cap.
   - `iphase` dial (`0–180°`) with a live mono-sum attenuation readout (highlighting `>= 150°` cancellation) and `earswap` toggle.
 - **Spectral & Noise Strip**: `lcutoff`/`rcutoff` and `lhcutoff`/`rhcutoff` dual filter sliders, `icorr` (`0–1`) correlation meter, `earsplit` selector (`none` / `harmonics` / `bands` + `splitfreq` `100–8000 Hz`), and `dichotic` (`0 / 100–2000 Hz`) + `dichoticq` (`1–50`).
-- **Built-In Psychoacoustic Experiment Presets** (mirroring `apps/playground/albums/binaural.json`, strictly factual descriptions, zero health claims): *Binaural Beat vs. Isochronic Pulse*, *Haas Precedence Widener*, *Spectral Fusion (`earsplit`)*, *Wandering Ear Filter*, *Antiphasic Diffuse Drone (Mono Test)*, and *Decorrelated Pink Wash*.
+- **Built-In Psychoacoustic Experiment Presets** (mirroring `albums/binaural.json`, strictly factual descriptions, zero health claims): *Binaural Beat vs. Isochronic Pulse*, *Haas Precedence Widener*, *Spectral Fusion (`earsplit`)*, *Wandering Ear Filter*, *Antiphasic Diffuse Drone (Mono Test)*, and *Decorrelated Pink Wash*.
 
 ### 8.4 Tab 3 — Listening Chamber & Echo Designer
 

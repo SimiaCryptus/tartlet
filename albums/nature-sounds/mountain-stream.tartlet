@@ -1,0 +1,16 @@
+setcpm(60/4)
+
+// The stream runs slowly past you, from left to right, over sixteen bars
+stream: s("stream").slow(4).intensity(.6).azimuth(saw.range(-90, 90).slow(16))
+  .distance(2).posglide(.5).gain(.26)
+
+// Pebbles knocking in the current
+pebbles: s("click*8?0.3").lpf(1500).speed(rand.range(.5, 1)).azimuth(rand.range(-60, 60))
+  .distance(2).seed("pebbles").gain(.08)
+
+// A dipper calling from a rock, and a breeze in the pines above
+dipper: s("bird").slow(3).azimuth(40).distance(3).gain(.2)
+breeze: s("wind").slow(8).intensity(.25).elevation(30).gain(.08)
+
+// A waterfall, far off behind the trees
+falls: s("brown").slow(8).lpf(600).azimuth(-130).distance(8).gain(.08)

@@ -1,0 +1,23 @@
+setcpm(90/4)
+
+// Nørgård's infinity series: self-similar and never repeating, eight degrees per bar
+// The van der Corput sequence spreads the notes evenly across the stereo field
+melody: n(ints("norgard", 8)).scale("E:dorian").transpose(12)
+  .s("triangle").timbre("glass").decay(.3).sustain(0).release(.5)
+  .pan(ints("vdc", 8)).delay(.3).delaytime(3/16).room(.5).gain(.2)
+
+// The ruler sequence counts how often 2 divides each step number: a binary hierarchy of accents
+hats: s("hh*8").hpf(7000).gain(ints("ruler", 8).mod(4).mul(.08).add(.08))
+
+// Thue-Morse: a rhythm that never repeats any block three times in a row
+rims: s("rim*16").mask(ints("thuemorse", 16)).gain(.16)
+
+// Fibonacci numbers modulo 5, read as pentatonic degrees: the pattern repeats every ten bars
+bells: n(ints("fib", 2, 5)).scale("E:minor pentatonic").transpose(24)
+  .s("sine").fm(2).fmh(2.76).decay(1).sustain(0).release(1.2).space("hall").gain(.1)
+
+// The bass counts the Collatz steps from each bar number down to 1, folded into five degrees
+bass: n(ints("collatz", 1).mod(5)).scale("E:minor pentatonic").octave(-1)
+  .s("sawtooth").lpf(700).attack(.05).sustain(.7).release(.4).gain(.28)
+
+kick: s("bd ~ ~ bd ~ ~ bd ~").lpf(300).gain(.45)

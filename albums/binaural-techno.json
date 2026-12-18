@@ -1,0 +1,177 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "binaural-techno",
+  "name": "Binaural Techno",
+  "description": "Club techno built for headphones: the kick and bass stay locked in the centre while everything else moves between your ears. Hats that hop and circle, acid lines that rotate in phase, kits split by frequency, noise risers that open from a point into a wash, Haas-widened stabs, a hook hidden in the hats and a delta drone for the afterhours. Every sketch is a full track with an intro, a body, a break and a real ending, laid out with one song line, and each explains its trick in the comments. Headphones on, volume sensible.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "techno",
+    "binaural",
+    "headphones",
+    "spatial",
+    "club",
+    "long form"
+  ],
+  "exportedAt": "2026-11-20T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "hemisphere",
+      "name": "Hemisphere",
+      "description": "A centred kick and clap anchor the room while hats hop between the ears, the bass swings side to side on tiny delays and a 4 Hz binaural drone hums underneath. Intro, two grooves around a break, and an outro that stops on its own, about 1 min 45 s. The player asks before playing, as with any steady pulse.",
+      "category": "Level & Time",
+      "tags": [
+        "128 bpm",
+        "C minor",
+        "ild",
+        "itd",
+        "binaural",
+        "song"
+      ],
+      "file": "binaural-techno/hemisphere.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "phase-tunnel",
+      "name": "Phase Tunnel",
+      "description": "An acid line whose interaural phase rotates, half a turn to two turns a second, so it rolls around inside your head, over a pad that steps from centred to diffuse. The breakdown leaves the pad fully diffuse, and the second acid section turns Phrygian and spins the other way. On speakers the 180-degree bars thin out. About 1 min 25 s. The player asks before playing, as with any steady pulse.",
+      "category": "Phase",
+      "tags": [
+        "132 bpm",
+        "A minor",
+        "irate",
+        "iphase",
+        "acid",
+        "song"
+      ],
+      "file": "binaural-techno/phase-tunnel.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "split-kit",
+      "name": "Split Kit",
+      "description": "Spectral fusion on the dancefloor: the kit's lows go to one ear and its highs to the other, and the chord stabs send alternate partials to each ear. Neither ear hears the whole groove; together, and in mono, it is complete. In the peak the split moves up and the stabs jump an octave. About 2 min 15 s.",
+      "category": "Spectrum",
+      "tags": [
+        "126 bpm",
+        "D minor",
+        "earsplit",
+        "fusion",
+        "song"
+      ],
+      "file": "binaural-techno/split-kit.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "orbit-hats",
+      "name": "Orbit Hats",
+      "description": "Percussion placed around the listener: hats circling once every two bars, a shaker turning the other way, rims hopping from ear to ear and a ride high overhead, all around a centred kick and bass. The orbit section repeats with two different endings: a turn where the kick drops out, then a lift where everything rises. About 1 min 45 s.",
+      "category": "Space",
+      "tags": [
+        "130 bpm",
+        "E minor",
+        "azimuth",
+        "elevation",
+        "repeats",
+        "song"
+      ],
+      "file": "binaural-techno/orbit-hats.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "wide-open",
+      "name": "Wide Open",
+      "description": "Two builds and two drops. The riser starts as identical noise in both ears, a point in the middle of your head, and decorrelates bar by bar until it bursts into a wide wash just as the kick lands. The second drop pushes the chords wider still. About 2 min.",
+      "category": "Correlation",
+      "tags": [
+        "128 bpm",
+        "F minor",
+        "icorr",
+        "build and drop",
+        "song"
+      ],
+      "file": "binaural-techno/wide-open.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "cutoff-ping-pong",
+      "name": "Cutoff Ping-Pong",
+      "description": "Nothing is panned, yet the acid line's brightness bounces between the ears: each ear has its own low-pass, sweeping in opposite directions. The pad is thinner on the right, where a high-pass cuts its body, and thinner still in the break. The second sweep jumps an octave. About 1 min 50 s.",
+      "category": "Filtering",
+      "tags": [
+        "124 bpm",
+        "G minor",
+        "lcutoff",
+        "rcutoff",
+        "song"
+      ],
+      "file": "binaural-techno/cutoff-ping-pong.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "haas-stabs",
+      "name": "Haas Stabs",
+      "description": "Interaural delays as a mixing tool: chord stabs grow wider as their delay rises from 1 to 25 milliseconds, while rims swing from side to side on delays under a millisecond. In the second groove the stabs narrow again bar by bar. The kick and bass have no delay at all. About 1 min 35 s.",
+      "category": "Time",
+      "tags": [
+        "130 bpm",
+        "C minor",
+        "itd",
+        "precedence",
+        "song"
+      ],
+      "file": "binaural-techno/haas-stabs.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "cents-drift",
+      "name": "Cents Drift",
+      "description": "Dub techno for headphones: a single chord whose ears drift apart in cents, a bar at a time. At 2 cents it beats slowly, at 6 and 12 it shimmers and at 30 it blooms into a chorus inside the delay. The drift section drops the kit and holds the bloom; the last bars slow down into the echoes. A hiss of decorrelated noise rises and falls over the whole piece. About 2 min 15 s.",
+      "category": "Pitch",
+      "tags": [
+        "118 bpm",
+        "D minor",
+        "earsh",
+        "dub techno",
+        "tempomap",
+        "song"
+      ],
+      "file": "binaural-techno/cents-drift.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "ghost-hook",
+      "name": "Ghost Hook",
+      "description": "The off-beat hats are white noise, but between the ears they carry a faint hook (Huggins pitch). Each ear alone hears only hiss. In the first hook section a quiet synth plays the hook once every four bars so you know what to listen for; the break strips the groove back to the hidden hook; in the second hook section the hint is gone and only your two ears can find it. The effect is faint and differs between listeners. About 1 min 45 s.",
+      "category": "Dichotic",
+      "tags": [
+        "126 bpm",
+        "A minor",
+        "dichotic",
+        "Huggins pitch",
+        "song"
+      ],
+      "file": "binaural-techno/ghost-hook.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    },
+    {
+      "id": "delta-afterhours",
+      "name": "Delta Afterhours",
+      "description": "The last hour, lights low: a soft minimal groove over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning. Clicks drift around the room and a pad barely moves. In the fade the kit drops away and the tempo eases down until the piece stops. About 1 min 50 s.",
+      "category": "Beats",
+      "tags": [
+        "112 bpm",
+        "F minor",
+        "binaural",
+        "delta",
+        "minimal",
+        "tempomap",
+        "song"
+      ],
+      "file": "binaural-techno/delta-afterhours.tartlet",
+      "savedAt": "2026-11-20T12:00:00.000Z"
+    }
+  ]
+}

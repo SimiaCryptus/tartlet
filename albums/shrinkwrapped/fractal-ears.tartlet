@@ -1,0 +1,28 @@
+setcpm(140/4)
+song("seed@4 grow@16 prune@8 grow'@16 bloom@8 outro@4", "once")
+
+// Seven generations of rewriting, hopping between the ears on the Thue-Morse sequence
+// The second growth widens the pulse into a hollow square
+melody: n(lsys("0", "0=0 3, 3=5 0, 5=3", 7, 4)).scale("C:phrygian dominant").transpose(12)
+  .s("square").pw(.2).ild(9).earswap(ints("thuemorse", 16)).decay(.08).sustain(0)
+  .delay(.25).delaytime(3/16).gain(.16)
+  .sections("grow bloom").variant(x => x.pw(.5))
+
+// Kicks and snares from sieves of residue classes, kept in the middle
+kick: s("bd").struct(sieve("3@0 | 5@1", 16)).shape(.3).gain(.65)
+  .exceptSections("seed outro")
+snare: s("sd").struct(sieve("7@3 | 11@6", 16)).gain(.4)
+  .exceptSections("seed outro").atEnd(1, x => x.ply(2))
+
+// The van der Corput sequence spreads the hats evenly all the way around your head
+hats: s("hh*16").hpf(7000).azimuth(ints("vdc", 16).range(-180, 180)).distance(1.5).gain(.22)
+
+// Toms on the prime steps, stepping between five places in front of you by the ruler sequence
+toms: s("lt").struct(ints("prime", 16)).azimuth(ints("ruler", 16).mod(5).mul(45).sub(90)).gain(.28)
+  .sections("prune bloom")
+
+// The bass counts Collatz steps; the left ear's filter wanders, the right ear's holds still
+bass: n(ints("collatz", 4).mod(7)).scale("C:phrygian dominant").octave(-1)
+  .s("sawtooth").lcutoff(perlin.range(300, 2400)).rcutoff(900)
+  .decay(.15).sustain(.3).gain(.32)
+  .exceptSections("seed")

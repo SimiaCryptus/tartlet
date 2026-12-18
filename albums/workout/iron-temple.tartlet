@@ -1,0 +1,29 @@
+setcpm(140/4)
+song("intro@4 (verse@8 drop@8)*3 bridge@4 drop'@8 outro@4", "once")
+
+// Half-time stadium beat: huge snare on beat 3, triplet hat roll into each section
+drums: stack(
+  s("bd ~ ~ ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~ ~ ~").shape(.3).gain(.85),
+  s("~ ~ ~ ~ ~ ~ ~ ~ [sd,cp] ~ ~ ~ ~ ~ ~ ~").room(.35).gain(.75),
+  s("hh*8").sometimesBy(.4, x => x.ply("<2 3 4>")).hpf(6500).gain(.35)
+    .atEnd(1, x => x.ply(3))
+).exceptSections("intro bridge")
+
+// Heavy 808 sub with grit and glide
+sub: note("<[d1@6 d1 ~ f1@4 a1@4] [bb0@6 bb0 ~ a0@4 c1@4]>")
+  .s("sine").mono(1).glide(.06).shape(.35)
+  .attack(.005).decay(1.2).sustain(.5).release(.15).gain(.6)
+  .exceptSections("intro outro")
+
+// Menacing low brass hits in the drops and bridge, opening up on the final drop
+brass: note("<[[d2,a2,d3,f3]@3 ~ [d2,a2,d3,f3] ~@3] [[bb1,f2,bb2,d3]@3 ~ [a1,e2,a2,c#3]@4]>")
+  .s("sawtooth").unison(4).detune(.3)
+  .lpf(1100).lpenv(2.5).lpattack(.02).lpdecay(.25)
+  .attack(.02).decay(.4).sustain(.3).release(.2).room(.4).gain(.36)
+  .sections("drop bridge").variant(x => x.lpf(2200))
+
+// High tension bell ostinato framing the verses
+bell: note("d4 a4 bb4 a4 f4 a4 d4 e4")
+  .s("sine").fm(2.5).fmh(3).decay(.2).sustain(0)
+  .delay(.3).delaytime(3/16).gain(.2)
+  .sections("intro verse bridge outro")

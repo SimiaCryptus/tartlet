@@ -1,0 +1,17 @@
+setcpm(96/4)
+
+// lsys rewrites its symbols generation by generation, then spreads the result over some bars
+// 0 becomes 0 2, 2 becomes 4, 4 becomes 0 4: after six generations, 28 notes over eight bars
+melody: n(lsys("0", "0=0 2, 2=4, 4=0 4", 6, 8)).scale("A:minor").transpose(12)
+  .s("triangle").timbre("soft").attack(.005).decay(.6).sustain(.1).release(.8)
+  .room(.5).gain(.24)
+
+// Sound names rewrite too: bd becomes bd hh, hh becomes sd bd; 20 hits over four bars
+drums: s(lsys("bd", "bd=bd hh, hh=sd bd", 5, 4)).gain(.4)
+
+// The Fibonacci word: 1 becomes 1 0, 0 becomes 1; after eight generations, 55 steps over four bars
+rims: s("rim").struct(lsys("1", "1=1 0, 0=1", 8, 4)).hpf(1500).gain(.2)
+
+bass: note("<a1 a1 f1 g1>").s("sine").attack(.1).sustain(.8).release(.6).gain(.32)
+pad: note("<[a2,e3,c4] [f2,c3,a3]>").slow(4).s("sawtooth").unison(3).detune(.2)
+  .attack(2).release(3).lpf(1000).room(.7).gain(.1)

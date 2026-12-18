@@ -1,0 +1,33 @@
+setcpm(84/4)
+
+// The arc as named sections, played once; after bar 32 every track falls silent
+song("dawn@4 rise@4 swell@8 swell'@8 dusk@8", "once")
+
+// Steady until bar 24, then a ritardando through the dusk
+tempomap("0:21 24:21 32:17")
+
+// One arc over the whole song: soft, a long rise, a dip, a second peak, then nothing
+const arc = env("0.1 1@5 0.4 0.9@2 0", "song")
+
+// The pad's filter and level both follow the arc
+pad: note("<[d3,f3,a3] [bb2,d3,f3] [g2,bb2,d3] [a2,c#3,e3]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2).attack(1).release(2)
+  .lpf(arc.range(300, 2600)).room(.6).gain(arc.range(.04, .18))
+
+// fadein raises the strings from silence over the first eight bars, dawn and rise
+strings: note("<d2 bb1 g1 a1>").slow(2).s("sawtooth").lpf(600)
+  .attack(.3).sustain(.7).release(.8).gain(.24).fadein(8)
+
+// sections instead of enter and exit: the hats play from the rise to the end of the swells,
+// the kick only in the two swells (sections("swell") includes swell')
+hats: s("hh*16").hpf(7000).gain(arc.range(.05, .28)).sections("rise swell")
+kick: s("bd*4").shape(.2).gain(.7).sections("swell")
+
+// variant instead of during: in the primed swell the melody runs twice as fast
+melody: n("<[0 ~ 2 4] [3 ~ 2 ~] [1 ~ 0 ~] [4@2 3 2]>").scale("D:minor").transpose(12)
+  .variant(x => x.fast(2))
+  .s("triangle").timbre("soft").decay(.5).sustain(.1).release(.6).room(.5).gain(.22)
+
+// fadeout lowers the bells over the eight bars of the dusk
+bells: note("<a5 ~ f5 ~ d5 ~ e5 ~>").s("sine").fm(3).fmh(2.76)
+  .decay(2).sustain(0).release(2).space("hall").gain(.12).fadeout(8, 24)

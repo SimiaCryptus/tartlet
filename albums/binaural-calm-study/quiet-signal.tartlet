@@ -1,0 +1,26 @@
+setcpm(52/4)
+
+// About five minutes: a guided pass with the hint, two passes without it, a rest and a close
+song("intro@4 guide@16 listen@16 rest@8 listen@16 outro@4", "once")
+// Steady, then slowing over the last four bars
+tempomap("0:13 60:13 64:10")
+
+// Soft breaths of noise: the same in both ears, but one ear is phase-shifted in a narrow band
+// Neither ear alone hears a tone; together they carry a slow phrase
+tune: s("white*4").dichotic("<[392 440 494 440] [330 392 440 392] [294 330 392 330] [392 392 392 392]>")
+  .dichoticq(30).attack(.15).sustain(1).release(.3).gain(.1)
+  .sections("guide listen")
+
+// A quiet hint: the first phrase on a sine, once every four bars, only at the start
+hint: note("<[g4 a4 b4 a4] ~ ~ ~>").s("sine")
+  .decay(.4).sustain(.2).release(.4).gain(.06)
+  .sections("intro guide")
+
+// A soft pad holding the key: G, Em, D, G
+pad: note("<[g2,d3,b3] [e2,b2,g3] [d2,a2,f#3] [g2,d3,b3]>")
+  .s("triangle").timbre("soft").attack(1.5).sustain(.6).release(3)
+  .lpf(900).room(.6).gain(.12)
+
+// A singing bowl at the start of each phrase
+bowl: note("<g3 ~ ~ ~>").s("sine").fm(1.2).fmh(2.76)
+  .decay(6).sustain(0).release(6).space("hall").gain(.12)

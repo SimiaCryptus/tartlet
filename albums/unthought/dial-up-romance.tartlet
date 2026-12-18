@@ -1,0 +1,29 @@
+setcpm(90/4)
+
+// Two sections, looping: two bars of handshake, two bars connected
+song("handshake@2 connected@2")
+
+// The handshake. The number is dialled...
+dialling: s("<[click*7] ~>").hpf(1000).gain(.15).sections("handshake")
+
+// ...then a carrier sweeps and warbles, ring-modulated into a screech
+carrier: freq(saw.range(1200, 2400).fast(2).segment(16)).s("square").pw(.3)
+  .ringmod("<300 1100>").ringmix(.5)
+  .decay(.08).sustain(.6).release(.02).gain(.05).sections("handshake")
+
+// Hiss crushed to three bits: the line negotiating, in the second bar of the handshake
+hiss: s("white*16?0.5").crush(3).hpf(2000).mask("<0 1>").seed("modem").gain(.06)
+  .sections("handshake")
+
+// Connected: a chime, then a tenor sings a love song to the modem
+chime: note("<[b5 g5 ~ ~] ~>").s("sine").fm(2).fmh(3.5).decay(.6).sustain(0).gain(.12)
+  .sections("connected")
+lover: note("<[g4@3 a4 b4@4] [d5@3 c5 b4@4]>")
+  .s("voice").syl("<[i@3 la vu@4] [mo@3 de ma@4]>").voicetype("tenor")
+  .mono(1).vglide(.1).attack(.08).release(.8).space("hall").gain(.3).sections("connected")
+
+// Soft chords that only come in once the line is up: G, Em
+keys: note("<[g3,b3,d4] [e3,g3,b3,d4]>").s("sine").fm(1.1).fmh(2)
+  .attack(.2).decay(1).sustain(.4).release(1).room(.5).gain(.2).sections("connected")
+bass: note("<g2 e2>").s("sine").attack(.05).sustain(.7).release(.5).gain(.3)
+  .sections("connected")

@@ -1,0 +1,29 @@
+setcpm(140/4)
+song("grid@4 (lap@8 1.straight@4 2.chicane@4)*2 lap'@8 lap''@8 final@8 flag@4", "once")
+tempomap("0:35 52:35 56:26")
+
+// The form: the grid, two laps with a straight and a chicane, two wider laps, the final lap
+// and the flag, which slows to a stop (about 1 min 37 s)
+
+// A rival car laps around your head every two bars, gliding between positions, loudest on the straight
+rival: s("engine*4").lpf(1200).azimuth(saw.range(-180, 180).slow(2))
+  .distance(3).posglide(.3).gain(bysec("straight:.18 *:.12"))
+
+// Synthwave drums and a sixteenth-note bass, centred on the track
+drums: stack(
+  s("bd*4").shape(.25).gain(.8),
+  s("~ sd ~ sd").room(.5).gain(.5),
+  s("hh*16").hpf(7500).gain("[.25 .1]*8")
+).exceptSections("grid flag").atEnd(1, x => x.ply(2))
+bass: note("<a1 f1 c2 g1>").ply(16).s("sawtooth").lpf(1100).lpq(4)
+  .decay(.09).sustain(.15).release(.03).gain(.45).exceptSections("grid flag")
+
+// earsh raises the right ear and lowers the left: 2 cents beats slowly, 30 blooms into a chorus
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>").s("sawtooth").unison(3).detune(.25)
+  .earsh("<2 6 12 30>").attack(.2).release(.8).lpf(1800).room(.5).gain(.14)
+
+// The race theme, straight ahead; the later laps thicken it
+lead: note("<[e5@3 d5 c5@2 b4 a4] [c5@4 a4@4] [g5@3 f5 e5@2 d5 c5] [b4@4 d5@4]>")
+  .s("sawtooth").unison(2).detune(.15).mono(1).glide(.04).vib(5).vibdepth(.1).lpf(3000)
+  .attack(.01).sustain(.6).release(.15).delay(.3).delaytime(3/16).gain(.22)
+  .sections("lap final").variant(x => x.unison(4).detune(.3))

@@ -1,0 +1,43 @@
+setcpm(66/4)
+
+// The form: a short introduction, an exposition, a development in C major, the recapitulation (exposition') and a coda
+song("intro@2 exposition@8 development@8 exposition'@8 coda@4", "once")
+tempomap("0:16.5 26:16.5 30:11")
+
+// A minor everywhere, except C major in the development
+const key = bysec("development:C:major *:A:minor")
+
+// First violin: a low-pass on each ear alone, sweeping in opposite directions over each section
+// The level stays put; only the brightness wanders between the ears
+// In the recapitulation the two sweeps swap ears
+violin: n("0 2 4 7 4 2 0 2").add("<0 0 3 3 4 4 0 0>").scale(key).transpose(12)
+  .s("sawtooth").vib(5.5).vibdepth(.1)
+  .lcutoff(saw.range(500, 4000).slow(8)).rcutoff(isaw.range(500, 4000).slow(8))
+  .attack(.02).decay(.2).sustain(.4).release(.2).room(.4).gain(.18)
+  .sections("exposition development")
+  .variant(x => x.lcutoff(isaw.range(500, 4000).slow(8)).rcutoff(saw.range(500, 4000).slow(8)))
+
+// Second violin plucks the chord tones, from the first bar to the coda
+pizz: n("[0 ~ 4 ~]*2").add("<0 0 3 3 4 4 0 0>").scale(key)
+  .s("triangle").timbre("bright").decay(.15).sustain(0).release(.2).room(.4).gain(.18)
+  .exceptSections("coda")
+
+// A high-pass on the right ear only: the viola sounds fuller on the left
+viola: note("<[c4,e4] [c4,e4] [d4,f4] [d4,f4] [e4,g4] [e4,b4] [c4,e4] [c4,e4]>")
+  .s("sawtooth").rhcutoff(1000).lpf(1600).attack(.3).sustain(.8).release(.8).room(.4).gain(.12)
+  .sections("exposition")
+violaDev: note("<[e4,g4] [e4,g4] [f4,a4] [f4,a4] [g4,b4] [g4,d5] [e4,g4] [e4,g4]>")
+  .s("sawtooth").rhcutoff(1000).lpf(1600).attack(.3).sustain(.8).release(.8).room(.4).gain(.12)
+  .sections("development")
+
+// The cello on the roots, the same in both ears
+cello: note("<a2 a2 d2 d2 e2 e2 a2 a2>").s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(700).attack(.2).sustain(.7).release(.8).room(.4).gain(.24)
+  .sections("intro exposition")
+celloDev: note("<c2 c2 f2 f2 g2 g2 c2 c2>").s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(700).attack(.2).sustain(.7).release(.8).room(.4).gain(.24)
+  .sections("development")
+
+// The coda: the quartet holds a last A minor chord
+final: note("[a2,e3,c4,e4,a4]").slow(4).s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(1400).attack(.6).sustain(.7).release(3).room(.5).gain(.1).sections("coda")

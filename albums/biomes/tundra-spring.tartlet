@@ -1,0 +1,23 @@
+setcpm(66/4)
+song("thaw@4 stream@8 geese@8 light@8 thaw'@4", "once")
+tempomap("0:16.5 28:16.5 32:12")
+
+// Meltwater: drips off the ice from the start, then a stream finding its way
+drips: s("drip*8?0.6").pan(rand).gain(rand.range(.05, .15)).space("outdoor")
+stream: s("stream").slow(4).intensity(.3).distance(3).gain(.2)
+  .sections("stream geese light")
+
+// The first geese returning, far overhead
+geese: s("bird").slow(4).azimuth(saw.range(-120, 120).slow(8)).elevation(40).distance(8).posglide(.4).gain(.18)
+  .sections("geese light")
+
+// Glassy chords opening over the snow: D, A, E, D with the raised fourth
+chords: note("<[d3,a3,e4] [a2,e3,c#4] [e2,b2,g#3] [d3,a3,g#4]>").slow(2)
+  .s("triangle").timbre("glass").attack(1).release(3).room(.7).size(.9)
+  .gain(env(".08 .18@3 .1", "song"))
+
+// A few bright notes, like light on the melting ice
+melody: n("<[4 ~ 5 ~] [~ 3 ~ ~] [2 ~ ~ 4] [~ ~ 3 ~]>").scale("D:lydian").transpose(12)
+  .s("sine").fm(2).fmh(4).decay(1).sustain(0).release(1.5)
+  .delay(.3).delaytime(3/8).room(.6).gain(.16)
+  .sections("light thaw'")

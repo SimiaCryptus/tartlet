@@ -1,0 +1,45 @@
+setcpm(66/4)
+song("intro@4 theme@8 middle@8 theme'@8 coda@4", "once")
+tempomap("0:16.5 28:16.5 32:11")
+
+// Left hand: rolling broken chords through Db, Bbm, Gb and Ab
+left: note("<[db2 ab2 f3 ab2 db3 ab2 f3 ab2] [bb1 f2 db3 f2 bb2 f2 db3 f2] [gb1 db2 bb2 db2 gb2 db2 bb2 db2] [ab1 eb2 c3 eb2 ab2 eb2 c3 eb2]>")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(.9).sustain(.15).release(1.2)
+  .lpf(1800).room(.6).size(.8).gain(bysec("intro:.3 middle:.42 *:.38"))
+  .exceptSections("coda")
+
+// The coda comes home to Db and lets the last chord ring
+home: note("<[db2 ab2 f3 ab2 db3 ab2 f3 ab2] [gb1 db2 bb2 db2 gb2 db2 bb2 db2] [db2 ab2 f3 ab2 db3 ab2 f3 ab2] [db2,ab2,f3,db4]>")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(.9).sustain(.15).release(2)
+  .lpf(1600).room(.7).size(.9).gain(.32)
+  .sections("coda")
+
+// Right hand: the theme; its last two phrases lift an octave,
+// and when it returns a soft fifth shadows every note
+right: note("<[f4@3 eb4 db4@2 eb4 f4] [db5@4 c5@2 bb4 ab4] [bb4@3 ab4 gb4@2 f4 eb4] [eb4@2 f4 gb4 f4@4]>")
+  .s("sine").fm(.8).fmh(2)
+  .attack(.01).decay(1.4).sustain(.2).release(1.5)
+  .atEnd(2, x => x.add(12))
+  .gain(.5)
+  .off(1/16, x => x.add(12).gain(.12))
+  .room(.65).size(.85)
+  .sections("theme").variant(x => x.off(1/8, y => y.add(7).gain(.08)))
+
+// The middle section: the melody climbs and searches over the same chords
+middle: note("<[db5@3 c5 bb4@2 ab4 bb4] [f5@4 eb5@2 db5 c5] [db5@3 c5 bb4@2 ab4 gb4] [ab4@4 c5@2 eb5@2]>")
+  .s("sine").fm(.8).fmh(2)
+  .attack(.01).decay(1.4).sustain(.2).release(1.5)
+  .gain(.46).room(.7).size(.85)
+  .sections("middle")
+
+// A last phrase over the coda
+farewell: note("<[f4@3 eb4 db4@4] [db4@2 eb4@2 gb4@4] [f4@8] ~>")
+  .s("sine").fm(.8).fmh(2)
+  .attack(.01).decay(2).sustain(.2).release(2.5)
+  .gain(.42).room(.7).size(.9)
+  .sections("coda")
+
+// Rain on the window, heaviest in the middle of the piece
+rain: s("rain").slow(4).intensity(.4).gain(env(".12 .28@3 .12", "song"))

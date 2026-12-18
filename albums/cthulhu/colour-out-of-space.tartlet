@@ -1,0 +1,22 @@
+setcpm(60/4)
+
+// A colour no eye has seen: bells whose partials are all shifted by the same hertz, so no key survives
+bells: note("<c5 ~ gb5 ~ a4 ~ eb5 ~>").s("sine").fm(3).fmh(1.41).fshift("<0 47 -91 133>")
+  .decay(3).sustain(0).release(3)
+  .azimuth(rand.range(-150, 150)).elevation(30).distance(3).seed("meteor").space("hall").gain(.12)
+
+// The blight spreads: earsh raises the right ear and lowers the left, wider every two bars
+// 4 cents beats slowly; 60 cents is two different worlds, one in each ear
+blight: note("[c3,gb3,b3]").s("sawtooth").unison(2).detune(.1).earsh("<4 4 12 12 30 30 60 60>")
+  .lpf(1100).attack(2).sustain(1).release(3).gain(.12)
+
+// The well hums, ring-modulated into something wrong
+well: note("c2").slow(4).s("sine").ringmod(sine.range(20, 90).slow(8)).ringmix(.5)
+  .attack(3).sustain(1).release(4).gain(.16)
+
+// Grey dust in the air: unrelated noise in each ear, wide and everywhere
+dust: s("pink").slow(8).icorr(.1).hpf(2000).lpf(6000).gain(.03)
+
+// The farm: the insects fall silent from bar 4, and the wind keeps on
+insects: s("insect").slow(4).azimuth(80).distance(5).gain(.06).fadeout(8, 4)
+wind: s("wind").slow(8).intensity(.2).gain(.07)

@@ -1,0 +1,21 @@
+setcpm(44/4)
+
+// The abyss: a 2 Hz binaural drone, each ear detuned by 1 Hz, below the 3-30 Hz warning range
+abyss: note("<d1 d1 bb0 c1>").slow(2).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.26)
+
+// The surface, far above and muffled by the water
+surface: s("surf").slow(8).intensity(.4).elevation(70).distance(10).occlude(.7).gain(.18)
+
+// Father Dagon circles slowly beneath you, once every sixteen bars, gliding from note to note
+dagon: note("<[d2@2 a1@6] ~ [f2@3 eb2@5] ~>").s("sawtooth").mono(1).glide(.5).vowel("oo")
+  .lpf(600).attack(.5).sustain(.8).release(2)
+  .azimuth(saw.range(-180, 180).slow(16)).elevation(-40).distance(8).posglide(1).space("hall").gain(.22)
+
+// The Deep Ones hum in the dark: irate turns the phase between the ears, all below 3 Hz
+deepones: note("[d3,a3]").s("sine").timbre("hollow").irate("<.25 .5 1 .5>")
+  .attack(2).sustain(1).release(2).gain(.12)
+
+// Bubbles drifting up past your ears
+bubbles: s("drip*8?0.4").speed(rand.range(.3, .7)).azimuth(rand.range(-180, 180))
+  .elevation(rand.range(-40, 40)).distance(2).seed("innsmouth").gain(.12)

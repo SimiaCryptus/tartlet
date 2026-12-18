@@ -1,0 +1,9 @@
+setcpm(72/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const phrase = note("<[a4@3 c5 e5@4] [a4@3 c5 e5@4] [d5@2 c5 b4 a4@4] [d5@2 c5 b4 a4@4]>")
+const bowed = (x) => x.s("sawtooth").vib(5.5).vibdepth(.12).attack(.08).sustain(.75).release(.3).lpf(3600)
+
+preset: phrase.bowed().body("violin").mask("<1 0>").gain(.22)
+rendered: phrase.bowed().cavity("box").cavsize(.35).cavratio(.4).material("maple").cavhole(.1).mask("<0 1>").gain(.22)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

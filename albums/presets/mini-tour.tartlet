@@ -1,0 +1,8 @@
+setcpm(100/4)
+
+// a sequence splits the cycle; ~ rests; [ ] squeezes a group into one step
+$: s("bd ~ [sd sd] ~")
+// < > takes one item per cycle, and nested alternations advance in turn
+$: s("hh*4, <~ oh> ~ <rim <cp cp*2>> ~").gain(.6)
+// commas inside brackets layer notes into a chord
+$: note("[c3,e3,g3]").transpose("<0 -3 5 7>").s("triangle").gain(.4).release(.4)

@@ -1,0 +1,22 @@
+setcpm(104/4)
+song("canopy@4 marimba@8 dance@8 marimba'@8 dance'@8 canopy'@4", "once")
+tempomap("0:26 36:26 40:21")
+
+// Birds high in the flowering canopy, parrots crossing overhead
+birds: s("bird").slow(2).azimuth(-60).elevation(30).distance(4).gain(.24)
+parrots: s("bird").slow(3).azimuth(saw.range(20, 160).slow(8)).elevation(40).distance(6).posglide(.3).gain(.2)
+
+// Frogs clicking in the leaf litter
+frogs: s("click*8?0.5").speed(.6).lpf(1500).pan(rand).gain(.1)
+
+// A bright marimba through G, C, D, G, an octave up in the second half
+marimba: n("0 2 4 [7 4] 2 4 [0 2] ~").add("<0 3 4 0>").scale("G:major").transpose(12)
+  .s("sine").fm(.6).fmh(4).decay(.35).sustain(0).room(.4).gain(.24)
+  .exceptSections("canopy").variant(x => x.add(12))
+pad: note("<[g3,b3,d4] [c4,e4,g4] [d4,f#4,a4] [g3,b3,d4]>")
+  .s("sawtooth").unison(3).detune(.2).lpf(1500).attack(.5).release(1.5).room(.6).gain(.12)
+  .sections("dance marimba'")
+
+// Hand drums, with a fill at the end of each dance
+perc: s("lt ~ [~ lt] mt, ~ rim ~ rim").room(.3).gain(.35)
+  .sections("dance").atEnd(1, x => x.ply(2))

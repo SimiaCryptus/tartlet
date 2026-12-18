@@ -1,0 +1,29 @@
+setcpm(60/3)
+song("rest@4 save@8 save'@8 dream@4 save''@8 wake@4", "once")
+tempomap("0:20 32:20 36:14")
+
+// One cycle is a bar of 3/4
+// The form: rest, the save theme, the theme an octave lower, a dream, the theme floating higher
+// and a waking phrase that slows to a stop (about 1 min 50 s)
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+drone: note("[c2,g2]").slow(4).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.24)
+
+// The save theme on a music box, floating above your head: C, G, F, C, C, G, C, C
+// The first variation sinks an octave, the second floats higher and further away
+musicbox: note("<[e5 g5 c6] [b5@2 g5] [a5 f5 a5] [g5@3] [e5 g5 c6] [d6@2 b5] [c6 g5 e5] [c6@3]>")
+  .s("sine").fm(2).fmh(4).attack(.002).decay(1).sustain(0).release(1.5)
+  .elevation(40).distance(2).room(.6).size(.85).gain(.2)
+  .sections("save wake").variant(x => x.add(-12), x => x.elevation(70).distance(3))
+
+// A soft root on each downbeat
+bass: note("<c2 g1 f1 c2 c2 g1 c2 c2>").s("triangle").timbre("soft")
+  .attack(.01).decay(1).sustain(0).release(1).gain(.2).exceptSections("rest")
+
+// A healing shimmer circling you slowly, and a campfire to one side
+shimmer: n(irand(6).segment(3)).scale("C:major pentatonic").transpose(24)
+  .degradeBy(.5).seed("save")
+  .s("triangle").timbre("glass").decay(.8).sustain(0).release(1)
+  .azimuth(saw.range(-180, 180).slow(8)).distance(2).posglide(.4).gain(.07)
+fire: s("fire").slow(4).intensity(.2).density(4).azimuth(-40).distance(3).gain(.12)

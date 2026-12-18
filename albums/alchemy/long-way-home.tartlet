@@ -1,0 +1,31 @@
+setcpm(96/4)
+
+// One line names the whole piece; "once" stops it at the end, so no track needs an exit
+song("intro@4 verse@8 chorus@8 verse'@8 chorus@8 bridge@8 chorus'@8 outro@4", "once")
+// Steady at 24 cpm, then a ritardando through the four bars of the outro
+tempomap("0:24 52:24 56:16")
+
+// The hook and the verse tune are written once, relative to their sections
+const hook = n("0 2 4 2 5 4 2 1")
+const tune = n("<0 ~ 2 4>")
+
+// Drums sit out the intro and outro, play softer in the verses and fill the last bar of each section
+drums: s("bd ~ sd ~, hh*8").gain(bysec("verse:.45 bridge:.35 *:.6"))
+  .exceptSections("intro outro").atEnd(1, x => x.ply(2))
+
+// The bass filter opens through every section and starts again at the next one
+bass: note("<d2 d2 f2 c2>").s("sawtooth").lpf(env("300 2000", "section")).lpq(4)
+  .decay(.3).sustain(.5).release(.1).exceptSections("intro").gain(.34)
+
+// One swell over the whole song, heard only in the intro, bridge and outro
+pad: note("<[d3,f3,a3,c4] [c3,e3,g3,b3]>").slow(2).s("triangle").attack(1).release(2)
+  .room(.6).gain(env("0 .2@3 .06", "song")).sections("intro bridge outro")
+
+// The hook plays in every chorus; chorus' rises an octave and modulates to F major
+lead: hook.sections("chorus").variant(x => x.add(7))
+  .scale(bysec("chorus':F:major *:D:dorian")).transpose(12)
+  .s("square").pw(.3).lpf(2600).decay(.2).sustain(.4).release(.1).pan(.6).gain(.16)
+
+// The verse tune; in verse' it answers itself backwards
+melody: tune.sections("verse").variant(x => x.rev()).scale("D:dorian").transpose(12)
+  .s("sine").fm(1).fmh(2).decay(.4).sustain(.2).release(.5).pan(.4).room(.4).gain(.2)

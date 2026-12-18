@@ -1,0 +1,23 @@
+setcps(.1)
+
+// Arrive, breathe, go deeper, rest, then silence
+song("arrive@4 breathe@24 deepen@24 rest@8", "once")
+
+// One cycle is one breath: six a minute, easing to five through the deep part
+tempomap("0:6 28:6 52:5")
+
+// The tone rises on the in-breath and settles on the out-breath
+tone: note("[a2,e3] [f2,c3]").s("sine").attack(3).release(4)
+  .gain(bysec("arrive:.1 rest:.1 *:.15"))
+
+// A soft rush of air on each in-breath, while you are still counting
+breath: s("pink ~").hpf(200).lpf(600).attack(4).release(5).gain(.05)
+  .sections("arrive breathe")
+
+// Waves rolling in, then drawing back
+surf: s("surf").slow(2).intensity(.4).gain(env(".2 .28@4 .12", "song"))
+
+// A far-off bell every few breaths, only in the deep part
+bell: note("<a4 ~ e4 ~ c5 ~ ~ ~>").s("sine").fm(2).fmh(3.5)
+  .decay(5).sustain(0).release(5).room(.8).size(.95).gain(.07)
+  .sections("deepen")

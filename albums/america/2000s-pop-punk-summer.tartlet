@@ -1,0 +1,37 @@
+setcpm(168/4)
+
+// Intro, verse and chorus twice, a half-time bridge, two last choruses, and a dead stop
+song("intro@4 (verse@8 chorus@8)*2 bridge@8 (chorus'@8)*2 end@2", "once")
+
+// A skate-punk beat with a double-time fill at the end of every section
+drums: stack(
+  s("bd ~ sd ~ bd bd sd ~").gain(.7),
+  s("hh*8").hpf(6000).gain(.25),
+  s("<cr ~ ~ ~>").gain(.3)
+).sections("verse chorus").atEnd(1, x => x.ply(2))
+pickup: s("<~ ~ ~ [sd sd sd sd sd sd sd sd]>").gain(.4).sections("intro")
+halftime: s("bd ~ ~ ~ sd ~ ~ ~, hh*4").gain(.55).sections("bridge").atEnd(1, x => x.ply(4))
+finish: s("<[[bd,cr] ~ ~ ~] ~>").gain(.6).sections("end")
+
+// Power chords: D, A, Bm, G, palm-muted in the verses; Bm, G, D, A ringing out in the bridge
+guitar: stack(
+  note("<[d3,a3,d4] [a2,e3,a3] [b2,f#3,b3] [g2,d3,g3]>").struct("x*8").sections("intro verse chorus"),
+  note("<[b2,f#3,b3] [g2,d3,g3] [d3,a3,d4] [a2,e3,a3]>").struct("x ~ ~ ~ ~ ~ ~ ~").sections("bridge"),
+  note("<[[d3,a3,d4]@2 ~@6] ~>").sections("end")
+).s("sawtooth").unison(2).detune(.15).shape(.6)
+  .lpf(bysec("verse:1100 *:2400")).decay(bysec("verse:.06 *:.12"))
+  .sustain(.5).release(.05).gain(.18)
+bass: stack(
+  note("<d2 a1 b1 g1>").ply(8).sections("verse chorus"),
+  note("<b1 g1 d2 a1>").struct("x ~ ~ ~").sections("bridge"),
+  note("<[d2@2 ~@6] ~>").sections("end")
+).s("sawtooth").lpf(700).decay(.1).sustain(.4).release(.05).gain(.42)
+
+// A guitar melody in the chorus, an octave higher on the last ones
+lead: note("<[f#4@3 e4 d4@2 e4@2] [c#4@6 a3@2] [d4 e4 f#4 a4 b4@2 a4 f#4] [g4@4 f#4@2 e4@2]>")
+  .sections("chorus").variant(x => x.add(12))
+  .s("sawtooth").shape(.4).lpf(3000).attack(.01).sustain(.6).release(.1).pan(.6).gain(.18)
+
+// Whoa-oh-oh
+gang: note("<[a3,d4,f#4] [a3,c#4,e4] [b3,d4,f#4] [b3,d4,g4]>").struct("x@3 x x@4")
+  .sections("chorus").s("choir").syl("wo").attack(.05).release(.3).room(.3).gain(.3)

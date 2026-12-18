@@ -1,0 +1,9 @@
+setcpm(90/4)
+
+// Odd bars: the body preset at half mix. Even bars: the rendered cavity at half mix
+const phrase = note("<[e3 g3 b3 e4 b3 g3] [e3 g3 b3 e4 b3 g3] [c3 g3 c4 e4 c4 g3] [c3 g3 c4 e4 c4 g3]>")
+const pluck = (x) => x.s("triangle").attack(.002).decay(.4).sustain(0).release(.3)
+
+preset: phrase.pluck().body("guitar").bodymix(.5).mask("<1 0>").gain(.4)
+rendered: phrase.pluck().cavity("box").cavsize(.45).material("spruce").cavhole(.3).cavmix(.5).mask("<0 1>").gain(.4)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

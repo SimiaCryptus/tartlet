@@ -1,0 +1,24 @@
+setcpm(128/4)
+
+// 56 cycles, about 1 min 45 s, then a real stop
+song("intro@8 groove@16 break@8 groove'@16 outro@8", "once")
+
+// The kick and clap stay dead centre: the anchor everything else moves around
+kick: s("bd*4").shape(.2).gain(.8).exceptSections("intro break")
+clap: s("~ cp ~ cp").room(.2).gain(.45).sections("groove")
+  .atEnd(1, x => x.ply(2))
+
+// Hats lean right with a level difference; earswap flips the steps marked 1 to the left
+// In the primed groove the hops turn inside out
+hats: s("hh*16").hpf(7000).ild(8)
+  .earswap("0 1 0 1 1 0 1 0 0 1 0 1 1 0 0 1").gain("[.3 .15]*8")
+  .variant(x => x.earswap("1 0 1 0 0 1 0 1 1 0 1 0 0 1 1 0"))
+
+// The bass swings between the ears on delays under a millisecond, opening through each section
+bass: note("c2 ~ c2 c3 ~ c2 eb2 g1").s("sawtooth").lpf(env("400 1100", "section")).lpq(4)
+  .itd(sine.range(-.5, .5).slow(4))
+  .decay(.15).sustain(.3).release(.05).gain(.45).sections("groove break")
+
+// A low drone with a 4 Hz binaural beat: one quiet arc over the whole piece
+drone: note("[c2,g2]").slow(4).s("sine").binaural(4)
+  .attack(2).sustain(1).release(3).gain(env("0 .16@4 .06", "song"))

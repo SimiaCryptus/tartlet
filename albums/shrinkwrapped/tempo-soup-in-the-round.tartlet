@@ -1,0 +1,25 @@
+setcpm(100/4)
+song("drummers@8 soup@16 soup'@16 outro@4", "once")
+
+// The last four bars slow from 100 to 60 bpm
+tempomap("0:25 40:25 44:15")
+
+// One figure at five speeds, shifted so every copy reaches the start together at the end of each soup
+// Each note sounds from a random place in front of and beside you; the second round drops an octave
+soup: n("0 3 5 7 10 7 5 3").scale("C:minor pentatonic").transpose(12)
+  .converge(16, 1, 7/6, 5/4, 4/3, 3/2)
+  .s("triangle").timbre("glass").decay(.15).sustain(0)
+  .azimuth(rand.range(-150, 150)).distance(2).seed("soup").room(.4).gain(.1)
+  .sections("soup").variant(x => x.add(-12))
+
+// Two drummers who disagree: one on your left holds still, the one on your right slips a sixteenth each bar
+drummer1: s("bd ~ sd ~ bd bd sd ~, hh*8").azimuth(-90).distance(2).gain(.38)
+drummer2: s("bd ~ sd ~ bd bd sd ~, hh*8").phase(1/16).azimuth(90).distance(2).gain(.34)
+
+// A crash high above you on every meeting point, at the start of each section after the drummers
+crash: s("<cr ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~>").elevation(60).distance(3).room(.6).gain(.4)
+  .exceptSections("drummers")
+
+// The bass stays straight ahead
+bass: note("<c2 eb2 f2 g2>").s("sine").shape(.2).decay(.4).sustain(.4).release(.2).gain(.4)
+  .exceptSections("drummers")

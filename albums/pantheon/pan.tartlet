@@ -1,0 +1,21 @@
+setcpm(104/2)
+
+// One cycle is a bar of 6/8. The goat-footed god plays his pipes in the meadow
+pipes: note("<[g5 a5 b5 d6 b5 a5] [g5 ~ e5 d5 ~ e5] [g5 b5 d6 e6 d6 b5] [a5 g5 e5 g5@2 ~]>")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.15).attack(.04).sustain(.5).release(.3)
+  .gain(.24).off(1/12, x => x.add(-12).gain(.12))
+  .delay(.2).delaytime(1/6).room(.4)
+
+// Hooves dancing and a simple bass
+drums: s("lt ~ rim lt rim ~, hh*6?0.4").room(.3).gain(.36)
+bass: note("<g2 e2 c2 d2>").struct("x ~ ~ x ~ ~").s("triangle")
+  .decay(.4).sustain(.3).release(.2).gain(.38)
+
+// Meadow life all around
+insects: s("insect").slow(4).azimuth(-90).distance(3).gain(.12)
+birds: s("bird").slow(3).azimuth(60).distance(4).gain(.2)
+stream: s("stream").slow(4).distance(5).gain(.14)
+
+// And now and then, a sudden panic
+panic: note("<~ ~ ~ ~ ~ ~ ~ [g2,c#3,g3]>").s("sawtooth").unison(3).detune(.4).shape(.3)
+  .lpf(2000).attack(.01).release(.8).gain(.22)

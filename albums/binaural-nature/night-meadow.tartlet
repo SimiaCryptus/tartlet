@@ -1,0 +1,27 @@
+setcpm(56/4)
+song("dusk@4 meadow@16 pond@8 meadow'@16 dawn@4", "once")
+tempomap("0:14 44:14 48:11")
+
+// Crickets in the grass on both sides
+grass: s("insect").slow(4).azimuth(-100).distance(4).gain(.08)
+field: s("insect").slow(4).azimuth(110).distance(6).gain(.07)
+
+// Close chirps: ild makes the right ear louder; earswap flips the steps marked 1 to the left
+// In the second meadow, variant turns ild around so the louder ear changes sides
+chirps: s("click*8?0.5").hpf(4000).ild(9).earswap("0 1 1 0 1 0 0 1").seed("meadow").gain(.08)
+  .exceptSections("dusk dawn").variant(x => x.ild(-9))
+
+// Frogs at the pond behind you, and an owl far off to the left
+frogs: s("click*4?0.4").lpf(1200).azimuth(170).distance(5).seed("pond").gain(.1)
+  .sections("pond meadow'")
+owl: note("<~ [~ ~ a3 [a3 e3]] ~ ~>").s("hum").azimuth(-70).distance(8)
+  .attack(.05).release(.5).gain(.12).sections("pond dawn")
+
+// A 4 Hz binaural beat in the theta range, only in the deep of the night: keep the volume low
+drone: note("<a1 a1 f1 g1>").slow(2).s("sine").binaural(4)
+  .attack(3).sustain(1).release(4).gain(.22).sections("meadow pond")
+
+// Slow choir chords under the stars: Am, F, Dm, E
+choir: note("<[a2,e3,c4] [f2,c3,a3] [d3,f3,a3] [e2,b2,g#3]>").slow(2)
+  .s("choir").syl("<oo ah oo oh>").attack(3).release(4).space("hall").gain(.18)
+  .exceptSections("dusk")

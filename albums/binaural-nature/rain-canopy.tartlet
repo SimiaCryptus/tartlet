@@ -1,0 +1,24 @@
+setcpm(60/4)
+song("intro@4 rain@16 downpour@8 rain'@16 outro@4", "once")
+tempomap("0:15 44:15 48:12")   // steady, then easing over the last four bars
+
+// Rain on the leaves above you, heavier in the downpour
+rain: s("rain").slow(4).intensity(bysec("intro:.3 downpour:.8 outro:.3 *:.5"))
+  .elevation(40).distance(3).gain(.26)
+
+// A fine mist: unrelated pink noise in each ear, wide and all around
+mist: s("pink").slow(8).icorr(.1).hpf(3000).lpf(8000).gain(.025).exceptSections("intro")
+
+// Drops falling from the canopy at random points around your head
+drips: s("drip*8?0.5").azimuth(rand.range(-180, 180)).elevation(rand.range(0, 60))
+  .distance(rand.range(1, 4)).seed("canopy").gain(.18)
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+// It rises and falls once over the whole piece
+drone: note("<d2 d2 bb1 c2>").slow(2).s("sine").binaural(2)
+  .attack(3).sustain(1).release(4).gain(env("0 .24@6 0", "song"))
+
+// A soft pad: Dm, Bb, Gm, A; in the second rain it opens up
+pad: note("<[d3,a3,f4] [bb2,f3,d4] [g2,d3,bb3] [a2,e3,c#4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2).lpf(900).variant(x => x.lpf(1600))
+  .attack(2).release(3).room(.7).gain(.12).sections("rain downpour")

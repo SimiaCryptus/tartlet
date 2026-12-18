@@ -1,0 +1,4 @@
+setcpm(170/4)
+
+$: s("bd(3,8), ~ sd ~ sd, hh*16?0.3").gain(.9)
+$: note("c2 [~ c2] eb2 [g1 bb1]").s("sawtooth").lpf(sine.range(300, 1600).slow(4)).release(.15)

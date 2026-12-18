@@ -1,0 +1,21 @@
+setcpm(78/3)
+song("gust@4 waltz@16 leaves@8 waltz'@16 gust'@4", "once")
+tempomap("0:26 44:26 48:18")
+
+// One cycle is a bar of 3/4
+// Gusting wind, leaves skittering past and a light rain
+wind: s("wind").slow(8).intensity(.4).gain(bysec("gust:.18 *:.12"))
+leaves: s("click*12?0.3").hpf(2000).pan(rand).gain(rand.range(.02, .07))
+rain: s("rain").slow(4).intensity(.2).gain(.12).sections("leaves waltz'")
+crow: s("bird").slow(6).azimuth(-70).distance(7).gain(.14).sections("gust leaves")
+
+// Guitar waltz: Am, F, Dm, E
+guitar: note("<[a2 [c3,e3] [c3,e3]] [f2 [a2,c3] [a2,c3]] [d3 [f3,a3] [f3,a3]] [e2 [g#2,b2] [g#2,b2]]>")
+  .s("triangle").timbre("soft").attack(.005).decay(.4).sustain(0).release(.3).gain(.26)
+  .exceptSections("gust")
+
+// A bowed melody falling like the leaves, an octave higher when it returns
+melody: note("<[e4 a4 c5] [c5@2 a4] [f4 a4 d5] [b4 g#4 e4] [a4 c5 e5] [d5@2 c5] [f4 e4 d4] [g#4@2 b4]>")
+  .s("sawtooth").vib(5).vibdepth(.1).lpf(2200)
+  .attack(.06).sustain(.6).release(.4).room(.5).gain(.18)
+  .sections("waltz").variant(x => x.add(12))

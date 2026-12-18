@@ -1,0 +1,138 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "sleep",
+  "name": "Sleep",
+  "description": "Slow, soft pieces for winding down and drifting off: warm pads, breathing tides, lullabies, firesides, snowfall and noise blankets. Each piece unfolds over several minutes, slows down and fades to a close on its own, except the noise blanket, which loops for as long as you need it. No drums, no sudden changes, and gentle levels throughout.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Sleep",
+  "tags": [
+    "sleep",
+    "ambient",
+    "relax",
+    "calm"
+  ],
+  "exportedAt": "2026-10-31T00:00:00.000Z",
+  "sketches": [
+    {
+      "id": "drifting-off",
+      "name": "Drifting Off",
+      "description": "A warm pad drifting through F major, a few soft keys that forget themselves now and then, and light rain. The pad swells in, the keys grow sparser on the second pass, and everything slows and fades away.",
+      "category": "Sleep",
+      "tags": [
+        "50 bpm",
+        "F major",
+        "pad",
+        "rain",
+        "7 min"
+      ],
+      "file": "sleep/drifting-off.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "tide-of-breath",
+      "name": "Tide of Breath",
+      "description": "Breathe in as the tone rises, out as it falls, while waves roll in. The breathing starts at six breaths a minute and slowly eases to five, with far-off bells in the deepest part.",
+      "category": "Sleep",
+      "tags": [
+        "6 to 5 breaths/min",
+        "A minor",
+        "breathing",
+        "surf",
+        "11 min"
+      ],
+      "file": "sleep/tide-of-breath.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "starlight-lullaby",
+      "name": "Starlight Lullaby",
+      "description": "A slow music-box waltz in G, a hummed line beneath it and crickets far away. The tune comes round again an octave lower, then high and scattered, before a slowing coda.",
+      "category": "Sleep",
+      "tags": [
+        "54 bpm",
+        "3/4",
+        "G major",
+        "music box",
+        "4 min"
+      ],
+      "file": "sleep/starlight-lullaby.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "hearthside",
+      "name": "Hearthside",
+      "description": "Slow guitar arpeggios in D by a crackling fire, a hummed tune and a quiet clock. The fire is lit, the guitar plays twice with a different ending each time, and the last arpeggios slow down as the embers settle.",
+      "category": "Sleep",
+      "tags": [
+        "56 bpm",
+        "D major",
+        "fire",
+        "guitar",
+        "4 min"
+      ],
+      "file": "sleep/hearthside.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "delta-drift",
+      "name": "Delta Drift",
+      "description": "Headphones on: a slow 2 Hz binaural drone, a dark pad that opens and closes, brown noise and distant bells. A long descent that sinks lower and slower before fading out.",
+      "category": "Sleep",
+      "tags": [
+        "40 bpm",
+        "binaural",
+        "delta",
+        "C minor",
+        "11 min"
+      ],
+      "file": "sleep/delta-drift.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "moonlit-lake",
+      "name": "Moonlit Lake",
+      "description": "Scattered glass notes on still water, a low open fifth, a stream to the left and insects to the right. The water starts still, ripples twice (the second time lower and sparser) and fades into mist.",
+      "category": "Sleep",
+      "tags": [
+        "60 bpm",
+        "D minor pentatonic",
+        "spatial",
+        "water",
+        "5 min"
+      ],
+      "file": "sleep/moonlit-lake.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "snowfall",
+      "name": "Snowfall",
+      "description": "A hushed choir in E minor, soft wind at the window and high bells falling like snowflakes. The choir pauses to let the snow fall alone, returns singing 'ah', and settles into a slow, quiet close.",
+      "category": "Sleep",
+      "tags": [
+        "46 bpm",
+        "E minor",
+        "choir",
+        "winter",
+        "7 min"
+      ],
+      "file": "sleep/snowfall.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    },
+    {
+      "id": "brown-noise-blanket",
+      "name": "Brown Noise Blanket",
+      "description": "A deep, steady blanket of filtered brown noise with a soft hum underneath, for masking the world and sleeping through. Unlike the other pieces it never ends: it loops for as long as you need it.",
+      "category": "Sleep",
+      "tags": [
+        "30 bpm",
+        "noise",
+        "masking",
+        "minimal"
+      ],
+      "file": "sleep/brown-noise-blanket.tartlet",
+      "savedAt": "2026-10-31T00:00:00.000Z"
+    }
+  ]
+}

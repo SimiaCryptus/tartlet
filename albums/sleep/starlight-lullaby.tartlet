@@ -1,0 +1,27 @@
+setcpm(54/3)
+
+// One cycle is a bar of 3/4; the tune is eight bars long
+song("intro@8 (tune@8)*2 tune'@8 (tune@8)*2 tune''@8 coda@8", "once")
+
+// A gentle ritardando through the coda
+tempomap("0:18 56:18 64:12")
+
+// The music box: G D Em D C G D G; lower the first time round, high and scattered the second
+musicbox: note("<[d5 b4 g4] [a4@2 d5] [b4 g4 e4] [d4@3] [e4 g4 c5] [b4@2 g4] [a4 f#4 d4] [g4@3]>")
+  .s("sine").fm(2).fmh(4)
+  .attack(.002).decay(1).sustain(0).release(1.5)
+  .room(.7).size(.85).gain(.2)
+  .exceptSections("intro")
+  .variant(x => x.add(-12).gain(.16), x => x.add(12).degradeBy(.4).seed("star"))
+
+// A soft root on the downbeat, from the very start
+bass: note("<g2 d2 e2 d2 c2 g2 d2 g2>").s("triangle").timbre("soft")
+  .attack(.01).decay(1).sustain(0).release(1).gain(.2)
+
+// Someone humming along, a little louder when the music box changes octave and in the coda
+hum: note("<g3 d3 e3 d3 c3 g3 d3 g3>").s("hum").attack(.6).release(1.5)
+  .gain(bysec("tune':.16 tune'':.16 coda:.14 *:.1"))
+  .exceptSections("intro")
+
+// Crickets far away, fading as the song ends
+crickets: s("insect").slow(4).distance(8).gain(env(".07@4 0", "song"))

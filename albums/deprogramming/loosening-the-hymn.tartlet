@@ -1,0 +1,24 @@
+setcpm(54/4)
+
+// The whole piece, played once: two bars as taught, two loosening, sixteen of your own, a slow amen
+song("taught@2 loosening@2 own@16 amen@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:13.5 20:13.5 24:10")
+
+// The hymn you were taught: four square chords on the organ, two bars each
+// The organ's interaural phase is set per section: 0 degrees sits in the centre of your head,
+// 90 loosens, 180 spreads all around you and nearly vanishes in mono
+hymn: note("<[c3,e3,g3,c4] [f2,c3,a3,c4] [g2,d3,b3,d4] [c3,e3,g3,c4]>").slow(2)
+  .s("sawtooth").timbre("organ").iphase(bysec("taught:0 loosening:90 *:180"))
+  .lpf(1400).attack(.6).sustain(.9).release(1.5).space("church").gain(.14)
+
+// The pedal stays put, the same in both ears, and lands on G then C in the amen
+pedal: note("<c2 f1 g1 c2>").slow(2).s("sawtooth").timbre("organ").lpf(450)
+  .attack(.4).sustain(.8).release(1.5).space("church").gain(.2)
+
+// From the fifth bar, a line of your own: lydian, unhurried, a few notes left out
+// It plays everywhere except the first two sections: once it arrives, it stays
+own: n("<[0 ~ 2 4] [6 ~ 4 ~] [7 ~ 6 4] [2@2 ~@2]>").scale("C:lydian").transpose(12)
+  .degradeBy(.2).seed("own").exceptSections("taught loosening")
+  .s("triangle").timbre("soft").attack(.01).decay(1.2).sustain(.1).release(1.4)
+  .room(.5).gain(.22)

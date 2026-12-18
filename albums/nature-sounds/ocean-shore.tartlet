@@ -1,0 +1,15 @@
+setcpm(50/4)
+
+// The waves rolling in
+surf: s("surf").slow(8).intensity(.45).gain(.32)
+
+// The shingle rattling as every other wave draws back
+shingle: s("click*16?0.3").hpf(2000).distance(3).mask("<0 1 0 1>").seed("shingle").gain(.06)
+
+// Sea spray: unrelated hiss in each ear, wide and all around
+spray: s("pink").slow(8).icorr(.15).hpf(2500).lpf(7000).gain(.02)
+
+// Gulls wheeling high overhead, and the wind off the sea
+gulls: s("bird").slow(4).azimuth(saw.range(-120, 120).slow(16)).elevation(40)
+  .distance(9).posglide(.5).gain(.14)
+wind: s("wind").slow(8).intensity(.3).gain(.08)

@@ -1,0 +1,9 @@
+setcpm(60/4)
+
+// The patch: an organ-voiced saw that speaks quickly and holds while the key is down
+const pipes = (x) => x.s("sawtooth").timbre("organ")
+  .attack(.06).sustain(1).release(.6).lpf(2200).space("church").room(.6)
+
+// Reference: a chorale on the manual, and the pedal a darker stop below
+manual: note("<[c4,e4,g4] [a3,c4,f4] [g3,b3,d4,g4] [g3,c4,e4]>").pipes().gain(.18)
+pedal: note("<c2 f2 g2 c2>").pipes().lpf(500).gain(.24)

@@ -1,0 +1,617 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "instruments",
+  "name": "Instrument Library",
+  "description": "A compendium of single reference instruments, all built from the synthesized kit: keyboards, mallets and bells, plucked and bowed strings, woodwinds, brass, free reeds and pipes, voices, percussion and classic synthesizers. Every sketch defines its instrument once as a patch function at the top, then plays a short reference phrase chosen to show it off. Copy the const line into any sketch and call it as a method, for example note(\"c4 e4 g4\").grand(). The last sketch puts several patches together in a short song with sections, repeats and a closing ritardando.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Reference",
+  "tags": [
+    "instruments",
+    "reference",
+    "patches",
+    "sound design",
+    "library"
+  ],
+  "exportedAt": "2026-11-09T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "grand-piano",
+      "name": "Grand Piano",
+      "description": "A soft hammered string with a long, falling decay. Reference: a C major scale up and down, a broken chord and block chords over the roots.",
+      "category": "Keyboards",
+      "tags": [
+        "piano",
+        "C major",
+        "84 bpm"
+      ],
+      "file": "instruments/grand-piano.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "electric-piano",
+      "name": "Electric Piano",
+      "description": "Two-operator FM at ratio 2 with a gentle tremolo: the classic tine sound. Reference: four seventh chords and a melody over them.",
+      "category": "Keyboards",
+      "tags": [
+        "Rhodes",
+        "FM",
+        "F major",
+        "88 bpm"
+      ],
+      "file": "instruments/electric-piano.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "harpsichord",
+      "name": "Harpsichord",
+      "description": "A narrow pulse plucked short inside a wooden case. Reference: a baroque figure in D over a walking bass.",
+      "category": "Keyboards",
+      "tags": [
+        "baroque",
+        "D major",
+        "96 bpm"
+      ],
+      "file": "instruments/harpsichord.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "pipe-organ",
+      "name": "Pipe Organ",
+      "description": "An organ-voiced saw that speaks quickly and holds for as long as the key is down, in a church. Reference: a four-chord chorale on the manual with the pedal below.",
+      "category": "Keyboards",
+      "tags": [
+        "organ",
+        "church",
+        "C major",
+        "60 bpm"
+      ],
+      "file": "instruments/pipe-organ.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "vibraphone",
+      "name": "Vibraphone",
+      "description": "FM bars with a long ring and a motor tremolo. Reference: a pentatonic run, a broken chord, ringing dyads and a falling line in F.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "vibes",
+        "FM",
+        "F major",
+        "92 bpm"
+      ],
+      "file": "instruments/vibraphone.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "marimba",
+      "name": "Marimba",
+      "description": "A short, woody FM strike over resonator tubes. Reference: an interlocking pattern across two octaves in G, with low bars on the bass notes.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "mallets",
+        "G major",
+        "104 bpm"
+      ],
+      "file": "instruments/marimba.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "glockenspiel",
+      "name": "Glockenspiel",
+      "description": "Small steel bars: bright, inharmonic FM with a quick fade. Reference: a simple tune high up in C.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "bells",
+        "C major",
+        "100 bpm"
+      ],
+      "file": "instruments/glockenspiel.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "tubular-bells",
+      "name": "Tubular Bells",
+      "description": "Long brass tubes: FM at the bell ratio 2.76, ringing for seconds in a hall. Reference: four bells rung in different orders.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "chimes",
+        "FM",
+        "60 bpm"
+      ],
+      "file": "instruments/tubular-bells.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "steel-pan",
+      "name": "Steel Pan",
+      "description": "A hammered steel note: close FM with a peak where the pan sings. Reference: a calypso phrase in C ending on rolled long notes.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "steelpan",
+        "calypso",
+        "C major",
+        "108 bpm"
+      ],
+      "file": "instruments/steel-pan.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "kalimba",
+      "name": "Kalimba",
+      "description": "A plucked metal tine over a small wooden box. Reference: alternating thumbs over the tines in G.",
+      "category": "Mallets & Bells",
+      "tags": [
+        "thumb piano",
+        "G major",
+        "90 bpm"
+      ],
+      "file": "instruments/kalimba.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "nylon-guitar",
+      "name": "Nylon Guitar",
+      "description": "A soft pluck inside a guitar body. Reference: fingerpicking through Am, Dm and E, ending on a strummed chord.",
+      "category": "Plucked",
+      "tags": [
+        "classical guitar",
+        "A minor",
+        "84 bpm"
+      ],
+      "file": "instruments/nylon-guitar.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "electric-guitar",
+      "name": "Overdriven Guitar",
+      "description": "A saw driven into a tube curve and out of a combo cabinet. Reference: power chords, then a single-note riff in E.",
+      "category": "Plucked",
+      "tags": [
+        "electric guitar",
+        "overdrive",
+        "E minor",
+        "120 bpm"
+      ],
+      "file": "instruments/electric-guitar.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "banjo",
+      "name": "Banjo",
+      "description": "A bright, short pluck on a drumhead; the can body gives the twang. Reference: a forward roll through G, C, D and G.",
+      "category": "Plucked",
+      "tags": [
+        "bluegrass",
+        "G major",
+        "120 bpm"
+      ],
+      "file": "instruments/banjo.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "harp",
+      "name": "Concert Harp",
+      "description": "A soft pluck with a long, warm ring. Reference: a glissando up and down in E-flat, then rolled chords.",
+      "category": "Plucked",
+      "tags": [
+        "harp",
+        "glissando",
+        "Eb major",
+        "72 bpm"
+      ],
+      "file": "instruments/harp.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "koto",
+      "name": "Koto",
+      "description": "A bright, dry pluck on a long wooden box. Reference: up and down the hirajoshi scale, then a phrase that settles on the root.",
+      "category": "Plucked",
+      "tags": [
+        "Japan",
+        "D hirajoshi",
+        "72 bpm"
+      ],
+      "file": "instruments/koto.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "description": "A bright saw with a tiny pitch kick on every pluck, sliding between notes. Reference: rising and falling phrases in C lydian, the colour of raga Yaman.",
+      "category": "Plucked",
+      "tags": [
+        "India",
+        "C lydian",
+        "72 bpm"
+      ],
+      "file": "instruments/sitar.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "upright-bass",
+      "name": "Upright Bass",
+      "description": "A round, plucked sine with a little grit and a woody body. Reference: a walking line through a ii-V-I-VI in F.",
+      "category": "Bowed & Bass",
+      "tags": [
+        "double bass",
+        "walking",
+        "F major",
+        "120 bpm"
+      ],
+      "file": "instruments/upright-bass.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "violin",
+      "name": "Violin",
+      "description": "A bowed saw with a gentle vibrato in a violin body. Reference: a slow scale in A minor, then a singing phrase high on the E string.",
+      "category": "Bowed & Bass",
+      "tags": [
+        "strings",
+        "A minor",
+        "72 bpm"
+      ],
+      "file": "instruments/violin.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "description": "The violin's body made twice as large: darker, slower to speak and lower. Reference: an open arpeggio and a phrase in C.",
+      "category": "Bowed & Bass",
+      "tags": [
+        "strings",
+        "C major",
+        "60 bpm"
+      ],
+      "file": "instruments/cello.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "string-ensemble",
+      "name": "String Ensemble",
+      "description": "Many slightly detuned saws, slow to swell, in a wide room. Reference: a chord progression in B-flat voiced across the section.",
+      "category": "Bowed & Bass",
+      "tags": [
+        "strings",
+        "unison",
+        "Bb major",
+        "60 bpm"
+      ],
+      "file": "instruments/string-ensemble.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "flute",
+      "name": "Flute",
+      "description": "A hollow sine with a soft attack and gentle vibrato. Reference: a G major scale up and down, then a lyrical phrase with a held top note.",
+      "category": "Woodwinds",
+      "tags": [
+        "flute",
+        "G major",
+        "84 bpm"
+      ],
+      "file": "instruments/flute.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "clarinet",
+      "name": "Clarinet",
+      "description": "A plain square wave, because a clarinet's tone is mostly odd harmonics, softened by a filter. Reference: the warm low register, then a run up into the clarion.",
+      "category": "Woodwinds",
+      "tags": [
+        "clarinet",
+        "E minor",
+        "80 bpm"
+      ],
+      "file": "instruments/clarinet.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "oboe",
+      "name": "Oboe",
+      "description": "A reedy saw through a narrow e vowel: nasal and focused. Reference: a pastoral phrase in F.",
+      "category": "Woodwinds",
+      "tags": [
+        "oboe",
+        "double reed",
+        "F major",
+        "72 bpm"
+      ],
+      "file": "instruments/oboe.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "saxophone",
+      "name": "Tenor Saxophone",
+      "description": "A reedy saw through an o vowel, gliding between notes like a breathing player. Reference: a swung blues lick in B-flat.",
+      "category": "Woodwinds",
+      "tags": [
+        "sax",
+        "blues",
+        "Bb",
+        "96 bpm"
+      ],
+      "file": "instruments/saxophone.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "shakuhachi",
+      "name": "Shakuhachi",
+      "description": "A breathy bamboo flute: a hollow sine with a slow attack, wide vibrato and long glides. Reference: phrases in the in scale on D.",
+      "category": "Woodwinds",
+      "tags": [
+        "Japan",
+        "D in sen",
+        "60 bpm"
+      ],
+      "file": "instruments/shakuhachi.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "trumpet",
+      "name": "Trumpet",
+      "description": "A bright saw whose filter opens on every attack, like a lip buzz. Reference: a fanfare on the open notes of C, then a stepwise phrase.",
+      "category": "Brass",
+      "tags": [
+        "trumpet",
+        "fanfare",
+        "C major",
+        "104 bpm"
+      ],
+      "file": "instruments/trumpet.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "french-horn",
+      "name": "French Horn",
+      "description": "A dark saw with a slow filter swell in a large hall. Reference: a noble call in F.",
+      "category": "Brass",
+      "tags": [
+        "horn",
+        "F major",
+        "66 bpm"
+      ],
+      "file": "instruments/french-horn.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "description": "A low, round saw with a short filter blip on each note. Reference: an oom-pah bass line in B-flat.",
+      "category": "Brass",
+      "tags": [
+        "tuba",
+        "oom-pah",
+        "Bb major",
+        "112 bpm"
+      ],
+      "file": "instruments/tuba.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "harmonica",
+      "name": "Harmonica",
+      "description": "A reedy saw through an o vowel with wide vibrato and quick bends. Reference: blues phrases in A.",
+      "category": "Free Reeds & Pipes",
+      "tags": [
+        "harp",
+        "blues",
+        "A blues",
+        "90 bpm"
+      ],
+      "file": "instruments/harmonica.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "description": "Two reeds tuned slightly apart (the musette wobble) through an a vowel. Reference: a waltz in A minor, melody on the right and oom-pah-pah on the left.",
+      "category": "Free Reeds & Pipes",
+      "tags": [
+        "musette",
+        "3/4",
+        "A minor"
+      ],
+      "file": "instruments/accordion.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "bagpipes",
+      "name": "Bagpipes",
+      "description": "A reedy chanter, loud and unbroken, with drones a fifth apart beneath it. Reference: a tune in A with grace notes.",
+      "category": "Free Reeds & Pipes",
+      "tags": [
+        "pipes",
+        "drone",
+        "A",
+        "100 bpm"
+      ],
+      "file": "instruments/bagpipes.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "description": "The choir voice singing open vowels with a slow breath in a church. Reference: four chords, each on its own vowel.",
+      "category": "Voices",
+      "tags": [
+        "choir",
+        "vowels",
+        "D minor",
+        "54 bpm"
+      ],
+      "file": "instruments/choir.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "soprano",
+      "name": "Solo Soprano",
+      "description": "A single voice in the soprano range, gliding from syllable to syllable. Reference: a scale sung on la, then a phrase in the singing alphabet.",
+      "category": "Voices",
+      "tags": [
+        "voice",
+        "syllables",
+        "C major",
+        "66 bpm"
+      ],
+      "file": "instruments/soprano.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "drum-kit",
+      "name": "Drum Kit",
+      "description": "Every piece of the built-in kit, one per bar (kick, snare, closed and open hats, clap, rim, toms, crash and ride), then two bars of groove that use them all.",
+      "category": "Percussion",
+      "tags": [
+        "drums",
+        "kit",
+        "100 bpm"
+      ],
+      "file": "instruments/drum-kit.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "timpani",
+      "name": "Timpani",
+      "description": "A tuned drumhead: a low FM tone with a small pitch drop and a long hall. Reference: tonic and dominant strokes, then a roll.",
+      "category": "Percussion",
+      "tags": [
+        "orchestral",
+        "kettle drums",
+        "72 bpm"
+      ],
+      "file": "instruments/timpani.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "hand-drums",
+      "name": "Hand Drums",
+      "description": "The kit's toms and rim tuned up and played by hand: low strokes, high slaps and finger taps, growing busier over four bars.",
+      "category": "Percussion",
+      "tags": [
+        "hand percussion",
+        "toms",
+        "96 bpm"
+      ],
+      "file": "instruments/hand-drums.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "gong",
+      "name": "Gong",
+      "description": "A large metal plate: inharmonic FM with a little ring modulation, shimmering for many seconds. Reference: two strokes, a fifth apart.",
+      "category": "Percussion",
+      "tags": [
+        "gong",
+        "FM",
+        "ring mod",
+        "40 bpm"
+      ],
+      "file": "instruments/gong.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "acid-bass",
+      "name": "Acid Bass",
+      "description": "A resonant saw with a snappy filter envelope, short notes and accents. Reference: a classic sixteen-step line in A minor with a wandering cutoff.",
+      "category": "Synthesizers",
+      "tags": [
+        "303",
+        "acid",
+        "A minor",
+        "128 bpm"
+      ],
+      "file": "instruments/acid-bass.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "sub-808",
+      "name": "808 Sub",
+      "description": "A long sine with a punchy pitch drop, some grit and glide between notes. Reference: a two-bar trap line in C minor.",
+      "category": "Synthesizers",
+      "tags": [
+        "808",
+        "trap",
+        "C minor",
+        "140 bpm"
+      ],
+      "file": "instruments/sub-808.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "supersaw",
+      "name": "Supersaw Lead",
+      "description": "Seven detuned saws stacked into one wide, bright voice. Reference: an anthem lead in F minor.",
+      "category": "Synthesizers",
+      "tags": [
+        "trance",
+        "unison",
+        "F minor",
+        "128 bpm"
+      ],
+      "file": "instruments/supersaw.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "warm-pad",
+      "name": "Warm Pad",
+      "description": "Detuned saws with slow envelopes and a filter that breathes over eight bars. Reference: four lush seventh chords.",
+      "category": "Synthesizers",
+      "tags": [
+        "pad",
+        "ambient",
+        "C major",
+        "60 bpm"
+      ],
+      "file": "instruments/warm-pad.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "chip-pulse",
+      "name": "Chiptune Pulse",
+      "description": "A pulse wave with a quick envelope and a touch of vibrato, as on old game consoles. Reference: a melody that steps through the three classic duty cycles, 12.5%, 25% and 50%.",
+      "category": "Synthesizers",
+      "tags": [
+        "8-bit",
+        "pulse width",
+        "C major",
+        "150 bpm"
+      ],
+      "file": "instruments/chip-pulse.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "theremin",
+      "name": "Theremin",
+      "description": "A pure sine that never stops sounding, sliding slowly between notes with a wide vibrato. Reference: an eerie phrase in A minor.",
+      "category": "Synthesizers",
+      "tags": [
+        "theremin",
+        "glide",
+        "A minor",
+        "60 bpm"
+      ],
+      "file": "instruments/theremin.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "ensemble-song",
+      "name": "Ensemble: A Short Song",
+      "description": "Four patches from this album (grand piano, upright bass, string ensemble and vibraphone) copied unchanged into one sketch and arranged as a short song: an intro, a repeated verse with two endings, a chorus and its variation, and an outro that slows down and stops.",
+      "category": "Ensembles",
+      "tags": [
+        "song",
+        "sections",
+        "tempo map",
+        "C major",
+        "96 bpm"
+      ],
+      "file": "instruments/ensemble-song.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    }
+  ]
+}

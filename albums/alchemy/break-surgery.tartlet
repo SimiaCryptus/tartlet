@@ -1,0 +1,28 @@
+setcpm(172/4)
+
+// One break, written once
+const amen = s("bd ~ bd ~ sd ~ ~ sd ~ sd bd ~ sd ~ [~ bd] sd, hh*16")
+// On the last bar of every four, hold the first quarter of the break
+const stutterEnd = (x) => x.lastOf(4, y => y.linger(.25))
+
+// Some bars are dealt back in a new order (shuffle), some rebuilt with repeats (scramble)
+breaks: amen.someCyclesBy(.4, x => x.shuffle(8)).someCyclesBy(.2, x => x.scramble(16))
+  .stutterEnd().seed("surgery").gain(.6)
+
+// Ghost rims: a moving quarter, counted from the end, runs at double speed
+ghosts: s("rim*16?0.3").chunkBack(4, x => x.fast(2)).seed("ghost").hpf(2000).gain(.15)
+
+// A reese bass, each note pushed half-way into its step
+reese: note("<e1 e1 c1 d1>").struct("x ~ ~ x ~ ~ x ~").press()
+  .s("sawtooth").unison(4).detune(.4).lpf(sine.range(200, 700).slow(4)).lpq(3)
+  .attack(.02).sustain(.8).release(.2).gain(.38)
+
+// Stabs that brak squashes into a syncopated half every other bar
+stabs: note("<[e3,g3,b3,d4] [c3,e3,g3,b3]>").struct("x ~ x ~").brak()
+  .s("sawtooth").unison(3).detune(.2).lpf(2200).decay(.3).sustain(0).room(.5).gain(.2)
+
+// Rhodes arpeggios that leap an octave in the first half of each bar
+keys: n("0 2 4 6 7 6 4 2").add("<0 0 -2 -1>").scale("E:minor").transpose(12)
+  .within(0, .5, x => x.octave(1))
+  .s("sine").fm(1).fmh(2).decay(.25).sustain(0)
+  .delay(.4).delaytime(3/16).delayfeedback(.45).pan(sine.slow(4)).gain(.18)

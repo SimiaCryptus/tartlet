@@ -1,0 +1,23 @@
+setcpm(116/4)
+
+// The revel: a crowd, wine and dancing
+crowd: s("crowd").slow(8).intensity(.6).gain(.16)
+
+// Frame drums and finger cymbals, getting looser as the night goes on
+drums: s("lt ~ rim lt ~ lt rim ~, hh*8?0.3")
+  .sometimesBy(.3, x => x.ply(2)).swing(4).room(.3).gain(.45)
+
+// The aulos: a double reed, wild and ornamented
+aulos: note("<[e4 f4 g#4 a4 b4 a4 g#4 f4] [e4@2 f4 e4 d4@2 e4@2] [a4 b4 c5 b4 a4 g#4 f4 g#4] [f4 e4 d4 f4 e4@4]>")
+  .s("sawtooth").timbre("reed").vowel("a").mono(1).glide(.05).vib(6).vibdepth(.25)
+  .attack(.03).sustain(.6).release(.2).lpf(2800).pan(.6).room(.4).gain(.28)
+drone: note("[e2,b2]").s("sawtooth").timbre("reed").lpf(700)
+  .attack(.3).sustain(1).release(1).gain(.18)
+
+// The lyre strums along, a little drunk
+lyre: note("<[e3,g#3,b3] [d3,f3,a3] [a2,c3,e3] [d3,f3,a3]>").struct("x ~ x x ~ x ~ x")
+  .degradeBy(.2).seed("wine")
+  .s("triangle").timbre("bright").decay(.3).sustain(0).release(.3).pan(.35).gain(.24)
+
+// Maenads crying out
+maenads: note("<~ ~ ~ [e4 ~ g#4 ~]>").s("aah").attack(.02).release(.5).room(.5).gain(.24)

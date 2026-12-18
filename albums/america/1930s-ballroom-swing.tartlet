@@ -1,0 +1,41 @@
+setcpm(144/4)
+
+// Intro, the head twice, a tenor solo, a shout chorus, the head again, and the ending
+song("intro@4 (head@8)*2 solo@16 shout@8 head@8 ending@2", "once")
+tempomap("0:36 52:36 54:28")
+
+// A swinging kit: feathered kick, hats on two and four, ride ding-ding-a-ding
+drums: stack(
+  s("bd*4").lpf(200).gain(.35),
+  s("~ hh ~ hh").gain(.3),
+  s("rd [rd@2 rd] rd [rd@2 rd]").gain(.25),
+  s("~ ~ ~ [~@2 sd?0.4]").gain(.2)
+).exceptSections("ending")
+endkit: s("<[bd ~ ~ ~] [[bd,cr] ~ ~ ~]>").gain(.45).sections("ending")
+
+// A walking bass: F, F, Bb, Bb, F, C, F, C
+bass: stack(
+  note("<[c2 e2 g2 bb2] [c2 e2 g2 bb2] [c2 e2 g2 bb2] [c2 d2 e2 c2]>").sections("intro"),
+  note("<[f2 a2 c3 a2] [f2 a2 c3 eb3] [bb1 d2 f2 d2] [bb1 d2 f2 b1] [f2 a2 c3 d3] [c2 e2 g2 bb2] [f2 a2 c3 a2] [c2 e2 g2 e2]>").sections("head solo shout"),
+  note("<[f2 ~ ~ ~] [f1@2 ~@2]>").sections("ending")
+).s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.5)
+
+// The sax section riffs, moving with the chords
+saxes: note("[[a3,c4,f4]@2 [a3,c4,f4]] [~@2 [bb3,d4,f4]] [[a3,c4,f4]@2 ~] ~").add("<0 0 5 5 0 7 0 7>")
+  .sections("head shout")
+  .s("sawtooth").timbre("reed").unison(2).detune(.1).lpf(1800)
+  .attack(.03).sustain(.6).release(.1).pan(.4).gain(.2)
+
+// Brass shouts at the end of each phrase of the head, and a whole chorus of them in the shout
+brass: stack(
+  note("<~ ~ ~ [~ ~ [[f4,g4,bb4,d5]@2 [f4,g4,bb4,d5]] [f4,g4,bb4,d5]] ~ ~ ~ [~ ~ [[e4,g4,bb4,c5]@2 [e4,g4,bb4,c5]] [e4,g4,bb4,c5]]>").sections("head"),
+  note("[[f4,a4,c5,d5]@2 [f4,a4,c5,d5]] ~ [[f4,a4,c5,d5]@2 [f4,a4,c5,d5]] [~@2 [f4,a4,c5,d5]]").add("<0 0 5 5 0 7 0 7>").sections("shout"),
+  note("<[[f3,a3,c4,d4,g4] ~ ~ ~] [[f2,c3,a3,d4,g4]@2 ~@2]>").sections("ending")
+).s("sawtooth").unison(2).detune(.1).lpf(2400).lpenv(2).lpattack(.02)
+  .attack(.02).decay(.2).sustain(.4).release(.1).pan(.6).room(.3).gain(.24)
+
+// A tenor sax takes a chorus
+solo: note("<[c5@2 a4 c5 f5@2 e5 d5] [c5@3 a4 f4@4] [d5 f5 ~ bb4 d5@2 f5 d5] [c5 bb4 ab4 f4 d4@4] [a4 c5 f5 a5 g5@2 f5 e5] [g5@2 e5 c5 bb4@4] [a4 c5 d5 f5 ab5@2 g5 f5] [e5@2 c5 g4 c5@4]>")
+  .sections("solo").swing(4)
+  .s("sawtooth").timbre("reed").vowel("o").lpf(2200).vib(5).vibdepth(.15)
+  .attack(.03).sustain(.6).release(.15).pan(.45).room(.3).gain(.24)

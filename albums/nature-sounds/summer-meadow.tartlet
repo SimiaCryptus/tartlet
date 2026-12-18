@@ -1,0 +1,16 @@
+setcpm(64/4)
+
+// Grasshoppers all around you in the long grass
+left: s("insect").slow(4).azimuth(-90).elevation(-20).distance(3).gain(.1)
+right: s("insect").slow(4).azimuth(90).elevation(-20).distance(4).gain(.09)
+
+// A bee circling your head every two bars, another the other way, slower and further out
+bee1: s("insect*8").azimuth(saw.range(-180, 180).slow(2)).distance(1.2).posglide(.1).gain(.08)
+bee2: s("insect*8").azimuth(isaw.range(-180, 180).slow(4)).elevation(10).distance(2.5).posglide(.1).gain(.06)
+
+// Warm wind in the grass, and a skylark singing high above
+wind: s("wind").slow(8).intensity(.25).gain(.08)
+skylark: s("bird").slow(2).elevation(70).distance(10).gain(.14)
+
+// A brook at the bottom of the field
+brook: s("stream").slow(4).azimuth(160).distance(9).gain(.1)

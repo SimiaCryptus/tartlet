@@ -1,0 +1,19 @@
+setcpm(56/4)
+
+// Crickets in the grass on either side
+grass: s("insect").slow(4).azimuth(-100).distance(4).gain(.1)
+field: s("insect").slow(4).azimuth(110).distance(6).gain(.08)
+
+// Close chirps, each from a new place around you
+chirps: s("click*8?0.5").hpf(4000).azimuth(rand.range(-180, 180)).distance(rand.range(1, 3))
+  .seed("chirps").gain(.06)
+
+// Frogs at the pond behind you
+frogs: s("click*4?0.4").lpf(1200).azimuth(170).distance(5).seed("pond").gain(.1)
+
+// An owl, far off to the left
+owl: note("<~ [~ ~ d4 [d4 a3]] ~ ~>").s("hum").azimuth(-70).distance(8)
+  .attack(.05).release(.5).gain(.12)
+
+// The night air, barely moving
+air: s("wind").slow(8).intensity(.1).gain(.04)

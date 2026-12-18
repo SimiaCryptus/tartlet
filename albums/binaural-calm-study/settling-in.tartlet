@@ -1,0 +1,36 @@
+setcpm(50/4)
+
+// About five minutes: arrive, settle, go deeper, settle again, then let go
+song("intro@4 settle@16 deepen@16 settle'@16 outro@8", "once")
+// Steady, then easing back over the last eight bars
+tempomap("0:12.5 52:12.5 60:10")
+
+// A 10 Hz binaural beat in the alpha range: each ear is detuned by 5 Hz. Keep it quiet
+// It is quieter still while arriving and letting go
+drone: note("[d2,a2]").slow(4).s("sine").binaural(10)
+  .attack(4).sustain(1).release(6).gain(bysec("intro:.08 outro:.08 *:.12"))
+
+// A soft pad whose filter breathes over eight bars: Dmaj7, Bm7, Gmaj7, A
+// On the second settle the room opens a little wider
+pad: note("<[d3,a3,c#4,f#4] [b2,f#3,a3,d4] [g2,d3,b3,f#4] [a2,e3,a3,c#4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2).lpf(sine.range(500, 1100).slow(8))
+  .attack(3).release(4).room(.7).size(.9).gain(.12)
+  .exceptSections("outro").variant(x => x.room(.85))
+
+// The outro rests on Dmaj7, its filter closing as the section ends
+home: note("[d3,a3,c#4,f#4]").slow(8).s("sawtooth").unison(3).detune(.2)
+  .lpf(env("1000 400", "section")).attack(3).release(6).room(.8).size(.9).gain(.12)
+  .sections("outro")
+
+// A singing bowl marks every four bars
+bowl: note("<d4 ~ ~ ~>").s("sine").fm(1.2).fmh(2.76)
+  .decay(6).sustain(0).release(6).space("hall").gain(.14)
+
+// High glass notes, only while going deeper
+shimmer: n(irand(5).segment(2)).scale("D:major pentatonic").transpose(24)
+  .degradeBy(.6).seed("settle").s("sine").decay(2).sustain(0).release(3)
+  .room(.8).gain(.05).sections("deepen")
+
+// Soft, wide air: unrelated pink noise in each ear, once you have arrived
+air: s("pink").slow(8).icorr(.15).hpf(400).lpf(2500).gain(.025)
+  .exceptSections("intro")

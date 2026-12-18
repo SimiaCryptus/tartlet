@@ -1,0 +1,29 @@
+setcpm(128/4)
+
+// Intro, build, drop, breakdown, build, a bigger drop, and out
+song("intro@8 build@4 drop@16 break@8 build@4 drop'@16 outro@4", "once")
+
+const prog = "<[f3,ab3,c4] [db3,f3,ab3] [ab3,c4,eb4] [eb3,g3,bb3]>"
+
+// A plucked arpeggio whose filter opens every four bars: Fm, Db, Ab, Eb
+plucks: n("0 2 4 7 4 2 0 4").add("<0 -2 2 -1>").scale("F:minor").transpose(12)
+  .s("square").pw(.3).lpf(saw.range(600, 4000).slow(4)).decay(.1).sustain(0)
+  .delay(.3).delaytime(3/16).gain(bysec("outro:.12 *:.2"))
+
+// The build-up: a snare roll that speeds up and a rising noise sweep
+roll: s("<sd*2 sd*4 sd*8 sd*16>").gain(env(".15 .5", "section")).hpf(400).room(.3).sections("build")
+riser: s("white").hpf(env("300 8000", "section")).gain(.07).sections("build")
+
+// A muffled kick in the intro, then the drop: kick, claps, a pumping supersaw and an off-beat bass
+kick: s("bd*4").sections("intro drop").lpf(bysec("intro:300 *:18000")).shape(.25).gain(.85)
+clap: s("~ cp ~ cp").sections("drop").room(.3).gain(.45)
+supersaw: note(prog).struct("x*8").sections("drop").variant(x => x.add(12))
+  .s("sawtooth").unison(4).detune(.4).lpf(4000)
+  .gain("[.08 .2 .26 .3]*2").room(.4)
+bass: note("<f1 db1 ab1 eb1>").struct("~ x ~ x ~ x ~ x").sections("drop")
+  .s("sawtooth").lpf(600).decay(.15).sustain(.3).gain(.45)
+
+// The breakdown: wide pads
+pad: note(prog).sections("break")
+  .s("sawtooth").unison(4).detune(.4).lpf(1800)
+  .attack(.5).sustain(.8).release(1).room(.6).gain(.14)

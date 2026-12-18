@@ -1,0 +1,22 @@
+setcpm(44/4)
+
+// The whole piece, played once: the pieces apart, then together
+song("apart@8 together@8", "once")
+tempomap("0:11 12:11 16:8")
+
+// A 6 Hz binaural beat in the theta range: each ear is detuned by 3 Hz. Keep the volume low
+drone: note("<a1 a1 f1 g1>").slow(4).s("sine").binaural(6)
+  .attack(4).sustain(1).release(6).gain(.22)
+
+// Slow, breathing choir chords: Am, F, C, G
+choir: note("<[a2,e3,c4] [f2,c3,a3] [c3,g3,e4] [g2,d3,b3]>").slow(2)
+  .s("choir").syl("<oo ah oh ah>").attack(3).release(4).space("hall").gain(.2)
+
+// Pieces coming back together: earsplit("harmonics") alternates the partials between the ears
+// Only in the first section; bysec has no default, so afterwards earsplit stays unset and each ear hears it whole
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>").slow(2)
+  .s("sawtooth").earsplit(bysec("apart:harmonics")).lpf(1400)
+  .attack(2).sustain(1).release(3).room(.6).gain(.1)
+
+// A stream nearby
+stream: s("stream").slow(4).azimuth(60).distance(4).gain(.14)

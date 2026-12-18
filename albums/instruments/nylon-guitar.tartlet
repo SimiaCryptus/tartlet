@@ -1,0 +1,10 @@
+setcpm(84/4)
+
+// The patch: a soft pluck resonating in a guitar body
+const nylon = (x) => x.s("triangle").timbre("soft")
+  .attack(.003).decay(.8).sustain(.05).release(.6)
+  .body("guitar").bodymix(.4).lpf(2600).room(.3)
+
+// Reference: fingerpicking through Am, Dm, E and back to Am
+reference: note("<[a2 e3 a3 c4 e4 c4 a3 e3] [d3 a3 d4 f4 a4 f4 d4 a3] [e2 b2 e3 g#3 b3 g#3 e3 b2] [a2 e3 a3 c4 [a2,e3,a3,c4,e4]@4]>")
+  .nylon().gain(.3)

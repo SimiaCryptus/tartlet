@@ -1,0 +1,22 @@
+setcpm(58/4)
+
+// About four minutes: the harp alone, the flute, a harp interlude, the flute lower, a close
+song("intro@8 flute@16 interlude@8 flute'@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:14.5 48:14.5 56:11")
+
+// From about 1 to 30 ms a delay between the ears keeps the harp on the leading side but widens it
+// C, Am, F, G
+harp: note("<[c3 g3 e4 g3 c4 g3 e4 g3] [a2 e3 c4 e3 a3 e3 c4 e3] [f2 c3 a3 c3 f3 c3 a3 c3] [g2 d3 b3 d3 g3 d3 b3 d3]>")
+  .s("triangle").timbre("soft").attack(.002).decay(1.2).sustain(0).release(1.2)
+  .itd("<1 6 12 20>").room(.5).gain(.22)
+
+// The flute sings in the centre, with no delay at all; an octave lower on its second verse
+flute: note("<[e5@3 d5 c5@4] [c5@2 e5@2 a4@4] [a4@3 c5 f5@4] [d5@6 ~@2]>")
+  .s("sine").timbre("hollow").vib(4.5).vibdepth(.1)
+  .attack(.2).sustain(.6).release(1).room(.6).gain(.2)
+  .sections("flute").variant(x => x.add(-12))
+
+// A soft root, and rain heard through the glass
+bass: note("<c2 a1 f1 g1>").s("sine").attack(.2).sustain(.6).release(1).gain(.26)
+rain: s("rain").slow(4).intensity(.3).occlude(.6).gain(.14)

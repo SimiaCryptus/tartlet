@@ -1,0 +1,7 @@
+setcpm(96/4)
+
+// ! repeats a step, @ gives a step more weight
+$: s("bd!3 sd, hh@3 oh")
+// * and / change speed inside a step, and the factor itself can be a pattern
+$: note("c2*<2 4> [eb2 g2]/2").s("sawtooth").lpf(800).release(.1)
+$: n("0@2 2 4@3 7").scale("C:minor").add(12).s("square").gain(.25).release(.05)

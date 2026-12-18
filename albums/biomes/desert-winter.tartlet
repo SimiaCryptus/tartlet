@@ -1,0 +1,25 @@
+setcpm(52/4)
+song("embers@4 drone@4 stars@8 oud@8 stars'@4", "once")
+tempomap("0:13 24:13 28:9")
+
+// A small fire and a faint, cold wind
+fire: s("fire").slow(4).intensity(.25).density(4).gain(.18)
+wind: s("wind").slow(8).intensity(.15).gain(.06)
+
+// A still drone on D and A
+drone: note("[d2,a2]").slow(8).s("sawtooth").timbre("reed")
+  .lpf(500).attack(3).sustain(1).release(4).gain(.14)
+  .exceptSections("embers")
+
+// Stars: a few random high notes twinkling in the delay
+stars: n(irand(10).segment(16)).scale("D:minor pentatonic").transpose(24)
+  .degradeBy(.8).seed("stars")
+  .s("sine").decay(.1).sustain(0).release(.3)
+  .pan(rand).delay(.4).delaytime(3/8).delayfeedback(.45).room(.8).gain(.1)
+  .sections("stars oud")
+
+// A slow oud by the fire
+oud: note("<[d3 ~ f3 g3] [a3@2 g3 f3] [e3 f3 e3 c3] [d3@4]>")
+  .s("triangle").timbre("bright").attack(.002).decay(.6).sustain(0).release(.6)
+  .room(.6).gain(.22)
+  .sections("oud")

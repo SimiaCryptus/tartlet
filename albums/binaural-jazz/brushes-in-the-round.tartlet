@@ -1,0 +1,37 @@
+setcpm(132/4)
+
+// The form: an intro, the head and a turnaround, the head again into a solo chorus, a last head and an outro
+song("intro@4 (head@8 1.turn@4 2.solo@16)*2 head'@8 outro@4", "once")
+// A ritardando over the outro
+tempomap("0:33 48:33 52:24")
+
+// The walking bass and a feathered kick stay dead centre: Gm7, C7, Fmaj7, D7
+bass: note("<[g1 bb1 d2 f2] [c2 e2 g2 bb2] [f1 a1 c2 e2] [d2 f#2 a2 c3]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.5).exceptSections("intro")
+kick: s("bd*4").lpf(200).gain(.3).exceptSections("intro outro")
+
+// The kit is set up around you: the ride on your right, the hats on your left
+// The hats double up in the last bar of every section, a small fill into the next
+ride: s("rd [rd@2 rd] rd [rd@2 rd]").azimuth(50).distance(2).gain(.24).exceptSections("intro")
+hats: s("~ hh ~ hh").azimuth(-50).distance(2).gain(.26).atEnd(1, x => x.ply(2))
+
+// Brushes sweep a circle around your head every two bars, a little louder when the band thins out
+brushes: s("pink*8").hpf(3000).lpf(8000).decay(.08).sustain(0).swing(4)
+  .azimuth(saw.range(-180, 180).slow(2)).distance(1.5).posglide(.3)
+  .gain(bysec("intro:.07 outro:.07 *:.05"))
+
+// Piano comping a little to the left, leaning in on the turnaround
+piano: note("<[f3,a3,bb3,d4] [e3,g3,bb3,d4] [e3,a3,c4,d4] [f#3,a3,c4,eb4]>")
+  .struct("~ [~@2 x] ~ x").s("triangle").timbre("soft")
+  .decay(.4).sustain(.1).release(.3).azimuth(-25).distance(2.5).room(.3)
+  .gain(bysec("turn:.26 *:.22"))
+
+// The saxophone straight ahead: the head, brighter on its last time through
+const tenor = x => x.s("sawtooth").timbre("reed").vowel("o").lpf(2400).vib(5).vibdepth(.12)
+  .attack(.03).sustain(.6).release(.2).distance(3).room(.4).gain(.22)
+sax: tenor(note("<[d5@2 c5 bb4 a4@2 g4@2] [bb4@3 a4 g4 e4@3] [a4@4 c5@2 e5@2] [d5@2 c5 a4 f#4@4]>"))
+  .sections("head").variant(x => x.lpf(3600).vibdepth(.2))
+
+// In the solo chorus the saxophone improvises over the changes, a few notes left out
+solo: tenor(n("0 2 4 [6 4] 7 5 [4 2] 1").add("<1 4 0 5>").scale("F:major").transpose(12)
+  .degradeBy(.2).seed("solo")).sections("solo")

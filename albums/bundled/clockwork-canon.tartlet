@@ -1,0 +1,43 @@
+setcpm(70/4)
+song("ground@4 canon@16 canon'@16 coda@4", "once")
+tempomap("0:17.5 36:17.5 40:12")
+
+// The ground: C G Am Em F C F G, two notes per chord
+const theme = note("<[e5 g5 d5 b4 c5 e5 b4 g4 a4 c5 g4 e4 a4 f4 g4 b4] [c5 e5 b4 d5 e5 a5 g5 e5 f5 a5 e5 g5 c5 a4 b4 d5] [g5 e5 d5 g5 a5 e5 b5 g5 a5 f5 g5 c6 a5 f5 d5 b4] [c5@2 b4@2 a4@2 g4@2 f4@2 e4@2 f4 a4 g4 b4]>")
+
+// First violin states each variation
+violin1: theme.s("sawtooth").vib(5.5).vibdepth(.12)
+  .attack(.03).decay(.2).sustain(.6).release(.15)
+  .lpf(3200).pan(.3).room(.5).gain(.24)
+  .sections("canon")
+
+// Second violin follows one cycle behind, an octave down
+violin2: theme.late(1).add(-12).s("sawtooth").vib(5).vibdepth(.1)
+  .attack(.03).decay(.2).sustain(.6).release(.15)
+  .lpf(2600).pan(.7).room(.5).gain(.22)
+  .sections("canon")
+
+// Viola enters two cycles behind, a softer reed colour
+viola: theme.late(2).add(-12).s("triangle").timbre("reed")
+  .attack(.03).sustain(.5).release(.2).room(.5).gain(.14)
+  .sections("canon")
+
+// Cello walks the ground bass, harpsichord fills in the harmony;
+// the second time through, both move twice as fast
+cello: note("c3 g2 a2 e2 f2 c2 f2 g2").s("sawtooth").lpf(700)
+  .attack(.04).decay(.3).sustain(.5).release(.2).room(.4).gain(.32)
+  .exceptSections("coda").variant(x => x.ply(2))
+harpsichord: note("[c4,e4,g4] [b3,d4,g4] [a3,c4,e4] [b3,e4,g4] [a3,c4,f4] [g3,c4,e4] [a3,c4,f4] [b3,d4,g4]")
+  .s("square").pw(.15).attack(.002).decay(.2).sustain(0).release(.1)
+  .lpf(3000).room(.3).gain(.12)
+  .exceptSections("coda").variant(x => x.ply(2))
+
+// Coda: the whole consort lands on a final cadence, F, G, C
+cadence: note("<[a3,c4,f4,a4] [g3,d4,g4,b4] [g3,c4,e4,c5] [c3,g3,c4,e4,c5]>")
+  .s("sawtooth").vib(5).vibdepth(.1)
+  .attack(.05).sustain(.7).release(1.5)
+  .lpf(2400).room(.6).gain(.2)
+  .sections("coda")
+cellocoda: note("<f2 g2 c2 c2>").s("sawtooth").lpf(700)
+  .attack(.04).sustain(.7).release(1.5).room(.5).gain(.32)
+  .sections("coda")

@@ -21,6 +21,7 @@
     "fix": "prettier --write . && eslint . --fix",
     "e2e": "playwright test",
     "cleanroom:log": "node scripts/log-session.mjs",
+    "albums:split": "node scripts/split-albums.mjs",
     "corpus:prompts": "node corpus/prompts/generate-prompts.mjs",
     "prepublishOnly": "pnpm run check"
   },

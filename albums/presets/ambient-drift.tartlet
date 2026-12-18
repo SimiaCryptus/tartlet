@@ -1,0 +1,5 @@
+setcpm(60/4)
+
+$: n("<0 4 2 [6 5]>").scale("A:minor pentatonic").s("sine").room(.7).attack(.4).release(2).slow(2)
+$: n("<[0,2,4] [3,5,7]>").scale("A:minor").s("triangle").gain(.35).attack(1).release(3).slow(4)
+$: s("~ ~ ~ rim").gain(.4).room(.5)

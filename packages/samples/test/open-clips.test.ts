@@ -9,7 +9,7 @@ import { calibrateClip, parseWav } from '../src';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const clipsDir = `${root}apps/playground/public/clips/open`;
-const albumsDir = `${root}apps/playground/albums`;
+const albumsDir = `${root}albums`;
 
 interface CreditEntry {
   readonly id: string;
@@ -23,7 +23,12 @@ interface CreditEntry {
 interface AlbumFile {
   readonly id: string;
   readonly name: string;
-  readonly sketches: readonly { readonly id: string; readonly name: string; readonly source: string }[];
+  readonly sketches: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly source?: string;
+    readonly file?: string;
+  }[];
 }
 
 describe('hosted open-source audio clips', () => {
@@ -64,7 +69,9 @@ describe('hosted open-source audio clips', () => {
       const album = JSON.parse(readFileSync(`${albumsDir}/${file}`, 'utf8')) as AlbumFile;
       expect(album.sketches.length).toBeGreaterThanOrEqual(3);
       for (const s of album.sketches) {
-        const r = check(s.source, { ...opts, catalog });
+        const source = s.source ?? (s.file ? readFileSync(`${albumsDir}/${s.file}`, 'utf8') : '');
+        expect(source.trim().length).toBeGreaterThan(0);
+        const r = check(source, { ...opts, catalog });
         expect(r.diagnostics.filter((d) => d.severity !== 'info')).toEqual([]);
         expect(r.program.resources.some((res) => res.kind === 'clip')).toBe(true);
         // Every referenced local clip must exist in apps/playground/public/
@@ -73,7 +80,7 @@ describe('hosted open-source audio clips', () => {
             expect(existsSync(`${root}apps/playground/public/${res.spec.slice(2)}`)).toBe(true);
           }
         }
-        const report = sanity(compile(r.program, { locate: locator(s.source), ...opts }));
+        const report = sanity(compile(r.program, { locate: locator(source), ...opts }));
         expect(report.silentOutputs).toEqual([]);
         expect(report.mutedOutputs).toEqual([]);
         expect(report.ok).toBe(true);

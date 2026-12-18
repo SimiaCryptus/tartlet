@@ -1,0 +1,30 @@
+setcpm(84/4)
+
+// A repeat group with numbered endings: intro, theme, half, theme, full, coda
+song("intro@2 (theme@16 1.half@2 2.full@2)*2 coda@4", "once")
+// A step, not a slope: the cycle number repeats, so the coda jumps straight to 16 cpm
+tempomap("0:21 38:21 38:16")
+
+// arrange plays 4 cycles of each idea, then 8 of the last: 16 cycles, one theme section
+theme: arrange(4, n("0 2 4 5"), 4, n("4 5 7 9"), 8, n("<7 5 4 2>*4"))
+  .scale("A:minor").transpose(12).sections("theme")
+  .s("triangle").timbre("bright").decay(.3).sustain(.2).release(.3).room(.4).gain(.22)
+
+// The first ending stops on the fifth, the second comes home
+half: n("<[5 4] [4@3 ~]>").scale("A:minor").transpose(12).sections("half")
+  .s("triangle").timbre("bright").decay(.5).sustain(.2).release(.6).room(.5).gain(.22)
+full: n("<[1 6] [7@3 ~]>").scale("A:minor").transpose(12).sections("full")
+  .s("triangle").timbre("bright").decay(.5).sustain(.2).release(.8).room(.5).gain(.22)
+
+// The first bar of every section is thinned out, like a pickup into it
+drums: s("bd ~ sd ~, hh*4").atStart(1, x => x.degradeBy(.5)).seed("pickup")
+  .exceptSections("intro coda").gain(.4)
+bass: note("<a1 f1 c2 e1>").s("sawtooth").lpf(700).decay(.3).sustain(.5).release(.1)
+  .exceptSections("intro").gain(.3)
+
+// A bell rings once at the very start, then never again
+bell: note("a4").s("sine").fm(2).fmh(2.76).decay(4).sustain(0).release(4).once().space("hall").gain(.16)
+
+// The coda pad fades over its own section
+coda: note("[a2,e3,a3,c4]").s("sawtooth").unison(3).detune(.2).lpf(1200).attack(.5).release(3)
+  .gain(env(".2 0", "section")).sections("coda").room(.7)

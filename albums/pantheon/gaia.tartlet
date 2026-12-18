@@ -1,0 +1,15 @@
+setcpm(54/4)
+
+// The ground: a deep open fifth that never leaves
+earth: note("[c1,g1,c2]").slow(8).s("sawtooth").lpf(300).attack(4).sustain(1).release(6).gain(.22)
+hum: note("c2").slow(8).s("hum").overtone(4).gain(.16)
+
+// Rivers and living things on her surface
+stream: s("stream").slow(4).azimuth(-40).distance(3).gain(.22)
+birds: s("bird").slow(3).azimuth(50).distance(5).gain(.2)
+insects: s("insect").slow(4).azimuth(140).distance(2).gain(.08)
+
+// Slow growth: a melody rising out of the soil, a step at a time
+growth: n("<0 1 2 4 [4 5] 7 [5 4] 2>").scale("C:major").transpose(12)
+  .s("triangle").timbre("soft").attack(.4).decay(1.5).sustain(.3).release(2)
+  .room(.6).gain(.22)

@@ -1,0 +1,47 @@
+setcpm(100/4)
+song("intro@8 verse@16 chorus@16 bridge@8 chorus'@16 outro@8", "once")
+
+// Gated drums: four on the floor, a huge snare and pumping hats, with a fill at each section end
+drums: stack(
+  s("bd*4").shape(.2).gain(.8),
+  s("~ sd ~ sd").room(.6).size(.85).gain(.55),
+  s("hh*8").hpf(7000).gain(saw.range(.15, .35).fast(4))
+).atEnd(1, x => x.ply(2))
+  .exceptSections("intro bridge outro")
+
+// Driving eighth-note bass through Am, F, C, G with an octave echo,
+// its filter opening through every section
+bass: note("<a1 f1 c2 g1>").ply(8)
+  .s("sawtooth").lpf(env("400 1400", "section")).lpq(4).lpenv(2).lpdecay(.1)
+  .decay(.15).sustain(.3).release(.05).gain(.45)
+  .off(1/16, x => x.add(12).gain(.2))
+  .exceptSections("intro outro")
+
+// A wide pad holding the chords
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>")
+  .s("sawtooth").unison(4).detune(.3)
+  .attack(.4).release(1.5).lpf(1800).room(.7).gain(.22)
+
+// Sequenced arpeggio following the roots
+arp: n("[0 2 4 7]*2").add("<0 5 2 6>").scale("A:minor").transpose(12)
+  .s("square").pw(.3).decay(.08).sustain(0)
+  .delay(.4).delaytime(3/16).delayfeedback(.45).gain(.18)
+
+// The verse melody: low and patient
+verse: n("<[4@2 ~ 2 4@2 ~ 7] [5@4 ~ 4 2@2] [4@2 ~ 6 4@2 2@2] [3@4 2@2 ~@2]>")
+  .scale("A:minor").s("triangle").timbre("soft")
+  .attack(.02).decay(.4).sustain(.4).release(.4)
+  .delay(.3).delaytime(3/8).room(.4).gain(.3)
+  .sections("verse")
+
+// The chorus lead; the last chorus adds an octave shimmer
+lead: n("<[11@3 9 7@2 9 11] [12@4 11 9@3] [11@3 13 11@2 9@2] [10@4 8@2 ~@2]>")
+  .scale("A:minor")
+  .s("sawtooth").unison(2).detune(.15).mono(1).glide(.06)
+  .vib(5).vibdepth(.15).lpf(2800)
+  .delay(.35).delaytime(3/8).room(.5).gain(.28)
+  .sections("chorus").variant(x => x.superimpose(y => y.add(12).gain(.12)))
+
+// A noise riser through the bridge
+riser: s("white").hpf(env("200 8000", "section")).gain(env("0 .15", "section"))
+  .sections("bridge")

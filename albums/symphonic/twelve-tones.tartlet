@@ -1,0 +1,16 @@
+setcpm(60/4)
+
+// A row: every pitch class once, as numbers from 0 (C) to 11 (B)
+const series = row("0 11 3 4 8 7 9 5 6 1 2 10")
+
+// rowform: P plays the row, I inverts it, R reverses it, RI does both; the number transposes
+upper: series.rowform("<P0 I5 R3 RI7>").slow(2).scale("C:chromatic").transpose(12)
+  .s("sine").fm(1.5).fmh(2).attack(.01).decay(.5).sustain(.2).release(.6)
+  .room(.5).gain(.22)
+
+// The lower voice plays the retrograde inversion and a transposed prime, four bars each
+lower: series.rowform("<RI0 P7>").slow(4).scale("C:chromatic").octave(-1)
+  .s("sawtooth").lpf(900).attack(.1).sustain(.6).release(.6).room(.5).gain(.18)
+
+// A quiet pulse keeps the bars
+pulse: s("rim ~ ~ ~").room(.4).gain(.12)

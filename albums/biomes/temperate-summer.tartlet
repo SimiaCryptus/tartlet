@@ -1,0 +1,24 @@
+setcpm(96/4)
+song("canopy@4 groove@8 keys@8 groove'@8 keys'@8 canopy'@4", "once")
+tempomap("0:24 36:24 40:20")
+
+// Insects on one side, a brook on the other
+insects: s("insect").slow(4).azimuth(-90).distance(3).gain(.12)
+stream: s("stream").slow(4).azimuth(40).distance(4).gain(.16)
+
+// An oriole flitting through the canopy
+oriole: s("bird").slow(3).azimuth(saw.range(-60, 60).slow(8)).elevation(30).distance(5).posglide(.3).gain(.2)
+  .sections("canopy keys")
+
+// A soft, swung kit, with a fill at the end of every section
+drums: s("bd ~ [~ bd] ~, ~ rim ~ rim, hh*8").swing(4).lpf(4000).gain(.4)
+  .exceptSections("canopy").atEnd(1, x => x.ply(2))
+
+// Rhodes chords and a round bass: Fmaj7, Dm7, Bbmaj7, C7
+keys: note("<[f3,a3,c4,e4] [d3,f3,a3,c4] [bb2,d3,f3,a3] [c3,e3,g3,bb3]>")
+  .struct("x ~ ~ [~ x] ~ x ~ ~")
+  .s("sine").fm(1.1).fmh(2).decay(.8).sustain(.3).release(.6).lpf(2400).room(.4).gain(.28)
+  .sections("keys groove'")
+bass: note("<f2 d2 bb1 c2>").struct("x ~ ~ x ~ ~ x ~")
+  .s("sine").shape(.1).decay(.4).sustain(.3).release(.2).gain(.45)
+  .exceptSections("canopy")

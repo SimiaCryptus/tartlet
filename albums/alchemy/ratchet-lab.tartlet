@@ -1,0 +1,26 @@
+setcpm(128/4)
+
+// A function can take another function: play the pattern and a changed copy together
+const twice = (x, f) => stack(x, x.apply(f))
+// A ratchet repeats each step, a little quieter; n defaults to 2
+const ratchet = (x, n = 2) => x.ply(n).gain(.5)
+
+kick: s("bd*4").shape(.2).gain(.8)
+// As a partial application: every fourth bar the claps ratchet in threes
+clap: s("~ cp ~ cp").every(4, ratchet(3)).room(.25).gain(.45)
+// The hats and a copy a sixteenth late, quieter and to the right
+hats: s("hh*8").hpf(7000).gain(.3).twice(x => x.late(1/16).gain(.12).pan(.7))
+// chunk hurries a moving quarter of each bar
+rim: s("rim*8").chunk(4, x => x.hurry(2)).pan(.35).gain(.22)
+
+// The acid line: sub drops it an octave, accents fall off the beat, notes stay short
+acid: n("0 0 7 0 3 0 10 5").scale("C:minor").sub(12)
+  .s("sawtooth").lpf(perlin.range(400, 2400)).lpq(10).lpenv(2).lpdecay(.1)
+  .gain(.4).accent("~ ~ x ~ ~ ~ x ~").legato(.5)
+  .sometimesBy(.2, x => x.apply(ratchet)).seed("303")
+
+// Chords on a euclidean rhythm, with an octave ghost three sixteenths behind
+chords: note("[c3,eb3,g3,bb3]").struct("x(3,8)")
+  .s("sawtooth").unison(3).detune(.2).lpf(1800).decay(.2).sustain(0).gain(.2)
+  .twice(x => x.late(3/16).octave(1).gain(.08))
+  .room(.4)

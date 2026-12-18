@@ -1,0 +1,45 @@
+setcpm(150/4)
+song("title@4 level@16 level'@16 boss@16 level''@16 victory@4", "once")
+// The boss fight steps the tempo up, then it drops back for the last level
+tempomap("0:37.5 36:37.5 36:42 52:42 52:37.5")
+
+// Hero theme on a pulse wave: a thinner duty cycle on level two, an echo on level three
+lead: note("<[c5 ~ g4 c5 e5 ~ d5 c5] [d5 ~ b4 g4 d5 ~ f5 e5] [e5 g5 e5 c5 a4 ~ c5 e5] [d5 c5 b4 g4 c5@3 ~]>")
+  .s("square").pw(.25).decay(.1).sustain(.6).release(.05)
+  .vib(6).vibdepth(.05).gain(.2)
+  .sections("level").variant(x => x.pw(.125), x => x.off(1/8, y => y.gain(.08)))
+
+// Fast broken-chord harmony: C, G, Am, G
+arp: note("<[c4 e4 g4 e4]*2 [b3 d4 g4 d4]*2 [a3 c4 e4 c4]*2 [b3 d4 g4 d4]*2>")
+  .s("square").pw(.5).decay(.05).sustain(0).pan(.35).gain(.11)
+  .exceptSections("boss victory")
+
+// Triangle bass jumping octaves
+bass: note("<[c2 c3]*4 [g1 g2]*4 [a1 a2]*4 [g1 g2]*4>")
+  .s("triangle").decay(.1).sustain(.5).release(.05).gain(.5)
+  .exceptSections("title boss victory")
+
+// The boss: A minor and E major, faster and darker
+bosslead: note("<[a4 ~ e5 a4 c5 ~ b4 a4] [g#4 ~ b4 e5 g#5 ~ f5 e5] [a4 c5 e5 a5 g#5 e5 b4 g#4] [g#4 ~ b4 ~ e5@4]>")
+  .s("square").pw(.125).decay(.1).sustain(.6).release(.05).gain(.2)
+  .sections("boss")
+bossbass: note("<[a1 a2]*4 [e1 e2]*4 [a1 a2]*4 [e1 e2]*4>")
+  .s("triangle").decay(.1).sustain(.5).release(.05).gain(.5)
+  .sections("boss")
+
+// Victory fanfare: Ab, Bb, C
+fanfare: note("<[c5 c5 c5 c5@2 ab4@3] [bb4@3 c5@2 bb4 c5@2] [e4,g4,c5] ~>")
+  .s("square").pw(.25).decay(.2).sustain(.6).release(.3).gain(.22)
+  .sections("victory")
+fanfarebass: note("<[ab1 ab2]*4 [bb1 bb2]*4 c2 ~>")
+  .s("triangle").decay(.1).sustain(.5).release(.3).gain(.5)
+  .sections("victory")
+
+// Noise-channel drums, with a fill every fourth bar
+kick: note("c2 ~ [~ c2] ~").s("sine").penv(30).pdecay(.04).decay(.15).sustain(0).gain(.6)
+  .exceptSections("title victory")
+snare: s("~ white ~ white").hpf(2000).decay(.1).sustain(0).gain(.25)
+  .every(4, x => x.ply(2))
+  .exceptSections("title victory")
+hats: s("white*8").hpf(9000).decay(.02).sustain(0).gain(.1)
+  .exceptSections("victory")

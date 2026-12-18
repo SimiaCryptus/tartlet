@@ -1,0 +1,7 @@
+setcpm(60/4)
+song("light@32 heavier@32", "loop")
+
+// Three colours of noise, each drifting slowly so the ear never fixes on one
+brown: s("brown").slow(8).lpf(sine.range(250, 600).slow(40)).gain(.22)
+pink: s("pink").slow(8).hpf(200).lpf(sine.range(800, 2000).slow(56)).pan(sine.slow(30)).gain(.06)
+rain: s("rain").slow(4).intensity(.2).gain(bysec("light:.12 heavier:.16"))

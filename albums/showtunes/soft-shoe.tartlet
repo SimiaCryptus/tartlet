@@ -1,0 +1,15 @@
+setcpm(112/4)
+
+// The sand dance: sand brushed across the boards, swung
+sand: s("pink*8").hpf(2000).lpf(6000).decay(.08).sustain(0).swing(4).gain(.05)
+taps: s("~ click ~ [click click]").swing(4).hpf(1500).gain(.22)
+snare: s("~ sd ~ sd").lpf(2500).gain(.15)
+
+// Stride piano: C, Am, Dm, G7
+stride: note("<[c2 [e3,g3,c4] g1 [e3,g3,c4]] [a1 [e3,a3,c4] e2 [e3,a3,c4]] [d2 [f3,a3,c4] a1 [f3,a3,c4]] [g1 [f3,g3,b3] d2 [f3,g3,b3]]>")
+  .s("triangle").timbre("bright").attack(.003).decay(.3).sustain(.1).release(.2).lpf(2400).gain(.26)
+
+// A clarinet sings the tune
+clarinet: note("<[e4@2 g4 c5 e5@2 d5 c5] [a4@4 c5@2 e5@2] [d5@2 c5 a4 f4@2 a4 c5] [b4@2 g4@2 ~@4]>").swing(4)
+  .s("square").pw(.5).vib(4.5).vibdepth(.08).lpf(1700)
+  .attack(.04).sustain(.7).release(.25).room(.4).gain(.2)

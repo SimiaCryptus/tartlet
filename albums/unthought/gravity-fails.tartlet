@@ -1,0 +1,21 @@
+setcpm(80/4)
+
+const subject = n("<[0 2 4 7] [5 4 2 0]>")
+
+// A: as written. B: upside down. C: backwards. D: upside down and backwards
+lead: form("A@4 B@4 C@4 D@4", subject, subject.invert(4), subject.retro(2), subject.invert(4).retro(2))
+  .scale("F:major").transpose(12)
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1).attack(.04).sustain(.6).release(.3)
+  .room(.5).gain(.22)
+
+// Raindrops falling up: a pitch envelope that rises, and an elevation that climbs past your ears
+drops: note("c5*8?0.5").s("sine").penv(-24).pdecay(.15).decay(.15).sustain(0)
+  .elevation(saw.range(-60, 80)).azimuth(rand.range(-90, 90)).distance(2)
+  .seed("updraft").gain(.12)
+
+// The drums, in reverse
+drums: s("bd ~ [~ bd] ~, ~ sd ~ [sd sd], hh*8").rev().gain(.4)
+
+// A pad floating up out of reach
+pad: note("<[f3,a3,c4] [bb2,d3,f3] [c3,e3,g3] [f3,a3,c4]>").s("sawtooth").unison(3).detune(.2)
+  .elevation(40).distance(3).attack(1).release(2).lpf(1400).room(.6).gain(.12)

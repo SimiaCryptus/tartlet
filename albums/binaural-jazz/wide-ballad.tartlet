@@ -1,0 +1,26 @@
+setcpm(60/4)
+
+// Piano alone, the tune twice, a coda and one last chord, slowing down at the end
+song("intro@4 tune@8 tune'@8 coda@3 last@1", "once")
+tempomap("0:15 20:15 24:9")
+
+// A ballad in Eb: Ebmaj7, Cm7, Fm7, Bb7
+// From about 1 to 30 ms the piano stays on the leading side but grows wider each bar
+// Each section restarts the progression, so the last bar lands on Ebmaj7
+piano: note("<[eb3 g3 bb3 d4 g4 d4 bb3 g3] [c3 eb3 g3 bb3 eb4 bb3 g3 eb3] [f3 ab3 c4 eb4 ab4 eb4 c4 ab3] [bb2 d3 f3 ab3 d4 ab3 f3 d3]>")
+  .s("triangle").timbre("soft").attack(.005).decay(1).sustain(.1).release(1.2)
+  .itd("<1 8 15 25>").room(bysec("coda:.7 last:.8 *:.5")).gain(.26)
+
+// The tenor sax stands in the middle with no delay at all; the second time an octave lower and darker
+tenor: note("<[g4@3 f4 eb4@4] [eb4@2 g4 bb4 c5@4] [ab4@3 g4 f4@2 eb4 c4] [d4@6 ~@2]>")
+  .s("sawtooth").timbre("reed").vowel("o").lpf(1800).mono(1).glide(.06)
+  .vib(4.5).vibdepth(.15).attack(.08).sustain(.7).release(.6).room(.5).gain(.24)
+  .sections("tune").variant(x => x.add(-12).lpf(1200))
+
+// Under about 0.7 ms the delay moves a sound sideways: the brushes sway from ear to ear
+brushes: s("pink*8").hpf(2500).decay(.1).sustain(0).swing(4)
+  .itd(sine.range(-.6, .6).slow(2)).gain(.05).exceptSections("intro last")
+
+// A soft, centred bass
+bass: note("<eb2 c2 f2 bb1>").s("sine").attack(.05).decay(.8).sustain(.4).release(.6).gain(.4)
+  .exceptSections("intro")

@@ -1,0 +1,34 @@
+setcpm(66/4)
+
+// A bugle call at dusk, the lament, a hymn by the fire, the lament an octave higher, and a last call
+song("call@4 lament@8 hymn@8 lament'@8 taps@4", "once")
+tempomap("0:16.5 28:16.5 32:11")
+
+// A bugle sounds across the field, at dusk and again at nightfall
+bugle: stack(
+  note("<[g3@2 g3 c4@5] [e4@2 c4 e4 g4@4] [e4@2 c4 g3 c4@4] ~>").sections("call"),
+  note("<[c4@2 c4 e4@5] [g4@3 e4 c4@4] [g3@8] ~>").sections("taps")
+).s("sawtooth").timbre("bright").lpf(2000)
+  .attack(.05).sustain(.7).release(.6).distance(6).room(.7).gain(.3)
+
+// A fiddle plays a lament by the fire, climbing an octave the second time
+fiddle: note("<[e4@3 a4 c5@2 b4 a4] [g4@4 e4@4] [f4@2 e4 d4 c4@2 b3 c4] [a3@8]>").sections("lament")
+  .variant(x => x.add(12))
+  .s("sawtooth").vib(5).vibdepth(.15).lpf(2400)
+  .attack(.1).sustain(.7).release(.5).room(.5).gain(.24)
+
+// A harmonium under the lament and the hymn
+harmonium: stack(
+  note("<[a2,e3,a3] [c3,e3,g3] [d3,f3,a3] [a2,e3,a3]>").sections("lament"),
+  note("<[c3,e3,g3] [f3,a3,c4] [c3,e3,g3] [g2,d3,g3,b3] [a2,e3,a3] [f3,a3,c4] [g2,d3,g3] [c3,e3,g3]>").sections("hymn")
+).s("sawtooth").timbre("organ").lpf(900).attack(.5).sustain(.6).release(1).gain(.1)
+
+// The men hum a hymn
+voices: note("<[e4,g4] [f4,a4] [e4,g4] [d4,g4] [c4,e4] [c4,f4] [b3,d4] [c4,e4]>").sections("hymn")
+  .s("ooh").attack(.3).release(.8).room(.5).gain(.18)
+
+// A muffled drum, the fire and the crickets
+drum: s("<[lt ~ ~ ~] ~ [lt ~ ~ ~] ~ [lt ~ lt ~] [lt ~ lt ~] [lt ~ lt ~] [lt ~ ~ ~]>")
+  .speed(.8).lpf(600).room(.5).gain(.35).exceptSections("hymn")
+fire: s("fire").slow(4).intensity(.3).gain(.2)
+crickets: s("insect").slow(4).distance(6).gain(.06)

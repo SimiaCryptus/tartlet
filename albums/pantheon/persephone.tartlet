@@ -1,0 +1,21 @@
+setcpm(80/4)
+
+// Four bars of spring above ground, four bars of winter below
+song("spring@4 winter@4")
+
+// Spring: a bright flute, a harp and birdsong
+flute: note("<[e5 g5 a5 b5] [d6@2 b5 a5] [g5 e5 d5 e5] [g5@4]>").sections("spring")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1).attack(.05).sustain(.5).release(.4)
+  .delay(.25).delaytime(3/8).room(.5).gain(.24)
+harp: note("<[g3 b3 d4 b3] [c4 e4 g4 e4] [e3 g3 b3 g3] [d3 f#3 a3 f#3]>").sections("spring")
+  .s("triangle").timbre("soft").decay(.4).sustain(0).release(.5).room(.5).gain(.22)
+birds: s("bird").slow(2).sections("spring").azimuth(40).distance(4).gain(.2)
+
+// Winter: the harp turns minor, slow and dark in the halls of Hades
+dark: note("<[e3 g3 b3 g3] [c3 eb3 g3 eb3] [a2 c3 e3 c3] [b2 d#3 f#3 d#3]>").sections("winter")
+  .s("triangle").timbre("soft").decay(.8).sustain(0).release(1)
+  .lpf(1200).space("church").gain(.22)
+wind: s("wind").slow(4).sections("winter").intensity(.4).gain(.14)
+
+// Pomegranate seeds: a low pulse that carries through both worlds
+seeds: note("<g2 c2 e2 d2>").s("sine").attack(.3).sustain(.7).release(1).gain(.3)

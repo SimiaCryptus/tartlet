@@ -1,0 +1,11 @@
+setcpm(88/4)
+
+// The patch: FM at ratio 2 with a gentle tremolo, the classic tine sound
+const tines = (x) => x.s("sine").fm(1.1).fmh(2).trem(4).tremdepth(.25)
+  .attack(.004).decay(1.2).sustain(.25).release(.8).lpf(2600).room(.35)
+
+// Reference: Fmaj7, Em7, Dm7, Cmaj7, then a melody over them
+chords: note("<[f3,a3,c4,e4] [e3,g3,b3,d4] [d3,f3,a3,c4] [c3,e3,g3,b3]>").struct("x ~ ~ [~ x] ~ ~ x ~")
+  .tines().gain(.28)
+melody: note("<[c5@3 a4 g4@2 e4@2] [d5@3 b4 g4@4] [a4@2 c5@2 f5@2 e5 c5] [b4@4 g4@4]>")
+  .tines().gain(.24)

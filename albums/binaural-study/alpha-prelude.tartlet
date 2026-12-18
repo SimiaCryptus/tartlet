@@ -1,0 +1,27 @@
+setcpm(60/4)
+
+// Cello and drone alone, the prelude twice (an octave up the second time), then a held C
+song("intro@4 prelude@16 prelude'@16 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:15 36:15 40:11")
+
+// A prelude of broken chords, the same in both ears: C, Am, Dm7, G7
+prelude: note("<[c3 e3 g3 c4 e4 g3 c4 e4] [a2 e3 a3 c4 e4 a3 c4 e4] [d3 f3 a3 c4 f4 a3 c4 f4] [g2 d3 g3 b3 f4 g3 b3 f4]>")
+  .s("triangle").timbre("soft").attack(.005).decay(1.2).sustain(.08).release(1.4)
+  .lpf(2200).room(.5).size(.8).gain(.26)
+  .sections("prelude").variant(x => x.add(12).gain(.2))
+
+// A cello holds each root, centred
+cello: note("<c2 a1 d2 g1>").s("sawtooth").vib(4.5).vibdepth(.08).lpf(600)
+  .attack(.6).sustain(.7).release(1.2).room(.5).gain(.16)
+  .exceptSections("coda")
+
+// The last chord, left to ring
+final: note("[c2,g2,e3,c4,e4]").slow(4).s("triangle").timbre("soft")
+  .attack(.01).decay(3).sustain(.15).release(4).room(.6).size(.8).gain(.22)
+  .sections("coda")
+
+// A 10 Hz binaural beat in the alpha range: each ear is detuned by 5 Hz. Keep it quiet,
+// and quieter still in the intro and coda
+drone: note("[c3,g3]").slow(4).s("sine").binaural(10)
+  .attack(3).sustain(1).release(4).gain(bysec("intro:.07 coda:.06 *:.1"))

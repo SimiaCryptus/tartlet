@@ -1,0 +1,30 @@
+setcpm(76/4)
+song("depart@4 (journey@16 1.tunnel@4 2.station@8)*2 journey'@16 arrive@8", "once")
+tempomap("0:19 64:19 72:15")
+
+// The carriage: a low rumble, loud in the tunnel and idling at the station
+engine: s("engine").slow(8).lpf(800).gain(bysec("tunnel:.25 station:.06 *:.15"))
+// Wheels over rail joints, silent while the train stands
+rails: s("[lt ~ lt ~] ~ ~ ~").speed(.8).lpf(400).gain(.25)
+  .exceptSections("station")
+
+// Rain streaking the window, heard through the glass, gone in the tunnel
+rain: s("rain").slow(4).intensity(.25).occlude(.6).gain(.18)
+  .exceptSections("tunnel")
+
+// Electric piano: Ebmaj7, Cm9, Abmaj7, Bb6
+keys: note("<[eb3,g3,bb3,d4] [c3,eb3,g3,d4] [ab2,c3,eb3,g3] [bb2,d3,f3,g3]>")
+  .struct("x ~ ~ ~ ~ x ~ ~")
+  .s("sine").fm(1.1).fmh(2)
+  .decay(1).sustain(.3).release(1).lpf(2000).room(.5).gain(.28)
+  .exceptSections("depart tunnel")
+
+// Bass, and a passing melody that comes and goes on the journey,
+// an octave lower on the last stretch
+bass: note("<eb2 c2 ab1 bb1>").s("sine").shape(.1).decay(.6).sustain(.4).release(.4).gain(.45)
+  .exceptSections("depart")
+melody: n("<[4@3 2] [3@2 2 1] [0@4] [1 2 4@2]>").scale("C:minor").transpose(12)
+  .mask("<1 1 1 1 0 0 0 0>")
+  .s("triangle").timbre("glass").decay(.5).sustain(.2).release(1)
+  .delay(.35).delaytime(3/8).room(.5).gain(.2)
+  .sections("journey").variant(x => x.transpose(-12))

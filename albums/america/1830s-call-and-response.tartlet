@@ -1,0 +1,28 @@
+setcpm(76/4)
+
+// A hum, the call twice, a shout where everyone sings, the call with doubled claps, and a closing chord
+song("hum@4 (call@8)*2 shout@8 call'@8 close@4", "once")
+tempomap("0:19 36:19 40:13")
+
+// The leader calls, then leads the shout
+leader: stack(
+  note("<[g4@2 a4 c5 a4@4] ~ [c5@2 d5 c5 a4@2 g4@2] ~>")
+    .syl("<[oh@2 lo ro da@4] ~ [wa@2 ko mi ho@2 ma@2] ~>").sections("call"),
+  note("<[c5@2 d5 c5 a4@2 g4@2] [a4@2 c5 a4 g4@4] [c5@2 d5 e5 d5@2 c5@2] [a4 g4 e4 a4 g4@4]>")
+    .syl("<[wa@2 ko mi ho@2 ma@2] [oh@2 lo ro da@4] [ho@2 la mi ha@2 lo@2] [ma lo ro da oh@4]>").sections("shout")
+).s("voice").voicetype("alto").mono(1).vglide(.1).attack(.05).release(.8).room(.5).gain(.34)
+
+// The voices hum, answer, sing together and close
+answer: stack(
+  note("<[g3,b3,d4] [g3,b3,d4] [a3,c4,e4] [g3,b3,d4]>").syl("oo").sections("hum"),
+  note("<~ [[g3,b3,d4]@2 [a3,c4,e4] [g3,b3,d4]@5] ~ [[c4,e4,g4]@2 [a3,c4,e4]@2 [g3,b3,d4]@4]>")
+    .syl("<~ oh ~ ah>").sections("call"),
+  note("<[c4,e4,g4] [g3,b3,d4] [c4,e4,g4] [g3,b3,d4]>").syl("ah").sections("shout"),
+  note("[g3,b3,d4,g4]").slow(4).syl("oh").sections("close")
+).s("choir").attack(.1).release(1).room(.5).gain(.3)
+
+// Hands and feet keep the time; the claps double on the last call
+claps: s("~ cp ~ cp").room(.3).gain(.3).exceptSections("hum close")
+  .variant(x => x.ply(2))
+stomp: s("bd ~ bd ~").lpf(300).gain(.45).exceptSections("close")
+drone: note("g2").slow(4).s("hum").gain(.12)

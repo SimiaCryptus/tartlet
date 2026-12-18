@@ -1,0 +1,12 @@
+setcpm(100/4)
+// plays: intro theme half theme full coda (18 cycles), then stops
+song("intro@2 (theme@4 1.half@2 2.full@2)*2 coda@4", "once")
+// steady, then slowing over the coda
+tempomap("0:25 14:25 18:15")
+
+pad: note("<[g2,b2,d3] [c3,e3,g3]>").s("triangle").room(.5).gain(.4).sections("intro coda")
+theme: n("0 2 4 5 4 2 1 2").scale("G:major").s("square").gain(.25).release(.05).sections("theme")
+drums: s("bd*2 sd, hh*4").exceptSections("intro coda")
+// the first ending turns back, the second lands home
+turn: note("d3 c3 b2 a2").s("triangle").release(.1).sections("half")
+home: note("[g2,d3,g3]").s("sawtooth").lpf(800).release(.5).sections("full coda")

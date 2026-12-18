@@ -1,0 +1,15 @@
+setcpm(52/4)
+
+// The fire, close in front of you
+fire: s("fire").slow(4).intensity(.5).density(10).distance(1.5).gain(.3)
+
+// A log settling in the embers, now and then
+logs: s("~ ~ creak ~").mask("<0 1 0 0 0 0 1 0>").speed(.6).lpf(1500).distance(1.5).gain(.12)
+
+// Sparks popping, a few at a time
+sparks: s("click*8?0.3").hpf(3000).azimuth(rand.range(-30, 30)).elevation(rand.range(0, 30))
+  .distance(1.5).seed("sparks").gain(.06)
+
+// Crickets in the dark, and wind in the trees around the clearing
+crickets: s("insect").slow(4).azimuth(-100).distance(6).gain(.06)
+trees: s("wind").slow(8).intensity(.2).elevation(20).distance(5).gain(.07)

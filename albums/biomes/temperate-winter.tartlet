@@ -1,0 +1,21 @@
+setcpm(58/4)
+song("hearth@4 piano@8 robin@4 piano'@8 embers@4", "once")
+tempomap("0:14.5 24:14.5 28:10")
+
+// The fire inside, the wind outside the window
+fire: s("fire").slow(4).intensity(.3).density(6).gain(bysec("embers:.16 *:.22"))
+wind: s("wind").slow(8).intensity(.3).occlude(.6).gain(.1)
+
+// A winter robin, heard through the glass
+robin: s("bird").slow(8).azimuth(60).distance(6).occlude(.5).gain(.12).sections("robin embers")
+
+// Sparse piano over soft chords: Gm, Eb, Cm, D
+piano: n("<[0 ~ 4 ~] [~ 2 ~ ~] [5 ~ ~ 4] [~ ~ 2 ~]>").scale("G:minor").transpose(12)
+  .degradeBy(.2).seed("branches")
+  .s("triangle").timbre("soft").attack(.005).decay(1.5).sustain(.1).release(2)
+  .room(.6).gain(.26)
+  .sections("piano")
+chords: note("<[g2,d3,bb3] [eb2,bb2,g3] [c3,g3,eb4] [d2,a2,f#3]>")
+  .s("triangle").timbre("soft").attack(1).sustain(.5).release(3)
+  .lpf(env("600 1100@2 500", "song")).room(.6).gain(.2)
+  .exceptSections("hearth")

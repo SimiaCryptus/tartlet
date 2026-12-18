@@ -1,0 +1,32 @@
+setcpm(70/4)
+song("entrance@4 hall@8 lair@8 hall'@4 retreat@4", "once")
+tempomap("0:17.5 24:17.5 28:12")
+
+// The form: the entrance, the hall, the beast's lair, the hall again an octave lower
+// and a retreat that slows to a stop (about 1 min 40 s)
+
+// Water dripping from every direction in a stone hall
+drips: s("drip*8?0.6").azimuth(rand.range(-180, 180)).distance(3).seed("dungeon")
+  .space("church").gain(rand.range(.06, .16))
+
+// A torch on each wall
+torchL: s("fire").slow(4).intensity(.3).density(8).azimuth(-80).distance(2).gain(.14)
+torchR: s("fire").slow(4).intensity(.3).density(8).azimuth(80).distance(2).gain(.14)
+
+// In the lair something large breathes as it circles you in the dark, once in eight bars
+beast: s("engine").slow(8).lpf(250).azimuth(saw.range(-180, 180).slow(8))
+  .distance(5).posglide(.5).gain(.12).sections("lair")
+
+// Your own footsteps, just behind you; you freeze while the beast circles
+steps: s("step ~ step ~").azimuth(180).distance(1).lpf(1500).gain(.12)
+  .exceptSections("lair")
+
+// irate turns the drone's phase between the ears, a quarter or half a turn a second
+drone: note("[d2,a2]").slow(4).s("sawtooth").irate("<.25 .5>")
+  .lpf(500).attack(2).sustain(1).release(3).gain(.18)
+
+// A hesitant melody, deep in the stone and centred; on the way back it sinks an octave
+melody: n("<[0 ~ 2 ~] [1 ~ ~ -1] [0 ~ 4 3] [2@4]>").scale("D:harmonic minor").transpose(12)
+  .s("triangle").timbre("hollow").attack(.05).decay(.8).sustain(.2).release(1)
+  .space("church").room(.6).gain(.2)
+  .sections("hall").variant(x => x.add(-12).room(.8))

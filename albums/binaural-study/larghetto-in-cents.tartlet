@@ -1,0 +1,29 @@
+setcpm(50/4)
+
+// The strings alone, the larghetto three times (an octave higher in the middle), then a held G
+song("intro@4 larghetto@8 larghetto'@8 larghetto@8 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:12.5 28:12.5 32:9")
+
+// earsh raises the right ear and lowers the left by half the value each
+// The strings breathe out and back in: 3, 8, 15, then 8 cents, two bars each
+strings: note("<[g2,d3,b3,d4] [e2,b2,g3,b3] [c3,g3,e4] [d3,a3,f#4]>").slow(2)
+  .s("sawtooth").unison(2).detune(.1).earsh("<3 3 8 8 15 15 8 8>")
+  .lpf(1200).attack(2).sustain(1).release(3).room(.7).size(.9).gain(.12)
+  .exceptSections("coda")
+
+// The piano sings in the centre, the same in both ears: G, Em, C, D7
+piano: note("<[b4@3 a4] [g4@4] [g4@2 b4 e5] [d5@4] [e5@3 d5] [c5@2 e4@2] [f#4@2 a4 d5] [c5@2 a4@2]>")
+  .s("triangle").timbre("soft").attack(.005).decay(1.6).sustain(.1).release(1.6)
+  .room(.6).size(.8).gain(.26)
+  .sections("larghetto").variant(x => x.add(12).gain(.2))
+
+// The cello holds the roots
+cello: note("<g1 e2 c2 d2>").slow(2).s("sawtooth").vib(4.5).vibdepth(.08)
+  .lpf(600).attack(1).sustain(.8).release(2).room(.5).gain(.18)
+  .exceptSections("coda")
+
+// The strings settle back to 3 cents over a held G, with the cello beneath
+final: note("[g1,g2,d3,b3,d4]").slow(4).s("sawtooth").unison(2).detune(.1).earsh(3)
+  .lpf(1000).attack(1).sustain(1).release(4).room(.7).size(.9).gain(.12)
+  .sections("coda")

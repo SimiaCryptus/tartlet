@@ -1,0 +1,5 @@
+setcpm(92/4)
+
+$: s("bd*2 [~ bd] sd ~, hh*8").gain(.8)
+$: note("<d2 d2 f2 c2>").s("sawtooth").lpf(600).release(.2)
+$: n("<0 2 4 6>").scale("D:minor").s("triangle").room(.4).slow(2)

@@ -1,0 +1,22 @@
+setcpm(90/4)
+
+// A melody drawn from the in sen scale, one seeded draw per eighth note
+const melody = n(irand(8).segment(8)).scale("E:in sen").transpose(12)
+const bloom = (x) => x.s("triangle").timbre("soft").attack(.005).decay(.8).sustain(.1).release(1).room(.6)
+
+// Two hands share the melody: degradeBy drops some notes, undegradeBy keeps only some
+left: melody.degradeBy(.5).bloom().often(x => x.octave(-1)).seed("garden").pan(.3).gain(.24)
+right: melody.undegradeBy(.4).bloom().rarely(x => x.octave(1)).seed("garden").pan(.7).gain(.2)
+
+// Bells decide once per cycle whether to hurry
+bells: note("<b4 ~ e5 ~>").s("sine").fm(2).fmh(2.76).decay(2).sustain(0).release(2)
+  .someCyclesBy(.3, x => x.fast(2)).seed("bells").space("hall").gain(.12)
+
+// Percussion: almost never a roll, some cycles played backwards
+perc: s("rim*8?0.5, ~ lt").almostNever(x => x.ply(4)).someCycles(x => x.rev())
+  .seed("perc").room(.3).gain(.22)
+
+// A drone breathing through smooth noise, and a stream
+drone: note("[e2,b2]").slow(4).s("sawtooth").unison(2).detune(.15)
+  .lpf(perlin.range(300, 900).slow(4)).attack(2).sustain(1).release(3).gain(.14)
+stream: s("stream").slow(4).distance(4).gain(.16)

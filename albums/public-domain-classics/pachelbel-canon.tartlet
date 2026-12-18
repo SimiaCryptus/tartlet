@@ -1,0 +1,39 @@
+setcpm(60/2)
+song("ground@8 theme@16 pairs@16 runs@16 leaps@16 theme'@16 close@8 end@8", "once")
+tempomap("0:30 100:30 104:20")
+
+// One cycle is one chord; the ground (D, A, Bm, F#m, G, D, G, A) takes eight. The second violin plays the first violin's
+// line one ground later, so every section is a whole number of grounds. The close turns the ground into a cadence
+const bowed = (x, bright = 2800) => x.s("sawtooth").vib(5.5).vibdepth(.1).attack(.05).sustain(.7).release(.3).lpf(bright)
+
+// The theme: one note per chord
+const theme = note("<f#5 e5 d5 c#5 b4 a4 b4 c#5>")
+// First variation: two notes to a chord
+const pairs = note("<[d5 f#5] [c#5 e5] [b4 d5] [a4 c#5] [b4 d5] [a4 f#4] [g4 b4] [a4 c#5]>")
+// Second variation: the falling line, four notes to a chord
+const runs = note("<[d5 f#5 a5 g5] [f#5 d5 f#5 e5] [d5 b4 d5 a4] [g4 b4 a4 g4] [f#4 d4 g4 f#4] [e4 g4 f#4 e4] [d4 b3 b4 c#5] [d5 c#5 b4 a4]>")
+// Third variation: each chord leaps down an octave and climbs back
+const leaps = note("<[f#5 f#4 a4 d5] [e5 e4 a4 c#5] [d5 d4 f#4 b4] [c#5 c#4 f#4 a4] [b4 b3 d4 g4] [a4 a3 d4 f#4] [b4 b3 d4 g4] [c#5 c#4 e4 a4]>")
+// The cadence: the theme coming home to D
+const cadence = note("<f#5 e5 d5 c#5 b4 a4 [b4 c#5] d5>")
+
+// The line every violin follows. When the theme returns (theme') it is played in octaves
+const line = stack(theme.sections("theme"), pairs.sections("pairs"), runs.sections("runs"), leaps.sections("leaps"), cadence.sections("close"))
+  .variant(x => x.superimpose(y => y.add(12)))
+
+// The ground, ending D, A, Bm, F#m, G, D, A, D in the close
+const ground = note("<d3 a2 b2 f#2 g2 d2 g2 a2>")
+const groundHome = note("<d3 a2 b2 f#2 g2 d2 a2 d2>")
+cello: stack(ground.exceptSections("close end"), groundHome.sections("close end"))
+  .s("sawtooth").lpf(700).attack(.04).sustain(.7).release(.4).room(.4).gain(.3)
+
+// A plucked arpeggio of each chord, from the theme until the close
+pluck: note("<[d4 f#4 a4 d5] [a3 c#4 e4 a4] [b3 d4 f#4 b4] [a3 c#4 f#4 a4] [b3 d4 g4 b4] [a3 d4 f#4 a4] [b3 d4 g4 b4] [a3 c#4 e4 a4]>").exceptSections("ground close end")
+  .s("square").pw(.15).attack(.002).decay(.3).sustain(0).release(.2).lpf(3200).room(.4).gain(bysec("leaps:.12 *:.1"))
+
+// The canon: the second violin one full ground behind the first. The viola doubles the first violin an octave down
+// from the first variation on
+violin1: line.bowed(3200).pan(.3).room(.5).gain(.18)
+violin2: line.late(8).bowed().pan(.7).room(.5).gain(.17)
+viola: stack(pairs.sections("pairs"), runs.sections("runs"), leaps.sections("leaps"), theme.sections("theme'"), cadence.sections("close")).add(-12)
+  .bowed(1800).room(.5).gain(.16)

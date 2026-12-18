@@ -1,0 +1,24 @@
+setcpm(70/4)
+
+// Hum, choir, robot, choir again, and the plate going round on its own at the end
+song("intro@4 choir@8 robot@8 choir'@8 coda@4", "once")
+
+// A choir ring-modulated at 220 Hz, its partials sliding back and forth by a few hertz,
+// singing more quietly in the coda
+choir: note("<[c3,e3,g3] [ab2,c3,eb3] [f2,a2,c3] [g2,b2,d3]>").s("choir")
+  .syl("<ah oo ee oh>").ringmod(220).ringmix(.4).fshift(sine.range(-60, 60).slow(8))
+  .attack(1).release(2).space("church").gain(bysec("coda:.15 *:.3"))
+  .exceptSections("intro")
+
+// A robot tenor: the spectral robot effect flattens every partial onto one pitch
+robot: note("<c4 ab3 a3 b3>").s("voice").syl("<beep boop bip bop>").voicetype("tenor")
+  .spectral("robot").samount(.8).mono(1).vglide(.05).gain(.28)
+  .sections("robot choir'")
+
+// The turntable hum never stops
+hum: s("engine").slow(8).lpf(300).gain(.12)
+
+// The timer: every section restarts at bar zero, so three dings land on the eighth bar of each
+ding: note("<~ ~ ~ ~ ~ ~ ~ [c6 c6 c6 ~]>").s("sine").fm(3).fmh(3.5)
+  .decay(1.2).sustain(0).release(1).room(.4).gain(.2)
+  .sections("choir robot")

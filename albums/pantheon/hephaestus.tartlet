@@ -1,0 +1,19 @@
+setcpm(92/4)
+
+// The forge under the volcano
+fire: s("fire").slow(4).intensity(.7).density(14).gain(.3)
+bellows: s("brown").slow(2).lpf(sine.range(200, 800)).gain(.12)
+
+// Hammer on anvil: metal rings with every strike
+anvil: note("c5 ~ c5 ~ c5 [c5 c5] ~ c5").s("sine").fm(5).fmh(3.7)
+  .decay(.3).sustain(0).release(.4).room(.3).gain(.24)
+hammer: s("bd ~ bd ~ bd [bd bd] ~ bd").lpf(400).shape(.3).gain(.55)
+
+// The automatons at work: a mechanical bass ostinato
+gears: note("c2 c2 eb2 c2 f2 c2 eb2 g1").s("square").pw(.3).lpf(700).lpq(4)
+  .decay(.12).sustain(.2).release(.05).gain(.3)
+machine: s("engine").slow(4).lpf(600).distance(3).gain(.14)
+
+// Molten metal glowing
+glow: note("<[c3,g3,eb4] [ab2,eb3,c4]>").slow(2).s("sawtooth").unison(3).detune(.25)
+  .lpf(900).attack(1).release(2).room(.5).gain(.14)

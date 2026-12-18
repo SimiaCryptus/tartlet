@@ -1,0 +1,9 @@
+setcpm(60/4)
+
+// The patch: long tubes, FM at the bell ratio 2.76, ringing for seconds
+const chimes = (x) => x.s("sine").fm(3).fmh(2.76)
+  .attack(.002).decay(4.5).sustain(0).release(4).space("hall").room(.6)
+
+// Reference: four bells, rung in a new order each bar
+reference: note("<[e4 d4 c4 g3] [c4 e4 d4 g3] [c4 d4 e4 c4] [e4 c4 d4 g3]>")
+  .chimes().gain(.2)

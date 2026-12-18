@@ -1,0 +1,7 @@
+setcpm(90/4)
+
+// a lone . splits the cycle into equal groups
+$: s("bd bd . sd . hh hh hh")
+// name:index picks a sample variant
+$: s("cp:1 ~ rim:2 ~").gain(.6)
+$: note("c3 e3 . g3 . c4 b3 g3 e3").s("triangle").gain(.4).release(.1)

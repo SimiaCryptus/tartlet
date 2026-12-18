@@ -1,0 +1,6 @@
+setcpm(96/4)
+
+$: note("c3 [eb3 g3] bb3 <g3 f3>").s("triangle").off(1/16, x => x.add(7).gain(.5)).release(.1)
+$: s("bd ~ sd ~").ply("<1 2>")
+$: s("hh*4").jux(x => x.fast(2).gain(.5))
+$: note("<c2 bb1>").s("sawtooth").lpf(500).every(2, x => stack(x, x.late(1/2).add(12)))

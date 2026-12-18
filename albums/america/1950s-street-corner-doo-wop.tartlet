@@ -1,0 +1,47 @@
+setcpm(72/4)
+
+// An intro, two verses, the bridge, a last verse, and the tag
+song("intro@2 (verse@8)*2 bridge@8 verse@8 tag@2", "once")
+tempomap("0:18 34:18 36:12")
+
+// Triplet piano: C, Am, F, G in the verse; F, F, C, C, D7, D7, G, G7 in the bridge
+piano: stack(
+  note("<[c4,e4,g4] [a3,c4,e4] [a3,c4,f4] [b3,d4,g4]>").sections("verse"),
+  note("<[a3,c4,f4] [a3,c4,f4] [g3,c4,e4] [g3,c4,e4] [a3,c4,f#4] [a3,c4,f#4] [b3,d4,g4] [b3,d4,f4]>").sections("bridge")
+).struct("[x x x]*4")
+  .s("triangle").timbre("bright").decay(.15).sustain(.1).release(.1).lpf(2600).gain(.18)
+
+// A walking bass
+bass: stack(
+  note("<[c2 e2 g2 e2] [a1 c2 e2 c2]>").sections("intro"),
+  note("<[c2 e2 g2 e2] [a1 c2 e2 c2] [f1 a1 c2 a1] [g1 b1 d2 b1]>").sections("verse"),
+  note("<[f1 a1 c2 a1] [f1 a1 c2 a1] [c2 e2 g2 e2] [c2 e2 g2 e2] [d2 f#2 a2 f#2] [d2 f#2 a2 f#2] [g1 b1 d2 b1] [g1 b1 d2 f2]>").sections("bridge"),
+  note("<[c2 ~ ~ ~] [c1@2 ~@2]>").sections("tag")
+).s("sine").shape(.15).decay(.3).sustain(.4).gain(.5)
+
+// A backbeat with triplet hats
+drums: stack(
+  s("bd ~ bd ~").gain(.5),
+  s("~ sd ~ sd").room(.2).gain(.45),
+  s("[hh hh hh]*4").hpf(6000).gain(.2)
+).exceptSections("intro tag")
+finish: s("<[[bd,cr] ~ ~ ~] ~>").gain(.45).sections("tag")
+
+// The group sings ooh, ooh-ooh
+backing: stack(
+  note("<[e3,g3,c4] [e3,a3,c4] [f3,a3,c4] [d3,g3,b3]>").struct("x@2 x x@3 x x").sections("intro verse"),
+  note("<[f3,a3,c4] [f3,a3,c4] [e3,g3,c4] [e3,g3,c4] [f#3,a3,c4] [f#3,a3,c4] [d3,g3,b3] [d3,f3,b3]>").struct("x@2 x x@3 x x").sections("bridge"),
+  note("[e3,g3,c4,e4]").slow(2).sections("tag")
+).s("ooh").attack(.03).release(.3).room(.4).gain(.2)
+
+// A honking tenor sax
+sax: stack(
+  note("<[g4@2 e4 g4 c5@4] [a4@2 c5 e5 c5@4] [a4@2 f4 a4 c5@2 a4@2] [b4@2 d5 b4 g4@4]>").sections("verse"),
+  note("<[c5@2 a4 c5 f5@4] [e5@2 d5 c5 a4@4] [g4@2 c5 e5 g5@4] [e5@2 d5 c5 g4@4] [a4@2 c5 d5 f#5@4] [e5@2 d5 c5 a4@4] [b4@2 d5 g5 f5@2 d5@2] [b4@4 d5@4]>").sections("bridge"),
+  note("<[e5 d5 c5 a4 g4@4] [c5@4 ~@4]>").sections("tag")
+).s("sawtooth").timbre("reed").vowel("o").lpf(2200).vib(5).vibdepth(.15)
+  .attack(.02).sustain(.6).release(.15).pan(.6).gain(.22)
+
+// The last chord on the piano
+ending: note("<[c3,e3,g3,a3,e4] ~>").sections("tag")
+  .s("triangle").timbre("bright").decay(1).sustain(.2).release(.8).lpf(2600).gain(.22)

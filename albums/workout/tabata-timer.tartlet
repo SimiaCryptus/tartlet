@@ -1,0 +1,33 @@
+setcpm(120/4)
+// 2 s per bar: 10 bars = 20 s WORK, 5 bars = 10 s REST, eight rounds
+song("ready@4 (work@10 rest@5)*8 done@4", "once")
+
+// Get-ready count-in that swells toward the first bell
+count: s("rim*4").hpf(1500).gain(env(".15 .5", "section")).sections("ready")
+
+// Boxing bell: triple ring to start every work round
+bell: note("[c5*3 ~ ~ ~]").once().sections("work")
+  .s("sine").fm(3.5).fmh(2.41).decay(.8).sustain(0).release(.8)
+  .room(.4).gain(.5)
+
+// A single low bell to start every rest and to end the session
+restbell: note("[c4 ~ ~ ~]").once().sections("rest done")
+  .s("sine").fm(3.5).fmh(2.41).decay(.8).sustain(0).release(.8)
+  .room(.4).gain(.5)
+
+// WORK: relentless kick, clap and driving acid bass, doubling up for the last 2 s
+drums: s("bd*4, ~ cp ~ cp, [~ oh]*4, hh*16").shape(.2).gain(.8)
+  .sections("work").atEnd(1, x => x.ply(2))
+bass: note("c2 c2 eb2 c2 g1 bb1 c2 d2")
+  .s("sawtooth").lpf(env("600 2400", "section")).lpq(6).lpenv(2).lpdecay(.1)
+  .decay(.12).sustain(.2).release(.05).gain(.5)
+  .sections("work")
+stabs: note("[c3,eb3,g3,bb3]").struct("x ~ x ~ ~ x ~ x")
+  .s("sawtooth").unison(3).detune(.25).lpf(2200).decay(.15).sustain(0).gain(.28)
+  .sections("work")
+
+// REST: a calm pad and a steady heartbeat pulse while you catch your breath
+recover: note("[c3,g3,eb4]")
+  .s("triangle").timbre("soft").attack(.5).release(1.5).room(.7).gain(.25)
+  .sections("ready rest done")
+heart: s("bd ~ ~ ~").lpf(180).gain(.4).sections("rest done")

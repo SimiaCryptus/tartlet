@@ -1,0 +1,11 @@
+setcpm(104/4)
+
+// The patch: a short, woody FM strike over resonator tubes
+const marimba = (x) => x.s("sine").fm(.6).fmh(4)
+  .attack(.001).decay(.4).sustain(0).release(.3)
+  .body("tube").bodymix(.25).room(.3)
+
+// Reference: a figure across two octaves through G, C, Am and D
+reference: note("<[g3 d4 b4 d4 g4 d4 b4 d4] [c4 e4 g4 e4 c5 g4 e4 c4] [a3 e4 c5 e4 a4 e4 c5 e4] [d4 f#4 a4 d5 c5 a4 f#4 d4]>")
+  .marimba().gain(.3)
+low: note("<g2 c3 a2 d3>").struct("x ~ ~ x ~ ~ x ~").marimba().gain(.3)

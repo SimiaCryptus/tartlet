@@ -1,0 +1,68 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "open-sfx-studio",
+  "name": "Open SFX Studio",
+  "description": "Stock open-source sound effects and cross-species ensembles built from Wikimedia Commons recordings (Pararira Matatu brass horn, cowbell, rooster crow, concert hall applause, plus barking dogs and meowing cats) imported by URL and automatically resampled and retuned by Tartlet. Full credits and licenses in ./clips/open/CREDITS.md.",
+  "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
+  "license": "CC-BY-SA-4.0",
+  "category": "Sound Design",
+  "tags": [
+    "sfx",
+    "clips",
+    "importClip",
+    "wav",
+    "dogs",
+    "cats",
+    "open-source"
+  ],
+  "exportedAt": "2026-11-22T20:00:00.000Z",
+  "sketches": [
+    {
+      "id": "matatu-brass-cowbell-jam",
+      "name": "Matatu Brass & Cowbell Jam",
+      "description": "116 BPM Afro-funk brass jam built around the open-source Pararira Matatu horn, public-domain cowbell polyrhythms, and concert hall applause.",
+      "category": "Afro-Funk",
+      "tags": [
+        "afro-funk",
+        "brass",
+        "cowbell",
+        "116 bpm",
+        "D dorian"
+      ],
+      "file": "open-sfx-studio/matatu-brass-cowbell-jam.tartlet",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "barnyard-dawn-breakbeat",
+      "name": "Barnyard Dawn Breakbeat",
+      "description": "108 BPM breakbeat featuring a calibrated Rooster crow fanfare, Cowbell percussion, and Matatu horn bassline.",
+      "category": "Breakbeat",
+      "tags": [
+        "breakbeat",
+        "rooster",
+        "cowbell",
+        "108 bpm",
+        "G major"
+      ],
+      "file": "open-sfx-studio/barnyard-dawn-breakbeat.tartlet",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    },
+    {
+      "id": "dogs-vs-cats-concerto",
+      "name": "Dogs vs. Cats: Concerto in C",
+      "description": "A grand 124 BPM C minor musical duel where Rottweiler, Bull Terrier, and Terrier trade bars with Siamese, British Shorthair, and Kitten, backed by Cat Hiss, Cowbell, Matatu Horn, and Applause.",
+      "category": "Crossover",
+      "tags": [
+        "dogs",
+        "cats",
+        "duel",
+        "124 bpm",
+        "C minor",
+        "orchestra"
+      ],
+      "file": "open-sfx-studio/dogs-vs-cats-concerto.tartlet",
+      "savedAt": "2026-11-22T20:00:00.000Z"
+    }
+  ]
+}

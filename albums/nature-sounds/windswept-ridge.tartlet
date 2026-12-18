@@ -1,0 +1,18 @@
+setcpm(50/4)
+
+// The wind over the ridge
+wind: s("wind").slow(8).intensity(.6).gain(.18)
+
+// Gusts: each ear has its own low-pass, sweeping in opposite directions,
+// so the brightness wanders between the ears while the level stays put
+gusts: s("pink*4").hpf(200).attack(.3).release(.6)
+  .lcutoff(saw.range(500, 3000).slow(8)).rcutoff(isaw.range(500, 3000).slow(8)).gain(.05)
+
+// A lone pine creaking in the wind, off to the right
+pine: s("~ creak ~ ~").mask("<1 0 1 0 0 1 0 0>").speed(.7).azimuth(60).distance(4).gain(.12)
+
+// Grass hissing at your feet
+grass: s("white").slow(8).hpf(4000).lpf(8000).elevation(-40).distance(1).gain(.015)
+
+// A raven calling far below
+raven: s("bird").slow(8).azimuth(-60).elevation(-30).distance(12).gain(.1)

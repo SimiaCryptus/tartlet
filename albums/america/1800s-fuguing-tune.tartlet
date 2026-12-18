@@ -1,0 +1,25 @@
+setcpm(84/4)
+
+// A fuguing tune: a plain verse, then the parts enter one after another, all sung twice, and an amen
+song("(plain@8 fugue@8)*2 amen@2", "once")
+tempomap("0:21 32:21 34:14")
+
+// Parts facing each other in a hollow square, open fifths and all
+treble: stack(
+  note("<[a4 c5 b4 a4] [g4@2 e4@2] [a4 b4 c5 d5] [e5@4] [d5 c5 b4 a4] [g4 a4 b4 g4] [a4 e4 g4 e4] [a4@4]>").sections("plain"),
+  note("<~ ~ ~ ~ [a4 c5 e5 a5] [g5 e5 d5 e5] [c5 b4 a4 g4] [a4@4]>").sections("fugue"),
+  note("<f4 a4>").sections("amen")
+).s("choir").syl("ah").attack(.1).release(.4).pan(.3).room(.4).gain(.22)
+tenor: stack(
+  note("<[e4 e4 d4 e4] [d4@2 b3@2] [e4 g4 a4 b4] [a4@4] [g4 a4 g4 e4] [d4 e4 d4 b3] [c4 b3 d4 b3] [e4@4]>").sections("plain"),
+  note("<~ ~ [e3 g3 b3 e4] [d4 b3 a3 b3] [c4 a3 g3 e3] [a3 g3 a3 b3] [c4 b3 a3 g3] [a3@4]>").sections("fugue"),
+  note("<a3 e4>").sections("amen")
+).s("choir").syl("oh").attack(.1).release(.4).pan(.6).room(.4).gain(.24)
+bass: stack(
+  note("<[a2 a2 g2 a2] [g2@2 e2@2] [a2 e2 a2 g2] [a2@4] [g2 a2 e2 c3] [g2 e2 g2 e2] [a2 e2 e2 e2] [a2@4]>").sections("plain"),
+  note("<[a2 c3 e3 a3] [g3 e3 d3 e3] [a2@2 c3 e3] [d3 c3 b2 g2] [a2 e2 a2 c3] [d3 e3 d3 b2] [c3 b2 g2 e2] [a2@4]>").sections("fugue"),
+  note("<d3 a2>").sections("amen")
+).s("choir").syl("oo").attack(.1).release(.4).room(.4).gain(.26)
+
+// The leader's hand beating time on the bench
+beat: s("rim ~ rim ~").lpf(1200).gain(.12).exceptSections("amen")

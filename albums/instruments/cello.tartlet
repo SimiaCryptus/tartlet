@@ -1,0 +1,10 @@
+setcpm(60/4)
+
+// The patch: the violin body made twice as large, darker and slower to speak
+const cello = (x) => x.s("sawtooth").vib(4.8).vibdepth(.1)
+  .attack(.12).sustain(.8).release(.5)
+  .body("violin").bodysize(2).bodymix(.45).lpf(1600).room(.45)
+
+// Reference: an open-string arpeggio, then a falling and rising phrase
+reference: note("<[c2 g2 c3 e3] [g3@3 f3 e3@2 d3 c3] [b2@2 d3@2 g3@4] [c3@6 ~@2]>")
+  .cello().gain(.28)

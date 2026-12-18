@@ -14,6 +14,7 @@ import type { AlbumTrack, Problem, Reference } from './assistant';
 import type { CodeEditorHandle } from './code-editor';
 import { initShare } from './share';
 import { initRingtone } from './ringtone';
+import { initCliDialog } from './cli-dialog';
 import { initLibrary } from './library';
 import { initDrive, type DriveHandle } from './drive';
 import { initClips } from './clips';
@@ -431,6 +432,13 @@ const openRingtone = initRingtone(el('ringtone-dialog') as HTMLDialogElement, {
   flash,
 });
 el('ringtone-btn').addEventListener('click', openRingtone);
+
+const openCli = initCliDialog(el('cli-dialog') as HTMLDialogElement, {
+  fileStem: () => fileStem,
+  source: () => editor.value,
+  flash,
+});
+el('cli-btn').addEventListener('click', openCli);
 
 function saveFile(blob: Blob, name: string): void {
   const url = URL.createObjectURL(blob);

@@ -1,0 +1,21 @@
+setcpm(96/4)
+
+// The riff twice, ending once on the folded bass alone and once on the rectified drums alone
+song("intro@4 (riff@12 1.fold@4 2.rect@4)*2 outro@4", "once")
+
+// A loud sine through chebyN comes out as its Nth harmonic:
+// one tune, jumping to the 2nd, 3rd, 5th and 7th harmonic bar by bar
+lead: n("0 2 4 7 4 2 0 -1").scale("A:minor").transpose(12)
+  .s("sine").curve("<cheby2 cheby3 cheby5 cheby7>").drive(18)
+  .decay(.2).sustain(.4).release(.1).lpf(6000).gain(.18)
+  .sections("riff outro")
+
+// A bass folded over on itself, harder through every section, through a stack cabinet
+bass: note("<a1 a1 f1 g1>").struct("x ~ x x ~ x ~ x").s("sine")
+  .curve("fold").drive(env("4 22", "section")).bias(.2)
+  .decay(.2).sustain(.4).release(.05).cab("stack").gain(.35)
+  .exceptSections("intro rect")
+
+// Drums through a full-wave rectifier, half wet, with a doubled fill on the last bar of each section
+drums: s("bd ~ bd ~, ~ sd ~ sd, hh*8").curve("rect").drive(8).curvemix(.5).gain(.45)
+  .exceptSections("fold outro").atEnd(1, x => x.ply(2))

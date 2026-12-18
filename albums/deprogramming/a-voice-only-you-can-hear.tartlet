@@ -1,0 +1,23 @@
+setcpm(60/4)
+
+// The whole piece, played once: listening with a hint, then listening alone
+song("listening@16 alone@8", "once")
+tempomap("0:15 20:15 24:12")
+
+// A quiet spring nearby and a breeze
+spring: s("stream").slow(4).azimuth(-40).distance(3).gain(.16)
+breeze: s("wind").slow(8).intensity(.15).gain(.06)
+
+// The same noise feeds both ears, but one ear's noise is phase-shifted in a narrow band
+// Neither ear alone hears a tone; only the two together hear the tune between them
+tune: s("white*4").dichotic("<[294 370 440 587] [494 440 370 330] [370 440 494 659] [554 440 330 440]>")
+  .dichoticq(30).attack(.02).sustain(1).release(.05).gain(.14)
+
+// A quiet hint: the first phrase on a sine, once every four bars, only while listening
+hint: note("<[d4 f#4 a4 d5] ~ ~ ~>").s("sine")
+  .decay(.3).sustain(.3).release(.2).gain(.08).sections("listening")
+
+// A soft pad holding the key: D, Bm, G, A
+pad: note("<[d3,a3,f#4] [b2,f#3,d4] [g2,d3,b3] [a2,e3,c#4]>")
+  .s("triangle").timbre("soft").attack(1).sustain(.6).release(2)
+  .lpf(1000).room(.6).gain(.12)

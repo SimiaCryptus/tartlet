@@ -1,0 +1,18 @@
+setcpm(60/4)
+
+// The storm in four bars
+song("drizzle build storm ease")
+
+// Rain that swells and eases section by section, and the wind behind it
+rain: s("rain").intensity(bysec("drizzle:.2 build:.4 storm:.7 ease:.4")).gain(.3)
+wind: s("wind").slow(8).intensity(.4).gain(.12)
+
+// The lightning crack: a short burst of crushed white noise, high and dry
+crack: s("white ~ ~ ~").hpf(2000).crush(6).decay(.15).sustain(0).gain(.3).sections("storm")
+
+// The thunder rolls in just after: brown noise, a slow decay and a big reverb
+rumble: s("~ brown").lpf(300).attack(.05).decay(3).sustain(0).release(2)
+  .room(.8).size(.95).gain(.4).sections("storm")
+
+// Drips from the gutter, each in a new place around you
+drips: s("drip*8?0.4").azimuth(rand.range(-150, 150)).distance(2).seed("gutter").gain(.1)

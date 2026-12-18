@@ -1,0 +1,23 @@
+setcpm(132/4)
+
+// War drums: a relentless march
+drums: stack(
+  s("bd*4").shape(.3).gain(.8),
+  s("~ sd ~ [sd sd]").room(.3).gain(.6),
+  s("lt lt mt lt lt mt ht mt").speed(.8).lpf(1500).gain(.45),
+  s("<~ ~ ~ cr>").room(.6).gain(.35)
+)
+
+// Bronze clashing: a distorted low riff in E Phrygian
+riff: note("e2 e2 f2 e2 g2 e2 f2 d2")
+  .s("sawtooth").unison(2).detune(.2).shape(.4).lpf(1200).lpq(4)
+  .decay(.15).sustain(.4).release(.05).gain(.38)
+
+// Battle horns
+horns: note("[e3,b3,e4]@3 [f3,c4,f4] [e3,b3,e4]@2 [d3,a3,d4]@2").slow(2)
+  .s("sawtooth").unison(3).detune(.2).lpf(1400).lpenv(2).lpattack(.02)
+  .attack(.02).release(.3).room(.5).gain(.28)
+
+// The army roars
+crowd: s("crowd").slow(8).intensity(.6).gain(.14)
+shout: note("<~ ~ ~ [e4 ~ e4 ~]>").s("aah").attack(.02).release(.4).room(.5).gain(.25)

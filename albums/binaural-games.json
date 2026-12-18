@@ -1,0 +1,169 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "binaural-games",
+  "name": "Binaural Quest",
+  "description": "Video game music for headphones: original pieces in classic game styles that use the space between your ears as part of the level. A title screen whose arpeggios hop from ear to ear, an overworld split by partials, a dungeon with drips and torches all around you and a beast circling in the dark, a stealth mission behind walls, a boss whose theme rolls inside your head, a secret room with a jingle hidden in noise, a racing circuit where rivals lap around you, a space shooter with lasers crossing your head, a puzzle room of clocks in every corner and a save point humming on a slow delta drone. Each piece is a full level of about a minute and a half to two minutes, with an intro, repeats, variations and an ending that slows and stops on its own. The kick, bass and lead stay in the centre; each sketch explains its trick in the comments. Headphones on, volume low.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "video games",
+    "chiptune",
+    "binaural",
+    "headphones",
+    "spatial"
+  ],
+  "exportedAt": "2026-11-10T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "title-screen",
+      "name": "Title Screen",
+      "description": "Press start: a chiptune hero theme in the centre while the arpeggio leans right with a level difference and a patterned ear swap flips some notes to the left. The noise-channel hats circle your head every two bars. The theme plays twice with different turnarounds, gives way to a bridge, returns an octave higher and slows to a stop.",
+      "category": "Level",
+      "tags": [
+        "150 bpm",
+        "C major",
+        "ild",
+        "earswap",
+        "chiptune"
+      ],
+      "file": "binaural-games/title-screen.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "overworld",
+      "name": "Overworld",
+      "description": "Setting out across the map: a flute plays the adventure theme in the centre, the march chords send alternate partials to each ear and the drums split their lows from their highs. A stream runs on your left and birds sing ahead. The journey runs from dawn through two stretches of road and a quiet meadow to dusk, where one held chord brings you home.",
+      "category": "Spectrum",
+      "tags": [
+        "112 bpm",
+        "G major",
+        "earsplit",
+        "adventure"
+      ],
+      "file": "binaural-games/overworld.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "dungeon-crawl",
+      "name": "Dungeon Crawl",
+      "description": "Headphones on: water drips all around you in a stone hall, a torch burns on each wall, your footsteps follow close behind and something large breathes as it circles you in the dark. A drone's phase turns slowly between the ears, below the rates that trigger a pulse warning. You enter, cross the hall, freeze in the beast's lair while it circles you once, cross back and retreat as everything slows.",
+      "category": "Space",
+      "tags": [
+        "70 bpm",
+        "D harmonic minor",
+        "azimuth",
+        "irate",
+        "dungeon"
+      ],
+      "file": "binaural-games/dungeon-crawl.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "stealth-mission",
+      "name": "Stealth Mission",
+      "description": "Crouched in the vents: a wide hush of decorrelated noise, a sonar ping from a new direction each bar and guards pacing beyond the walls. Nothing is panned, yet the bass's brightness creeps from ear to ear, and the pad is thinner on the right. Two patrols pass, you hide and then trip an alert, escape at full pace and slip away as the vents fall quiet.",
+      "category": "Filtering",
+      "tags": [
+        "96 bpm",
+        "E minor",
+        "icorr",
+        "lcutoff",
+        "occlude"
+      ],
+      "file": "binaural-games/stealth-mission.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "boss-battle",
+      "name": "Boss Battle",
+      "description": "The final guardian: a centred kick and bass hold the arena while the boss theme's interaural phase turns once or twice a second, so it rolls inside your head. Orchestra stabs widen bar by bar on growing delays, and an alarm swings from ear to ear every fourth bar. After a warning the fight runs twice, the boss changes form, the theme returns brighter and higher, and the finale slows to a stop.",
+      "category": "Phase",
+      "tags": [
+        "156 bpm",
+        "E phrygian",
+        "irate",
+        "itd",
+        "boss"
+      ],
+      "file": "binaural-games/boss-battle.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "secret-area",
+      "name": "Secret Area",
+      "description": "You found a hidden room. Each ear alone hears only a hiss of white noise; together they carry the discovery jingle (Huggins pitch). A quiet pulse plays it once every four bars so you know what to listen for, while treasure sparkles around you. You search, find the jingle twice, open the hoard and leave as it slows. The effect is faint and differs between listeners.",
+      "category": "Dichotic",
+      "tags": [
+        "100 bpm",
+        "C major",
+        "dichotic",
+        "Huggins pitch",
+        "secret"
+      ],
+      "file": "binaural-games/secret-area.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "racing-circuit",
+      "name": "Racing Circuit",
+      "description": "Synthwave at full throttle: a rival car laps around your head every two bars while the kick, bass and race theme stay straight ahead. The pad's ears drift apart in cents, a bar at a time, from a slow beat to a wide chorus. From the grid, two laps with a straight and a chicane, two wider laps and a final lap lead to the chequered flag.",
+      "category": "Pitch",
+      "tags": [
+        "140 bpm",
+        "A minor",
+        "azimuth",
+        "earsh",
+        "synthwave"
+      ],
+      "file": "binaural-games/racing-circuit.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "space-shooter",
+      "name": "Space Shooter",
+      "description": "An arcade shoot-'em-up: lasers fly across your head on delays under a millisecond, enemy formations swoop overhead from left to right and the starfield pad steps from the centre of your head to all around it. On speakers the 180-degree bars of the pad nearly vanish. After launch, two attack waves with a warp and a swarm lead to a boss, a last wave an octave up and a slow landing.",
+      "category": "Phase",
+      "tags": [
+        "128 bpm",
+        "C minor",
+        "itd",
+        "iphase",
+        "shmup"
+      ],
+      "file": "binaural-games/space-shooter.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "puzzle-room",
+      "name": "Puzzle Room",
+      "description": "Thinking music: three clocks tick in five, six and seven from three corners of the room, a rotating marimba figure drifts apart in cents between the ears, and a chime rings when a piece clicks into place, swapping ears each bar. You think, think higher, pause when a piece clicks, think faster and finally resolve onto F as the clocks slow.",
+      "category": "Space",
+      "tags": [
+        "84 bpm",
+        "F major",
+        "azimuth",
+        "earsh",
+        "puzzle"
+      ],
+      "file": "binaural-games/puzzle-room.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    },
+    {
+      "id": "save-point",
+      "name": "Save Point",
+      "description": "Headphones on: a safe room with a glowing crystal. A 2 Hz binaural drone hums in the delta range, below the rates that trigger a pulse warning, a music box plays the save theme above your head in 3/4, a campfire crackles to one side and a healing shimmer circles you slowly. You rest, save, hear the theme an octave lower, drift into a short dream, hear it float higher and wake as everything slows to a stop.",
+      "category": "Beats",
+      "tags": [
+        "60 bpm",
+        "3/4",
+        "C major",
+        "binaural",
+        "delta"
+      ],
+      "file": "binaural-games/save-point.tartlet",
+      "savedAt": "2026-11-10T12:00:00.000Z"
+    }
+  ]
+}

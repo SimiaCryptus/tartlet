@@ -1,0 +1,20 @@
+setcpm(120/2)
+
+// One cycle is a bar of 6/8. The hunt is on: horns through the forest
+horns: note("<[d4 ~ a4 a4 ~ f#4] [d4 ~ a4 d5 ~ a4] [b4 ~ a4 g4 ~ e4] [f#4 ~ e4 d4 ~ ~]>")
+  .s("sawtooth").unison(2).detune(.1).lpf(1600).lpenv(1.5).lpattack(.05)
+  .attack(.04).sustain(.6).release(.3).room(.5).gain(.26)
+
+// Hooves and hounds
+drums: s("lt ~ lt lt ~ lt, ~ ~ ~ mt ~ ~, hh*6").lpf(3000).room(.3).gain(.42)
+bass: note("<d2 d2 g2 a2>").struct("x ~ ~ x ~ ~").s("sine")
+  .decay(.4).sustain(.4).release(.2).gain(.4)
+
+// Her silver bow: quick arrows of notes
+arrows: note("<~ [d5 e5 f#5 a5 d6 ~] ~ [a5 f#5 e5 d5 ~ ~]>")
+  .s("triangle").timbre("glass").decay(.15).sustain(0)
+  .pan(saw).delay(.3).delaytime(1/6).gain(.18)
+
+// The moonlit forest all around
+birds: s("bird").slow(2).azimuth(saw.range(-120, 120).slow(8)).distance(5).posglide(.3).gain(.2)
+breeze: s("wind").slow(8).intensity(.2).gain(.08)

@@ -1,0 +1,21 @@
+setcpm(132/4)
+
+// Hungarian minor: the raised fourth makes two augmented seconds
+const fiddle = (x) => x.scale("A:hungarian minor").transpose(12).s("sawtooth").vib(6).vibdepth(.12).lpf(3200).attack(.02).sustain(.6).release(.1)
+const cimbalom = (x) => x.scale("A:hungarian minor").s("sine").fm(2.5).fmh(3).decay(.25).sustain(0).release(.3)
+
+// The fiddle tune; the last phrase of every four jumps an octave
+violin: n("<[0 1 2 3 4@2 3 2] [4 5 6 7 6@2 4 2] [3 2 1 0 -1@2 0 1] [2 1 0 -1 0@4]>").fiddle()
+  .lastOf(4, x => x.octave(1)).pan(.6).room(.4).gain(.24)
+
+// The cimbalom ripples under it
+cimb: n("0 2 4 2 7 4 2 4").add("<0 0 3 -1>").cimbalom().pan(.35).room(.3).gain(.2)
+
+// Oom-pah: short bass notes, chords louder on the last beat of each bar
+bass: note("<a1 a1 d2 e2>").struct("x ~ x ~").legato(.4)
+  .s("triangle").decay(.3).sustain(.3).release(.1).gain(.42)
+chords: note("<[c3,e3,a3] [c3,e3,a3] [d3,f3,a3] [d3,e3,g#3,b3]>").struct("~ x ~ x").accent("~ ~ ~ x")
+  .s("triangle").timbre("bright").decay(.15).sustain(0).gain(.18)
+
+// The band rushes the last bar of every eight: hurry doubles speed and pitch
+drums: s("bd ~ bd ~, ~ rim ~ rim").lastOf(8, x => x.hurry(2)).gain(.4)

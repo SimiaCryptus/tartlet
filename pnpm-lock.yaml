@@ -213,9 +213,18 @@ importers:
       '@tartlet/samples':
         specifier: workspace:*
         version: link:../samples
+      '@tartlet/schedule':
+        specifier: workspace:*
+        version: link:../schedule
+      '@tartlet/syntax':
+        specifier: workspace:*
+        version: link:../syntax
       '@tartlet/time':
         specifier: workspace:*
         version: link:../time
+      '@tartlet/webaudio':
+        specifier: workspace:*
+        version: link:../webaudio
 
   packages/conformance:
     dependencies:

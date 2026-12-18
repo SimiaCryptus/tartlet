@@ -1,0 +1,20 @@
+setcpm(66/3)
+
+// Queen of the gods: a stately processional in 3/4
+organ: note("<[g2,d3,g3,b3] [c3,e3,g3,c4] [a2,e3,a3,c4] [d3,f#3,a3,c4]>")
+  .s("sawtooth").timbre("organ").lpf(1600)
+  .attack(.2).sustain(.8).release(1).room(.6).gain(.2)
+
+// Her peacock: a proud, ornamented melody
+melody: note("<[d5 b4 g4] [e5@2 c5] [c5 b4 a4] [a4@2 f#4]>")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.12).attack(.05).sustain(.6).release(.5)
+  .delay(.25).delaytime(1/3).room(.5).gain(.26)
+
+// Processional drums on the downbeat
+drums: s("lt ~ ~, ~ rim rim").room(.4).gain(.38)
+
+// The court sings, and bells ring in the hall
+choir: note("<[g3,b3,d4] [g3,c4,e4] [a3,c4,e4] [a3,d4,f#4]>")
+  .s("choir").syl("<ah oh ah oh>").attack(.8).release(2).space("hall").gain(.22)
+bells: note("<g5 ~ ~ ~ d5 ~ ~ ~>").s("sine").fm(3).fmh(2.41)
+  .decay(3).sustain(0).release(3).space("hall").gain(.12)

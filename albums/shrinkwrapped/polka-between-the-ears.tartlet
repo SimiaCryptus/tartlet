@@ -1,0 +1,38 @@
+setcpm(220/4)
+song("intro@4 (oom@16 1.pah@8 2.pah'@8)*2 sky@16 polka@16 fall@8", "once")
+
+// The sky falls slowly: the band drags from 220 down to 120 bpm over the last eight bars
+tempomap("0:55 84:55 92:30")
+
+// On the last bar of every section, the whole band rushes twice as fast
+const polka = (x) => x.atEnd(1, y => y.hurry(2))
+
+// Oom-pah split by partials: each ear hears every other harmonic of the accordion
+oompah: note("<[c2 [e3,g3] g1 [e3,g3]] [g1 [d3,f3,b3] d2 [d3,f3,b3]]>")
+  .s("sawtooth").timbre("reed").earsplit("harmonics").vowel("a").lpf(2000)
+  .decay(.15).sustain(.3).release(.05).polka().gain(.3)
+  .exceptSections("intro")
+
+// The tune, far too cheerful, hopping from ear to ear on every other note
+// The second ending flips which ear it starts in
+tune: note("<[e5 g5 e5 c5] [d5 f5 d5 b4] [e5 g5 c6 g5] [d5@2 c5@2]>")
+  .s("sawtooth").timbre("reed").vowel("e").lpf(3000).attack(.01).sustain(.6).release(.05)
+  .ild(9).earswap("0 1 0 1").polka().gain(.22)
+  .sections("pah polka").variant(x => x.earswap("1 0 1 0"))
+
+drums: s("bd sd bd sd, hh*8").polka().gain(.45)
+
+// Meanwhile an air-raid siren circles high overhead
+siren: freq(sine.range(500, 1100).slow(2).segment(16)).s("sine").mono(1).glide(.12)
+  .azimuth(saw.range(-180, 180).slow(4)).elevation(50).distance(4).posglide(.2)
+  .attack(.01).sustain(1).release(.05).gain(.06)
+  .sections("sky polka fall")
+
+// The rumble starts as one point in your head and opens into a wash over each section it plays in
+rumble: s("brown*4").icorr(env("1 0", "section")).lpf(env("100 1200", "section"))
+  .gain(env(".02 .2", "section")).attack(.05).release(.1)
+  .sections("sky fall")
+
+// And a drone whose phase between the ears spins faster as the end approaches
+spin: note("[c2,g2]").s("sine").irate("<.5 .5 1 1 2 2 2.9 2.9>").gain(.1)
+  .sections("fall")

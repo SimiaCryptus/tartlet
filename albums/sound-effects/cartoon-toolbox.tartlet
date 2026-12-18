@@ -1,0 +1,24 @@
+setcpm(90/4)
+
+// Five gags, one bar each
+song("slide boing bonk zip honk")
+
+// Bar 1: a slide whistle, a hollow sine gliding up an octave and back down
+slide: note("c5 c6 c5@2").s("sine").timbre("hollow").mono(1).glide(.35)
+  .attack(.02).sustain(1).release(.1).gain(.2).sections("slide")
+
+// Bar 2: a boing, a fast, deep vibrato on a note that springs up from below
+boing: note("c3").s("sine").vib(14).vibdepth(4).penv(-12).pdecay(.3)
+  .decay(.8).sustain(0).gain(.3).sections("boing")
+
+// Bar 3: a bonk on the head, then little birdies
+bonk: s("lt ~ ~ ~").speed(2.5).lpf(3000).gain(.5).sections("bonk")
+birdies: note("~ [c7 e7] [g7 e7] c7").s("sine").decay(.1).sustain(0).gain(.06).sections("bonk")
+
+// Bar 4: four zips, a pulse sweeping up fast
+zip: freq(saw.range(300, 3000).fast(4).segment(32)).s("square").pw(.3).mono(1).glide(.01)
+  .sustain(1).release(.02).gain(.06).sections("zip")
+
+// Bar 5: a clown horn, a reedy saw through an a vowel
+honk: note("f3 ~ f3@2").s("sawtooth").timbre("reed").vowel("a").lpf(1800)
+  .attack(.01).sustain(.8).release(.05).gain(.2).sections("honk")

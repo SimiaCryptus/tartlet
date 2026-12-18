@@ -1,0 +1,10 @@
+setcpm(60/4)
+
+// The patch: detuned saws, slow to rise and fall, with a filter breathing over eight bars
+const pad = (x) => x.s("sawtooth").unison(4).detune(25)
+  .attack(2).sustain(1).release(3)
+  .lpf(sine.range(500, 1600).slow(8)).room(.8).size(.95)
+
+// Reference: Cmaj7, Am7, Fmaj7 and G with a raised eleventh, two bars each
+reference: note("<[c3,g3,e4,b4] [a2,e3,c4,g4] [f2,c3,a3,e4] [g2,d3,b3,f#4]>").slow(2)
+  .pad().gain(.12)

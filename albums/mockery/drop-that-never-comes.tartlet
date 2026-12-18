@@ -1,0 +1,26 @@
+setcpm(128/4)
+
+// Seven bars of build. Bar eight is the drop. The drop is a sad trombone
+// The song loops, so it starts building again. It will always start building again
+song("build@7 drop")
+
+// The snare roll gets faster and faster, as if this is going somewhere
+roll: s("<sd*2 sd*4 sd*4 sd*8 sd*8 sd*16 sd*32>").gain(env(".15 .5", "section")).hpf(400).room(.3)
+  .sections("build")
+
+// The riser climbs for the whole build
+riser: s("white").hpf(env("300 9000", "section")).gain(env(".02 .1", "section")).sections("build")
+
+// Plucks whose filter opens wider and wider
+plucks: n("0 2 4 7 4 2 0 4").scale("F:minor").transpose(12)
+  .s("square").pw(.3).lpf(env("400 6000", "section")).decay(.1).sustain(0)
+  .delay(.3).delaytime(3/16).gain(.18).sections("build")
+
+// The hype man asks the obvious question in the last bar of the build
+hype: note("<~ ~ ~ ~ ~ ~ [f4 f4 ab4 c5]>").s("voice").syl("ar yoo re dee").voicetype("tenor")
+  .mono(1).vglide(.04).attack(.02).release(.3).room(.4).gain(.3).sections("build")
+
+// And here it is: the drop
+trombone: note("[g3 gb3 f3 e3@4]").s("sawtooth").timbre("reed").vowel("oo")
+  .mono(1).glide(.12).vib(5).vibdepth(.3).lpf(1400)
+  .attack(.03).sustain(.8).release(.6).gain(.22).sections("drop")

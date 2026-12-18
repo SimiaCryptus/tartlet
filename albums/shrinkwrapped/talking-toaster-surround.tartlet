@@ -1,0 +1,30 @@
+setcpm(110/4)
+song("morning@4 kettle@8 toast@8 kettle'@8 toast'@8 ready@8", "once")
+
+// A saw bass with something to say, straight ahead: talk puts a syllable track on it
+bass: note("c2 c2 eb2 c2 g1 c2 bb1 c2").s("sawtooth")
+  .syl("<[wa wa wo wi] [ya ya yo yu] [ba ba bo bi] [na na no neng]>").talk(1)
+  .lpf(2400).decay(.2).sustain(.4).gain(.35)
+  .exceptSections("morning")
+
+// A crunchy, swung breakfast beat that gets crunchier on the second round
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8").swing(4).crush(10).gain(.45)
+  .exceptSections("morning").atEnd(1, x => x.ply(2)).variant(x => x.crush(6))
+
+// The radio mutters on your right, half hidden behind the bread bin
+radio: s("whisper*8?0.5").syl("<sha ko ta ri>").crush(4).hpf(1000)
+  .azimuth(70).distance(3).occlude(.4).seed("static").gain(.14)
+
+// The kettle on your left works up to a whistle that throbs five times a second
+kettle: note("<~ ~ ~ c7>").s("sine").isochronic(5).isodepth(.6)
+  .attack(1).sustain(1).release(.5).azimuth(-70).distance(3).gain(.05)
+  .sections("kettle")
+
+// The toaster pops right behind you
+pop: s("<~ ~ ~ [~ ~ ~ click]>").speed(.5).azimuth(180).distance(1).gain(.5)
+  .sections("toast ready")
+
+// The announcement, from directly above: toast is ready
+robot: note("<c4 eb4 g4 bb4>").s("voice").syl("<toast is re_a dee>").voicetype("bass")
+  .spectral("robot").samount(.7).mono(1).vglide(.04).elevation(60).distance(1.5).gain(.26)
+  .sections("ready")

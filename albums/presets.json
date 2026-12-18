@@ -1,0 +1,448 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "presets",
+  "name": "Presets",
+  "description": "Built-in sketches that tour the Tartlet language: grooves, mini-notation, transforms, sound design, language features and long-form songs. Original compositions, written for Tartlet.",
+  "author": "Tartlet",
+  "license": "Apache-2.0",
+  "category": "Tutorials",
+  "tags": [
+    "examples",
+    "learn"
+  ],
+  "exportedAt": "2026-10-29T00:00:00.000Z",
+  "sketches": [
+    {
+      "id": "groove",
+      "name": "Groove",
+      "description": "The design document example: drums, saw bass and a slow pad.",
+      "category": "Grooves",
+      "tags": [
+        "92 bpm",
+        "D minor"
+      ],
+      "file": "presets/groove.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "four-on-the-floor",
+      "name": "Four on the floor",
+      "description": "Steady kick, off-beat hats and a pulsing bass.",
+      "category": "Grooves",
+      "tags": [
+        "house",
+        "124 bpm"
+      ],
+      "file": "presets/four-on-the-floor.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "ambient-drift",
+      "name": "Ambient drift",
+      "description": "Slow sine tones and soft chords in a wide room.",
+      "category": "Grooves",
+      "tags": [
+        "ambient",
+        "60 bpm"
+      ],
+      "file": "presets/ambient-drift.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "broken-beat",
+      "name": "Broken beat",
+      "description": "Euclidean kicks, scattered hats and a filter that breathes.",
+      "category": "Grooves",
+      "tags": [
+        "dnb",
+        "170 bpm"
+      ],
+      "file": "presets/broken-beat.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "chip-arps",
+      "name": "Chip arps",
+      "description": "Square-wave arpeggios over a shifting chord root.",
+      "category": "Grooves",
+      "tags": [
+        "chiptune",
+        "140 bpm"
+      ],
+      "file": "presets/chip-arps.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "dub-echoes",
+      "name": "Dub echoes",
+      "description": "Off-beat chords with an octave echo layered on top.",
+      "category": "Grooves",
+      "tags": [
+        "dub",
+        "72 bpm"
+      ],
+      "file": "presets/dub-echoes.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "description": "A melody on the left, its reflection on the right.",
+      "category": "Grooves",
+      "tags": [
+        "stereo",
+        "dorian"
+      ],
+      "file": "presets/mirror.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "layers",
+      "name": "Layers",
+      "description": "Named parts with const, plus a seeded melodic surprise.",
+      "category": "Grooves",
+      "tags": [
+        "bindings",
+        "seeded"
+      ],
+      "file": "presets/layers.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "mini-tour",
+      "name": "Mini-notation tour",
+      "description": "Sequences, rests, groups, alternation and layered chords.",
+      "category": "Mini-notation",
+      "tags": [
+        "basics",
+        "[ ] < > ,"
+      ],
+      "file": "presets/mini-tour.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "stretch-repeat",
+      "name": "Stretch and repeat",
+      "description": "Replicate with !, elongate with @, and speed steps up or down.",
+      "category": "Mini-notation",
+      "tags": [
+        "! @ * /"
+      ],
+      "file": "presets/stretch-repeat.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "euclidean",
+      "name": "Euclidean rhythms",
+      "description": "k hits spread over n steps, with rotation and patterned counts.",
+      "category": "Mini-notation",
+      "tags": [
+        "(k,n,r)",
+        "118 bpm"
+      ],
+      "file": "presets/euclidean.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "polymeter",
+      "name": "Polymeter",
+      "description": "Layers of different lengths that share one step size.",
+      "category": "Mini-notation",
+      "tags": [
+        "{ }",
+        "%n"
+      ],
+      "file": "presets/polymeter.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "chance",
+      "name": "Chance and choice",
+      "description": "Seeded random drops and per-cycle choices. Change the seed for a new take.",
+      "category": "Mini-notation",
+      "tags": [
+        "? |",
+        "seeded"
+      ],
+      "file": "presets/chance.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "groups-variants",
+      "name": "Dot groups and variants",
+      "description": "A lone dot splits the cycle into equal groups; name:index picks a variant.",
+      "category": "Mini-notation",
+      "tags": [
+        ".",
+        ":n"
+      ],
+      "file": "presets/groups-variants.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "time-shapers",
+      "name": "Time shapers",
+      "description": "One riff, reshaped with slow, rev, palindrome, late and early.",
+      "category": "Transforms",
+      "tags": [
+        "fast slow rev",
+        "mixolydian"
+      ],
+      "file": "presets/time-shapers.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "rotations",
+      "name": "Rotations",
+      "description": "iter and iterBack start each cycle one step further along.",
+      "category": "Transforms",
+      "tags": [
+        "iter",
+        "dorian"
+      ],
+      "file": "presets/rotations.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "echoes-doubles",
+      "name": "Echoes and doubles",
+      "description": "Shifted copies with off, stereo copies with jux, repeats with ply.",
+      "category": "Transforms",
+      "tags": [
+        "off jux ply"
+      ],
+      "file": "presets/echoes-doubles.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "structure-masks",
+      "name": "Structure and masks",
+      "description": "Borrow a rhythm with struct, cut holes with mask, thin out with degrade.",
+      "category": "Transforms",
+      "tags": [
+        "struct mask",
+        "120 bpm"
+      ],
+      "file": "presets/structure-masks.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "library",
+      "name": "Library tour",
+      "description": "Layered copies, echoes, swing, seeded choices, moving chunks, counting and smooth noise.",
+      "category": "Transforms",
+      "tags": [
+        "echo swing",
+        "chunk run"
+      ],
+      "file": "presets/library.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "signals",
+      "name": "Signals",
+      "description": "Continuous shapes driving gain, pan, filters and pitch.",
+      "category": "Sound and signals",
+      "tags": [
+        "sine saw tri",
+        "rand"
+      ],
+      "file": "presets/signals.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "sound-design",
+      "name": "Sound design",
+      "description": "Envelopes, filters, distortion, echo and reverb on built-in synths.",
+      "category": "Sound and signals",
+      "tags": [
+        "ADSR",
+        "effects"
+      ],
+      "file": "presets/sound-design.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "borrowed-names",
+      "name": "Borrowed names",
+      "description": "Names from other tools still play, with a note saying how they were read.",
+      "category": "Sound and signals",
+      "tags": [
+        "aliases",
+        "fallback"
+      ],
+      "file": "presets/borrowed-names.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "binaural",
+      "name": "Binaural",
+      "description": "Headphones on: a slow binaural drone, circling hats and placed bells.",
+      "category": "Sound and signals",
+      "tags": [
+        "headphones",
+        "HRTF"
+      ],
+      "file": "presets/binaural.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "synth-lab",
+      "name": "Synth lab",
+      "description": "Noise, envelopes, FM, unison, glide and named waveforms, all built from scratch.",
+      "category": "Sound and signals",
+      "tags": [
+        "FM",
+        "unison",
+        "glide"
+      ],
+      "file": "presets/synth-lab.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "voices",
+      "name": "Voices",
+      "description": "A singing line with syllables, a small choir, a hum with an overtone, and a talking bass.",
+      "category": "Sound and signals",
+      "tags": [
+        "syllables",
+        "choir"
+      ],
+      "file": "presets/voices.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "field-recording",
+      "name": "Field recording",
+      "description": "Rain and a fire as beds, seeded foley, a circling bird, rooms, walls and grains.",
+      "category": "Sound and signals",
+      "tags": [
+        "ambience",
+        "space"
+      ],
+      "file": "presets/field-recording.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "ear-tricks",
+      "name": "Ear tricks",
+      "description": "Headphones on: an octave illusion, a wide noise bed, a drone inside the head and a leaning pluck.",
+      "category": "Sound and signals",
+      "tags": [
+        "headphones",
+        "illusions"
+      ],
+      "file": "presets/ear-tricks.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "bindings",
+      "name": "Bindings and arithmetic",
+      "description": "const values, exact constant arithmetic and constant spreads.",
+      "category": "Language",
+      "tags": [
+        "const",
+        "setcps"
+      ],
+      "file": "presets/bindings.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "named-tracks",
+      "name": "Named tracks",
+      "description": "Named outputs, labels, and the cat, seq and silence combinators.",
+      "category": "Language",
+      "tags": [
+        "name:",
+        "cat seq"
+      ],
+      "file": "presets/named-tracks.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "function-args",
+      "name": "Function arguments",
+      "description": "A transform name, a partial application, an arrow and a block body.",
+      "category": "Language",
+      "tags": [
+        "every",
+        "lambdas"
+      ],
+      "file": "presets/function-args.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "functions",
+      "name": "Your own functions",
+      "description": "Name a transform once, then use it as a method, a function value, through apply, or as a builder.",
+      "category": "Language",
+      "tags": [
+        "const f =",
+        "apply"
+      ],
+      "file": "presets/functions.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "song-form",
+      "name": "Song form",
+      "description": "One song line names the structure; each track says which sections it plays in. Stops on its own.",
+      "category": "Long form",
+      "tags": [
+        "song",
+        "sections"
+      ],
+      "file": "presets/song-form.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "section-values",
+      "name": "Section values",
+      "description": "Values held per section, envelopes over a section or the whole song, and a key change in the bridge.",
+      "category": "Long form",
+      "tags": [
+        "bysec",
+        "env"
+      ],
+      "file": "presets/section-values.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "fills-variations",
+      "name": "Fills and variations",
+      "description": "A fill at the end of every section, a lift at the start, and primes turned into real variations.",
+      "category": "Long form",
+      "tags": [
+        "atEnd atStart",
+        "variant"
+      ],
+      "file": "presets/fills-variations.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "repeats-endings",
+      "name": "Repeats and endings",
+      "description": "A repeated theme with first and second endings, and a ritardando into the coda.",
+      "category": "Long form",
+      "tags": [
+        "( )*2 1. 2.",
+        "tempomap"
+      ],
+      "file": "presets/repeats-endings.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    },
+    {
+      "id": "arrange-once",
+      "name": "Arrange and once",
+      "description": "Through-composed parts with arrange, and a flourish that plays only once.",
+      "category": "Long form",
+      "tags": [
+        "arrange",
+        "once"
+      ],
+      "file": "presets/arrange-once.tartlet",
+      "savedAt": "2026-10-29T00:00:00.000Z"
+    }
+  ]
+}

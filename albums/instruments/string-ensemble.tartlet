@@ -1,0 +1,9 @@
+setcpm(60/4)
+
+// The patch: five detuned saws, slow to swell, in a wide room
+const strings = (x) => x.s("sawtooth").unison(5).detune(18)
+  .attack(.6).sustain(1).release(1.5).lpf(2200).room(.7).size(.9)
+
+// Reference: Bb, Gm, Eb and F7 voiced across the section
+reference: note("<[bb2,f3,d4,f4] [g2,d3,bb3,d4] [eb3,bb3,g4] [f2,c3,a3,eb4]>")
+  .strings().gain(.14)

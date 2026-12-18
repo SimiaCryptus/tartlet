@@ -1,0 +1,9 @@
+setcpm(100/4)
+
+const riff = n("0 2 4 5 7 5 4 2").scale("G:mixolydian")
+
+$: riff.s("square").gain(.25).release(.05).every(4, rev)
+$: riff.slow(2).add(-7).s("sawtooth").lpf(700).release(.2)
+$: riff.palindrome().late(1/8).add(7).s("triangle").gain(.3).release(.1)
+$: s("bd*2 [sd bd] ~ sd").fast("<1 2>")
+$: s("~ cp").early(1/8).gain(.5)

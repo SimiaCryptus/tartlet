@@ -1,0 +1,9 @@
+setcpm(60/4)
+
+// The patch: a pure sine on one line, sliding slowly between notes with a wide vibrato
+const theremin = (x) => x.s("sine").mono(1).glide(.35).vib(6).vibdepth(.3)
+  .attack(.3).sustain(1).release(.8).room(.6)
+
+// Reference: wide leaps that the glide turns into swoops
+reference: note("<[a4@3 e5@5] [d5@2 c5@2 b4@4] [c5@3 a4@5] [e4@8]>")
+  .theremin().gain(.24)

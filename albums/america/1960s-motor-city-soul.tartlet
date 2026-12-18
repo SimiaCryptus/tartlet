@@ -1,0 +1,58 @@
+setcpm(120/4)
+
+// An intro, verse and chorus twice, a bridge, two choruses up a semitone, and a final hit
+song("intro@2 (verse@8 chorus@8)*2 bridge@4 (chorus'@8)*2 outro@2", "once")
+tempomap("0:30 54:30 56:24")
+
+// Snare on every beat, bright tambourine-like hats and claps
+drums: stack(
+  s("bd ~ [~ bd] ~ bd ~ [~ bd] ~").gain(.6),
+  s("sd*4").gain(.4),
+  s("hh*8").hpf(6000).gain("[.3 .15]*4"),
+  s("~ cp ~ cp").room(.2).gain(.3)
+).exceptSections("outro")
+finish: s("<[[bd,cr] ~ ~ ~] ~>").gain(.5).sections("outro")
+
+// A melodic bass: C, Am, Dm, G in the verse; F, G, C, Am in the chorus; building through the bridge
+bass: stack(
+  note("<[c2 ~ c2 e2 g2 ~ a2 g2] [a1 ~ a1 c2 e2 ~ g2 e2] [d2 ~ d2 f2 a2 ~ c3 a2] [g1 ~ g1 b1 d2 ~ f2 d2]>").sections("intro verse"),
+  note("<[f1 ~ f1 a1 c2 ~ d2 c2] [g1 ~ g1 b1 d2 ~ e2 d2] [c2 ~ c2 e2 g2 ~ a2 g2] [a1 ~ a1 c2 e2 ~ g2 e2]>").sections("chorus"),
+  note("<[a1 ~ a1 ~ a1 ~ c2 e2] [d2 ~ d2 ~ d2 ~ f2 a2] [g1 ~ g1 ~ g1 ~ b1 d2] [g1 g1 g1 g1 g1 g1 g1 g1]>").sections("bridge"),
+  note("<[c2@2 ~@6] ~>").sections("outro")
+).add(bysec("chorus':1 outro:1 *:0"))
+  .s("sine").shape(.2).decay(.25).sustain(.4).release(.1).gain(.5)
+
+// Piano on the quarters, backing voices underneath
+piano: stack(
+  note("<[e4,g4,c5] [e4,a4,c5] [f4,a4,d5] [f4,g4,b4,d5]>").sections("verse"),
+  note("<[f4,a4,c5] [f4,g4,b4,d5] [e4,g4,c5] [e4,a4,c5]>").sections("chorus"),
+  note("<[e4,a4,c5] [f4,a4,d5] [g4,b4,d5] [f4,g4,b4,d5]>").sections("bridge")
+).struct("x x x x").add(bysec("chorus':1 outro:1 *:0"))
+  .s("triangle").timbre("bright").decay(.2).sustain(.1).lpf(2600).gain(.2)
+voices: stack(
+  note("<[e3,g3] [e3,a3] [f3,a3] [f3,b3]>").sections("verse"),
+  note("<[f3,a3] [g3,b3] [e3,g3] [e3,a3]>").sections("chorus")
+).add(bysec("chorus':1 outro:1 *:0"))
+  .s("ooh").attack(.2).release(.6).gain(.18)
+
+// The lead singer's hook in the chorus
+singer: note("<[a4@2 c5@2 d5 c5@3] [b4@2 d5@2 e5 d5@3] [c5@2 e5@2 g5 e5@3] [e5@4 c5@4]>")
+  .syl("<[oh@2 ba@2 bi ba@3] [oh@2 ba@2 bi ba@3] [ho@2 la@2 ni ma@3] [oh@4 no@4]>")
+  .sections("chorus").add(bysec("chorus':1 *:0"))
+  .s("voice").mono(1).vglide(.08).attack(.05).release(.4).room(.3).gain(.3)
+
+// Soaring strings and horn stabs
+strings: stack(
+  note("<[g4@2 e5@2 d5 c5@3] [c5@4 e5@4] [f5@2 d5@2 a4 c5@3] [b4@4 d5@4]>").sections("verse"),
+  note("<[c5,f5] [d5,g5] [e5,g5] [e5,a5]>").sections("chorus"),
+  note("<[a4,c5,e5] [a4,d5,f5] [b4,d5,g5] [b4,d5,f5,g5]>").sections("bridge")
+).add(bysec("chorus':1 *:0"))
+  .s("sawtooth").unison(3).detune(.2).lpf(3000)
+  .attack(.15).sustain(.7).release(.4).room(.5).gain(.14)
+horns: stack(
+  note("<~ [~ ~ ~ ~ ~ [e4,g4,c5] ~ [e4,g4,c5]] ~ [~ ~ ~ ~ [f4,b4,d5]@2 [g4,b4,d5]@2]>").sections("verse"),
+  note("<[~ ~ ~ ~ ~ [f4,a4,c5] ~ [f4,a4,c5]] [~ ~ ~ ~ ~ [g4,b4,d5] ~ [g4,b4,d5]] [~ ~ ~ ~ ~ [e4,g4,c5] ~ [e4,g4,c5]] [~ ~ ~ ~ [e4,a4,c5]@2 [e4,g4,c5]@2]>").sections("chorus"),
+  note("<[[c4,e4,g4,c5]@2 ~@6] ~>").sections("outro")
+).add(bysec("chorus':1 outro:1 *:0"))
+  .s("sawtooth").unison(2).detune(.1).lpf(2000).lpenv(2).lpattack(.02)
+  .attack(.02).decay(.2).sustain(.3).release(.1).pan(.65).gain(.24)

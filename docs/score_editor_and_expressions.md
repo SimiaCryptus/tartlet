@@ -414,7 +414,7 @@ Alongside technical changes, Tartlet's messaging and docs should accurately refl
     > **Tartlet — A deterministic, sandbox-safe music composition & synthesis runtime.** Author melodies in an interactive sheet-music editor, piano roll, ABC notation, or Strudel pattern expressions — all compiled to exact rational time and rendered through Tartlet's Web Audio, vocal, and acoustic engine.
 - **Documentation hierarchy (`docs/`):**
   - Keep Strudel documented as *one* front-end (`docs/expressions-strudel.md` or a clearly scoped section of `docs/language.md`), alongside `docs/expressions-abc.md`, `docs/score-format.md`, and `docs/sheet-music-editor.md`.
-- **Album catalog (`apps/playground/albums/`):**
+- **Album catalog (`albums/`):**
   - Extend `album-schema.ts` (backward-compatibly) so a sketch can store `source` (Tartlet/Strudel), `abc` (ABC notation), `score` (`ScoreDocument` JSON), or a hybrid bundle — allowing existing Strudel albums to keep working unchanged while new melodic/choral/chamber albums showcase the Sheet-Music Editor.
 
 ---

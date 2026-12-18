@@ -1,0 +1,23 @@
+setcpm(60/4)
+
+// About four minutes: the strings alone, the kalimba, a long drift, the kalimba an octave up, a close
+song("intro@8 tines@16 drift@16 tines'@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:15 56:15 64:11")
+
+// earsh raises the right ear and lowers the left by half the value each
+// The strings breathe out and back: 2, 4, 8, then 4 cents, two bars each: G, Em, C, D
+pad: note("<[g2,d3,b3] [e2,b2,g3] [c3,g3,e4] [d3,a3,f#4]>").slow(2)
+  .s("sawtooth").unison(2).detune(.1).earsh("<2 2 4 4 8 8 4 4>")
+  .lpf(1000).attack(2).sustain(1).release(3).room(.7).size(.9).gain(.12)
+
+// A plucked tine over a small wooden box
+const kalimba = (x) => x.s("sine").fm(.8).fmh(5.4)
+  .attack(.001).decay(1).sustain(0).release(.9).body("box").bodymix(.35).room(.4)
+
+// The kalimba, the same in both ears, an octave higher on its second pass
+tines: note("<[g4 b4 d4 d5] [e4 g4 b3 b4] [c4 e4 g4 c5] [d4 f#4 a3 a4]>").slow(2)
+  .kalimba().gain(.22).sections("tines").variant(x => x.add(12))
+
+// A light breeze
+breeze: s("wind").slow(8).intensity(.15).gain(.06)

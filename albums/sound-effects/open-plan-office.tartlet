@@ -1,0 +1,24 @@
+setcpm(90/4)
+
+// Four bars of office life: typing, a call, the printer, then the lift
+song("typing call printing lift")
+
+// Your keyboard: seeded clicks at slightly different speeds, like keys of different sizes
+typing: s("click*16?0.6").hpf(2500).speed(rand.range(.8, 1.3))
+  .azimuth(-20).distance(1).seed("typing").gain(.15)
+mouse: s("<[~ ~ ~ click] ~ [~ click ~ ~] ~>").speed(.7).azimuth(30).distance(.8).gain(.2)
+
+// A phone ringing across the room: two notes trembling twenty times a second
+phone: note("[e5,g5] ~ [e5,g5] ~").s("sine").trem(20).tremdepth(1)
+  .sustain(1).release(.05).azimuth(100).distance(4).gain(.06).sections("call")
+
+// The printer behind you on the left
+printer: s("engine*8").hpf(400).lpf(2000).azimuth(-120).distance(5).gain(.1).sections("printing")
+
+// The elevator arrives
+ding: note("~ ~ e5 c5").s("sine").fm(2).fmh(3.5).decay(1).sustain(0)
+  .azimuth(160).distance(6).gain(.1).sections("lift")
+
+// Air conditioning and chatter from the next room
+aircon: s("pink").slow(8).lpf(800).icorr(.3).gain(.03)
+chatter: s("crowd").slow(8).intensity(.2).occlude(.5).gain(.06)

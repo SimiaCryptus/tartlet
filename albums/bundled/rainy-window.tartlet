@@ -1,0 +1,39 @@
+setcpm(78/4)
+song("intro@4 loop@16 interlude@8 loop'@16 outro@4", "once")
+// The tape slows down at the very end
+tempomap("0:19.5 44:19.5 48:13")
+
+// Dusty swung drums, bit-reduced and rolled off; softer in the interlude
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, hh*8")
+  .swing(4).crush(9).lpf(3500).gain(bysec("interlude:.4 *:.65"))
+  .exceptSections("intro outro")
+
+// Rhodes sevenths sliding down: Fmaj7, Em7, Dm7, Cmaj7
+keys: note("<[f3,a3,c4,e4] [e3,g3,b3,d4] [d3,f3,a3,c4] [c3,e3,g3,b3]>")
+  .struct("x ~ ~ [~ x] ~ ~ x ~")
+  .s("sine").fm(1.1).fmh(2).trem(4).tremdepth(.25)
+  .decay(.8).sustain(.3).release(.6).lpf(2200).room(.4).gain(.36)
+
+// Round sub bass
+bass: note("<f2 e2 d2 c2>").struct("x ~ ~ x ~ [~ x] ~ ~")
+  .s("sine").shape(.1).decay(.5).sustain(.3).release(.3).gain(.6)
+  .exceptSections("intro")
+
+// A sleepy glass melody that forgets a note now and then;
+// the prime on the second loop makes it forget different ones
+melody: n("~ [4 ~ 3] ~ 2 ~ ~ [0 1] ~").scale("A:minor pentatonic").transpose(12)
+  .every(4, rev)
+  .degradeBy(.2).seed("study")
+  .s("triangle").timbre("glass").decay(.4).sustain(0).release(.8)
+  .delay(.4).delaytime(3/8).delayfeedback(.4).room(.5).gain(.3)
+  .sections("loop")
+
+// The interlude: a slower, softer line
+interlude: n("<[7 ~ 6 4] [~ 3 ~ 2] [4 ~ 3 ~] [0@2 ~@2]>").scale("A:minor pentatonic").transpose(12)
+  .s("sine").fm(.5).fmh(3).decay(.6).sustain(0).release(1)
+  .delay(.4).delaytime(3/8).delayfeedback(.45).room(.6).gain(.28)
+  .sections("interlude")
+
+// Vinyl crackle and rain outside
+crackle: s("click*16?0.3").hpf(3000).gain(rand.range(.03, .1))
+rain: s("rain").slow(4).intensity(.3).gain(.2)

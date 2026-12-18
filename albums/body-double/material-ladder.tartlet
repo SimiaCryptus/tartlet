@@ -1,0 +1,11 @@
+setcpm(90/4)
+song("spruce@2 maple@2 wood@2 plastic@2")
+
+// One two-bar section per material. Odd bars: the guitar preset. Even bars: the box in that section's material
+const phrase = note("e3 g3 b3 e4 b3 g3")
+const pluck = (x) => x.s("triangle").attack(.002).decay(.4).sustain(0).release(.3)
+
+preset: phrase.pluck().body("guitar").mask("<1 0>").gain(.4)
+rendered: phrase.pluck().cavity("box").cavsize(.45).cavhole(.3)
+  .material(bysec("spruce:spruce maple:maple wood:wood plastic:plastic")).mask("<0 1>").gain(.4)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

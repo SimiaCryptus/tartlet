@@ -1,0 +1,21 @@
+setcpm(52/4)
+
+// irate turns the phase between the ears, in turns per second: all below 3 Hz
+drone: note("[d2,a2]").s("sawtooth").irate("<.25 .5 1 2>").lpf(500)
+  .attack(2).sustain(1).release(2).gain(.18)
+
+// The surface, far above and muffled by the water
+surface: s("surf").slow(8).intensity(.4).elevation(70).distance(8).occlude(.7).gain(.2)
+
+// Bubbles drifting past, slowly rising around you
+bubbles: s("drip*8?0.4").speed(rand.range(.3, .7)).azimuth(sine.range(-120, 120).slow(8))
+  .elevation(saw.range(-20, 40)).distance(2).seed("bubbles").space("hall").gain(.12)
+
+// The mosasaur: a long, gliding call from the dark behind you
+mosasaur: note("<~ [a1@2 d2@4 c2@2] ~ ~>").s("sawtooth").mono(1).glide(.5).vowel("oo")
+  .lpf(600).attack(.5).sustain(.8).release(2).azimuth(150).distance(10).space("hall").gain(.22)
+
+// Light filtering down from above
+light: n("<[4 ~ ~ 2] [~ 5 ~ ~] [7 ~ ~ 4] [~ ~ 2 ~]>").scale("D:minor").transpose(12)
+  .s("triangle").timbre("glass").decay(1).sustain(0).release(2).elevation(50).distance(4)
+  .delay(.4).delaytime(3/8).delayfeedback(.45).gain(.12)

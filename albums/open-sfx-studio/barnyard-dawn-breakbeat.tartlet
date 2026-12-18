@@ -1,0 +1,16 @@
+setcpm(108/4)
+
+// Open-source stock audio clips (see ./clips/open/CREDITS.md)
+importClip("rooster", "./clips/open/rooster.wav", "g4")
+importClip("cowbell", "./clips/open/cowbell.wav")
+importClip("horn", "./clips/open/matatu-horn.wav", "g3")
+
+// Crisp breakbeat + cowbell
+beat: s("bd ~ [~ bd] ~, ~ sd ~ [~ sd], hh*8").gain(.82)
+bell: s("~ cowbell ~ [cowbell ~]").gain(.5)
+
+// Calibrated Rooster crow fanfare
+fanfare: note("g4 ~ [b4 d5] ~ g4 ~ ~ ~").s("rooster").room(.4).gain(.65)
+
+// Matatu horn bassline
+bass: note("g2 ~ d2 e2").s("horn").lpf(1000).gain(.75)

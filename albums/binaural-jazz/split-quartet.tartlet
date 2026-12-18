@@ -1,0 +1,32 @@
+setcpm(108/4)
+
+// The head, a guitar solo, the head again, a second solo with new draws, a last head and a tag
+song("intro@4 head@8 solo@8 head'@8 solo'@8 head''@8 tag@4", "once")
+tempomap("0:27 44:27 48:20")
+
+// earsplit("harmonics") alternates the partials of each chord between the ears: F7, Bb7, F7, C7
+// The horns lay out during the solos and open up a little more on every head
+horns: note("<[f3,a3,c4,eb4] [bb2,d3,f3,ab3] [f3,a3,c4,eb4] [c3,e3,g3,bb3]>")
+  .struct("x ~ ~ [~ x] ~ x ~ ~")
+  .s("sawtooth").earsplit("harmonics").lpf(2000)
+  .decay(.6).sustain(.2).release(.4).room(.4).gain(.18)
+  .sections("head tag").variant(x => x.lpf(2600), x => x.lpf(3200).room(.6))
+
+// earsplit("bands") puts the kick and snare body in one ear and the ride in the other
+drums: s("bd ~ [~ bd] ~, ~ sd ~ sd, rd [rd@2 rd] rd [rd@2 rd]")
+  .earsplit("bands").splitfreq(900).gain(.5).atEnd(1, x => x.ply(2))
+
+// A plain, centred walking bass, softer in the intro
+bass: note("<[f2 a2 c3 eb3] [bb1 d2 f2 ab2] [f2 eb2 d2 c2] [c2 e2 g2 bb2]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(bysec("intro:.4 *:.48"))
+
+// A centred guitar answers between the chords in the head
+guitar: n("<[~ ~ 4 5 6 4 ~ ~] [~ ~ 3 4 3 1 0 ~] [~ ~ 6 7 9 7 6 4] [5@4 ~@4]>").scale("F:mixolydian").transpose(12)
+  .s("triangle").timbre("bright").decay(.3).sustain(.2).release(.2).swing(4).gain(.2)
+  .sections("head")
+
+// In the solos the guitar improvises over the blues; the primed solo draws new notes
+solo: n("0 2 [4 5] 6 [7 6] 4 [2 1] 0").add("<0 3 0 4>").scale("F:mixolydian").transpose(12)
+  .degradeBy(.25).seed("blues")
+  .s("triangle").timbre("bright").decay(.2).sustain(.2).release(.15).swing(4).gain(.22)
+  .sections("solo")

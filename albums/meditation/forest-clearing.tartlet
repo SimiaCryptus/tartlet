@@ -1,0 +1,23 @@
+setcpm(60/4)
+
+// A morning in the clearing, then round again
+song("dawn@8 morning@16 flute@16 flute'@16 noon@8")
+
+// The stream and the breeze
+stream: s("stream").slow(4).azimuth(-30).distance(2).gain(.26)
+breeze: s("wind").slow(8).intensity(bysec("noon:.3 *:.2")).gain(.08)
+
+// Birds around the clearing, one wandering slowly overhead once the day begins
+wren: s("bird").slow(3).azimuth(60).distance(4).gain(bysec("dawn:.2 noon:.2 *:.3"))
+thrush: s("bird").slow(5).azimuth(saw.range(-150, 150).slow(16)).elevation(30).distance(6).posglide(.4).gain(.24)
+  .exceptSections("dawn")
+insects: s("insect").slow(4).azimuth(120).distance(3).gain(bysec("noon:.16 *:.1"))
+  .exceptSections("dawn")
+
+// A slow wooden flute; the second time it sings an octave higher, a little quieter
+flute: note("<[g4@3 a4] b4 [d5@3 b4] a4 [g4@3 e4] d4 ~ ~>")
+  .s("sine").timbre("hollow").vib(4.5).vibdepth(.12)
+  .attack(.3).sustain(.6).release(1.2)
+  .delay(.3).delaytime(3/8).room(.6).gain(.26)
+  .variant(x => x.add(12).gain(.2))
+  .sections("flute")

@@ -1,0 +1,35 @@
+setcpm(126/4)
+
+// Boot up, the beat twice, the robot's feature, a drum break, the beat with the lead up an octave, and power down
+song("boot@4 (beat@8)*2 robot@8 break@4 beat'@16 shutdown@4", "once")
+tempomap("0:31.5 48:31.5 52:10")
+
+// A drum machine with a tom fill every fourth bar
+drums: stack(
+  s("bd ~ ~ bd ~ ~ bd ~ ~ ~ bd ~ ~ ~ ~ ~").shape(.2).gain(.8),
+  s("~ cp ~ cp").room(.2).gain(.5),
+  s("hh*16").hpf(7000).gain("[.3 .12 .2 .12]*4"),
+  s("<~ ~ ~ [~ ~ ~ ~ ~ ~ lt mt ht lt mt ht ht ht ht ht]>").gain(.4)
+).exceptSections("boot")
+
+// A synth bass: E, E, C, D
+bass: note("e1 ~ e1 ~ ~ e2 ~ e1 ~ ~ g1 ~ a1 ~ b1 ~").add("<0 0 -4 -2>")
+  .exceptSections("boot break")
+  .s("sine").shape(.3).decay(.3).sustain(.3).release(.1).gain(.5)
+
+// Orchestra-hit stabs
+stabs: note("<[e3,g3,b3,e4] [e3,g3,b3,e4] [c3,e3,g3,c4] [d3,f#3,a3,d4]>")
+  .struct("x ~ ~ x ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ ~").exceptSections("break")
+  .s("sawtooth").unison(4).detune(.3).attack(.002).decay(.25).sustain(0)
+  .lpf(3500).room(.4).gain(.22)
+
+// A robot voice through the vocoder, out front in its own feature
+robot: note("<e3 e3 c3 d3>").struct("~ ~ ~ ~ x ~ x x ~ ~ ~ ~ x ~ x ~").exceptSections("break")
+  .s("sawtooth").syl("<[ro bo ta ko mo] [ro ka lo ki mo]>").talk(1).crush(8).pan(.6)
+  .gain(bysec("robot:.4 *:.3"))
+
+// A square-wave lead, an octave higher on the last beat section
+lead: n("<[7 ~ 4 ~ 7 ~ 9 7] [~ ~ 4 ~ 2 ~ 0 ~]>").scale("E:minor").transpose(12)
+  .sections("beat").variant(x => x.add(12))
+  .s("square").pw(.3).decay(.15).sustain(.2)
+  .delay(.3).delaytime(3/16).gain(.15)

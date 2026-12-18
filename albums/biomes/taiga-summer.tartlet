@@ -1,0 +1,21 @@
+setcpm(72/4)
+song("evening@4 lake@8 guitar@8 loon@8 guitar'@8 night@4", "once")
+tempomap("0:18 36:18 40:14")
+
+// Water lapping at the shore, insects in the reeds
+lake: s("surf").slow(8).intensity(.15).gain(.14)
+insects: s("insect").slow(4).azimuth(90).distance(3).gain(.12).exceptSections("evening")
+
+// A loon calling across the lake: a slow, gliding wail
+loon: note("<[a4@2 e5@6] ~ [e5@3 c#5 e5@4] ~>").s("sine").timbre("hollow")
+  .mono(1).glide(.3).vib(4).vibdepth(.2)
+  .attack(.2).sustain(.7).release(1).distance(8).room(.8).gain(.16)
+  .sections("lake loon night")
+
+// A warm pad and a picked guitar: A, F#m, D, E
+pad: note("<[a2,e3,c#4] [f#2,c#3,a3] [d3,a3,f#4] [e3,b3,g#4]>").slow(2)
+  .s("sawtooth").unison(3).detune(.2).lpf(1400).attack(1).release(2).room(.6)
+  .gain(env(".06 .14@4 .05", "song"))
+guitar: n("0 2 4 7 4 2 0 4").add("<0 0 5 5 3 3 4 4>").scale("A:major")
+  .s("triangle").timbre("soft").decay(.4).sustain(0).release(.4).pan(.4).gain(.2)
+  .sections("guitar loon").variant(x => x.add(12))

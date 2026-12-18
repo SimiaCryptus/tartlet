@@ -1,0 +1,29 @@
+setcpm(130/4)
+
+// Plays intro, orbit, turn, orbit, lift, outro: 56 cycles, about 1 min 45 s
+song("intro@8 (orbit@16 1.turn@4 2.lift@4)*2 outro@8", "once")
+
+// The kick and bass sit in front of you and never move
+kick: s("bd*4").shape(.2).gain(.8).exceptSections("intro turn")
+bass: note("e1 ~ e2 ~ e1 e1 g1 ~").s("sawtooth").lpf(env("400 900", "section")).lpq(3)
+  .decay(.15).sustain(.3).release(.05).gain(.45).sections("orbit lift")
+
+// Hats circle your head once every two bars, gliding between positions
+hats: s("hh*16").hpf(7000).azimuth(saw.range(-180, 180).slow(2))
+  .distance(2).posglide(.2).gain("[.3 .15]*8")
+
+// A shaker turns the other way, slower and further out
+shaker: s("pink*16").hpf(5000).decay(.04).sustain(0)
+  .azimuth(isaw.range(-180, 180).slow(4)).distance(4).posglide(.3).gain(.06)
+  .exceptSections("intro")
+
+// Rims hop from left to right each bar, and a ride rings high overhead
+// In the lift the ride climbs higher still
+rims: s("~ rim ~ ~ rim ~ ~ rim").azimuth("<-90 90>").elevation(20).gain(.3)
+  .sections("orbit turn")
+ride: s("[~ rd]*4").elevation(bysec("lift:80 *:60")).distance(3).gain(.18)
+  .sections("orbit lift outro")
+
+// A clap behind you on the backbeat, doubling into each change
+clap: s("~ cp ~ cp").azimuth(180).distance(2).room(.2).gain(.4)
+  .sections("orbit lift").atEnd(1, x => x.ply(2))

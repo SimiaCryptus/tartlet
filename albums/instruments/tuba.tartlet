@@ -1,0 +1,9 @@
+setcpm(112/4)
+
+// The patch: a low, round saw with a short filter blip on each note
+const tuba = (x) => x.s("sawtooth").lpf(450).lpenv(1).lpattack(.02)
+  .attack(.02).decay(.3).sustain(.5).release(.12)
+
+// Reference: root and fifth, oom-pah, through Bb, Eb and F
+reference: note("<[bb1 ~ f1 ~] [eb2 ~ bb1 ~] [f1 ~ c2 ~] [bb1 d2 f2 bb1]>")
+  .tuba().gain(.45)

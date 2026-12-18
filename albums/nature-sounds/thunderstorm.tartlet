@@ -1,0 +1,22 @@
+setcpm(60/4)
+
+// The storm in five sections: it approaches, builds, breaks overhead, passes and is gone
+song("approach@4 build@4 overhead@6 passing@4 after@6", "once")
+
+// The rain swells as the storm comes in and eases off as it goes
+rain: s("rain").intensity(env(".15 .8@2 .5 .15", "song")).gain(.3)
+
+// Thunder moves section by section: from the left, up overhead and close, then away behind you
+thunder: s("<[~ lt] ~ [lt ~ ~ lt] lt>").speed(.4).lpf(300)
+  .azimuth(bysec("approach:-120 build:-60 overhead:0 passing:90 after:160"))
+  .elevation(bysec("approach:10 build:30 overhead:70 passing:30 after:10"))
+  .distance(bysec("approach:12 build:7 overhead:2 passing:7 after:12")).posglide(.5)
+  .room(.9).size(.95).gain(.5)
+
+// Gusts: unrelated noise in each ear, wide and enveloping, rising and falling with the storm
+gusts: s("pink").icorr(.15).hpf(200).lpf(sine.range(400, 2000).slow(8))
+  .gain(bysec("approach:.03 build:.06 overhead:.12 passing:.06 after:.03"))
+
+// The gutter overflows on your right while the rain is heavy
+gutter: s("drip*16?0.4").azimuth(70).distance(2).sections("build overhead passing")
+  .seed("gutter").gain(.12)

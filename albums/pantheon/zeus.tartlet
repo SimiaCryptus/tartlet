@@ -1,0 +1,31 @@
+setcpm(100/4)
+
+// The storm gathers, breaks twice and passes
+song("gathering@4 storm@8 storm'@8 clearing@4")
+
+// Storm clouds over Olympus
+rain: s("rain").slow(4).intensity(.6).gain(bysec("gathering:.14 clearing:.16 *:.26"))
+wind: s("wind").slow(8).intensity(.5).gain(.14)
+
+// Thunder: low drums rolling, a crash for each bolt
+thunder: s("<[bd ~ ~ ~] [bd ~ lt ~] [bd lt bd lt] [bd*2 lt*4 lt*2]>")
+  .speed(.6).lpf(700).room(.8).size(.9).gain(.6)
+  .exceptSections("gathering clearing").atEnd(1, x => x.ply(2))
+bolts: s("<~ ~ cr ~ ~ cr ~ cr>").room(.8).gain(.35).sections("storm")
+
+// The king of the gods: brass in D minor, commanding
+brass: note("<[d3,a3,d4] [d3,a3,d4] [bb2,f3,d4] [c3,g3,e4]>")
+  .s("sawtooth").unison(3).detune(.2)
+  .lpf(1000).lpenv(2.5).lpattack(.1)
+  .attack(.1).release(1).room(.6).gain(.28)
+  .exceptSections("gathering")
+
+// Strings driving underneath, opening through every section
+strings: note("d3 d3 a2 d3 f3 d3 a2 d3").add("<0 0 -4 -2>")
+  .s("sawtooth").attack(.01).decay(.12).sustain(.4).release(.08)
+  .lpf(env("800 2600", "section")).room(.4).gain(.24)
+
+// The choir rises an octave when the storm breaks again
+choir: note("<~ [d4,f4,a4] ~ [e4,g4,c5]>").s("choir").syl("ah")
+  .attack(.4).release(1.5).room(.7).gain(.28)
+  .sections("storm clearing").variant(x => x.add(12))

@@ -1,0 +1,21 @@
+setcpm(40/4)
+
+// The whole piece, played once: six steps outward, then the open space
+song("opening@6 open@14", "once")
+tempomap("0:10 16:10 20:8")
+
+// icorr 1: the same noise in both ears, a narrow point in the middle of your head
+// icorr near 0: unrelated noise in each ear, wide and all around you
+const air = s("pink").lpf(2500).attack(.5).sustain(1).release(.5).gain(.1)
+narrowing: air.icorr("<1 .8 .6 .4 .2 .1>").sections("opening")
+wide: air.icorr(.1).sections("open")
+
+// A 2 Hz binaural drone: each ear is detuned by 1 Hz, below the 3-30 Hz warning range
+drone: note("<g1 g1 eb1 f1>").slow(2).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.26)
+
+// A pad that barely moves, and a bell at each step outward
+pad: note("<[g2,d3,bb3] [eb2,bb2,g3]>").slow(4).s("sawtooth").unison(4).detune(.3)
+  .attack(4).release(6).lpf(700).room(.8).size(.9).gain(.1)
+bell: note("d5").s("sine").fm(2).fmh(2.76)
+  .decay(4).sustain(0).release(4).space("hall").gain(.08).sections("opening")

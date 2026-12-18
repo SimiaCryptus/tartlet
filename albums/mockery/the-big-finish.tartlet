@@ -1,0 +1,32 @@
+setcpm(140/4)
+
+// The song plays for four bars, then ends. Then ends again. Then ends again. Then actually ends
+// verse is the song, ending the big held chord, encore one more bar because the crowd is still there
+// "once" plays the whole thing a single time, and then there is finally silence
+song("verse@4 (ending@2 encore)*3 finale@4 applause@6", "once")
+
+// The band drags the last encore, convinced that the next ending is the real one
+tempomap("0:35 11:35 13:28 23:28")
+
+const riff = note("<[e3,b3,e4] [e3,b3,e4] [g3,d4,g4] [a3,e4,a4]>").struct("x ~ x x ~ x x ~")
+const held = note("[e3,b3,e4,g#4]").slow(4)
+const burst = note("[e3,b3,e4]*8")
+
+guitar: stack(riff.sections("verse"), held.sections("ending finale"), burst.sections("encore"))
+  .s("sawtooth").curve("tube").drive(14).attack(.003).decay(.4).sustain(.6).release(.6)
+  .lpf(3200).cab("stack").room(.3).gain(.16)
+bass: stack(
+  note("<e1 e1 g1 a1>").struct("x*8").sections("verse"),
+  note("e1").slow(4).sections("ending finale"),
+  note("e1*8").sections("encore"))
+  .s("sawtooth").lpf(500).decay(.3).sustain(.6).release(.5).gain(.36)
+
+// The drummer rolls into a crash on every ending, and believes every one of them
+drums: stack(
+  s("bd ~ sd ~ bd bd sd ~, hh*8").sections("verse").atEnd(1, x => x.ply(2)),
+  s("[cr,bd] ~ ~ ~, [lt mt ht lt mt ht ht ht]*2").sections("ending finale"),
+  s("bd sd bd sd, hh*8").sections("encore")).gain(.45)
+
+// The house cheers, at last, and the applause dies away
+applause: s("crowd").slow(4).intensity(.8).gain(env(".22 0", "section")).sections("applause")
+claps: s("cp*16?0.5").seed("encore").pan(rand).gain(env(".2 0", "section")).sections("applause")

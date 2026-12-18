@@ -1,0 +1,7 @@
+setcpm(100/4)
+
+// .reverb and .feedback are read as .room and .delayfeedback
+$: s("bd ~ sd ~, hh*8").reverb(.3)
+$: note("c3 eb3 g3 c4").sound("triangle").delay(.5).feedback(.4).release(.1)
+// piano is not in the kit, so it falls back to the nearest built-in sound
+$: n("0 4 7 4").s("piano").scale("C:major").gain(.5)

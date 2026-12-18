@@ -1,0 +1,6 @@
+setcpm(100/4)
+
+// The kit: bd sd hh oh cp rim lt mt ht cr rd
+// One piece per bar, then two bars of groove that use them all
+reference: s("<[bd*4] [sd*4] [hh*8] [oh*4] [cp*4] [rim*8] [lt mt ht ~] [cr ~ rd rd] [bd hh sd hh, ~ ~ ~ oh] [bd [~ bd] sd [lt mt ht], hh*8, cr ~ ~ ~]>")
+  .gain(.5)

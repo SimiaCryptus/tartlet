@@ -1,0 +1,5 @@
+setcpm(112/4)
+
+$: n("0 1 2 3 4 5 6 7").scale("D:dorian").s("triangle").iter(4).gain(.35).release(.08)
+$: n("0 2 4 6").scale("D:dorian").add(-7).s("sawtooth").iterBack(4).lpf(900).release(.15)
+$: s("bd sd [~ bd] sd, hh*8").every(3, iter(4))

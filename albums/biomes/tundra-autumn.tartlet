@@ -1,0 +1,24 @@
+setcpm(60/4)
+song("frost@4 cranes@8 choir@8 crunch@8 frost'@4", "once")
+tempomap("0:15 28:15 32:11")
+
+// A wind that rises across the open land, section by section
+wind: s("wind").slow(8).intensity(.45)
+  .gain(bysec("frost:.1 cranes:.14 choir:.17 crunch:.2 *:.12"))
+
+// Cranes leaving, crossing the sky from one side to the other
+cranes: s("bird").slow(5).azimuth(saw.range(0, 180).slow(16)).elevation(30).distance(9).posglide(.5).gain(.16)
+  .sections("cranes choir")
+
+// A choir on slow chords: Am, F, Dm, E
+choir: note("<[a2,e3,c4] [f2,c3,a3] [d3,f3,a3] [e2,b2,g#3]>").slow(2)
+  .s("choir").syl("<oo ah oo oh>")
+  .attack(2).release(3).space("hall").gain(.24)
+  .sections("choir crunch frost'")
+
+// Footsteps crunching on frozen moss
+crunch: s("step ~ step ~").lpf(2000).gain(.12).sections("crunch frost'")
+
+// Cold, far-off bells
+bells: note("<e5 ~ c5 ~ a4 ~ ~ ~>").s("sine").fm(3).fmh(2.76)
+  .decay(3).sustain(0).release(3).room(.8).gain(.1)

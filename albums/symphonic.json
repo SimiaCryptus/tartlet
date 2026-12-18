@@ -1,0 +1,231 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "symphonic",
+  "name": "Long Forms",
+  "description": "An album about music that unfolds over many bars instead of looping one: a rondo laid out by one song line with real variants, a thirty-two bar arc that slows and stops on its own, a verse-and-chorus song with repeats, endings and a key change, a subject developed by inversion, retrograde and sequence, a round and a mensuration canon, pianos that phase apart, figures that grow and shrink, tempo canons that converge, melodies grown from integer sequences, sieves and rewriting systems, a twelve-tone row, change ringing and a finale that slows into its last bar. Every sketch names the technique it uses in its comments.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Compositions",
+  "tags": [
+    "long-form",
+    "form",
+    "song",
+    "sections",
+    "tempomap",
+    "generative",
+    "process",
+    "counterpoint"
+  ],
+  "exportedAt": "2026-11-22T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "rondo-in-form",
+      "name": "Rondo in Form",
+      "description": "A rondo declared once with song: the refrain returns between two episodes, and variant turns its primes into real variations (an echo for the second refrain, an octave lift for the third). The bass changes key with each section through bysec, and the drums fill the last bar of every section.",
+      "category": "Form",
+      "tags": [
+        "96 bpm",
+        "G major",
+        "song",
+        "sections",
+        "variant",
+        "bysec"
+      ],
+      "file": "symphonic/rondo-in-form.tartlet",
+      "savedAt": "2026-11-22T12:00:00.000Z"
+    },
+    {
+      "id": "thirty-two-bar-arc",
+      "name": "Thirty-Two Bar Arc",
+      "description": "One song line names a thirty-two bar arc and plays it once. A song-long envelope shapes brightness and loudness, parts are placed by section instead of by bar number, the melody runs twice as fast in the primed swell, and a tempo map slows the last eight bars before the piece stops.",
+      "category": "Shape",
+      "tags": [
+        "84 bpm",
+        "D minor",
+        "song",
+        "env",
+        "tempomap",
+        "once"
+      ],
+      "file": "symphonic/thirty-two-bar-arc.tartlet",
+      "savedAt": "2026-11-22T12:00:00.000Z"
+    },
+    {
+      "id": "verse-and-chorus",
+      "name": "Verse and Chorus",
+      "description": "A one-minute song built from a single song line: verse and chorus repeat with a first and second ending, a bridge turns to F major, the last chorus lifts to E minor and an octave higher, and a tempo map slows the outro before the piece stops.",
+      "category": "Form",
+      "tags": [
+        "100 bpm",
+        "D minor",
+        "song",
+        "repeats",
+        "endings",
+        "bysec",
+        "tempomap"
+      ],
+      "file": "symphonic/verse-and-chorus.tartlet",
+      "savedAt": "2026-11-22T12:00:00.000Z"
+    },
+    {
+      "id": "mirror-subject",
+      "name": "Mirror Subject",
+      "description": "A two-bar subject developed in five sections: stated plainly, inverted, played backwards, sequenced one step higher each bar and broken into fragments, while the bass plays the subject four times slower.",
+      "category": "Motifs",
+      "tags": [
+        "84 bpm",
+        "D minor",
+        "invert",
+        "retro",
+        "sequence"
+      ],
+      "file": "symphonic/mirror-subject.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "round-table",
+      "name": "Round Table",
+      "description": "A round in three voices made by canon, each entering a bar later and an octave higher, over a cello that plays the same tune at half and quarter speed with prolation.",
+      "category": "Imitation",
+      "tags": [
+        "72 bpm",
+        "D major",
+        "canon",
+        "prolation"
+      ],
+      "file": "symphonic/round-table.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "drifting-pianos",
+      "name": "Drifting Pianos",
+      "description": "Phasing after Steve Reich: two pianos play the same twelve-note figure, but phase shifts the second one a twelfth of a bar further each bar, so it walks through every alignment and lines up again after twelve bars.",
+      "category": "Processes",
+      "tags": [
+        "100 bpm",
+        "B minor",
+        "phase",
+        "minimalism"
+      ],
+      "file": "symphonic/drifting-pianos.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "growing-figures",
+      "name": "Growing Figures",
+      "description": "Additive and subtractive processes in the manner of Philip Glass: one eight-note figure grows by a note each bar in one voice and loses a note each bar in the other, so the two breathe against each other.",
+      "category": "Processes",
+      "tags": [
+        "112 bpm",
+        "A minor",
+        "additive",
+        "subtractive"
+      ],
+      "file": "symphonic/growing-figures.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "converging-clocks",
+      "name": "Converging Clocks",
+      "description": "A tempo canon after Conlon Nancarrow: converge plays one figure at speeds 1, 9/8 and 5/4, shifted so all three reach the start of the figure together every eight bars, where a bell rings.",
+      "category": "Processes",
+      "tags": [
+        "90 bpm",
+        "A minor pentatonic",
+        "converge",
+        "tempo canon"
+      ],
+      "file": "symphonic/converging-clocks.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "infinity-series",
+      "name": "Infinity Series",
+      "description": "Every part is a named integer sequence: Nørgård's self-similar infinity series for the melody, the ruler sequence for hat accents, Thue-Morse rims, van der Corput panning, Fibonacci bells modulo five and a bass counting Collatz steps.",
+      "category": "Generators",
+      "tags": [
+        "90 bpm",
+        "E dorian",
+        "ints",
+        "self-similar"
+      ],
+      "file": "symphonic/infinity-series.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "sieve-machine",
+      "name": "Sieve Machine",
+      "description": "Rhythms from number theory: sieves of residue classes after Xenakis, a Sturmian rhythm of five hits in thirteen, clicks on prime steps that thin out over time and a bass that reads the digits of the counting numbers in base five.",
+      "category": "Generators",
+      "tags": [
+        "124 bpm",
+        "C minor",
+        "sieve",
+        "sturm",
+        "prime"
+      ],
+      "file": "symphonic/sieve-machine.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "rewriting-garden",
+      "name": "Rewriting Garden",
+      "description": "Lindenmayer systems: a melody grown by rewriting degrees for six generations, a drum line rewritten from a single kick, and rims on the Fibonacci word.",
+      "category": "Generators",
+      "tags": [
+        "96 bpm",
+        "A minor",
+        "lsys",
+        "Fibonacci word"
+      ],
+      "file": "symphonic/rewriting-garden.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "twelve-tones",
+      "name": "Twelve Tones",
+      "description": "A twelve-tone row and its forms: the upper voice walks through the prime, an inversion, a retrograde and a retrograde inversion, two bars each, while the lower voice plays slower forms of the same row.",
+      "category": "Generators",
+      "tags": [
+        "60 bpm",
+        "row",
+        "rowform",
+        "serial"
+      ],
+      "file": "symphonic/twelve-tones.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "change-ringing",
+      "name": "Change Ringing",
+      "description": "Six bells ring plain hunt, a new row every bar, returning to rounds after twelve bars, while a chime above walks through the orderings of four notes with permute.",
+      "category": "Generators",
+      "tags": [
+        "90 bpm",
+        "F major",
+        "ring",
+        "permute",
+        "bells"
+      ],
+      "file": "symphonic/change-ringing.tartlet",
+      "savedAt": "2026-11-08T12:00:00.000Z"
+    },
+    {
+      "id": "finale-once",
+      "name": "Finale, Once",
+      "description": "A twenty-bar finale that plays once and stops: a motif, its inversion climbing in sequence, then the motif again as a variant. The drums fill the last two bars of the long sections and crash on the final bar, a tempo map broadens the closing bars and the pad fades away at the end.",
+      "category": "Form",
+      "tags": [
+        "104 bpm",
+        "C major",
+        "song",
+        "atEnd",
+        "tempomap",
+        "once"
+      ],
+      "file": "symphonic/finale-once.tartlet",
+      "savedAt": "2026-11-22T12:00:00.000Z"
+    }
+  ]
+}

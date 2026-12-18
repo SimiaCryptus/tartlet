@@ -1,0 +1,6 @@
+setcpm(120/4)
+
+$: note("<c3 eb3 f3 g3>").s("sawtooth").struct("x ~ x x ~ x x ~").lpf(900).release(.08)
+$: s("hh*16").mask("<1 [1 0] 1 [0 1]>").gain(.5)
+$: s("bd").struct("x(3,8)")
+$: s("cp*8").degrade().sometimes(x => x.speed(2)).gain(.5)

@@ -1,0 +1,174 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "binaural",
+  "name": "Binaural Experiments",
+  "description": "Headphone studies that treat the two ears as two instruments: beats that form between the ears, delays that move and widen a sound, phase and noise that spread it around your head, a tune hidden in noise, split spectra, wandering filters and a classic dichotic illusion. Each sketch explains what to listen for and what changes on speakers or in mono. Headphones on, volume low.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "binaural",
+    "headphones",
+    "experiments",
+    "illusions",
+    "spatial"
+  ],
+  "exportedAt": "2026-11-09T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "beat-or-pulse",
+      "name": "Beat or Pulse",
+      "description": "Two bars of a 5 Hz binaural beat, then two bars of plain amplitude pulsing at the same rate. The first only exists on headphones; the second is audible on speakers too. The player asks before playing, as with any steady pulse.",
+      "category": "Beats",
+      "tags": [
+        "5 Hz",
+        "binaural",
+        "isochronic",
+        "comparison",
+        "song"
+      ],
+      "file": "binaural/beat-or-pulse.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "cents-apart",
+      "name": "Cents Apart",
+      "description": "A drone whose ears drift apart in cents, two bars at a time: 2 cents beats slowly, 6 and 12 shimmer, and 30 widens into a chorus. A plain centred sine stays put as a reference.",
+      "category": "Pitch",
+      "tags": [
+        "earsh",
+        "D",
+        "drone",
+        "song"
+      ],
+      "file": "binaural/cents-apart.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "haas-corridor",
+      "name": "Haas Corridor",
+      "description": "Interaural time differences. A pluck swings from side to side on delays under a millisecond, while a pad stays on the leading side and grows wider as its delay rises to 8 and 20 ms.",
+      "category": "Time",
+      "tags": [
+        "itd",
+        "precedence",
+        "E minor",
+        "80 bpm",
+        "song"
+      ],
+      "file": "binaural/haas-corridor.tartlet",
+      "savedAt": "2026-11-09T12:00:00.000Z"
+    },
+    {
+      "id": "inside-the-head",
+      "name": "Inside the Head",
+      "description": "Interaural phase. In phase, the drone sits in the centre of your head; at 90 degrees it loosens; at 180 it spreads diffusely around you. On speakers or in mono, the 180-degree bar nearly vanishes.",
+      "category": "Phase",
+      "tags": [
+        "iphase",
+        "antiphasic",
+        "C",
+        "mono test"
+      ],
+      "file": "binaural/inside-the-head.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "correlation-ladder",
+      "name": "Correlation Ladder",
+      "description": "Pink noise steps down from identical in both ears to almost independent in each. A point in the middle of your head opens into a wide, enveloping wash.",
+      "category": "Correlation",
+      "tags": [
+        "icorr",
+        "noise",
+        "width"
+      ],
+      "file": "binaural/correlation-ladder.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "hidden-melody",
+      "name": "Hidden Melody",
+      "description": "Each ear alone hears only white noise. Together, a faint tune appears between them (Huggins pitch). A quiet sine plays the first phrase every four bars, so you know what to listen for. The effect is faint and differs between listeners.",
+      "category": "Dichotic",
+      "tags": [
+        "dichotic",
+        "Huggins pitch",
+        "noise",
+        "A minor"
+      ],
+      "file": "binaural/hidden-melody.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "split-spectrum",
+      "name": "Split Spectrum",
+      "description": "Spectral fusion. A pad sends alternate partials to each ear and the drums split lows from highs at 900 Hz. Neither ear hears the whole sound; together, and in mono, it sounds complete.",
+      "category": "Spectrum",
+      "tags": [
+        "earsplit",
+        "fusion",
+        "96 bpm",
+        "A minor"
+      ],
+      "file": "binaural/split-spectrum.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "wandering-brightness",
+      "name": "Wandering Brightness",
+      "description": "Nothing is panned, yet the brightness drifts from ear to ear: an arpeggio has a low-pass on each ear alone, sweeping in opposite directions. The pad underneath is thinner in one ear than the other.",
+      "category": "Filtering",
+      "tags": [
+        "lcutoff",
+        "rcutoff",
+        "D dorian",
+        "72 bpm"
+      ],
+      "file": "binaural/wandering-brightness.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "ear-hops",
+      "name": "Ear Hops",
+      "description": "Bells lean to the right with a level difference between the ears, and a patterned ear swap flips some of them to the left, so the melody hops between your ears.",
+      "category": "Level",
+      "tags": [
+        "ild",
+        "earswap",
+        "C major",
+        "90 bpm"
+      ],
+      "file": "binaural/ear-hops.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "scale-illusion",
+      "name": "Scale Illusion",
+      "description": "Diana Deutsch's scale illusion. A rising and a falling C major scale are played together, alternating ears on every note. Each ear's part jumps around, but many listeners hear smooth lines regroup by pitch instead.",
+      "category": "Illusions",
+      "tags": [
+        "dichotic",
+        "illusion",
+        "C major",
+        "pan"
+      ],
+      "file": "binaural/scale-illusion.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    },
+    {
+      "id": "slow-rotation",
+      "name": "Slow Rotation",
+      "description": "The phase between the ears turns continuously, once every four seconds, then every two, then once and twice a second. The drone seems to roll around inside your head, staying below the rates that trigger a pulse warning.",
+      "category": "Phase",
+      "tags": [
+        "irate",
+        "E",
+        "drone"
+      ],
+      "file": "binaural/slow-rotation.tartlet",
+      "savedAt": "2026-11-02T12:00:00.000Z"
+    }
+  ]
+}

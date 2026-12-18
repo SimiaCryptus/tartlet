@@ -109,7 +109,7 @@ Host-supplied WAV sample banks are indexed by a manifest validated as untrusted 
 
 ### 3.3 Album Catalog JSON
 
-The playground bundles and mounts collections of sketches as JSON albums containing `id`, `name`, `description`, `author`, `license`, and `sketches[]` (`name`, `source`, optional `seed`, `description`, `category`, `tags`, `rating`, `comment`).
+The playground bundles and mounts collections of sketches as JSON albums (stored under `albums/` at the repository root) containing `id`, `name`, `description`, `author`, `license`, and `sketches[]` (`name`, inline `source` or external relative `file` pointing to a dedicated `.tartlet` file, optional `seed`, `description`, `category`, `tags`, `rating`, `comment`).
 
 ---
 

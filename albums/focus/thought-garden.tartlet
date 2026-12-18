@@ -1,0 +1,21 @@
+setcpm(72/4)
+song("ground@4 alone@8 talk@24 talk'@24 pause@8 talk''@16 coda@8", "once")
+tempomap("0:18 84:18 92:14")
+
+// Two hands improvise from the same scale, each with its own seed.
+// Every primed section is a freshly seeded conversation.
+right: n(irand(10).segment(8)).scale("E:minor pentatonic").transpose(12)
+  .degradeBy(.55).seed("think-1")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(1).sustain(.05).release(1.2)
+  .pan(.6).room(.6).size(.8).gain(.26)
+  .sections("talk coda")
+left: n(irand(5).segment(2)).scale("E:minor pentatonic").transpose(-12)
+  .degradeBy(.3).seed("think-2")
+  .s("triangle").timbre("soft")
+  .attack(.005).decay(1.5).sustain(.1).release(1.5)
+  .pan(.4).room(.6).size(.8).gain(.24)
+  .exceptSections("ground")
+
+// A soft held fifth keeps the key
+drone: note("[e2,b2]").slow(8).s("sine").attack(3).sustain(1).release(4).gain(.15)

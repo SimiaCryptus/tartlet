@@ -1,0 +1,9 @@
+setcpm(96/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const phrase = note("<[g3 g3 c4 g3] [g3 g3 c4 g3] [a3 g3 e3 ~] [a3 g3 e3 ~]>")
+const shout = (x) => x.s("voice").syl("hey ho let go").voicetype("tenor").effort(1).release(.2)
+
+preset: phrase.shout().body("megaphone").mask("<1 0>").gain(.3)
+rendered: phrase.shout().cavity("tube").cavsize(.4).cavratio(.4).material("metal").mask("<0 1>").gain(.3)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

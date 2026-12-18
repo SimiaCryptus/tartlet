@@ -1,0 +1,21 @@
+setcpm(120/4)
+
+// The patch: a saw pushed into a tube curve and out of a combo cabinet
+const overdrive = (x) => x.s("sawtooth").curve("tube").drive(14).bias(.1)
+  .attack(.003).decay(.3).sustain(.5).release(.1).lpf(3400).cab("combo").room(.25)
+
+// The band vamps on E minor and A, politely, then fades out over bars 9 to 16 and goes home
+drums: s("bd ~ sd ~ bd bd sd ~, hh*8").gain(.45).fadeout(8, 8)
+bass: note("<e2 e2 a1 a1>").struct("x ~ x x ~ x x ~").s("sawtooth").lpf(600)
+  .decay(.2).sustain(.4).release(.1).gain(.4).fadeout(8, 8)
+rhythm: note("<[e3,b3,e4] [e3,b3,e4] [a2,e3,a3] [a2,e3,a3]>").struct("x ~ ~ x ~ ~ x ~")
+  .overdrive().gain(.14).fadeout(8, 8)
+
+// The solo: seeded noodling with ratchets, and a whammy-bar dive at the end of every fourth bar
+// It does not notice that the band has left
+solo: n(irand(12).segment(16)).scale("E:minor pentatonic").transpose(12)
+  .sometimesBy(.3, x => x.ply(2)).lastOf(4, x => x.penv(-12).pdecay(.4))
+  .mono(1).glide(.02).overdrive().seed("noodle").gain(.18)
+
+// The audience claps politely at first, and leaves with the band
+crowd: s("crowd").slow(4).intensity(.3).gain(.1).fadeout(8, 8)

@@ -1,0 +1,21 @@
+setcpm(84/4)
+
+// sequence(1, 8) raises everything one degree more each bar, for eight floors, then back to the lobby
+muzak: n("<[0 ~ 2 4] [5 4 2 ~]>").sequence(1, 8).scale("C:major").transpose(12)
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1).attack(.05).sustain(.6).release(.3)
+  .room(.4).gain(.22)
+
+// The floor ding climbs with it
+ding: n("[2 0] ~ ~ ~").sequence(1, 8).scale("C:major").transpose(24)
+  .s("sine").fm(2).fmh(2.76).decay(1).sustain(0).release(1).gain(.12)
+
+// Polite bossa comping, also climbing
+keys: n("[0,2,4,6]").struct("~ ~ x ~ x ~ ~ x").sequence(1, 8).scale("C:major")
+  .s("triangle").timbre("soft").decay(.3).sustain(0).release(.3).pan(.4).gain(.18)
+
+// The band panics on the top floor: the last bar of every eight plays twice as fast
+drums: s("rim ~ ~ rim ~ ~ rim ~, hh*8").lastOf(8, x => x.hurry(2)).gain(.3)
+
+// The machinery: a hum in the shaft and the cable creaking now and then
+shaft: s("engine").slow(8).lpf(300).gain(.1)
+cable: s("~ ~ ~ creak").mask("<0 0 1 0 0 1 0 0>").elevation(60).distance(3).gain(.12)

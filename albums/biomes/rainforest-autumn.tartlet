@@ -1,0 +1,22 @@
+setcpm(112/4)
+song("dusk@4 marimba@8 groove@16 howl@4 groove'@8 night@4", "once")
+tempomap("0:28 40:28 44:22")
+
+// Insects, a toucan, and howler monkeys calling across the treetops
+insects: s("insect").slow(2).azimuth(-80).distance(3).gain(.12)
+toucan: s("bird").slow(3).azimuth(50).elevation(30).distance(5).gain(.2)
+  .sections("dusk marimba groove")
+howlers: note("<~ [a2@2 e3@6] ~ ~>").s("aah").attack(.3).release(1).distance(8).room(.7).gain(.18)
+  .sections("dusk howl night")
+
+// A playful marimba: Am, Am, Dm, G
+marimba: note("[a3 ~ c4 e4] [~ g4 e4 ~] [d4 ~ c4 a3] [~ e4 ~ g4]").add("<0 0 5 -2>")
+  .s("sine").fm(.6).fmh(4).decay(.3).sustain(0).pan(.35).room(.3).gain(.24)
+  .exceptSections("dusk night")
+
+// Hand drums and shakers, and a bouncing bass
+perc: s("lt rim [~ lt] rim, hh*8?0.4").sometimesBy(.2, x => x.ply(2)).room(.3).gain(.38)
+  .sections("groove howl").atEnd(1, x => x.ply(2))
+bass: note("<a1 a1 d2 g1>").struct("x ~ x ~ ~ x ~ x")
+  .s("sawtooth").lpf(700).lpq(3).decay(.2).sustain(.3).release(.1).gain(.4)
+  .sections("groove")

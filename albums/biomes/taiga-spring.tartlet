@@ -1,0 +1,25 @@
+setcpm(84/4)
+song("melt@4 woods@8 (tune@8 1.turn@2 2.home@2)*2 woods'@4 coda@4", "once")
+tempomap("0:21 36:21 40:17")
+
+// The stream runs high with snowmelt
+stream: s("stream").slow(4).azimuth(-40).distance(3).gain(.22)
+
+// A woodpecker drumming somewhere in the pines
+woodpecker: s("rim*8 ~ ~ ~").mask("<1 0 0 1 0 0 0 0>").speed(2).lpf(3000).azimuth(70).distance(6).gain(.2)
+  .sections("woods")
+
+// A cuckoo: the falling third of spring
+cuckoo: note("<[~ ~ e5 c5] ~ ~ ~>").s("sine").timbre("hollow")
+  .attack(.02).decay(.3).sustain(.2).release(.3).distance(5).room(.5).gain(.2)
+  .exceptSections("melt")
+
+// A fiddle tune for the returning light, over a picked guitar
+fiddle: note("<[g4 b4 d5 b4] [c5 b4 a4 g4] [a4 b4 c5 d5] [b4@2 a4 g4]>")
+  .s("sawtooth").timbre("reed").lpf(2800).vib(5.5).vibdepth(.1)
+  .attack(.03).decay(.2).sustain(.5).release(.2).room(.4).gain(.2)
+  .sections("tune turn home")
+guitar: note("<[g2,d3,g3,b3] [c3,e3,g3] [d3,a3,d4,f#4] [g2,d3,g3,b3]>")
+  .struct("x ~ x x ~ x x ~")
+  .s("triangle").timbre("soft").decay(.4).sustain(0).release(.3).pan(.4).gain(.22)
+  .exceptSections("melt coda").atEnd(1, x => x.ply(2))

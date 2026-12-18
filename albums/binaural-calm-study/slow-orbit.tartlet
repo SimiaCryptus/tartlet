@@ -1,0 +1,28 @@
+setcpm(44/4)
+
+// About five minutes: the drone orbits, stills, orbits again and settles
+song("intro@8 orbit@16 still@8 orbit'@16 outro@8", "once")
+// Steady, then slowing over the last eight bars
+tempomap("0:11 48:11 56:8")
+
+// A low fifth, named once
+const hum = note("[e2,b2]").s("sine").attack(2).sustain(1).release(2).gain(.2)
+
+// irate turns the drone's phase between the ears, in turns per second
+// All rates stay below 3 Hz, so no pulse warning is needed
+drone: hum.irate("<.2 .4 .8 .4>").sections("orbit")
+
+// In the intro, the still middle and the outro it turns only once every five seconds
+calm: hum.irate(.2).sections("intro still outro")
+
+// A hushed choir on slow chords: Em, C, Am, B
+choir: note("<[e3,g3,b3] [c3,e3,g3] [a2,c3,e3] [b2,d#3,f#3]>").slow(2)
+  .s("choir").syl("<oo ah oo oh>").attack(3).release(4).space("hall").gain(.18)
+
+// Glass notes circling your head once every sixteen bars, a little above
+// The second orbit is primed, so its notes are drawn afresh
+glass: n(irand(6).segment(4)).scale("E:minor pentatonic").transpose(24)
+  .degradeBy(.6).seed("orbit")
+  .s("triangle").timbre("glass").decay(1).sustain(0).release(2)
+  .azimuth(saw.range(-180, 180).slow(16)).elevation(20).distance(3).posglide(.5)
+  .room(.6).gain(.08).sections("orbit")

@@ -1,0 +1,31 @@
+setcpm(118/4)
+song("intro@4 groove@8 build@8 stride@16 stride'@8 outro@4", "once")
+
+// Four-on-the-floor kick carries the whole warm-up
+kick: s("bd*4").shape(.15).gain(bysec("intro:.55 outro:.6 *:.75"))
+
+// Hats and claps join with the groove, with a clap fill at the end of each section
+drums: stack(
+  s("[~ oh]*4").gain(.3),
+  s("~ cp ~ cp").room(.25).gain(.45).atEnd(1, x => x.ply(2)),
+  s("hh*16").hpf(7000).gain("[.15 .3]*8")
+).exceptSections("intro outro")
+
+// Bouncy Dorian bassline, brightening as the warm-up progresses
+bass: note("<[d2 ~ d2 a1 ~ d2 f2 g2] [c2 ~ c2 g1 ~ c2 e2 f2]>")
+  .s("sawtooth").lpf(bysec("groove:600 build:800 *:1000")).lpenv(2).lpdecay(.12)
+  .decay(.2).sustain(.3).release(.08).gain(.5)
+  .exceptSections("intro")
+
+// Warm chord stabs opening up through every section, one arc over the piece
+chords: note("<[d3,f3,a3,c4] [g3,b3,d4,f4] [e3,g3,b3,d4] [a3,c4,e4,g4]>")
+  .struct("x ~ ~ x ~ ~ x ~")
+  .s("sawtooth").unison(3).detune(.2)
+  .lpf(env("900 2600", "section")).decay(.3).sustain(.2).release(.2)
+  .room(.4).gain(env(".12 .26@4 .1", "song"))
+
+// Bright rising arpeggio, doubling up for the final stride
+arp: n("0 2 4 6 7 6 4 2").scale("D:dorian").transpose(12)
+  .s("triangle").timbre("bright").decay(.12).sustain(0)
+  .delay(.3).delaytime(3/16).pan(sine.slow(4)).gain(.22)
+  .sections("build stride").variant(x => x.ply(2))

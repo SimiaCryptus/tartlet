@@ -1,0 +1,30 @@
+setcpm(136/8)
+
+// One cycle is two bars. The guitar alone, the tune, a bridge, the tune again and a final chord
+song("intro@2 tune@8 bridge@8 tune'@8 last@1", "once")
+tempomap("0:17 25:17 27:11")
+
+// The clave on the rim, a brushed shaker and a soft surdo kick
+perc: stack(
+  s("rim ~ ~ rim ~ ~ rim ~ ~ ~ rim ~ ~ rim ~ ~").gain(.4),
+  s("hh*16").hpf(6000).gain(saw.range(.1, .24).fast(8)),
+  s("bd ~ ~ bd bd ~ ~ bd bd ~ ~ bd bd ~ ~ bd").lpf(260).gain(.5)
+).exceptSections("intro")
+
+// earsh raises the right ear and lowers the left by half the value each: Cmaj7, Am7, Dm7, G7
+// The room opens in the bridge, and the last chord rings a little louder
+guitar: note("<[e3,g3,b3,d4] [e3,g3,c4,e4] [f3,a3,c4,e4] [f3,b3,d4,e4]>")
+  .struct("~ ~ x ~ x ~ ~ x ~ ~ x ~ x ~ ~ x")
+  .s("triangle").timbre("soft").earsh("<2 6 12 30>")
+  .attack(.003).decay(.35).sustain(0).release(.3).lpf(2400)
+  .room(bysec("bridge:.6 *:.35")).gain(bysec("last:.32 *:.28"))
+
+// Upright bass on the dotted quarter
+bass: note("<[c2@3 g1]*4 [a1@3 e2]*4 [d2@3 a1]*4 [g1@3 d2]*4>")
+  .s("sine").shape(.15).decay(.4).sustain(.3).release(.15).gain(.55).exceptSections("intro")
+
+// A breathy flute in the middle; it rests in the bridge and comes back an octave lower
+flute: note("<[g5@2 e5 d5 b4@3 ~] [c5@2 b4 a4 e5@3 ~] [f5@3 e5 c5@2 a4 c5] [d5@2 b4 g4 f4@3 ~]>")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.12).attack(.05).sustain(.6).release(.4)
+  .delay(.3).delaytime(3/16).room(.5).gain(.28)
+  .sections("tune").variant(x => x.add(-12).vibdepth(.08))

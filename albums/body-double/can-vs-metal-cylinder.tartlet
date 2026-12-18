@@ -1,0 +1,8 @@
+setcpm(100/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const kit = s("<[cp rim hh rim] [cp rim hh rim] [rim cp [rim rim] hh] [rim cp [rim rim] hh]>")
+
+preset: kit.body("can").mask("<1 0>").gain(.4)
+rendered: kit.cavity("cylinder").cavsize(.32).cavratio(.6).material("metal").cavhole(.5).mask("<0 1>").gain(.4)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

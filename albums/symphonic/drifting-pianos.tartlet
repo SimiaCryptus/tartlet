@@ -1,0 +1,15 @@
+setcpm(100/4)
+
+// One twelve-note figure for both pianos
+const figure = note("e4 f#4 b4 c#5 d5 f#4 e4 c#5 b4 f#4 d5 c#5")
+const keys = (x) => x.s("triangle").timbre("bright").attack(.002).decay(.2).sustain(0).release(.2)
+
+// The first piano holds still
+still: figure.keys().pan(.25).gain(.24)
+
+// phase delays bar c by c twelfths of a bar, wrapped within the bar:
+// the second piano slips one note each bar and meets the first again every twelve
+drift: figure.phase(1/12).keys().pan(.75).gain(.24)
+
+// A marimba keeps the low notes
+marimba: note("b2 ~ e3 ~ f#3 ~").s("sine").fm(.6).fmh(4).decay(.35).sustain(0).room(.3).gain(.26)

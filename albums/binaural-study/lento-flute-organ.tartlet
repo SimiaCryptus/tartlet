@@ -1,0 +1,29 @@
+setcpm(56/4)
+
+// The organ alone, the flute three times (an octave higher in the middle), then a last chord
+song("intro@4 lento@8 lento'@8 lento@8 coda@4", "once")
+// Steady, then a ritardando over the last four bars
+tempomap("0:14 28:14 32:10")
+
+// irate turns the phase between the ears, in turns per second, like a very slow rotating speaker
+// All rates stay below 3 Hz, so no pulse warning is needed: Eb, Cm, Ab, Bb
+organ: note("<[eb3,g3,bb3] [c3,eb3,g3] [ab2,c3,eb3] [bb2,d3,f3]>")
+  .s("sawtooth").timbre("organ").irate("<.2 .4 .8 .4>")
+  .lpf(1200).attack(.5).sustain(.9).release(1).space("church").gain(.14)
+  .exceptSections("coda")
+
+// The flute, the same in both ears
+flute: note("<[g4@3 bb4] [c5@2 bb4 g4] [ab4@3 c5] [bb4@4] [eb5@3 d5] [c5@2 g4@2] [c5 bb4 ab4 c5] [bb4@2 d4@2]>")
+  .s("sine").timbre("hollow").vib(5).vibdepth(.1)
+  .attack(.08).sustain(.7).release(.6).room(.5).gain(.22)
+  .sections("lento").variant(x => x.add(12).gain(.15))
+
+// The pedal walks the roots, centred
+pedal: note("<eb2 c2 ab1 bb1>").s("sawtooth").timbre("organ").lpf(450)
+  .attack(.3).sustain(.8).release(1).space("church").gain(.2)
+  .exceptSections("coda")
+
+// The last Eb chord, pedal included, turns once every ten seconds as it fades
+final: note("[eb2,eb3,g3,bb3]").slow(4).s("sawtooth").timbre("organ").irate(.1)
+  .lpf(1000).attack(.5).sustain(.9).release(3).space("church").gain(.15)
+  .sections("coda")

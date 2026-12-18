@@ -1,0 +1,24 @@
+setcpm(84/4)
+
+// The patch: a reedy saw through an o vowel, with far too much vibrato and far too much glide
+const sax = (x) => x.s("sawtooth").timbre("reed").vowel("o").mono(1).glide(.12)
+  .vib(5).vibdepth(.4).attack(.05).sustain(.7).release(.4).lpf(2200).room(.5)
+
+// Every phrase ends with an unnecessary run up the scale, to show that it can
+lead: note("<[e5@3 d5 b4@4] [c5@2 d5@2 e5@4] [g5@3 e5 d5@2 b4@2] [a4 b4 c5 d5 e5 g5 a5 b5]>")
+  .sax().gain(.22)
+
+// Rhodes chords so major-seventh they are basically lying down: Cmaj9, Am9, Fmaj9, G13
+keys: note("<[e3,g3,b3,d4] [c3,e3,g3,b3] [a3,c4,e4,g4] [f3,a3,b3,e4]>").struct("x ~ ~ [~ x] ~ ~ x ~")
+  .s("sine").fm(1.1).fmh(2).trem(4).tremdepth(.25)
+  .decay(1).sustain(.3).release(.8).lpf(2400).room(.4).gain(.24)
+
+// A fretless bass that slides into every note, and a snare drowning in reverb
+bass: note("<[c2@3 g1] [a1@3 e2] [f1@3 c2] [g1@3 d2]>").s("sine").mono(2).glide(.1).shape(.1)
+  .decay(.6).sustain(.4).release(.3).gain(.4)
+drums: s("bd ~ ~ bd, ~ sd ~ sd, [~ hh]*4").room(.7).size(.9).gain(.32)
+
+// A wind chime on every downbeat, for no reason at all
+chime: n(irand(8).segment(1)).scale("C:major pentatonic").transpose(24)
+  .s("sine").fm(3).fmh(2.76).decay(2).sustain(0).release(2)
+  .pan(rand).seed("chime").room(.6).gain(.08)

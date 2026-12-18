@@ -1,0 +1,29 @@
+setcpm(96/4)
+
+// The whole piece, played once: the march, the turn, your own time, and settling
+song("march@4 turning@8 own@20 settling@4", "once")
+tempomap("0:24 32:24 36:18")
+
+// The march you kept step to: centred, square and loud, fading out over bars 4 to 12
+// It plays only in the first two sections and never comes back
+march: s("bd ~ bd ~, ~ sd ~ sd, hh*8").gain(.4).fadeout(8, 4).sections("march turning")
+drill: note("<c2 g1>").struct("x ~ x ~").s("sawtooth").lpf(600)
+  .decay(.2).sustain(.3).release(.1).gain(.3).fadeout(8, 4).sections("march turning")
+
+// Your own rhythm grows from nothing: hand drums placed around you, seeded but free
+hands: s("lt*8?0.45, rim*16?0.3").azimuth(rand.range(-150, 150)).distance(2)
+  .seed("own-time").room(.3).gain(.3).fadein(12)
+
+// Under about 0.7 ms a delay between the ears moves a sound sideways: the kalimba sways
+kalimba: n(irand(6).segment(8)).scale("C:major pentatonic").transpose(12)
+  .degradeBy(.4).seed("sway")
+  .s("sine").fm(.8).fmh(5.4).decay(.8).sustain(0).release(.8)
+  .itd(sine.range(-.6, .6).slow(4)).room(.4).gain(.2).fadein(8)
+
+// A low pulse that never marches: one soft note per bar, centred
+root: note("<c2 a1 f1 g1>").s("sine").attack(.3).sustain(.7).release(1).gain(.28)
+  .exceptSections("settling")
+
+// Settling: one low C held through the last four bars
+home: note("[c2,g2]").slow(4).s("sine").attack(.5).sustain(.8).release(4).gain(.24)
+  .sections("settling")

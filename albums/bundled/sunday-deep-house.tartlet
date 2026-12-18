@@ -1,0 +1,30 @@
+setcpm(122/4)
+song("intro@16 groove@32 breakdown@16 drop@32 outro@16", "once")
+
+// Kit: kick, off-beat open hat, clap and ticking sixteenths
+kick: s("bd*4").gain(.8).exceptSections("breakdown")
+ohat: s("[~ oh]*4").gain(.35).exceptSections("intro breakdown")
+// The clap rolls into the next section
+clap: s("~ cp ~ cp").room(.3).gain(.5)
+  .atEnd(1, x => x.ply(4))
+  .exceptSections("intro outro")
+ticks: s("hh*16").hpf(8000).gain(perlin.range(.08, .25))
+
+// Dorian stabs, Cm9 to F9, through a filter that opens across each section
+stabs: note("<[c3,eb3,g3,bb3,d4] [eb3,g3,a3,c4,f4]>")
+  .struct("~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ x ~ ~")
+  .s("sawtooth").lpf(env("600 2200", "section")).lpq(4)
+  .decay(.25).sustain(0).release(.2)
+  .delay(.3).delaytime(3/16).delayfeedback(.35).room(.4).gain(.28)
+  .exceptSections("intro")
+
+// Warm sub bass
+bass: note("<[c2 ~ ~ c2 ~ ~ bb1 ~] [f1 ~ ~ f1 ~ ~ eb2 ~]>")
+  .s("sine").shape(.2).decay(.3).sustain(.5).release(.1).gain(.6)
+  .exceptSections("breakdown")
+
+// A vocal 'ooh' answering the chords, from the breakdown on
+vox: note("<[~ g4 ~ ~ bb4 ~ ~ ~] [~ a4 ~ ~ c5 ~ ~ ~]>")
+  .s("ooh").attack(.05).release(.6)
+  .delay(.4).delaytime(3/8).room(.5).gain(.28)
+  .sections("breakdown drop")

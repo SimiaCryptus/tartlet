@@ -1,0 +1,24 @@
+setcpm(66/4)
+song("overture@2 aria@8 duet@8 aria'@8 coda@4", "once")
+
+// The diva sings from straight ahead: mi_a_u glides across three vowels in one note
+// In the second aria she scoops harder and wobbles more
+diva: note("<[g4@3 c5] [e5@2 d5 c5] [a5@4] [g5@2 ~@2]>")
+  .s("voice").syl("mi_a_u").voicetype("soprano").scoop(-7).jitter(.5)
+  .mono(1).vglide(.15).attack(.1).release(.8).distance(1.5).space("hall").gain(.3)
+  .sections("aria duet coda").variant(x => x.scoop(-12).jitter(1))
+
+// The tomcat prowls in a slow circle around your head, once every four bars, from the duet on
+tom: note("<~ [c3@2 g2@2] ~ [eb3@3 c3]>").s("voice").syl("ma_o").voicetype("tenor").fry(.6)
+  .mono(2).vglide(.2).release(.6)
+  .azimuth(saw.range(-180, 180).slow(4)).distance(2.5).posglide(.4).gain(.26)
+  .sections("duet coda")
+
+// Pizzicato with its lows in one ear and its highs in the other, inside a violin body
+pizz: note("<[c3 e3 g3 e3] [f3 a3 c4 a3] [d3 f3 a3 f3] [g3 b3 d4 b3]>").s("triangle").timbre("bright")
+  .earsplit("bands").splitfreq(600).decay(.15).sustain(0).body("violin").bodymix(.3).room(.4).gain(.2)
+  .exceptSections("overture").atEnd(1, x => x.ply(2))
+
+// The purr: the ears in opposite phase, so it hangs diffusely all around your head
+purr: note("c1").slow(4).s("sawtooth").lpf(200).trem(25).tremdepth(.8).iphase(180)
+  .attack(1).sustain(1).release(1).gain(bysec("overture:.06 coda:.08 *:.12"))

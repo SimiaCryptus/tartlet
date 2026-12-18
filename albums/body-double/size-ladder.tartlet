@@ -1,0 +1,11 @@
+setcpm(90/4)
+song("small@2 medium@2 large@2")
+
+// One two-bar section per size. Odd bars: the body preset. Even bars: the rendered cavity at a matching size
+const phrase = note("e3 g3 b3 e4 b3 g3")
+const pluck = (x) => x.s("triangle").attack(.002).decay(.4).sustain(0).release(.3)
+
+preset: phrase.pluck().body("guitar").bodysize(bysec("small:.5 medium:1 large:2")).mask("<1 0>").gain(.4)
+rendered: phrase.pluck().cavity("box").cavsize(bysec("small:.225 medium:.45 large:.9")).material("spruce").cavhole(.3)
+  .mask("<0 1>").gain(.4)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

@@ -1,0 +1,23 @@
+setcpm(84/4)
+
+// A function names the koto's touch once; the decay d has a default
+const koto = (x, d = .6) => x.s("triangle").timbre("bright").attack(.002).decay(d).sustain(0).release(d)
+// A builder makes a whole phrase from a starting degree
+const phrase = (start) => n(run(5).add(start)).scale("D:hirajoshi").transpose(12)
+
+// Rising and falling through five notes of the hirajoshi scale
+pluck: phrase(0).palindrome().koto().pan(.35).room(.5).gain(.3)
+// A second koto answers two degrees higher, now and then an octave up
+answer: phrase(2).late(1/8).koto(1.2).rarely(x => x.octave(1)).seed("koi")
+  .pan(.65).delay(.3).delaytime(3/8).room(.5).gain(.18)
+
+// A shakuhachi drifts above in long, overlapping breaths
+flute: n("<4 [5@3 3] 2 ~ 6 [5@3 4] 3 ~>").scale("D:hirajoshi").transpose(12)
+  .s("sine").timbre("hollow").mono(1).glide(.15).vib(4.5).vibdepth(.25)
+  .attack(.3).sustain(.7).release(1).legato(1.2).room(.8).gain(.24)
+
+// Water, a low fifth and a temple bell every eight bars
+stream: s("stream").slow(4).azimuth(-40).distance(3).gain(.2)
+drone: note("[d2,a2]").slow(4).s("sine").attack(2).sustain(1).release(3).gain(.18)
+bell: note("<d3 ~ ~ ~ ~ ~ ~ ~>").s("sine").fm(3).fmh(2.76)
+  .decay(4).sustain(0).release(4).space("hall").gain(.18)

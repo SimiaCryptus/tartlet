@@ -1,0 +1,9 @@
+setcpm(88/4)
+
+// Odd bars: the body preset. Even bars: the rendered cavity proposed to replace it
+const chords = note("<[c3,e3,g3] [c3,e3,g3] [a2,c3,e3] [a2,c3,e3]>").struct("x ~ x x")
+const keys = (x) => x.s("sawtooth").decay(.3).sustain(.2).release(.2).lpf(3000)
+
+preset: chords.keys().body("radio").mask("<1 0>").gain(.22)
+rendered: chords.keys().cavity("box").cavsize(.3).cavratio(.6).material("wood").cavhole(.5).mask("<0 1>").gain(.22)
+marker: s("<[click ~ ~ ~] [click click ~ ~]>").hpf(3000).gain(.08)

@@ -1,0 +1,18 @@
+setcpm(40/4)
+
+// The god of sleep in his cave: a 2 Hz binaural drone, below the 3-30 Hz warning range
+drone: note("<f1 f1 db1 eb1>").slow(4).s("sine").binaural(2)
+  .attack(4).sustain(1).release(6).gain(.3)
+
+// Poppies: a warm pad that barely moves
+pad: note("<[f2,c3,ab3,eb4] [db2,ab2,f3,c4]>").slow(8).s("sawtooth").unison(4).detune(.3)
+  .attack(6).release(8).lpf(600).room(.8).size(.95).gain(.1)
+
+// The river of forgetting
+lethe: s("stream").slow(8).lpf(1200).distance(5).gain(.16)
+
+// Dreams drifting past: Morpheus, Phobetor and Phantasos
+dreams: n(irand(6).segment(4)).scale("F:minor pentatonic").transpose(12)
+  .degradeBy(.7).seed("hypnos")
+  .s("triangle").timbre("glass").decay(1.5).sustain(0).release(2)
+  .pan(rand).delay(.4).delaytime(3/8).delayfeedback(.45).room(.7).gain(.12)

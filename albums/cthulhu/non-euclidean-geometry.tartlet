@@ -1,0 +1,25 @@
+setcpm(110/4)
+
+// One figure at three speeds, shifted so all three reach the start together every eight bars
+// Each note comes from a random place in front of and beside you
+figure: n("0 1 4 3 6 5 1 0").scale("C:phrygian dominant").transpose(12)
+  .converge(8, 1, 9/8, 5/4)
+  .s("triangle").timbre("glass").decay(.2).sustain(0)
+  .azimuth(rand.range(-150, 150)).distance(2).seed("angles").room(.4).gain(.1)
+
+// The van der Corput sequence spreads the hats evenly all the way around your head
+hats: s("hh*16").hpf(7000).azimuth(ints("vdc", 16).range(-180, 180)).distance(1.5).gain(.2)
+
+// A kick from a sieve of residue classes, kept in the middle
+kick: s("bd").struct(sieve("3@0 | 5@2", 16)).shape(.2).gain(.6)
+
+// A second drummer on your right, slipping a sixteenth further every bar
+rims: s("rim ~ rim rim ~ rim ~ ~").phase(1/16).azimuth(90).distance(2).gain(.22)
+
+// The room tilts: under about 0.7 ms a delay between the ears leans the drone left, then right
+masonry: note("[c2,gb2]").s("sawtooth").itd(sine.range(-.6, .6).slow(8)).lpf(600)
+  .attack(1).sustain(1).release(1).gain(.16)
+
+// A centred bass
+bass: note("<c2 db2 c2 b1>").struct("x ~ ~ x ~ ~ x ~").s("sine").shape(.2)
+  .decay(.3).sustain(.4).release(.1).gain(.4)

@@ -1,0 +1,20 @@
+setcpm(118/4)
+
+// Open-source cat recordings (see ./clips/open/CREDITS.md)
+importClip("kitten", "./clips/open/kitten.wav", "a4")
+importClip("cornish", "./clips/open/cornish-rex.wav", "e4")
+importClip("pleading", "./clips/open/pleading-cat.wav", "a3")
+importClip("purr", "./clips/open/cat-purr.wav", "a2")
+importClip("hiss", "./clips/open/cat-hiss.wav")
+
+// Gated 80s drums with Cat Hiss snare wash
+drums: s("bd ~ bd ~, ~ [sd,hiss] ~ [sd,hiss], hh*8").room(.35).gain(.8)
+
+// Driving 8th-note Purr bass
+bass: note("<a2*8 f2*8 c2*8 g2*8>").s("purr").lpf(1200).gain(.75)
+
+// Shimmering Kitten & Cornish Rex 16th-note arpeggio
+arp: n("0 2 4 7 4 2 0 4").scale("A4:minor").s("<kitten cornish>").delay(.3).delaytime(3/16).room(.4).gain(.65)
+
+// Lush Pleading Cat synthwave pad
+pad: note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>").s("pleading").lpf(1800).room(.65).gain(.5)

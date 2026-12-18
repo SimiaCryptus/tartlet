@@ -1,0 +1,31 @@
+setcpm(168/4)
+
+// The head, three solo choruses with new draws each time, the head again and a tag
+song("intro@4 head@8 solo@16 solo'@16 solo''@8 head'@8 tag@4", "once")
+tempomap("0:42 60:42 64:30")
+
+// A fast, centred kit with a fill into every section
+drums: stack(
+  s("rd [rd@2 rd] rd [rd@2 rd]").gain(.24),
+  s("~ hh ~ hh").gain(.22),
+  s("bd ~ ~ ~ ~ ~ ~ ~, ~ ~ ~ sd?0.3 ~ ~ ~ ~").seed("bop").gain(.3)
+).exceptSections("intro").atEnd(1, x => x.ply(2))
+
+// A low-pass on each ear alone, sweeping in opposite directions every four bars
+// The level stays put; only the brightness wanders: Gm7, C7, Fmaj7, D7
+const bright = x => x.s("sawtooth").lpq(4)
+  .lcutoff(saw.range(400, 4000).slow(4)).rcutoff(isaw.range(400, 4000).slow(4))
+  .decay(.15).sustain(.3).release(.05).swing(4).gain(.18)
+line: bright(n("0 2 4 6 7 5 4 3").add("<1 4 0 5>").scale("F:major").transpose(12))
+  .sections("head tag")
+
+// The solo choruses: a busier line with a few notes left out
+solo: bright(n("0 [2 3] 4 6 [7 9] 8 [6 4] 2").add("<1 4 0 5>").scale("F:major").transpose(12)
+  .degradeBy(.15).seed("chorus")).sections("solo")
+
+// A high-pass on the right ear only: the comping sounds fuller on the left
+comp: note("<[f3,a3,bb3,d4] [e3,g3,bb3,d4] [e3,a3,c4,d4] [f#3,a3,c4,eb4]>").struct("~ [~@2 x] ~ x")
+  .s("triangle").rhcutoff(1200).decay(.4).sustain(.2).release(.3).room(.3).gain(.2)
+
+bass: note("<[g1 bb1 d2 f2] [c2 e2 g2 bb2] [f1 a1 c2 e2] [d2 f#2 a2 c3]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).gain(.46)

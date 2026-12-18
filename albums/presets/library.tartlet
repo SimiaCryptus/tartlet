@@ -1,0 +1,11 @@
+setcpm(112/4)
+// superimpose layers a transformed copy; echo adds fading repeats
+$: n("0 2 4 7").scale("C:minor").s("triangle").superimpose(x => x.add(12).gain(.4)).echo(3, 1/8, .5).release(.1)
+// swing delays every second eighth note; often and rarely make seeded choices
+$: s("hh*8").swing(4).often(x => x.gain(.6))
+$: s("bd sd [~ bd] sd").rarely(x => x.ply(2))
+// chunk hurries a moving quarter of each cycle
+$: s("rim*4").chunk(4, x => x.hurry(2)).gain(.5)
+// run counts up; segment turns smooth noise into steps
+$: n(run(8)).scale("C:minor pentatonic").s("square").palindrome().gain(.25).release(.05)
+$: note("c2*8").s("sawtooth").lpf(perlin.range(300, 2000).segment(8)).release(.1)

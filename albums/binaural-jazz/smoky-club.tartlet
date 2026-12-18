@@ -1,0 +1,31 @@
+setcpm(100/4)
+
+// Doors open, the first set, a break with solo piano, a short last set and lights up
+song("doors@4 set@16 set'@16 break@8 set''@8 lights@4", "once")
+
+// The room: chatter, unrelated noise in each ear for a wide room tone, and glasses at the bar behind you
+// The crowd gets louder whenever the band is off
+crowd: s("crowd").slow(8).intensity(.3).gain(bysec("doors:.18 break:.16 lights:.2 *:.1"))
+roomtone: s("pink").slow(8).icorr(.15).lpf(1200).gain(.03)
+glasses: s("click*8?0.15").hpf(3000).azimuth(160).distance(4).seed("bar").gain(.12)
+
+// Footsteps in the lobby, beyond the wall
+lobby: s("step ~ step ~").azimuth(-120).distance(5).occlude(.6).gain(.1)
+
+// The band on stage: drums at the back, bass on the left, piano on the right, horn in front
+drums: s("bd ~ ~ bd?0.3, ~ sd?0.2 ~ sd, rd [rd@2 rd] rd [rd@2 rd]").distance(4).seed("club").room(.3).gain(.4)
+  .sections("set").atEnd(1, x => x.ply(2))
+bass: note("<[bb1 d2 f2 a2] [g1 b1 d2 f2] [c2 eb2 g2 bb2] [f1 a1 c2 eb2]>")
+  .s("sine").shape(.15).decay(.3).sustain(.3).release(.1).azimuth(-30).distance(3).gain(.46)
+  .sections("set")
+
+// The pianist stays on through the break
+piano: note("<[a3,d4,f4] [b3,d4,f4] [bb3,eb4,g4] [a3,eb4,g4]>").struct("~ [~@2 x] ~ [~@2 x]")
+  .s("triangle").timbre("soft").decay(.4).sustain(.1).release(.3).azimuth(35).distance(3).gain(.22)
+  .sections("set break")
+
+// A muted trumpet, close in front; from the second set on the mute comes out
+trumpet: note("<[d5@3 c5 bb4@2 f4@2] [g4@4 b4@2 d5@2] [eb5@3 d5 c5@2 bb4 g4] [a4@6 ~@2]>")
+  .s("sawtooth").timbre("bright").vowel("u").lpf(2000).vib(5).vibdepth(.1)
+  .attack(.03).sustain(.6).release(.2).distance(2).room(.3).gain(.2)
+  .sections("set").variant(x => x.vowel("a").lpf(2800))

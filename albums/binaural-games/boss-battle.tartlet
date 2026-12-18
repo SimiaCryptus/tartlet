@@ -1,0 +1,30 @@
+setcpm(156/4)
+song("warning@8 (fight@8 1.clash@4 2.rage@4)*2 second@8 fight'@8 fight''@8 finale@4", "once")
+tempomap("0:39 56:39 60:26")
+
+// The form: a warning, the fight twice with a different break each pass, the boss's second form,
+// two harder fights and a finale that slows to a stop (about 1 min 35 s)
+
+// The floor of the arena: centred drums and bass, with a fill closing each section
+drums: stack(
+  s("bd*4").shape(.3).gain(.8),
+  s("~ sd ~ [sd sd]").room(.3).gain(.55),
+  s("hh*16").hpf(8000).gain("[.25 .1]*8")
+).exceptSections("warning").atEnd(1, x => x.ply(2))
+bass: note("e1 e1 f1 e1 g1 e1 f1 d1").s("sawtooth").lpf(900).lpq(4)
+  .decay(.12).sustain(.3).release(.05).gain(.45).exceptSections("warning")
+
+// irate turns the lead's phase between the ears, one or two turns a second, below 3 Hz
+// The second fight is brighter, the third an octave higher
+lead: n("<[0 1 4 3 4@2 7 6] [7 6 4 3 1@2 0 1] [4 5 7 8 7@2 5 4] [3 1 0 -1 0@4]>").scale("E:phrygian").transpose(12)
+  .s("sawtooth").unison(2).detune(.15).irate("<1 2>")
+  .lpf(3000).attack(.01).sustain(.6).release(.1).gain(.18)
+  .sections("fight").variant(x => x.lpf(4500), x => x.add(12).lpf(5000).gain(.14))
+
+// From about 1 to 30 ms the stabs stay on the leading side but grow wider each bar
+stabs: note("[e3,g3,b3,e4]").struct("x ~ ~ x ~ ~ x ~").s("sawtooth").unison(4).detune(.3)
+  .itd("<1 8 15 25>").lpf(3500).decay(.25).sustain(0).room(.4).gain(.2)
+
+// Under about 0.7 ms the delay moves a sound sideways: the alarm swings every fourth bar
+alarm: note("<~ ~ ~ [b4 e5 b4 e5]>").s("square").pw(.3)
+  .itd(sine.range(-.6, .6).fast(2)).decay(.2).sustain(.4).gain(.1)

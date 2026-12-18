@@ -1,0 +1,55 @@
+setcpm(96/4)
+song("intro@4 head@12 head'@12 solo@12 solo'@12 head''@12 ending@4", "once")
+tempomap("0:24 64:24 68:16")
+
+// Twelve-bar shuffle in A: every chord is its own bar
+const a7 = note("[a1@2 a1] [c#2@2 c#2] [e2@2 e2] [f#2@2 e2]")
+const d7 = note("[d2@2 d2] [f#2@2 f#2] [a2@2 a2] [b2@2 a2]")
+const e7 = note("[e2@2 e2] [g#2@2 g#2] [b2@2 b2] [c#3@2 b2]")
+const ka = note("[g3,a3,c#4,e4]")
+const kd = note("[f#3,a3,c4,d4]")
+const ke = note("[g#3,b3,d4,e4]")
+
+// Boogie bass walking the changes; every chorus starts the form again
+bass: cat(a7, a7, a7, a7, d7, d7, a7, a7, e7, d7, a7, e7)
+  .s("sawtooth").lpf(650).lpq(2).decay(.25).sustain(.4).release(.1).gain(.5)
+  .exceptSections("ending")
+
+// The ending turns around V, IV, I and holds the last A
+bassend: cat(e7, d7, a7, note("a1@3 ~"))
+  .s("sawtooth").lpf(650).lpq(2).decay(.25).sustain(.4).release(.3).gain(.5)
+  .sections("ending")
+
+// Shuffle drums: triplet ride, backbeat and a lazy kick, with a fill to close each chorus
+drums: s("[bd@2 ~] [~@2 bd] [bd@2 ~] [~@2 bd?0.5], ~ sd ~ sd, [rd@2 rd]*4")
+  .room(.25).gain(.7)
+  .atEnd(1, x => x.ply(2))
+
+// Organ stabs on two and four, pushed by a triplet
+organ: cat(ka, ka, ka, ka, kd, kd, ka, ka, ke, kd, ka, ke)
+  .struct("~ [~@2 x] ~ [~@2 x]")
+  .s("sawtooth").timbre("organ").lpf(1800)
+  .decay(.3).sustain(.3).release(.15).pan(.35).gain(.25)
+  .exceptSections("intro ending")
+organend: cat(ke, kd, ka, ka)
+  .struct("~ [~@2 x] ~ [~@2 x]")
+  .s("sawtooth").timbre("organ").lpf(1800)
+  .decay(.3).sustain(.3).release(.4).pan(.35).gain(.25)
+  .sections("ending")
+
+// Harmonica answers in the blues scale, and wails harder when it comes back
+harp: n("<[~ [~@2 6] [7@2 6] [4@2 3]] [[2@2 0] 0 ~ ~] [~ [3@2 4] [6@2 4] [3@2 2]] [0 ~ ~ [~@2 3]]>")
+  .scale("A:blues").transpose(12)
+  .s("sawtooth").timbre("reed").vowel("o")
+  .mono(1).glide(.05).vib(5.5).vibdepth(.3)
+  .attack(.03).sustain(.6).release(.2)
+  .lpf(2600).pan(.65).room(.4).gain(.32)
+  .sections("head ending").variant(x => x.vowel("a").gain(.36))
+
+// Guitar solo: two choruses, the second in double time
+guitar: n("<[0 [~@2 2] [3@2 4] [6@2 7]] [[7@2 6] 4 [3@2 2] 0] [~ [7@2 9] [10@2 9] [7@2 6]] [[4@2 3] 2 0 ~]>")
+  .scale("A:blues").transpose(12)
+  .s("square").pw(.3).shape(.3)
+  .attack(.005).decay(.3).sustain(.3).release(.15)
+  .lpf(3000).pan(.6).room(.35).gain(.24)
+  .sections("solo").variant(x => x.ply(2))

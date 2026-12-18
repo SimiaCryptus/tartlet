@@ -1,0 +1,37 @@
+setcpm(132/4)
+
+// An intro, two choruses, a piano break, one more chorus, and a coda
+song("intro@4 (chorus@12)*2 break@12 chorus@12 coda@2", "once")
+tempomap("0:33 52:33 54:22")
+
+// Left-hand boogie figures for G, C and D
+const lg = note("g1 b1 d2 e2 f2 e2 d2 b1")
+const lc = note("c2 e2 g2 a2 bb2 a2 g2 e2")
+const ld = note("d2 f#2 a2 b2 c3 b2 a2 f#2")
+// Right-hand chords
+const rg = note("[b4,d5,f5,g5]")
+const rc = note("[bb4,c5,e5,g5]")
+const rd = note("[a4,c5,d5,f#5]")
+
+// Twelve bars, eight to the bar
+left: stack(
+  cat(ld, lc, lg, ld).sections("intro"),
+  cat(lg, lg, lg, lg, lc, lc, lg, lg, ld, lc, lg, ld).sections("chorus break"),
+  note("<[g1 b1 d2 e2 f2 e2 d2 b1] [g1@4 ~@4]>").sections("coda")
+).swing(4)
+  .s("triangle").timbre("bright").decay(.25).sustain(.2).lpf(1800).gain(.35)
+right: stack(
+  cat(rd, rc, rg, rd).struct("x [~@2 x] ~ [~@2 x]").sections("intro"),
+  cat(rg, rg, rg, rg, rc, rc, rg, rg, rd, rc, rg, rd).struct("x [~@2 x] ~ [~@2 x]").sections("chorus"),
+  cat(rg, rg, rg, rg, rc, rc, rg, rg, rd, rc, rg, rd).struct("[~ x x]*4").sections("break"),
+  note("<[~ ~ ~ [b4,d5,g5]] [[g4,b4,d5,g5]@2 ~@2]>").sections("coda")
+).s("triangle").timbre("bright").decay(.2).sustain(.1).lpf(3000).gain(.2)
+
+// Close-harmony voices on the off-beats
+voices: note("<[b3,d4,g4] [b3,d4,g4] [b3,d4,g4] [b3,d4,g4] [c4,e4,g4] [c4,e4,g4] [b3,d4,g4] [b3,d4,g4] [a3,d4,f#4] [c4,e4,g4] [b3,d4,g4] [a3,d4,f#4]>")
+  .struct("~ [x@2 x] ~ x").sections("chorus")
+  .s("ooh").attack(.02).release(.3).room(.3).gain(.2)
+
+// A shuffle beat; only the hats keep going through the intro and the break
+drums: s("bd ~ bd ~, ~ sd ~ sd, [hh@2 hh]*4").gain(.45).sections("chorus")
+hats: s("[hh@2 hh]*4").gain(.3).sections("intro break")

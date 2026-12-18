@@ -1,0 +1,13 @@
+setcpm(50/4)
+
+// 0 degrees: centred. 90: looser. 180: diffuse and around the head
+// Try it on speakers: the 180-degree bar almost disappears
+drone: note("[c2,g2]").s("triangle").iphase("<0 90 180 90>")
+  .attack(1).sustain(1).release(1).gain(.3)
+
+// A high sine follows the same phase steps, one bar later
+high: note("g4").s("sine").iphase("<90 0 90 180>")
+  .attack(1).sustain(1).release(1).gain(.08)
+
+// A plain click at the start of each bar, always centred
+click: s("tick ~ ~ ~").gain(.12)

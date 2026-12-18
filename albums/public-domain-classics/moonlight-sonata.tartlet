@@ -1,0 +1,38 @@
+setcpm(56/4)
+song("intro@4 theme@8 turn@4 develop@8 pedal@4 theme'@8 coda@6", "once")
+tempomap("0:14 36:14 42:9")
+
+// Adagio sostenuto in cut time: one cycle is one bar. The song line names the sections every track shares: the figure
+// alone, the melody over C# minor, a turn to E major, a development through F# minor to the Neapolitan D, a long G# pedal,
+// the opening again with the melody doubled an octave below, and a coda that slows into the last chord
+const felt = (x) => x.s("triangle").timbre("soft").attack(.005).decay(1.4).sustain(.15).release(1.6).lpf(2200).room(.55).size(.8)
+
+// The triplet figure: four groups of three in every bar
+const figIntro = note("<[g#3 c#4 e4]*4 [g#3 c#4 e4]*4 [[a3 c#4 e4]*2 [a3 d4 f#4]*2] [[g#3 c4 f#4] [g#3 c#4 e4] [g#3 c4 d#4] [g#3 c4 d#4]]>")
+const figTheme = note("<[g#3 c#4 e4]*4 [g#3 c#4 e4]*4 [g#3 c#4 e4]*4 [a3 c#4 e4]*4 [a3 c#4 f#4]*4 [g#3 c4 d#4]*4 [g#3 c#4 e4]*4 [g#3 c4 d#4]*4>")
+const figTurn = note("<[g#3 b3 e4]*4 [a3 b3 d#4]*4 [g#3 b3 e4]*4 [g#3 c4 d#4]*4>")
+const figDevelop = note("<[a3 c#4 f#4]*4 [a3 c#4 f#4]*4 [a3 b3 d#4]*4 [g#3 b3 e4]*4 [a3 c#4 e4]*4 [a3 c#4 f#4]*4 [a3 d4 f#4]*4 [g#3 c4 d#4]*4>")
+const figPedal = note("<[g#3 c4 d#4]*4 [g#3 c#4 e4]*4 [g#3 c4 f#4]*4 [[g#3 c4 d#4] [c4 d#4 f#4] [d#4 f#4 g#4] [f#4 g#4 c5]]>")
+const figCoda = note("<[g#3 c#4 e4]*4 [g#3 c4 d#4]*4 [g#3 c#4 e4]*4 [[g#3 c#4 e4] [c#4 e4 g#4] [e4 g#4 c#5] [g#4 c#5 e5]] [g#3,c#4,e4] [g#3,c#4,e4]>")
+triplets: stack(figIntro.sections("intro"), figTheme.sections("theme"), figTurn.sections("turn"), figDevelop.sections("develop"), figPedal.sections("pedal"), figCoda.sections("coda"))
+  .felt().gain(bysec("pedal:.26 coda:.17 *:.2"))
+
+// Octaves in the bass, held for the whole bar
+const lowIntro = note("<[c#2,c#3] [b1,b2] [[a1,a2] [f#1,f#2]] [g#1,g#2]>")
+const lowTheme = note("<[c#2,c#3] [c#2,c#3] [b1,b2] [a1,a2] [f#1,f#2] [g#1,g#2] [c#2,c#3] [g#1,g#2]>")
+const lowTurn = note("<[e2,e3] [b1,b2] [e2,e3] [g#1,g#2]>")
+const lowDevelop = note("<[f#1,f#2] [e2,e3] [d#2,d#3] [e2,e3] [a1,a2] [f#1,f#2] [d2,d3] [g#1,g#2]>")
+const lowPedal = note("[g#1,g#2]")
+const lowCoda = note("<[c#2,c#3] [g#1,g#2] [c#2,c#3] [c#2,c#3] [c#1,c#2] [c#1,c#2]>")
+bass: stack(lowIntro.sections("intro"), lowTheme.sections("theme"), lowTurn.sections("turn"), lowDevelop.sections("develop"), lowPedal.sections("pedal"), lowCoda.sections("coda"))
+  .felt().gain(.34)
+
+// The melody enters with its dotted, repeated G#, rises in the turn and the development, waits through the pedal and
+// settles on C# in the coda. On the return (theme') it is doubled an octave below
+const tuneTheme = note("<[~@12 g#4@3 g#4] [g#4@8 ~@4 g#4@3 g#4] [g#4@8 ~@4 g#4@3 g#4] [a4@8 ~@4 a4@3 a4] [a4@8 ~@4 f#4@3 f#4] [g#4@8 ~@4 g#4@3 g#4] [e4@8 ~@4 g#4@3 g#4] [g#4@12 g#4@3 g#4]>")
+const tuneTurn = note("<[g#4@3 b4 e5@4] [f#5@4 d#5@4] [e5@3 b4 g#4@4] [g#4@8]>")
+const tuneDevelop = note("<[c#5@8 ~@4 c#5@3 c#5] [c#5@8 b4@8] [b4@8 ~@4 a4@3 a4] [g#4@16] [a4@8 ~@4 c#5@3 c#5] [c#5@8 a4@8] [d5@8 ~@4 d5@3 d5] [c5@16]>")
+const tuneCoda = note("<[g#4@8 ~@4 g#4@3 g#4] [g#4@8 f#4@4 d#4@4] [e4@8 c#4@8] ~ ~ ~>")
+melody: stack(tuneTheme.sections("theme"), tuneTurn.sections("turn"), tuneDevelop.sections("develop"), tuneCoda.sections("coda"))
+  .variant(x => x.superimpose(y => y.add(-12)))
+  .s("sine").fm(.8).fmh(2).attack(.01).decay(1.8).sustain(.2).release(2).room(.6).gain(.3)

@@ -1,0 +1,177 @@
+{
+  "format": "tartlet-album",
+  "version": 2,
+  "id": "deprogramming",
+  "name": "Unlearning",
+  "description": "Headphone music for unlearning: for anyone loosening the grip of a high-control belief system, a rigid upbringing or an old certainty, and finding their own voice again. A hymn that spreads from a point in your head into open space, slogans whispered from every side that fade one by one, an insistent voice and your own trading ears, a unison that drifts apart into two views, a march that fades while your own rhythm grows, questions left unresolved, a tune that exists only between your two ears, and rest over slow binaural drones before a first morning. Each sketch is a short piece with its own sections that plays once, slows and comes to rest, and each explains its trick in the comments. This is music, not therapy: if leaving has been hard, be gentle with yourself and lean on people you trust. Headphones on, volume low.",
+  "author": "Claude, for Tartlet",
+  "license": "Apache-2.0",
+  "category": "Headphones",
+  "tags": [
+    "binaural",
+    "headphones",
+    "reflection",
+    "spiritual",
+    "healing",
+    "ambient"
+  ],
+  "exportedAt": "2026-11-11T12:00:00.000Z",
+  "sketches": [
+    {
+      "id": "loosening-the-hymn",
+      "name": "Loosening the Hymn",
+      "description": "The hymn you were taught, four square chords on the organ, steps through the interaural phase: it starts in the centre of your head and spreads into a haze around you. From the fifth bar a line of your own enters and stays, through to a slow amen that comes home to C. On speakers the 180-degree bars of the organ nearly vanish. Plays once, just under two minutes.",
+      "category": "Phase",
+      "tags": [
+        "54 bpm",
+        "C major",
+        "iphase",
+        "organ",
+        "song"
+      ],
+      "file": "deprogramming/loosening-the-hymn.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "echo-chamber",
+      "name": "Echo Chamber",
+      "description": "Headphones on: the same few words are whispered from every side of your head at once, then each voice fades away in turn, until only a still pad in the middle and your own breathing remain. Plays once from the start, about a minute and a half, and slows into stillness.",
+      "category": "Space",
+      "tags": [
+        "60 bpm",
+        "D",
+        "azimuth",
+        "elevation",
+        "fadeout",
+        "song"
+      ],
+      "file": "deprogramming/echo-chamber.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "two-voices",
+      "name": "Two Voices",
+      "description": "An old, insistent voice leans into one ear and your own voice into the other, through a level difference between the ears. Every fourth bar they trade places, so neither owns either ear, and over time the old voice grows quieter. In the last section it is gone, and your voice sits in the middle of your head. Plays once, about two minutes.",
+      "category": "Level",
+      "tags": [
+        "66 bpm",
+        "A major",
+        "ild",
+        "earswap",
+        "voices",
+        "song"
+      ],
+      "file": "deprogramming/two-voices.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "cents-of-doubt",
+      "name": "Cents of Doubt",
+      "description": "One certainty, sounded in perfect unison, slowly drifts apart between the ears in cents and comes back again: at 3 cents it beats slowly, at 8 and 15 it shimmers, and at 30 it opens into a chorus of two views. Then it begins to drift a second time, and the piece slows to a stop while the two views are still apart. A piano asks and answers in the centre. Plays once, about two minutes.",
+      "category": "Pitch",
+      "tags": [
+        "50 bpm",
+        "D major",
+        "earsh",
+        "piano",
+        "song"
+      ],
+      "file": "deprogramming/cents-of-doubt.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "your-own-rhythm",
+      "name": "Your Own Rhythm",
+      "description": "The march you kept step to plays dead centre, square and loud, and fades away from the fourth bar, while your own rhythm grows from nothing: hand drums placed all around you and a kalimba swaying between your ears on delays under a millisecond. It settles on a held low C and stops. Plays once, about a minute and a half.",
+      "category": "Time",
+      "tags": [
+        "96 bpm",
+        "C major pentatonic",
+        "itd",
+        "azimuth",
+        "fadein",
+        "song"
+      ],
+      "file": "deprogramming/your-own-rhythm.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "turning-it-over",
+      "name": "Turning It Over",
+      "description": "A drone's phase turns slowly between your ears, so it rolls around inside your head like an idea being turned over. Four bars of questions in the whole-tone scale, which has no home note, are followed by four bars of an answer in lydian that is allowed to stay open. The questions come back faster, the answer once more, and the piece ends on an open chord. All rates stay below 3 Hz. Plays once, about a minute and a half.",
+      "category": "Phase",
+      "tags": [
+        "56 bpm",
+        "E lydian",
+        "irate",
+        "song",
+        "whole tone"
+      ],
+      "file": "deprogramming/turning-it-over.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "a-voice-only-you-can-hear",
+      "name": "A Voice Only You Can Hear",
+      "description": "Each ear alone hears only a hiss of white noise; together they carry a faint tune between them (Huggins pitch), something nobody can hand you, only hear for yourself. For the first sixteen bars a quiet sine plays the first phrase every four bars so you know what to listen for; for the last eight you listen alone. The effect is faint and differs between listeners. Plays once, about a minute and a half.",
+      "category": "Dichotic",
+      "tags": [
+        "60 bpm",
+        "D major",
+        "dichotic",
+        "Huggins pitch",
+        "song"
+      ],
+      "file": "deprogramming/a-voice-only-you-can-hear.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "wide-open",
+      "name": "Wide Open",
+      "description": "Headphones on: soft noise steps from identical in both ears, a narrow point in the middle of your head, to unrelated in each, wide and all around you, over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning. A bell marks each step outward; then the space stays open and the piece slows to rest on G minor. Plays once, about two minutes.",
+      "category": "Correlation",
+      "tags": [
+        "40 bpm",
+        "G minor",
+        "icorr",
+        "binaural",
+        "delta",
+        "song"
+      ],
+      "file": "deprogramming/wide-open.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "theta-integration",
+      "name": "Theta Integration",
+      "description": "Headphones on: a 6 Hz binaural beat in the theta range under slow choir chords. For the first eight bars a pad sends alternate partials to each ear, so it sounds whole only when both ears hear it together; for the last eight the pieces have come back into one and each ear hears it whole. A stream runs nearby. The player asks before playing, as with any steady pulse. Plays once, about a minute and a half.",
+      "category": "Beats",
+      "tags": [
+        "44 bpm",
+        "A minor",
+        "binaural",
+        "theta",
+        "earsplit",
+        "song"
+      ],
+      "file": "deprogramming/theta-integration.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    },
+    {
+      "id": "first-morning",
+      "name": "First Morning",
+      "description": "The first morning after: at dawn only birds, placed all around you, with a lark gliding high overhead; then a flute and harp straight ahead, a wide breeze through an open door and a quiet 10 Hz binaural beat in the alpha range for waking gently. The player asks before playing, as with any steady pulse. Plays once, about a minute and a half.",
+      "category": "Beats",
+      "tags": [
+        "80 bpm",
+        "G major",
+        "binaural",
+        "alpha",
+        "azimuth",
+        "song"
+      ],
+      "file": "deprogramming/first-morning.tartlet",
+      "savedAt": "2026-11-11T12:00:00.000Z"
+    }
+  ]
+}

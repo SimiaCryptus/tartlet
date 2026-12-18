@@ -1,0 +1,25 @@
+setcpm(150/4)
+
+// The arrangement: a quiet intro, the break twice with a different ending each pass,
+// a primed reprise and a stop. About a minute and three quarters.
+song("intro@4 (break@16 1.drop@4 2.glitch@4)*2 break'@16 outro@4", "once")
+
+// One break, mangled differently almost every bar; in the primed reprise it also runs backwards
+const brk = s("bd ~ [~ bd] ~ sd ~ bd sd, hh*16")
+drums: brk.someCyclesBy(.5, x => x.scramble(16)).sometimesBy(.25, x => x.ply("<2 3 4>"))
+  .chunk(4, x => x.hurry(2)).crush("<16 8 4 6>").seed("gremlin").gain(.6)
+  .sections("break glitch").variant(x => x.rev())
+
+// A bass ring-modulated into a gargling metal lump, out for the intro and the outro
+bass: note("c2 ~ c2 eb2 ~ c2 gb2 ~").s("sawtooth").ringmod(sine.range(30, 400).slow(4)).ringmix(.6)
+  .lpf(1200).decay(.15).sustain(.3).release(.05).gain(.4)
+  .exceptSections("intro outro")
+
+// Clicks at random speeds that run backwards in random bars, all the way through
+clicks: s("click*16?0.5").speed(rand.range(.5, 3)).someCycles(x => x.rev())
+  .pan(rand).seed("sprocket").gain(.15)
+
+// A frequency-shifted bell: every partial moves by the same hertz, so no key survives
+bells: note("<c5 gb5 a4 eb5>").s("sine").fm(4).fmh(1.41).fshift("<0 37 -113 250>")
+  .decay(.4).sustain(0).delay(.3).delaytime(3/16).delayfeedback(.5).gain(.14)
+  .sections("intro drop glitch outro")

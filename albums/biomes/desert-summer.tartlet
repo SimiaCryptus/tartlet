@@ -1,0 +1,23 @@
+setcpm(100/4)
+song("heat@4 drum@8 ney@8 mirage@8 ney'@8 haze@4", "once")
+tempomap("0:25 36:25 40:20")
+
+// Hot wind and cicadas
+wind: s("wind").slow(8).intensity(.4).gain(.14)
+cicadas: s("insect").slow(2).azimuth(70).distance(3).gain(.12)
+
+// Maqsum on the darbuka, with a fill at the end of each section
+darbuka: s("lt rim ~ rim lt ~ rim ~").lpf(2500).room(.3).gain(.45)
+  .exceptSections("heat haze").atEnd(1, x => x.ply(2))
+
+// A mirage: a pad that wavers like heat over the sand
+mirage: note("[e3,b3,f4]").slow(4).s("sawtooth").unison(4).detune(.4)
+  .vib(3).vibdepth(.15).lpf(sine.range(600, 1800).slow(8))
+  .attack(2).release(3).room(.7).gain(bysec("mirage:.16 haze:.08 *:.12"))
+
+// A ney flute in E phrygian dominant: e f g# a b c d
+ney: note("<[e4@2 f4 g#4 a4@4] [b4@3 a4 g#4@2 f4 e4] [c5@2 b4 a4 g#4@4] [f4 e4 f4 g#4 e4@4]>")
+  .s("sine").timbre("reed").mono(1).glide(.07).vib(5).vibdepth(.25)
+  .attack(.06).sustain(.7).release(.4)
+  .pan(.6).delay(.3).delaytime(3/8).room(.6).gain(.24)
+  .sections("ney").variant(x => x.add(12))

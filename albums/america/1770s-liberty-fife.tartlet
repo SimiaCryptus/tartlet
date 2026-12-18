@@ -1,0 +1,34 @@
+setcpm(112/2)
+
+// One cycle is a bar of 2/4. The corps rolls off, marches by in G, plays a trio in C and halts
+song("roll@4 march@16 trio@16 march'@16 roll'@4 trio@16 march''@16 halt@4", "once")
+tempomap("0:56 88:56 92:40")
+
+const tune = note("<[g5 a5 b5 g5] [a5 b5 [c6 b5] a5] [b5 c6 d6 b5] [a5 [b5 a5] g5 d5] [g5 a5 b5 g5] [a5 b5 [c6 b5] a5] [b5 [a5 g5] a5 f#5] [g5@2 g5 ~]>")
+const trio = note("<[e5 g5 c6 g5] [a5 g5 e5 c5] [d5 e5 f5 d5] [g5@2 g5 ~] [e5 g5 c6 g5] [a5 g5 f5 e5] [d5 [e5 d5] c5 b4] [c5@2 c5 ~]>")
+const halt = note("<[d5 g5 b5 g5] [d6@2 ~@2] [b5 g5 d5 b4] [g5@3 ~]>")
+
+// The fife: the march, the trio and the final call to halt
+fife: stack(tune.sections("march"), trio.sections("trio"), halt.sections("halt"))
+  .s("sine").timbre("hollow").vib(6).vibdepth(.06)
+  .attack(.01).decay(.1).sustain(.6).release(.05)
+  .space("outdoor").room(.3).gain(.28)
+
+// A second fife joins an octave below on the repeats of the march
+fife2: tune.add(-12).sections("march' march''")
+  .s("sine").timbre("hollow").vib(6).vibdepth(.06)
+  .attack(.01).decay(.1).sustain(.6).release(.05)
+  .space("outdoor").room(.3).pan(.6).gain(.2)
+
+// The drummers roll off, rising out of nothing
+rolloff: s("sd*8").gain(env(".05 .45", "section")).hpf(400)
+  .space("outdoor").room(.3).sections("roll")
+
+// Snare rudiments: open strokes and buzzing doubles, with a fill at the end of every strain
+snare: s("[sd sd] [sd sd sd sd] [sd sd] [sd sd sd sd]").gain(".45 .25 .4 .25")
+  .hpf(400).space("outdoor").room(.3).exceptSections("roll halt")
+  .atEnd(1, x => x.ply(2))
+
+// The bass drum on the beat, and boots on the road that come close and pass by
+bassdrum: s("lt ~ lt ~").speed(.7).lpf(500).gain(.5).exceptSections("roll")
+steps: s("step ~ step ~").distance(bysec("roll:6 roll':6 halt:6 *:3")).gain(.18)

@@ -1,0 +1,19 @@
+setcpm(128/4)
+
+// Open-source dog breed clips (see ./clips/open/CREDITS.md)
+importClip("rottweiler", "./clips/open/rottweiler.wav", "f2")
+importClip("bullterrier", "./clips/open/bull-terrier.wav", "c4")
+importClip("terrier", "./clips/open/terrier-bark.wav", "f4")
+importClip("hound", "./clips/open/medium-dog.wav", "a3")
+
+// Walking Rottweiler upright bass
+walk: note("<f2 a2 c3 d3> <bb2 d3 c3 g2>").s("rottweiler").lpf(1400).gain(.8)
+
+// Call-and-response swung lead: Bull Terrier & Terrier
+horns: n("0 ~ 2 4 ~ 5 4 2").scale("F4:major").s("<bullterrier terrier>").swing(4).room(.35).gain(.72)
+
+// Medium house dog chordal comping
+comp: note("~ [a3,c4] ~ [bb3,d4]").s("hound").swing(4).lpf(2200).room(.3).gain(.55)
+
+// Brushed jazz ride & hi-hat
+kit: s("rd ~ rd rd, ~ hh ~ hh").swing(4).gain(.45)
