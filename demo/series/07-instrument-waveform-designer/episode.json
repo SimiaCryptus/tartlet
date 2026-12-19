@@ -29,31 +29,31 @@
         {
           "kind": "screenshot",
           "text": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock.",
-          "imageRelPath": "screenshots/01-instrument-panel-initial.png",
+          "imageRelPath": "screenshots/01-instrument-panel-initial.webp",
           "alt": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock."
         },
         {
           "kind": "screenshot",
           "text": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch.",
-          "imageRelPath": "screenshots/02-waveform-sculpted.png",
+          "imageRelPath": "screenshots/02-waveform-sculpted.webp",
           "alt": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch."
         },
         {
           "kind": "screenshot",
           "text": "A 3-step morphed source waveform pattern ready for auditioning and live playback.",
-          "imageRelPath": "screenshots/03-waveform-pattern-steps.png",
+          "imageRelPath": "screenshots/03-waveform-pattern-steps.webp",
           "alt": "A 3-step morphed source waveform pattern ready for auditioning and live playback."
         },
         {
           "kind": "screenshot",
           "text": "Custom instrument saved to the persistent My Instruments browser library.",
-          "imageRelPath": "screenshots/04-instrument-saved-library.png",
+          "imageRelPath": "screenshots/04-instrument-saved-library.webp",
           "alt": "Custom instrument saved to the persistent My Instruments browser library."
         },
         {
           "kind": "screenshot",
           "text": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics.",
-          "imageRelPath": "screenshots/05-sheet-music-custom-instrument.png",
+          "imageRelPath": "screenshots/05-sheet-music-custom-instrument.webp",
           "alt": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics."
         }
       ],

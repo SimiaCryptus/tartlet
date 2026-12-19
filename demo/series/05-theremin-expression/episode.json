@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Continuous-pitch Theremin stage ready for 2D pointer or touch input.",
-          "imageRelPath": "screenshots/01-theremin-initial.png",
+          "imageRelPath": "screenshots/01-theremin-initial.webp",
           "alt": "Continuous-pitch Theremin stage ready for 2D pointer or touch input."
         },
         {
           "kind": "screenshot",
           "text": "Active 2D glide sweeping frequency, note name, volume, and tone meters live.",
-          "imageRelPath": "screenshots/02-theremin-active-glide.png",
+          "imageRelPath": "screenshots/02-theremin-active-glide.webp",
           "alt": "Active 2D glide sweeping frequency, note name, volume, and tone meters live."
         },
         {
           "kind": "screenshot",
           "text": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected.",
-          "imageRelPath": "screenshots/03-theremin-sound-lab.png",
+          "imageRelPath": "screenshots/03-theremin-sound-lab.webp",
           "alt": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected."
         },
         {
           "kind": "screenshot",
           "text": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running.",
-          "imageRelPath": "screenshots/04-theremin-hold-and-jam.png",
+          "imageRelPath": "screenshots/04-theremin-hold-and-jam.webp",
           "alt": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running."
         }
       ],

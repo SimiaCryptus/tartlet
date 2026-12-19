@@ -98,7 +98,7 @@
       "data": {
         "slug": "instrument-panel-initial",
         "narrative": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock.",
-        "imageRelPath": "screenshots/01-instrument-panel-initial.png",
+        "imageRelPath": "screenshots/01-instrument-panel-initial.webp",
         "index": 1
       },
       "id": 3,
@@ -158,7 +158,7 @@
       "data": {
         "slug": "waveform-sculpted",
         "narrative": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch.",
-        "imageRelPath": "screenshots/02-waveform-sculpted.png",
+        "imageRelPath": "screenshots/02-waveform-sculpted.webp",
         "index": 2
       },
       "id": 6,
@@ -352,7 +352,7 @@
       "data": {
         "slug": "waveform-pattern-steps",
         "narrative": "A 3-step morphed source waveform pattern ready for auditioning and live playback.",
-        "imageRelPath": "screenshots/03-waveform-pattern-steps.png",
+        "imageRelPath": "screenshots/03-waveform-pattern-steps.webp",
         "index": 3
       },
       "id": 13,
@@ -509,7 +509,7 @@
       "data": {
         "slug": "instrument-saved-library",
         "narrative": "Custom instrument saved to the persistent My Instruments browser library.",
-        "imageRelPath": "screenshots/04-instrument-saved-library.png",
+        "imageRelPath": "screenshots/04-instrument-saved-library.webp",
         "index": 4
       },
       "id": 19,
@@ -633,7 +633,7 @@
       "data": {
         "slug": "sheet-music-custom-instrument",
         "narrative": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics.",
-        "imageRelPath": "screenshots/05-sheet-music-custom-instrument.png",
+        "imageRelPath": "screenshots/05-sheet-music-custom-instrument.webp",
         "index": 5
       },
       "id": 24,

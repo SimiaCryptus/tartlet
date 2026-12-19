@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Tartlet Playground featuring the new interactive Sheet Music panel with Evening Nocturne in D Minor.",
-          "imageRelPath": "screenshots/01-sheet-music-initial.png",
+          "imageRelPath": "screenshots/01-sheet-music-initial.webp",
           "alt": "Tartlet Playground featuring the new interactive Sheet Music panel with Evening Nocturne in D Minor."
         },
         {
           "kind": "screenshot",
           "text": "Interactive note editing, measure addition, and live playback of the score through Tartlet.",
-          "imageRelPath": "screenshots/02-sheet-music-playing.png",
+          "imageRelPath": "screenshots/02-sheet-music-playing.webp",
           "alt": "Interactive note editing, measure addition, and live playback of the score through Tartlet."
         },
         {
           "kind": "screenshot",
           "text": "Synchronized Piano Roll view over the exact same canonical ScoreDocument.",
-          "imageRelPath": "screenshots/03-piano-roll-view.png",
+          "imageRelPath": "screenshots/03-piano-roll-view.webp",
           "alt": "Synchronized Piano Roll view over the exact same canonical ScoreDocument."
         },
         {
           "kind": "screenshot",
           "text": "ABC notation view and native abc(...) composition bridged into the Tartlet code editor with zero diagnostics.",
-          "imageRelPath": "screenshots/04-abc-and-tartlet-bridge.png",
+          "imageRelPath": "screenshots/04-abc-and-tartlet-bridge.webp",
           "alt": "ABC notation view and native abc(...) composition bridged into the Tartlet code editor with zero diagnostics."
         }
       ],

@@ -210,7 +210,7 @@
       "data": {
         "slug": "catalog-search-loaded",
         "narrative": "Filtered Albums catalog with a binaural sketch loaded into the player and editor.",
-        "imageRelPath": "screenshots/01-catalog-search-loaded.png",
+        "imageRelPath": "screenshots/01-catalog-search-loaded.webp",
         "index": 1
       },
       "id": 7,
@@ -406,7 +406,7 @@
       "data": {
         "slug": "queue-and-notes",
         "narrative": "Sketch added to the Play Queue alongside saved personal rating notes.",
-        "imageRelPath": "screenshots/02-queue-and-notes.png",
+        "imageRelPath": "screenshots/02-queue-and-notes.webp",
         "index": 2
       },
       "id": 14,
@@ -594,7 +594,7 @@
       "data": {
         "slug": "library-saved",
         "narrative": "Custom sketch saved to My Library with tags and album export controls.",
-        "imageRelPath": "screenshots/03-library-saved.png",
+        "imageRelPath": "screenshots/03-library-saved.webp",
         "index": 3
       },
       "id": 21,
@@ -655,7 +655,7 @@
       "data": {
         "slug": "share-qr-dialog",
         "narrative": "Serverless Share dialog encoding the entire sketch in a link and QR code.",
-        "imageRelPath": "screenshots/04-share-qr-dialog.png",
+        "imageRelPath": "screenshots/04-share-qr-dialog.webp",
         "index": 4
       },
       "id": 24,
@@ -818,7 +818,7 @@
       "data": {
         "slug": "synthwave-and-cheatsheet",
         "narrative": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open.",
-        "imageRelPath": "screenshots/05-synthwave-and-cheatsheet.png",
+        "imageRelPath": "screenshots/05-synthwave-and-cheatsheet.webp",
         "index": 5
       },
       "id": 30,

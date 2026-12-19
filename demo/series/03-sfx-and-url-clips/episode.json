@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Tartlet Sound Effects demo showing button triggers, click pad, form controls, and URL clip calibration.",
-          "imageRelPath": "screenshots/01-sfx-demo-overview.png",
+          "imageRelPath": "screenshots/01-sfx-demo-overview.webp",
           "alt": "Tartlet Sound Effects demo showing button triggers, click pad, form controls, and URL clip calibration."
         },
         {
           "kind": "screenshot",
           "text": "Triggered button SFX with its compiled Tartlet source displayed in the Last Sound panel.",
-          "imageRelPath": "screenshots/02-sfx-buttons-source.png",
+          "imageRelPath": "screenshots/02-sfx-buttons-source.webp",
           "alt": "Triggered button SFX with its compiled Tartlet source displayed in the Last Sound panel."
         },
         {
           "kind": "screenshot",
           "text": "Detuned 22 kHz WAV clip imported, resampled, and retuned to concert pitch.",
-          "imageRelPath": "screenshots/03-clip-calibrated.png",
+          "imageRelPath": "screenshots/03-clip-calibrated.webp",
           "alt": "Detuned 22 kHz WAV clip imported, resampled, and retuned to concert pitch."
         },
         {
           "kind": "screenshot",
           "text": "Calibrated URL clip played as a musical arpeggio via Tartlet source.",
-          "imageRelPath": "screenshots/04-clip-arpeggio-played.png",
+          "imageRelPath": "screenshots/04-clip-arpeggio-played.webp",
           "alt": "Calibrated URL clip played as a musical arpeggio via Tartlet source."
         }
       ],

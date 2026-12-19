@@ -97,7 +97,7 @@
       "data": {
         "slug": "playground-initial",
         "narrative": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.",
-        "imageRelPath": "screenshots/01-playground-initial.png",
+        "imageRelPath": "screenshots/01-playground-initial.webp",
         "index": 1
       },
       "id": 3,
@@ -159,7 +159,7 @@
       "data": {
         "slug": "playground-playing",
         "narrative": "Active playback of the default three-track composition with zero issues.",
-        "imageRelPath": "screenshots/02-playground-playing.png",
+        "imageRelPath": "screenshots/02-playground-playing.webp",
         "index": 2
       },
       "id": 6,
@@ -221,7 +221,7 @@
       "data": {
         "slug": "live-edit-applied",
         "narrative": "Edited four-line sketch compiled and applied live with zero diagnostics.",
-        "imageRelPath": "screenshots/03-live-edit-applied.png",
+        "imageRelPath": "screenshots/03-live-edit-applied.webp",
         "index": 3
       },
       "id": 9,
@@ -283,7 +283,7 @@
       "data": {
         "slug": "graceful-diagnostic",
         "narrative": "Broken track surfaced in the diagnostics badge while valid tracks remain playable.",
-        "imageRelPath": "screenshots/04-graceful-diagnostic.png",
+        "imageRelPath": "screenshots/04-graceful-diagnostic.webp",
         "index": 4
       },
       "id": 12,
@@ -377,7 +377,7 @@
       "data": {
         "slug": "reset-and-reroll",
         "narrative": "Restored clean sketch with a newly rerolled deterministic seed.",
-        "imageRelPath": "screenshots/05-reset-and-reroll.png",
+        "imageRelPath": "screenshots/05-reset-and-reroll.webp",
         "index": 5
       },
       "id": 16,

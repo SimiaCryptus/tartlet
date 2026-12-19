@@ -29,31 +29,31 @@
         {
           "kind": "screenshot",
           "text": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.",
-          "imageRelPath": "screenshots/01-playground-initial.png",
+          "imageRelPath": "screenshots/01-playground-initial.webp",
           "alt": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor."
         },
         {
           "kind": "screenshot",
           "text": "Active playback of the default three-track composition with zero issues.",
-          "imageRelPath": "screenshots/02-playground-playing.png",
+          "imageRelPath": "screenshots/02-playground-playing.webp",
           "alt": "Active playback of the default three-track composition with zero issues."
         },
         {
           "kind": "screenshot",
           "text": "Edited four-line sketch compiled and applied live with zero diagnostics.",
-          "imageRelPath": "screenshots/03-live-edit-applied.png",
+          "imageRelPath": "screenshots/03-live-edit-applied.webp",
           "alt": "Edited four-line sketch compiled and applied live with zero diagnostics."
         },
         {
           "kind": "screenshot",
           "text": "Broken track surfaced in the diagnostics badge while valid tracks remain playable.",
-          "imageRelPath": "screenshots/04-graceful-diagnostic.png",
+          "imageRelPath": "screenshots/04-graceful-diagnostic.webp",
           "alt": "Broken track surfaced in the diagnostics badge while valid tracks remain playable."
         },
         {
           "kind": "screenshot",
           "text": "Restored clean sketch with a newly rerolled deterministic seed.",
-          "imageRelPath": "screenshots/05-reset-and-reroll.png",
+          "imageRelPath": "screenshots/05-reset-and-reroll.webp",
           "alt": "Restored clean sketch with a newly rerolled deterministic seed."
         }
       ],
