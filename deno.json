@@ -7,6 +7,7 @@
     "@tartlet/registry": "./packages/registry/src/index.ts",
     "@tartlet/random": "./packages/random/src/index.ts",
     "@tartlet/check": "./packages/check/src/index.ts",
-    "@tartlet/core": "./packages/core/src/index.ts"
+    "@tartlet/core": "./packages/core/src/index.ts",
+    "@tartlet/abc": "./packages/abc/src/index.ts"
   }
 }

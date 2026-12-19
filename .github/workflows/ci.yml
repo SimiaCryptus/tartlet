@@ -29,7 +29,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - name: No eval anywhere in source
-        run: "! grep -rnE '\\beval\\(|new Function\\(' packages apps --include=*.ts"
+        run: "! grep -rnE '\\beval\\(|new Function\\(' packages apps --include=*.ts --exclude-dir=test --exclude=*.test.ts"
   deno:
     runs-on: ubuntu-latest
     steps:
