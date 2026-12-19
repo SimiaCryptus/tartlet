@@ -96,10 +96,19 @@ function slugify(s: string): string {
   return out || 'section';
 }
 
+const REPO_BLOB_BASE = 'https://github.com/SimiaCryptus/tartlet/blob/main';
+
 function rewriteDocHref(href: string): string {
-  const m = /^(?:\.\/)?([a-z0-9-]+)\.md(#.*)?$/i.exec(href);
-  if (m?.[1] && DOC_SLUGS.has(m[1])) {
-    return `./${m[1]}.html${m[2] ?? ''}`;
+  const m = /^(?:\.\/)?([a-z0-9_-]+)\.md(#.*)?$/i.exec(href);
+  if (m?.[1]) {
+    if (DOC_SLUGS.has(m[1])) {
+      return `./${m[1]}.html${m[2] ?? ''}`;
+    }
+    return `${REPO_BLOB_BASE}/docs/${m[1]}.md${m[2] ?? ''}`;
+  }
+  const ex = /^(?:\.\.\/|\.\/)?(examples\/[^#?]+)(#.*)?$/i.exec(href);
+  if (ex?.[1]) {
+    return `${REPO_BLOB_BASE}/${ex[1]}${ex[2] ?? ''}`;
   }
   return href;
 }
