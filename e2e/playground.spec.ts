@@ -8,7 +8,7 @@ test('§13.1 example checks clean with no CSP violations', async ({ page }) => {
   await page.goto('/');
   const status = page.locator('tartlet-player').locator('span[aria-live]');
   await expect(status).toHaveText('Ready: 3 of 3 tracks playable');
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(status).toHaveText(/Playing|unavailable/);
   expect(violations).toEqual([]);
 });

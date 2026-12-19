@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const THEREMIN_URL = process.env.THEREMIN_URL ?? '/';
+const THEREMIN_URL = process.env.THEREMIN_URL ?? 'http://localhost:4175/';
 
 function trackCspViolations(page: Page): string[] {
   const violations: string[] = [];

@@ -1,13 +1,22 @@
 {
   "imports": {
-    "@tartlet/time": "./packages/time/src/index.ts",
-    "@tartlet/mini": "./packages/mini/src/index.ts",
-    "@tartlet/syntax": "./packages/syntax/src/index.ts",
-    "@tartlet/ir": "./packages/ir/src/index.ts",
-    "@tartlet/registry": "./packages/registry/src/index.ts",
-    "@tartlet/random": "./packages/random/src/index.ts",
+    "@tartlet/abc": "./packages/abc/src/index.ts",
     "@tartlet/check": "./packages/check/src/index.ts",
     "@tartlet/core": "./packages/core/src/index.ts",
-    "@tartlet/abc": "./packages/abc/src/index.ts"
+    "@tartlet/element": "./packages/element/src/index.ts",
+    "@tartlet/exchange": "./packages/exchange/src/index.ts",
+    "@tartlet/ir": "./packages/ir/src/index.ts",
+    "@tartlet/mini": "./packages/mini/src/index.ts",
+    "@tartlet/random": "./packages/random/src/index.ts",
+    "@tartlet/registry": "./packages/registry/src/index.ts",
+    "@tartlet/resources": "./packages/resources/src/index.ts",
+    "@tartlet/samples": "./packages/samples/src/index.ts",
+    "@tartlet/schedule": "./packages/schedule/src/index.ts",
+    "@tartlet/score": "./packages/score/src/index.ts",
+    "@tartlet/score-editor": "./packages/score-editor/src/index.ts",
+    "@tartlet/syntax": "./packages/syntax/src/index.ts",
+    "@tartlet/time": "./packages/time/src/index.ts",
+    "@tartlet/webaudio": "./packages/webaudio/src/index.ts",
+    "@tartlet/worker": "./packages/worker/src/index.ts"
   }
 }

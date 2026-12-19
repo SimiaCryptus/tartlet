@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const SYNTH_URL = process.env.SYNTH_KEYBOARD_URL ?? '/';
+const SYNTH_URL = process.env.SYNTH_KEYBOARD_URL ?? 'http://localhost:4174/';
 
 function trackCspViolations(page: Page): string[] {
   const violations: string[] = [];
