@@ -17,7 +17,9 @@
 #   GOOGLE_APP_ID     (default from .env.defaults: enables Google Picker)
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+export AWS_PAGER=""
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
 
 for env_file in .env.defaults .env; do
   if [[ -f "$env_file" ]]; then
@@ -36,6 +38,7 @@ RUN_INFRA=0
 
 for arg in "$@"; do
   case "$arg" in
+    --no-recurse) ;; # leaf repo; accepted for uniform invocation
     --infra) RUN_INFRA=1 ;;
     -h|--help) sed -n '2,/^set -/{/^set -/!p;}' "$0"; exit 0 ;;
     *) echo "Unknown argument: $arg" >&2; exit 2 ;;
@@ -159,7 +162,7 @@ deploy() {
 main() {
   preflight
   install_deps
-  format
+  ./fixup.sh --no-recurse
   check
   build
   if [[ "$RUN_INFRA" == "1" ]]; then
