@@ -7,14 +7,7 @@
   "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
   "license": "CC-BY-SA-4.0",
   "category": "Novelty & Clips",
-  "tags": [
-    "cats",
-    "clips",
-    "importClip",
-    "wav",
-    "retune",
-    "multi-genre"
-  ],
+  "tags": ["cats", "clips", "importClip", "wav", "retune", "multi-genre"],
   "exportedAt": "2026-11-22T20:00:00.000Z",
   "sketches": [
     {
@@ -22,14 +15,7 @@
       "name": "Aria of the Siamese",
       "description": "A dramatic C minor operatic waltz: Siamese soprano leads the aria over British Shorthair & Pleading Cat choral harmonies and a warm Whiskers purr bass.",
       "category": "Classical",
-      "tags": [
-        "classical",
-        "opera",
-        "waltz",
-        "96 bpm",
-        "C minor",
-        "cats"
-      ],
+      "tags": ["classical", "opera", "waltz", "96 bpm", "C minor", "cats"],
       "file": "feline-philharmonic/aria-of-the-siamese.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -38,14 +24,7 @@
       "name": "Alley Cat Lo-Fi Chillhop",
       "description": "82 BPM dusty chillhop: Cat Hiss snare accents, warm Whiskers purr sub-pad, jazzy British Shorthair & Cornish Rex seventh chords, and a sleepy Kitten lead.",
       "category": "Lo-Fi",
-      "tags": [
-        "lofi",
-        "hip-hop",
-        "chillhop",
-        "82 bpm",
-        "Eb major",
-        "cats"
-      ],
+      "tags": ["lofi", "hip-hop", "chillhop", "82 bpm", "Eb major", "cats"],
       "file": "feline-philharmonic/alley-cat-lofi-chillhop.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -54,13 +33,7 @@
       "name": "Neon Catnip Synthwave",
       "description": "118 BPM 80s retro synthwave: shimmering Kitten & Cornish Rex arpeggios, lush Pleading Cat pads, gated Cat Hiss snare, and pulsing Purr bass.",
       "category": "Electronic",
-      "tags": [
-        "synthwave",
-        "80s",
-        "118 bpm",
-        "A minor",
-        "cats"
-      ],
+      "tags": ["synthwave", "80s", "118 bpm", "A minor", "cats"],
       "file": "feline-philharmonic/neon-catnip-synthwave.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -69,13 +42,7 @@
       "name": "Ipanema Tabby Bossa Nova",
       "description": "114 BPM F major bossa nova: gentle Whiskers purr bass, syncopated Siamese & British Shorthair vocal melodies, and crisp Cat Hiss shaker.",
       "category": "Latin Jazz",
-      "tags": [
-        "bossa nova",
-        "jazz",
-        "114 bpm",
-        "F major",
-        "cats"
-      ],
+      "tags": ["bossa nova", "jazz", "114 bpm", "F major", "cats"],
       "file": "feline-philharmonic/ipanema-tabby-bossa-nova.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -84,13 +51,7 @@
       "name": "Midnight Tomcat Funk",
       "description": "116 BPM E Dorian disco-funk: punchy Purr & British Shorthair bassline, staccato Kitten & Cornish Rex clavinet riffs, Siamese diva hook, Cat Hiss & Cowbell percussion.",
       "category": "Funk",
-      "tags": [
-        "funk",
-        "disco",
-        "116 bpm",
-        "E dorian",
-        "cats"
-      ],
+      "tags": ["funk", "disco", "116 bpm", "E dorian", "cats"],
       "file": "feline-philharmonic/midnight-tomcat-funk.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     }

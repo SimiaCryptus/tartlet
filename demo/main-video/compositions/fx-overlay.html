@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       width: 68px;
@@ -22,15 +27,19 @@
     }
   </style>
   <div id="root" data-composition-id="fx-overlay" data-width="1920" data-height="1080">
-    <div class="fx-ring" data-layout-ignore style="left:__FX_X__px;top:__FX_Y__px;"></div>
-    <div class="fx-dot" data-layout-ignore style="left:__FX_X__px;top:__FX_Y__px;"></div>
+    <div class="fx-ring" data-layout-ignore style="left: __FX_X__px; top: __FX_Y__px"></div>
+    <div class="fx-dot" data-layout-ignore style="left: __FX_X__px; top: __FX_Y__px"></div>
   </div>
   <script>
     const ring = document.querySelector('[data-composition-id="fx-overlay"] .fx-ring');
     const dot = document.querySelector('[data-composition-id="fx-overlay"] .fx-dot');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.42 }, { opacity: 0, scale: 2.15, duration: 0.68, ease: "power2.out" }, 0.02)
-      .fromTo(dot, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 0.3, duration: 0.45, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-overlay"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.42 },
+      { opacity: 0, scale: 2.15, duration: 0.68, ease: 'power2.out' },
+      0.02,
+    ).fromTo(dot, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 0.3, duration: 0.45, ease: 'power2.out' }, 0.02);
+    window.__timelines['fx-overlay'] = tl;
   </script>
 </template>

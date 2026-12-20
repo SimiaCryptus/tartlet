@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "History",
-  "tags": [
-    "history",
-    "usa",
-    "americana",
-    "decades",
-    "genres"
-  ],
+  "tags": ["history", "usa", "americana", "decades", "genres"],
   "exportedAt": "2026-11-18T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "1770s · Liberty Fife",
       "description": "The Revolution marches by: a fife and drum corps rolls off, plays a march in G and a trio in C, a second fife joins on the repeats, and the corps halts. The boots come close and pass by.",
       "category": "Colonial & Revolution",
-      "tags": [
-        "1770s",
-        "fife and drum",
-        "2/4 march",
-        "G major"
-      ],
+      "tags": ["1770s", "fife and drum", "2/4 march", "G major"],
       "file": "america/1770s-liberty-fife.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -35,13 +24,7 @@
       "name": "1780s · Philadelphia Minuet",
       "description": "Candlelit drawing rooms of the new republic: a minuet in D and its answer, each played twice, a trio in G with a solo violin, then the minuet da capo with ornaments, for harpsichord and string quartet with a clock ticking on the mantel.",
       "category": "Colonial & Revolution",
-      "tags": [
-        "1780s",
-        "minuet",
-        "3/4",
-        "harpsichord",
-        "D major"
-      ],
+      "tags": ["1780s", "minuet", "3/4", "harpsichord", "D major"],
       "file": "america/1780s-philadelphia-minuet.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -50,13 +33,7 @@
       "name": "1790s · Federal Reel",
       "description": "A country dance in a tavern hall: a fiddle reel in A and its turn, twice through and once more up the octave, over a drone, a vamping keyboard and dancers' feet on the wooden floor.",
       "category": "Colonial & Revolution",
-      "tags": [
-        "1790s",
-        "reel",
-        "contra dance",
-        "fiddle",
-        "A major"
-      ],
+      "tags": ["1790s", "reel", "contra dance", "fiddle", "A major"],
       "file": "america/1790s-federal-reel.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -65,13 +42,7 @@
       "name": "1800s · Fuguing Tune",
       "description": "Shape-note singing from the new tunebooks: three parts in a hollow square sing a plain chordal verse, then a fuguing section where bass, tenor and treble enter one by one, all twice over, and close on an amen in open fifths.",
       "category": "Early Republic",
-      "tags": [
-        "1800s",
-        "shape-note",
-        "hymn",
-        "choir",
-        "A minor"
-      ],
+      "tags": ["1800s", "shape-note", "hymn", "choir", "A minor"],
       "file": "america/1800s-fuguing-tune.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -80,12 +51,7 @@
       "name": "1810s · Ramparts at Dawn",
       "description": "The War of 1812: drums are heard from afar, a military band on the fort walls plays its anthem in Bb, weathers a bombardment of ominous minor stabs and cannon fire, plays the anthem once more in full and greets the dawn.",
       "category": "Early Republic",
-      "tags": [
-        "1810s",
-        "military band",
-        "brass",
-        "Bb major"
-      ],
+      "tags": ["1810s", "military band", "brass", "Bb major"],
       "file": "america/1810s-ramparts-at-dawn.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -94,12 +60,7 @@
       "name": "1820s · Canal Days",
       "description": "Down the new Erie Canal: casting off, a hammered dulcimer and a fiddle in D mixolydian play the tune and a second strain through the locks, the fiddle goes up the octave, and the boat moors at dusk. A boot on the deck, a jug for a bass and water lapping the hull.",
       "category": "Early Republic",
-      "tags": [
-        "1820s",
-        "old-time",
-        "dulcimer",
-        "D mixolydian"
-      ],
+      "tags": ["1820s", "old-time", "dulcimer", "D mixolydian"],
       "file": "america/1820s-canal-days.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -108,12 +69,7 @@
       "name": "1830s · Call and Response",
       "description": "In the tradition of the spirituals and work songs that became the roots of American music: a hum, a leader calls and voices answer, everyone joins in a shout, the call returns with doubled claps, and a closing chord.",
       "category": "Early Republic",
-      "tags": [
-        "1830s",
-        "spiritual",
-        "call and response",
-        "voices"
-      ],
+      "tags": ["1830s", "spiritual", "call and response", "voices"],
       "file": "america/1830s-call-and-response.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -122,12 +78,7 @@
       "name": "1840s · Forty-Niner Campfire",
       "description": "The Gold Rush, 1849: embers, a banjo, a concertina and a pair of spoons around a campfire under the Sierra stars. Two verses, a quicker dance round the fire, a last low verse and the quiet of night, with crickets in the dark.",
       "category": "Early Republic",
-      "tags": [
-        "1840s",
-        "gold rush",
-        "banjo",
-        "C major"
-      ],
+      "tags": ["1840s", "gold rush", "banjo", "C major"],
       "file": "america/1840s-forty-niner-campfire.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -136,13 +87,7 @@
       "name": "1850s · Parlor Ballad",
       "description": "A sentimental song around the family piano, in the manner of the era's parlor songwriters: a short piano prelude, a verse and a refrain in F sung twice over gentle arpeggios, and a piano postlude.",
       "category": "Civil War & Frontier",
-      "tags": [
-        "1850s",
-        "parlor song",
-        "piano",
-        "voice",
-        "F major"
-      ],
+      "tags": ["1850s", "parlor song", "piano", "voice", "F major"],
       "file": "america/1850s-parlor-ballad.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -151,13 +96,7 @@
       "name": "1860s · Evening in Camp",
       "description": "The Civil War: a bugle call drifts across the field at dusk, a fiddle plays a lament by the fire over a soft harmonium, the men hum a hymn, the lament returns an octave higher, and a last bugle call sounds across the dark.",
       "category": "Civil War & Frontier",
-      "tags": [
-        "1860s",
-        "civil war",
-        "bugle",
-        "lament",
-        "A minor"
-      ],
+      "tags": ["1860s", "civil war", "bugle", "lament", "A minor"],
       "file": "america/1860s-evening-in-camp.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -166,12 +105,7 @@
       "name": "1870s · Up the Cattle Trail",
       "description": "Driving cattle north: dawn on the prairie, a horse's lope, a strummed guitar and a harmonica under a big sky. The herd fords a river in E minor, takes the trail once more with the harmonica down low, and beds down at the night camp.",
       "category": "Civil War & Frontier",
-      "tags": [
-        "1870s",
-        "cowboy",
-        "harmonica",
-        "G major"
-      ],
+      "tags": ["1870s", "cowboy", "harmonica", "G major"],
       "file": "america/1870s-up-the-cattle-trail.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -180,13 +114,7 @@
       "name": "1880s · Bandstand March",
       "description": "Sunday in the park: a brass band plays a full march in 6/8. An intro, the first strain in Eb, a second strain in Bb, a soft trio in Ab, a chromatic dogfight, and the trio grandioso with a piccolo obbligato, oom-pah tuba, bright cornets and crashing cymbals, ending on a stinger.",
       "category": "Civil War & Frontier",
-      "tags": [
-        "1880s",
-        "march",
-        "6/8",
-        "brass band",
-        "Eb major"
-      ],
+      "tags": ["1880s", "march", "6/8", "brass band", "Eb major"],
       "file": "america/1880s-bandstand-march.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -195,13 +123,7 @@
       "name": "1890s · Riverboat Rag",
       "description": "Ragtime on a Mississippi riverboat, in the classic rag form: an intro, the first strain, a second strain through G7, the first strain an octave up, a trio in F, the first strain once more and a coda. The left hand strides while the right hand syncopates against it.",
       "category": "Ragtime & Jazz Age",
-      "tags": [
-        "1890s",
-        "ragtime",
-        "piano",
-        "2/4",
-        "C major"
-      ],
+      "tags": ["1890s", "ragtime", "piano", "2/4", "C major"],
       "file": "america/1890s-riverboat-rag.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -210,12 +132,7 @@
       "name": "1900s · Streetlamp Harmony",
       "description": "A barbershop quartet under a gas lamp: a pitch pipe, then a verse swinging around the circle of fifths in Bb and a chorus, both sung twice, with the lead in close harmony and a ringing tag to finish.",
       "category": "Ragtime & Jazz Age",
-      "tags": [
-        "1900s",
-        "barbershop",
-        "quartet",
-        "Bb major"
-      ],
+      "tags": ["1900s", "barbershop", "quartet", "Bb major"],
       "file": "america/1900s-streetlamp-harmony.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -224,12 +141,7 @@
       "name": "1910s · Levee Stomp",
       "description": "Early New Orleans jazz: an intro, two ensemble choruses with trumpet lead, a noodling clarinet and a sliding trombone over tuba, banjo and a two-beat drum, a clarinet chorus, a stop-time trumpet chorus, two ride-out choruses with cymbals and a tag.",
       "category": "Ragtime & Jazz Age",
-      "tags": [
-        "1910s",
-        "dixieland",
-        "new orleans",
-        "Bb major"
-      ],
+      "tags": ["1910s", "dixieland", "new orleans", "Bb major"],
       "file": "america/1910s-levee-stomp.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -238,12 +150,7 @@
       "name": "1920s · Charleston Fever",
       "description": "The Roaring Twenties: hot cornet over the Charleston rhythm, piano and handclaps on the famous dotted kick, tuba, banjo and a crisp kit. Choruses, stop-time breaks and a stride piano solo, then the band speeds up for a last chorus an octave higher and a tag.",
       "category": "Ragtime & Jazz Age",
-      "tags": [
-        "1920s",
-        "charleston",
-        "hot jazz",
-        "C major"
-      ],
+      "tags": ["1920s", "charleston", "hot jazz", "C major"],
       "file": "america/1920s-charleston-fever.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -252,12 +159,7 @@
       "name": "1930s · Ballroom Swing",
       "description": "The big band era: an intro over a C7 vamp, two choruses of the head with a sax section riffing and brass shouts at the end of each phrase, a tenor sax solo, a full shout chorus, the head once more and a last chord, all over a swinging ride and a walking bass.",
       "category": "Swing & Rock 'n' Roll",
-      "tags": [
-        "1930s",
-        "swing",
-        "big band",
-        "F major"
-      ],
+      "tags": ["1930s", "swing", "big band", "F major"],
       "file": "america/1930s-ballroom-swing.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -266,12 +168,7 @@
       "name": "1940s · Home Front Boogie",
       "description": "Wartime boogie-woogie: an intro on the last four bars, two choruses of twelve-bar blues in G with a rolling eight-to-the-bar left hand, right-hand chord stabs, close-harmony 'ooh' voices and a shuffle beat, a piano break with triplet chords, one more chorus and a coda.",
       "category": "Swing & Rock 'n' Roll",
-      "tags": [
-        "1940s",
-        "boogie-woogie",
-        "12-bar",
-        "G major"
-      ],
+      "tags": ["1940s", "boogie-woogie", "12-bar", "G major"],
       "file": "america/1940s-home-front-boogie.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -280,13 +177,7 @@
       "name": "1950s · Street Corner Doo-Wop",
       "description": "Rock 'n' roll's sweet side: an 'ooh' intro, then two verses of triplet piano, a walking bass, a honking sax and 'ooh' harmonies around C, Am, F and G over a backbeat, a bridge through F, C, D7 and G, a last verse and a final chord.",
       "category": "Swing & Rock 'n' Roll",
-      "tags": [
-        "1950s",
-        "doo-wop",
-        "rock and roll",
-        "12/8",
-        "C major"
-      ],
+      "tags": ["1950s", "doo-wop", "rock and roll", "12/8", "C major"],
       "file": "america/1950s-street-corner-doo-wop.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -295,12 +186,7 @@
       "name": "1960s · Motor City Soul",
       "description": "The Detroit sound: snare and tambourine on every beat, a melodic bass, piano on the quarters, soaring strings, horn stabs and 'ooh' backing voices. Verses and a sung chorus twice, a bridge that builds, then a key change up a semitone for the last two choruses and a final hit.",
       "category": "Soul to Hip-Hop",
-      "tags": [
-        "1960s",
-        "soul",
-        "motown-style",
-        "C major"
-      ],
+      "tags": ["1960s", "soul", "motown-style", "C major"],
       "file": "america/1960s-motor-city-soul.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -309,12 +195,7 @@
       "name": "1970s · Mirror Ball",
       "description": "Saturday night at the discotheque: the hats build, then four on the floor, an octave-jumping bass, chicken-scratch guitar and electric piano. Sweeping strings lift each chorus, a breakdown strips it to drums and a filtered bass, and the strings soar an octave higher on the last lift.",
       "category": "Soul to Hip-Hop",
-      "tags": [
-        "1970s",
-        "disco",
-        "A minor",
-        "strings"
-      ],
+      "tags": ["1970s", "disco", "A minor", "strings"],
       "file": "america/1970s-mirror-ball.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -323,12 +204,7 @@
       "name": "1980s · Electro Breakdance",
       "description": "Drum machines take over: the machine boots up with orchestra-hit stabs and a robot voice from a vocoder, then a syncopated electro kick, claps and a square-wave lead. A vocoder feature, a drum break, the lead an octave up, and a tape-stop power-down at the end.",
       "category": "Soul to Hip-Hop",
-      "tags": [
-        "1980s",
-        "electro",
-        "drum machine",
-        "E minor"
-      ],
+      "tags": ["1980s", "electro", "drum machine", "E minor"],
       "file": "america/1980s-electro-breakdance.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -337,12 +213,7 @@
       "name": "1990s · Boom Bap Crates",
       "description": "Golden-era hip-hop: a muffled intro, then dusty swung drums, a crate-dug jazz loop through a bit-crusher, an upright bass and horn samples. Verses and hooks with the beat dropping out at the end of each section, and a record-stop at the end, all under vinyl crackle.",
       "category": "Soul to Hip-Hop",
-      "tags": [
-        "1990s",
-        "boom bap",
-        "hip-hop",
-        "D minor"
-      ],
+      "tags": ["1990s", "boom bap", "hip-hop", "D minor"],
       "file": "america/1990s-boom-bap-crates.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -351,12 +222,7 @@
       "name": "2000s · Pop-Punk Summer",
       "description": "Suburban pop-punk: a guitar intro with a snare pickup, palm-muted verses, choruses of driving power chords with a guitar melody and a gang 'whoa-oh', a half-time bridge, two last choruses with the melody up an octave, and a dead stop.",
       "category": "Digital Age",
-      "tags": [
-        "2000s",
-        "pop-punk",
-        "power chords",
-        "D major"
-      ],
+      "tags": ["2000s", "pop-punk", "power chords", "D major"],
       "file": "america/2000s-pop-punk-summer.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -365,12 +231,7 @@
       "name": "2010s · Festival Drop",
       "description": "Main-stage EDM: a filtered intro, a build-up with an accelerating snare roll and a white-noise riser, a drop with a pumping supersaw, a breakdown of wide pads, a second build and a bigger drop with the supersaw an octave up, and a short outro.",
       "category": "Digital Age",
-      "tags": [
-        "2010s",
-        "EDM",
-        "build and drop",
-        "F minor"
-      ],
+      "tags": ["2010s", "EDM", "build and drop", "F minor"],
       "file": "america/2010s-festival-drop.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -379,12 +240,7 @@
       "name": "2020s · Bedroom Hyperpop",
       "description": "Made on a laptop in a bedroom: a glitchy intro of sparkles and stuttering hats, verses with a distorted gliding 808 and pitched-up vocal chops, choruses of sugary crushed supersaws, a hazy bridge with the vocals pitched down, then a nightcore jump in tempo for the last chorus with the chops an octave higher, and a crushed final burst.",
       "category": "Digital Age",
-      "tags": [
-        "2020s",
-        "hyperpop",
-        "808",
-        "C minor"
-      ],
+      "tags": ["2020s", "hyperpop", "808", "C minor"],
       "file": "america/2020s-bedroom-hyperpop.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     }

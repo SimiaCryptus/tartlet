@@ -7,14 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Headphones",
-  "tags": [
-    "nature",
-    "binaural",
-    "headphones",
-    "spatial",
-    "ambience",
-    "song"
-  ],
+  "tags": ["nature", "binaural", "headphones", "spatial", "ambience", "song"],
   "exportedAt": "2026-11-24T12:00:00.000Z",
   "sketches": [
     {
@@ -22,14 +15,7 @@
       "name": "Rain Canopy",
       "description": "Headphones on: about three minutes of rain on the leaves above you. Drops fall at random points around your head, a fine mist differs in each ear and a 2 Hz delta drone fades in and out under a soft D minor pad. The rain swells into a downpour, eases, and slows to a stop.",
       "category": "Rain",
-      "tags": [
-        "60 bpm",
-        "D minor",
-        "azimuth",
-        "icorr",
-        "binaural",
-        "song"
-      ],
+      "tags": ["60 bpm", "D minor", "azimuth", "icorr", "binaural", "song"],
       "file": "binaural-nature/rain-canopy.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -38,13 +24,7 @@
       "name": "Brook Crossing",
       "description": "A brook runs past you from left to right, a wren sings on the far bank and a thrush behind you, while a pluck sways between your ears on delays under a millisecond, like stepping from stone to stone. The bank and the stones come round twice before the crossing, and the walk slows to a stop after about two and a half minutes.",
       "category": "Water",
-      "tags": [
-        "72 bpm",
-        "G major",
-        "azimuth",
-        "itd",
-        "song"
-      ],
+      "tags": ["72 bpm", "G major", "azimuth", "itd", "song"],
       "file": "binaural-nature/brook-crossing.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -53,14 +33,7 @@
       "name": "Night Meadow",
       "description": "Headphones on: from dusk to dawn in about three and a half minutes. Crickets chirp all around, close chirps hop between your ears and swap sides in the second meadow, frogs call from a pond behind you and an owl from far off. Slow choir chords and a 4 Hz binaural beat in the theta range sit underneath. The player asks before playing, as with any steady pulse.",
       "category": "Night",
-      "tags": [
-        "56 bpm",
-        "A minor",
-        "ild",
-        "earswap",
-        "binaural",
-        "song"
-      ],
+      "tags": ["56 bpm", "A minor", "ild", "earswap", "binaural", "song"],
       "file": "binaural-nature/night-meadow.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -69,14 +42,7 @@
       "name": "Sea Cave",
       "description": "A walk into a sea cave and out again, about two and a half minutes. Waves are heard through the rock, water drips from the roof at points around you, a hum steps from the centre of your head out into the stone, and bells of light from the entrance drift apart in cents, falling an octave on the way back. On speakers the 180-degree bars of the hum nearly vanish.",
       "category": "Sea",
-      "tags": [
-        "48 bpm",
-        "A minor",
-        "iphase",
-        "earsh",
-        "occlude",
-        "song"
-      ],
+      "tags": ["48 bpm", "A minor", "iphase", "earsh", "occlude", "song"],
       "file": "binaural-nature/sea-cave.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -85,14 +51,7 @@
       "name": "Storm Overhead",
       "description": "Headphones on: two storms. The first comes in from your left, passes right over your head and rolls away behind you; after a lull, a second crosses the other way, from your right. In each storm the rain swells and fades and the gusts are wide and enveloping. A light drizzle fills the calm, and the piece clears and slows to a stop.",
       "category": "Weather",
-      "tags": [
-        "80 bpm",
-        "E minor",
-        "azimuth",
-        "elevation",
-        "icorr",
-        "song"
-      ],
+      "tags": ["80 bpm", "E minor", "azimuth", "elevation", "icorr", "song"],
       "file": "binaural-nature/storm-overhead.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -101,14 +60,7 @@
       "name": "Campfire Stars",
       "description": "A night by the fire, about three and a half minutes. The fire burns in front of you, crickets chirp in the dark, an owl calls from behind and stars twinkle high above. A drone's phase turns slowly between your ears, while a guitar widens bar by bar, then narrows again later in the night. The fire burns down to embers at the end. All rates stay below 3 Hz.",
       "category": "Night",
-      "tags": [
-        "52 bpm",
-        "D minor",
-        "irate",
-        "itd",
-        "elevation",
-        "song"
-      ],
+      "tags": ["52 bpm", "D minor", "irate", "itd", "elevation", "song"],
       "file": "binaural-nature/campfire-stars.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -117,14 +69,7 @@
       "name": "Dawn Chorus",
       "description": "Headphones on: from first light to sunrise in under three minutes. The dawn chorus is placed all around you, a lark rises and crosses high overhead, and a morning flute and harp play straight ahead, the flute climbing an octave as the sun comes up. A quiet 10 Hz binaural beat in the alpha range, for waking gently, rises and fades once over the piece. The player asks before playing, as with any steady pulse.",
       "category": "Birdsong",
-      "tags": [
-        "84 bpm",
-        "G major",
-        "azimuth",
-        "posglide",
-        "binaural",
-        "song"
-      ],
+      "tags": ["84 bpm", "G major", "azimuth", "posglide", "binaural", "song"],
       "file": "binaural-nature/dawn-chorus.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -133,14 +78,7 @@
       "name": "Pine Wind",
       "description": "Wind through a pine forest, about three minutes from calm to dusk. Nothing is panned, yet the gusts wander between your ears, as each ear has its own low-pass sweeping the other way. Trunks creak around you, a woodpecker drums far off, and a pad sends alternate partials to each ear, complete only when both ears hear it. A wooden flute plays in the glade between the gusts.",
       "category": "Forest",
-      "tags": [
-        "60 bpm",
-        "E minor",
-        "lcutoff",
-        "rcutoff",
-        "earsplit",
-        "song"
-      ],
+      "tags": ["60 bpm", "E minor", "lcutoff", "rcutoff", "earsplit", "song"],
       "file": "binaural-nature/pine-wind.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -149,14 +87,7 @@
       "name": "Whale Song",
       "description": "Headphones on: a dive of about three and a half minutes. You sink below the waves to where a whale circles slowly beneath you, gliding from note to note. A calf answers from the other side, bubbles rise past your ears and a 2 Hz binaural drone hums in the deep. Then you rise back towards the surface.",
       "category": "Sea",
-      "tags": [
-        "44 bpm",
-        "D minor",
-        "azimuth",
-        "elevation",
-        "binaural",
-        "song"
-      ],
+      "tags": ["44 bpm", "D minor", "azimuth", "elevation", "binaural", "song"],
       "file": "binaural-nature/whale-song.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     },
@@ -165,13 +96,7 @@
       "name": "Hidden Spring",
       "description": "A spring bubbling up in a clearing, about two minutes. The splashes are white noise, but between the ears they carry a faint tune (Huggins pitch); each ear alone hears only water. After the first pass a quiet sine plays the first phrase so you know what to listen for; after the second, the pad drops out and the tune is left alone in the water. The effect is faint and differs between listeners.",
       "category": "Water",
-      "tags": [
-        "60 bpm",
-        "G major",
-        "dichotic",
-        "Huggins pitch",
-        "song"
-      ],
+      "tags": ["60 bpm", "G major", "dichotic", "Huggins pitch", "song"],
       "file": "binaural-nature/hidden-spring.tartlet",
       "savedAt": "2026-11-24T12:00:00.000Z"
     }

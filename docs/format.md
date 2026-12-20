@@ -13,13 +13,13 @@ For exhaustive function and control tables, see [language.md](language.md), [lan
 
 ## 1. Format Identity
 
-| Format | Extension(s) | MIME Type | Encoding | Versioning |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tartlet Source** | `.tartlet`, `.strudel` | `text/plain; charset=utf-8` | UTF-8 | Registry levels `L1` / `L2` / `L3` |
-| **Music IR** | `.tartlet.ir.json` | `application/json` | UTF-8 JSON | Integer `version` field in root object |
-| **Album JSON** | `.json` | `application/json` | UTF-8 JSON | `schemaVersion` field |
-| **Sample Manifest** | `manifest.json` | `application/json` | UTF-8 JSON | `version` field + per-file SHA-256 |
-| **Sample Audio** | `.wav` | `audio/wav` | RIFF/WAVE little-endian (PCM 16/24-bit, IEEE float 32-bit, mono/stereo) | Standard RIFF/WAVE |
+| Format              | Extension(s)           | MIME Type                   | Encoding                                                                | Versioning                             |
+| :------------------ | :--------------------- | :-------------------------- | :---------------------------------------------------------------------- | :------------------------------------- |
+| **Tartlet Source**  | `.tartlet`, `.strudel` | `text/plain; charset=utf-8` | UTF-8                                                                   | Registry levels `L1` / `L2` / `L3`     |
+| **Music IR**        | `.tartlet.ir.json`     | `application/json`          | UTF-8 JSON                                                              | Integer `version` field in root object |
+| **Album JSON**      | `.json`                | `application/json`          | UTF-8 JSON                                                              | `schemaVersion` field                  |
+| **Sample Manifest** | `manifest.json`        | `application/json`          | UTF-8 JSON                                                              | `version` field + per-file SHA-256     |
+| **Sample Audio**    | `.wav`                 | `audio/wav`                 | RIFF/WAVE little-endian (PCM 16/24-bit, IEEE float 32-bit, mono/stereo) | Standard RIFF/WAVE                     |
 
 ---
 
@@ -55,19 +55,19 @@ Primary      ::= Number | String | Ident | Call | "(" Expr ")" | "[" ArgList? "]
 
 Strings passed to pattern constructors (`s("...")`, `note("...")`, `n("...")`, etc.) are parsed by the closed mini-notation parser:
 
-| Construct | Syntax | Meaning |
-| :--- | :--- | :--- |
-| **Sequence** | `a b c` | Subdivide cycle equally across elements |
-| **Rest** | `~` | Silence for that slot |
-| **Sub-sequence** | `[a b]` | Group elements into one step |
-| **Polyrhythm / Stack** | `[a, b]` or `a, b` | Play branches simultaneously |
-| **Polymeter** | `{a b c, d e}%n` | Align steps across differing lengths |
-| **Alternation** | `<a b c>` | One item per cycle |
-| **Speed / Slow** | `a*4`, `a/2` | Repeat faster or stretch slower |
-| **Euclidean rhythm** | `bd(3,8)` or `bd(3,8,1)` | Bjorklund distribution with optional rotation |
-| **Elongate / Weight** | `a@2`, `a _ _` | Relative duration weight |
-| **Replicate** | `a!3` | Repeat as separate equal steps |
-| **Degrade / Choice** | `a?`, `a?0.3`, `a\|b` | Seeded probabilistic drop or choice |
+| Construct              | Syntax                   | Meaning                                       |
+| :--------------------- | :----------------------- | :-------------------------------------------- |
+| **Sequence**           | `a b c`                  | Subdivide cycle equally across elements       |
+| **Rest**               | `~`                      | Silence for that slot                         |
+| **Sub-sequence**       | `[a b]`                  | Group elements into one step                  |
+| **Polyrhythm / Stack** | `[a, b]` or `a, b`       | Play branches simultaneously                  |
+| **Polymeter**          | `{a b c, d e}%n`         | Align steps across differing lengths          |
+| **Alternation**        | `<a b c>`                | One item per cycle                            |
+| **Speed / Slow**       | `a*4`, `a/2`             | Repeat faster or stretch slower               |
+| **Euclidean rhythm**   | `bd(3,8)` or `bd(3,8,1)` | Bjorklund distribution with optional rotation |
+| **Elongate / Weight**  | `a@2`, `a _ _`           | Relative duration weight                      |
+| **Replicate**          | `a!3`                    | Repeat as separate equal steps                |
+| **Degrade / Choice**   | `a?`, `a?0.3`, `a\|b`    | Seeded probabilistic drop or choice           |
 
 See [language.md](language.md#mini-notation) for the complete mini-notation specification and [language_extensions.md](language_extensions.md) for user-defined functions and L3 standard library helpers.
 
@@ -161,17 +161,7 @@ const cutoff = param('cutoff', 900, 150, 4500);
 
 drums: s('bd(3,8), [~ sd]*2, hh*8?0.15').gain(0.85);
 
-bass: note('<d2 d2 f2 c2>')
-  .s('sawtooth')
-  .lpf(cutoff)
-  .decay(0.22)
-  .sustain(0.4)
-  .release(0.15);
+bass: note('<d2 d2 f2 c2>').s('sawtooth').lpf(cutoff).decay(0.22).sustain(0.4).release(0.15);
 
-lead: n('<0 2 4 7 9 7 4 2>')
-  .scale('D:minor')
-  .s('triangle')
-  .every(4, shimmer)
-  .space('hall')
-  .slow(2);
+lead: n('<0 2 4 7 9 7 4 2>').scale('D:minor').s('triangle').every(4, shimmer).space('hall').slow(2);
 ```

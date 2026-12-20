@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Theatre",
-  "tags": [
-    "showtunes",
-    "musicals",
-    "broadway",
-    "theatre",
-    "voices"
-  ],
+  "tags": ["showtunes", "musicals", "broadway", "theatre", "voices"],
   "exportedAt": "2026-11-10T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "Places, Please",
       "description": "The house settles, the oboe gives the A and the pit tunes to it. The lights go down on a timpani roll, and on bar five the overture strikes up with a brass fanfare over running strings, plays its tune twice and stops.",
       "category": "Overture",
-      "tags": [
-        "100 bpm",
-        "C major",
-        "overture",
-        "sections"
-      ],
+      "tags": ["100 bpm", "C major", "overture", "sections"],
       "file": "showtunes/places-please.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -35,12 +24,7 @@
       "name": "The Wanting Song",
       "description": "The heroine's 'I want' song: a soprano over rolling piano in G, strings joining on the second phrase and a lift up a whole step for the second verse.",
       "category": "Ballad",
-      "tags": [
-        "76 bpm",
-        "G major",
-        "soprano",
-        "key change"
-      ],
+      "tags": ["76 bpm", "G major", "soprano", "key change"],
       "file": "showtunes/the-wanting-song.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -49,12 +33,7 @@
       "name": "Taps at Midnight",
       "description": "A tap number under a streetlamp: swung toes and heels on the boards, a walking bass, a sax section on the tune and brass shouts at the end of each phrase.",
       "category": "Dance",
-      "tags": [
-        "152 bpm",
-        "Bb major",
-        "tap",
-        "swing"
-      ],
+      "tags": ["152 bpm", "Bb major", "tap", "swing"],
       "file": "showtunes/taps-at-midnight.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -63,12 +42,7 @@
       "name": "The Patter Song",
       "description": "In the manner of the comic operas: a tenor rattles off a syllable on every quaver over oom-pah tuba and off-beat brass, and a piccolo trills when he finally takes a breath.",
       "category": "Comic",
-      "tags": [
-        "168 bpm",
-        "F major",
-        "patter",
-        "tenor"
-      ],
+      "tags": ["168 bpm", "F major", "patter", "tenor"],
       "file": "showtunes/patter-song.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -77,12 +51,7 @@
       "name": "Eleven O'Clock",
       "description": "The big number late in the second act: an alto belts it out over piano chords, the strings swell in, and after a timpani crescendo the whole song shifts up a half step for the last chorus.",
       "category": "Ballad",
-      "tags": [
-        "66 bpm",
-        "Eb major",
-        "belt",
-        "key change"
-      ],
+      "tags": ["66 bpm", "Eb major", "belt", "key change"],
       "file": "showtunes/eleven-oclock.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -91,12 +60,7 @@
       "name": "Waltz at the Palace",
       "description": "Operetta in the ballroom: a quick Viennese waltz in D, strings on oom-pah-pah, sweeping violins, soft horns, a harp glissando and the swish of skirts across the floor.",
       "category": "Operetta",
-      "tags": [
-        "180 bpm",
-        "3/4",
-        "D major",
-        "waltz"
-      ],
+      "tags": ["180 bpm", "3/4", "D major", "waltz"],
       "file": "showtunes/palace-waltz.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -105,12 +69,7 @@
       "name": "The Villain's Tango",
       "description": "The villain steps out of the shadows: a bass voice singing and laughing over bandoneon on the 3-3-2, a marcato bass, castanets, a sinister stinger and thunder outside his lair.",
       "category": "Character",
-      "tags": [
-        "116 bpm",
-        "D minor",
-        "tango",
-        "bass voice"
-      ],
+      "tags": ["116 bpm", "D minor", "tango", "bass voice"],
       "file": "showtunes/villains-tango.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -119,12 +78,7 @@
       "name": "Soft Shoe",
       "description": "A vaudeville soft-shoe with a cane and a straw hat: sand brushed across the boards, light taps, stride piano and a clarinet singing the tune in C.",
       "category": "Vaudeville",
-      "tags": [
-        "112 bpm",
-        "C major",
-        "soft-shoe",
-        "clarinet"
-      ],
+      "tags": ["112 bpm", "C major", "soft-shoe", "clarinet"],
       "file": "showtunes/soft-shoe.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -133,12 +87,7 @@
       "name": "Kickline",
       "description": "The showstopper: the whole company in a line, heels hitting the boards on every beat, bright brass on the tune, the chorus singing out and a shout of 'hey!' at the end of each phrase.",
       "category": "Finale",
-      "tags": [
-        "144 bpm",
-        "C major",
-        "showstopper",
-        "chorus"
-      ],
+      "tags": ["144 bpm", "C major", "showstopper", "chorus"],
       "file": "showtunes/kickline.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     },
@@ -147,12 +96,7 @@
       "name": "Curtain Call",
       "description": "Bows, once: the heroine's theme for her bow, the kickline for the company, a last held chord that broadens after a drum fill and a crash, then the house rises to its feet in applause. One song line lays out the bows; it plays a single time and stops.",
       "category": "Finale",
-      "tags": [
-        "120 bpm",
-        "C major",
-        "song",
-        "once"
-      ],
+      "tags": ["120 bpm", "C major", "song", "once"],
       "file": "showtunes/curtain-call.tartlet",
       "savedAt": "2026-11-10T12:00:00.000Z"
     }

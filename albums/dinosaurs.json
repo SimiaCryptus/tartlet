@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Headphones",
-  "tags": [
-    "dinosaurs",
-    "binaural",
-    "headphones",
-    "spatial",
-    "cinematic"
-  ],
+  "tags": ["dinosaurs", "binaural", "headphones", "spatial", "cinematic"],
   "exportedAt": "2026-11-11T12:00:00.000Z",
   "sketches": [
     {
@@ -21,13 +15,7 @@
       "name": "Triassic Swamp",
       "description": "Headphones on: humid swamp air that is different in each ear, bubbles rising from the mud on every side, giant dragonflies circling your head and a far-off call across the water, over a 6 Hz binaural drone in the theta range. The player asks before playing, as with any steady pulse.",
       "category": "Triassic",
-      "tags": [
-        "64 bpm",
-        "E minor",
-        "icorr",
-        "azimuth",
-        "binaural"
-      ],
+      "tags": ["64 bpm", "E minor", "icorr", "azimuth", "binaural"],
       "file": "dinosaurs/triassic-swamp.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -36,13 +24,7 @@
       "name": "The Tyrant Approaches",
       "description": "Eight bars of dread: the footsteps start far behind you and close in, swinging round to the front as they get nearer, while the strings climb and your heartbeat doubles. On the eighth bar it roars, right in front of your face.",
       "category": "Cretaceous",
-      "tags": [
-        "84 bpm",
-        "D minor",
-        "distance",
-        "azimuth",
-        "cinematic"
-      ],
+      "tags": ["84 bpm", "D minor", "distance", "azimuth", "cinematic"],
       "file": "dinosaurs/tyrant-approaches.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -51,13 +33,7 @@
       "name": "Brachiosaurus Lullaby",
       "description": "Headphones on: the sauropods graze high above the treetops, humming slowly as they drift from side to side over your head, over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning.",
       "category": "Jurassic",
-      "tags": [
-        "40 bpm",
-        "G minor",
-        "elevation",
-        "binaural",
-        "delta"
-      ],
+      "tags": ["40 bpm", "G minor", "elevation", "binaural", "delta"],
       "file": "dinosaurs/brachiosaurus-lullaby.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -66,13 +42,7 @@
       "name": "Pteranodon Glide",
       "description": "Over the cliffs: wingbeats circle your head once every two bars, shrieks wheel the other way, the sea crashes far below you and soaring Lydian strings lift everything up.",
       "category": "Cretaceous",
-      "tags": [
-        "96 bpm",
-        "D lydian",
-        "azimuth",
-        "elevation",
-        "soaring"
-      ],
+      "tags": ["96 bpm", "D lydian", "azimuth", "elevation", "soaring"],
       "file": "dinosaurs/pteranodon-glide.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -81,13 +51,7 @@
       "name": "Raptor Pack",
       "description": "Clever girls: claws click on stone and hop between your ears at random, one raptor calls from your left, one answers from your right and a third, the one you forgot, chirps from behind you. Only the kick and bass stay in the middle.",
       "category": "Cretaceous",
-      "tags": [
-        "140 bpm",
-        "A minor",
-        "ild",
-        "earswap",
-        "azimuth"
-      ],
+      "tags": ["140 bpm", "A minor", "ild", "earswap", "azimuth"],
       "file": "dinosaurs/raptor-pack.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -96,13 +60,7 @@
       "name": "Stegosaurus Stomp",
       "description": "A heavy, plodding groove where the kit sends its lows to one ear and its highs to the other, the brass stabs send alternate partials to each ear, and the tail spikes swing from side to side on tiny delays. Together, and in mono, the beast is whole.",
       "category": "Jurassic",
-      "tags": [
-        "88 bpm",
-        "E minor",
-        "earsplit",
-        "itd",
-        "heavy"
-      ],
+      "tags": ["88 bpm", "E minor", "earsplit", "itd", "heavy"],
       "file": "dinosaurs/stegosaurus-stomp.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -111,13 +69,7 @@
       "name": "Triceratops Herd",
       "description": "A herd crossing the plain: their lowing drone drifts apart between the ears in cents, a bar at a time, from a slow beat to a wide chorus, while hooves fall all around you and a horn calls across the valley.",
       "category": "Cretaceous",
-      "tags": [
-        "72 bpm",
-        "F major",
-        "earsh",
-        "azimuth",
-        "herd"
-      ],
+      "tags": ["72 bpm", "F major", "earsh", "azimuth", "herd"],
       "file": "dinosaurs/triceratops-herd.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -126,13 +78,7 @@
       "name": "Volcano Dawn",
       "description": "A volcano wakes: lava hisses differently in each ear, the stabs grow wider each bar as their delay rises from 1 to 25 milliseconds, and a string pad steps from the centre of your head out into a haze. On speakers the 180-degree bars of the pad nearly vanish.",
       "category": "Jurassic",
-      "tags": [
-        "76 bpm",
-        "C minor",
-        "itd",
-        "iphase",
-        "icorr"
-      ],
+      "tags": ["76 bpm", "C minor", "itd", "iphase", "icorr"],
       "file": "dinosaurs/volcano-dawn.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -141,13 +87,7 @@
       "name": "Mosasaur Deep",
       "description": "Underwater in the Cretaceous sea: the surface is muffled far above you, bubbles drift past, a huge shape calls from the dark and the drone's phase between the ears rolls slowly around inside your head, staying below the rates that trigger a pulse warning.",
       "category": "Cretaceous",
-      "tags": [
-        "52 bpm",
-        "D minor",
-        "irate",
-        "occlude",
-        "underwater"
-      ],
+      "tags": ["52 bpm", "D minor", "irate", "occlude", "underwater"],
       "file": "dinosaurs/mosasaur-deep.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -156,12 +96,7 @@
       "name": "Fossil Voices",
       "description": "A night in the museum's fossil hall. The wind gusting through the skeletons is white noise, but between the ears it carries a faint theme (Huggins pitch). Each ear alone hears only hiss. A quiet hum plays the first bar every four bars so you know what to listen for. The effect is faint and differs between listeners.",
       "category": "Museum",
-      "tags": [
-        "60 bpm",
-        "A minor",
-        "dichotic",
-        "Huggins pitch"
-      ],
+      "tags": ["60 bpm", "A minor", "dichotic", "Huggins pitch"],
       "file": "dinosaurs/fossil-voices.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     },
@@ -170,14 +105,7 @@
       "name": "The Last Day",
       "description": "Listen through once: the piece is laid out on a single song line and stops on its own after about a minute. For four bars a meteor whistles down from high on your left while the noise in your ears spreads from a point into a wash; on bar five it lands. Then ash falls, the rumble steps down section by section, insects and tiny mammals come out, and a 2 Hz delta drone opens on a new dawn that slows to a close.",
       "category": "Extinction",
-      "tags": [
-        "60 bpm",
-        "C minor",
-        "icorr",
-        "song",
-        "tempomap",
-        "once"
-      ],
+      "tags": ["60 bpm", "C minor", "icorr", "song", "tempomap", "once"],
       "file": "dinosaurs/the-last-day.tartlet",
       "savedAt": "2026-11-11T12:00:00.000Z"
     }

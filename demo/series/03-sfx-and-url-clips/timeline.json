@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "UI SFX & URL Clips",
         "subtitle": "Procedural web sound effects and automatic WAV resampling & concert-pitch retuning.",
-        "commands": [
-          "data-sfx",
-          "Stereo Click Pad",
-          "importClip()"
-        ],
+        "commands": ["data-sfx", "Stereo Click Pad", "importClip()"],
         "theme": "system"
       },
       "id": 1,

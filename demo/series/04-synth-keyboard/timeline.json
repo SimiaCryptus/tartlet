@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "Neon Poly Synth",
         "subtitle": "Multi-touch scale-locked pads, live presets, realtime param() sculpting, and Tartlet backing beat.",
-        "commands": [
-          "Scale-Locked Pads",
-          "Live Presets",
-          "Backing Beat"
-        ],
+        "commands": ["Scale-Locked Pads", "Live Presets", "Backing Beat"],
         "theme": "system"
       },
       "id": 1,

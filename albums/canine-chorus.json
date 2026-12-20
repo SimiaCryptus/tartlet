@@ -7,14 +7,7 @@
   "author": "Tartlet (clips from Wikimedia Commons contributors; see clips/open/CREDITS.md)",
   "license": "CC-BY-SA-4.0",
   "category": "Novelty & Clips",
-  "tags": [
-    "dogs",
-    "clips",
-    "importClip",
-    "wav",
-    "retune",
-    "multi-genre"
-  ],
+  "tags": ["dogs", "clips", "importClip", "wav", "retune", "multi-genre"],
   "exportedAt": "2026-11-22T20:00:00.000Z",
   "sketches": [
     {
@@ -22,14 +15,7 @@
       "name": "Baroque Bark Fugue",
       "description": "A three-voice D minor Baroque fugue: Terrier leads the subject, Bull Terrier answers at the fifth, Rottweiler anchors the basso continuo, and the Danish-Swedish Farmdog growls the pedal tones.",
       "category": "Classical",
-      "tags": [
-        "classical",
-        "baroque",
-        "fugue",
-        "112 bpm",
-        "D minor",
-        "dogs"
-      ],
+      "tags": ["classical", "baroque", "fugue", "112 bpm", "D minor", "dogs"],
       "file": "canine-chorus/baroque-bark-fugue.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -38,13 +24,7 @@
       "name": "Kennel Club Swing",
       "description": "Swung F major jazz combo: walking Rottweiler bass, Bull Terrier & Terrier horn-section call-and-response, Medium House Dog comping, and brushed kit.",
       "category": "Jazz",
-      "tags": [
-        "jazz",
-        "swing",
-        "128 bpm",
-        "F major",
-        "dogs"
-      ],
+      "tags": ["jazz", "swing", "128 bpm", "F major", "dogs"],
       "file": "canine-chorus/kennel-club-swing.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -53,13 +33,7 @@
       "name": "Sub-Woofer Acid Techno",
       "description": "132 BPM warehouse techno driven by Studio Hound sub-woofs, resonant acid Terrier arps, Bull Terrier chord stabs, and open-source Cowbell offbeats.",
       "category": "Electronic",
-      "tags": [
-        "techno",
-        "acid",
-        "132 bpm",
-        "A minor",
-        "dogs"
-      ],
+      "tags": ["techno", "acid", "132 bpm", "A minor", "dogs"],
       "file": "canine-chorus/sub-woofer-acid-techno.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -68,13 +42,7 @@
       "name": "Yard Dog Dub Reggae",
       "description": "Heavy G minor dub riddim: deep Rottweiler & Farmdog bassline, offbeat Medium House Dog & Terrier skank chops drenched in echo.",
       "category": "Reggae",
-      "tags": [
-        "reggae",
-        "dub",
-        "78 bpm",
-        "G minor",
-        "dogs"
-      ],
+      "tags": ["reggae", "dub", "78 bpm", "G minor", "dogs"],
       "file": "canine-chorus/yard-dog-dub-reggae.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     },
@@ -83,13 +51,7 @@
       "name": "Hound Dog Punk Rock",
       "description": "Fast 168 BPM E minor garage punk with overdriven Bull Terrier & Rottweiler power chords, Farmdog growl breakdowns, Terrier vocal hook, and concert hall applause.",
       "category": "Rock",
-      "tags": [
-        "rock",
-        "punk",
-        "168 bpm",
-        "E minor",
-        "dogs"
-      ],
+      "tags": ["rock", "punk", "168 bpm", "E minor", "dogs"],
       "file": "canine-chorus/hound-dog-punk-rock.tartlet",
       "savedAt": "2026-11-22T20:00:00.000Z"
     }

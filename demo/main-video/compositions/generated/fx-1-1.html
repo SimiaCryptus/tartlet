@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       width: 68px;
@@ -22,15 +27,19 @@
     }
   </style>
   <div id="root" data-composition-id="fx-1-1" data-width="1920" data-height="1080">
-    <div class="fx-ring" data-layout-ignore style="left:591px;top:234px;"></div>
-    <div class="fx-dot" data-layout-ignore style="left:591px;top:234px;"></div>
+    <div class="fx-ring" data-layout-ignore style="left: 591px; top: 234px"></div>
+    <div class="fx-dot" data-layout-ignore style="left: 591px; top: 234px"></div>
   </div>
   <script>
     const ring = document.querySelector('[data-composition-id="fx-1-1"] .fx-ring');
     const dot = document.querySelector('[data-composition-id="fx-1-1"] .fx-dot');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.42 }, { opacity: 0, scale: 2.15, duration: 0.68, ease: "power2.out" }, 0.02)
-      .fromTo(dot, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 0.3, duration: 0.45, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-1-1"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.42 },
+      { opacity: 0, scale: 2.15, duration: 0.68, ease: 'power2.out' },
+      0.02,
+    ).fromTo(dot, { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 0.3, duration: 0.45, ease: 'power2.out' }, 0.02);
+    window.__timelines['fx-1-1'] = tl;
   </script>
 </template>

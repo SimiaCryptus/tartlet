@@ -65,12 +65,7 @@
         "badge": "Episode 6",
         "title": "Sheet Music & Multi-Expression",
         "subtitle": "Interactive staff engraving, Piano Roll, ABC notation, and canonical Score IR in exact rational time.",
-        "commands": [
-          "Sheet Music",
-          "Piano Roll",
-          "ABC Notation",
-          "MIDI / MusicXML"
-        ],
+        "commands": ["Sheet Music", "Piano Roll", "ABC Notation", "MIDI / MusicXML"],
         "theme": "system"
       },
       "id": 1,

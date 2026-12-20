@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Mythology",
-  "tags": [
-    "mythology",
-    "greek",
-    "gods",
-    "cinematic",
-    "world"
-  ],
+  "tags": ["mythology", "greek", "gods", "cinematic", "world"],
   "exportedAt": "2026-11-18T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "Chaos",
       "description": "Before anything: unshaped noise, drifting filters, a cluster rubbing against itself and pitches that flicker without ever settling into a key.",
       "category": "Primordials",
-      "tags": [
-        "40 bpm",
-        "noise",
-        "cluster",
-        "generative"
-      ],
+      "tags": ["40 bpm", "noise", "cluster", "generative"],
       "file": "pantheon/chaos.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -35,12 +24,7 @@
       "name": "Gaia",
       "description": "The earth mother: a deep fifth that never leaves, rivers and living things on her surface and a melody that grows slowly out of the soil.",
       "category": "Primordials",
-      "tags": [
-        "54 bpm",
-        "C major",
-        "drone",
-        "nature"
-      ],
+      "tags": ["54 bpm", "C major", "drone", "nature"],
       "file": "pantheon/gaia.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -49,12 +33,7 @@
       "name": "Nyx",
       "description": "Night herself: a low choir breathing in the dark, her sons Sleep and Death at either ear, and stars coming out one by one.",
       "category": "Primordials",
-      "tags": [
-        "46 bpm",
-        "A minor",
-        "choir",
-        "spatial"
-      ],
+      "tags": ["46 bpm", "A minor", "choir", "spatial"],
       "file": "pantheon/nyx.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -63,12 +42,7 @@
       "name": "Kronos",
       "description": "The Titan who devoured his children: three clocks of five, six and seven ticks, a heavy pendulum, an hourglass that keeps turning over and a scythe every four bars.",
       "category": "Titans",
-      "tags": [
-        "84 bpm",
-        "C minor",
-        "polymeter",
-        "clocks"
-      ],
+      "tags": ["84 bpm", "C minor", "polymeter", "clocks"],
       "file": "pantheon/kronos.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -77,12 +51,7 @@
       "name": "Helios",
       "description": "The sun chariot climbs the sky: bright Lydian arpeggios, golden brass, the hoofbeats of four horses and a long line overhead.",
       "category": "Titans",
-      "tags": [
-        "116 bpm",
-        "D lydian",
-        "brass",
-        "bright"
-      ],
+      "tags": ["116 bpm", "D lydian", "brass", "bright"],
       "file": "pantheon/helios.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -91,13 +60,7 @@
       "name": "Zeus",
       "description": "The king of the gods in the storm over Olympus: clouds gather, the storm breaks twice with rolling thunder, crashing bolts, commanding brass in D minor, driving strings and a choir that climbs higher the second time, then it passes.",
       "category": "Olympians",
-      "tags": [
-        "100 bpm",
-        "D minor",
-        "storm",
-        "orchestral",
-        "sections"
-      ],
+      "tags": ["100 bpm", "D minor", "storm", "orchestral", "sections"],
       "file": "pantheon/zeus.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -106,12 +69,7 @@
       "name": "Hera",
       "description": "The queen of the gods in procession: a stately waltz-time organ, a proud, ornamented peacock melody, a choir and hall bells.",
       "category": "Olympians",
-      "tags": [
-        "66 bpm",
-        "3/4",
-        "G major",
-        "organ"
-      ],
+      "tags": ["66 bpm", "3/4", "G major", "organ"],
       "file": "pantheon/hera.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -120,12 +78,7 @@
       "name": "Poseidon",
       "description": "The earthshaker: heavy surf, a deep bass swell that rises and falls like a wave, a conch horn calling and light glinting on the water.",
       "category": "Olympians",
-      "tags": [
-        "60 bpm",
-        "D dorian",
-        "sea",
-        "drone"
-      ],
+      "tags": ["60 bpm", "D dorian", "sea", "drone"],
       "file": "pantheon/poseidon.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -134,12 +87,7 @@
       "name": "Hades",
       "description": "Beneath the earth: a drone in the dark, a choir of shades heard through stone, water dripping into the Styx, Cerberus growling behind you and the ferryman's bell.",
       "category": "Underworld",
-      "tags": [
-        "44 bpm",
-        "C minor",
-        "dark",
-        "spatial"
-      ],
+      "tags": ["44 bpm", "C minor", "dark", "spatial"],
       "file": "pantheon/hades.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -148,13 +96,7 @@
       "name": "Persephone",
       "description": "Between two worlds: a spring section above ground, with a flute, harp and birdsong, then a winter section in the halls below, as the same harp turns minor. A low pulse carries the pomegranate through both.",
       "category": "Underworld",
-      "tags": [
-        "80 bpm",
-        "G major",
-        "E minor",
-        "seasons",
-        "sections"
-      ],
+      "tags": ["80 bpm", "G major", "E minor", "seasons", "sections"],
       "file": "pantheon/persephone.tartlet",
       "savedAt": "2026-11-18T12:00:00.000Z"
     },
@@ -163,11 +105,7 @@
       "name": "Athena",
       "description": "Wisdom and strategy: a measured two-voice invention in the old Greek Dorian mode (E to E on the white keys), a disciplined march and an owl watching from above.",
       "category": "Olympians",
-      "tags": [
-        "96 bpm",
-        "Greek dorian",
-        "counterpoint"
-      ],
+      "tags": ["96 bpm", "Greek dorian", "counterpoint"],
       "file": "pantheon/athena.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -176,12 +114,7 @@
       "name": "Apollo",
       "description": "The god of music and light: a lyre plucking a hymn over a kithara drone, a solo voice singing his praise and golden bells in the sun temple.",
       "category": "Olympians",
-      "tags": [
-        "72 bpm",
-        "E minor",
-        "lyre",
-        "voice"
-      ],
+      "tags": ["72 bpm", "E minor", "lyre", "voice"],
       "file": "pantheon/apollo.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -190,12 +123,7 @@
       "name": "Artemis",
       "description": "The huntress in 6/8: hunting horns through the moonlit forest, hooves and hounds, quick silver arrows of notes and birds flying overhead.",
       "category": "Olympians",
-      "tags": [
-        "120 bpm",
-        "6/8",
-        "D major",
-        "hunt"
-      ],
+      "tags": ["120 bpm", "6/8", "D major", "hunt"],
       "file": "pantheon/artemis.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -204,12 +132,7 @@
       "name": "Ares",
       "description": "The god of war: relentless drums, a distorted bronze riff in E Phrygian, battle horns and the roar of the army.",
       "category": "Olympians",
-      "tags": [
-        "132 bpm",
-        "E phrygian",
-        "war",
-        "heavy"
-      ],
+      "tags": ["132 bpm", "E phrygian", "war", "heavy"],
       "file": "pantheon/ares.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -218,12 +141,7 @@
       "name": "Aphrodite",
       "description": "Born from the sea foam: tender Rhodes chords, a voice singing of love, a lazy swung kit, soft surf and a shimmer in the echoes.",
       "category": "Olympians",
-      "tags": [
-        "76 bpm",
-        "C major",
-        "voice",
-        "love"
-      ],
+      "tags": ["76 bpm", "C major", "voice", "love"],
       "file": "pantheon/aphrodite.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -232,12 +150,7 @@
       "name": "Hephaestus",
       "description": "The forge under the volcano: roaring fire and bellows, hammer on a ringing anvil, mechanical automatons at work and molten metal glowing.",
       "category": "Olympians",
-      "tags": [
-        "92 bpm",
-        "C minor",
-        "industrial",
-        "forge"
-      ],
+      "tags": ["92 bpm", "C minor", "industrial", "forge"],
       "file": "pantheon/hephaestus.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -246,12 +159,7 @@
       "name": "Hermes",
       "description": "The messenger on winged sandals: a fast break, notes darting from ear to ear, a trickster bass and two lines winding around each other like the caduceus.",
       "category": "Olympians",
-      "tags": [
-        "172 bpm",
-        "A minor",
-        "dnb",
-        "fast"
-      ],
+      "tags": ["172 bpm", "A minor", "dnb", "fast"],
       "file": "pantheon/hermes.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -260,12 +168,7 @@
       "name": "Dionysus",
       "description": "The revel: a crowd and frame drums that get looser as the night goes on, a wild aulos over a reed drone, a slightly drunk lyre and maenads crying out.",
       "category": "Olympians",
-      "tags": [
-        "116 bpm",
-        "E phrygian dominant",
-        "aulos",
-        "revel"
-      ],
+      "tags": ["116 bpm", "E phrygian dominant", "aulos", "revel"],
       "file": "pantheon/dionysus.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -274,12 +177,7 @@
       "name": "Pan",
       "description": "The goat-footed god plays his pipes in a meadow in 6/8, with dancing hooves, insects, birds and a stream, and now and then a sudden panic.",
       "category": "Rustic gods",
-      "tags": [
-        "104 bpm",
-        "6/8",
-        "G major",
-        "pipes"
-      ],
+      "tags": ["104 bpm", "6/8", "G major", "pipes"],
       "file": "pantheon/pan.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     },
@@ -288,12 +186,7 @@
       "name": "Hypnos",
       "description": "Headphones on: the god of sleep in his cave by the river Lethe. A gentle 2 Hz binaural drone, a poppy-warm pad and dreams drifting past from his sons Morpheus, Phobetor and Phantasos.",
       "category": "Underworld",
-      "tags": [
-        "40 bpm",
-        "binaural",
-        "F minor",
-        "sleep"
-      ],
+      "tags": ["40 bpm", "binaural", "F minor", "sleep"],
       "file": "pantheon/hypnos.tartlet",
       "savedAt": "2026-11-04T12:00:00.000Z"
     }

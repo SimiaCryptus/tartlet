@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Headphones",
-  "tags": [
-    "jazz",
-    "binaural",
-    "headphones",
-    "spatial",
-    "swing"
-  ],
+  "tags": ["jazz", "binaural", "headphones", "spatial", "swing"],
   "exportedAt": "2026-11-07T12:00:00.000Z",
   "sketches": [
     {
@@ -21,13 +15,7 @@
       "name": "Brushes in the Round",
       "description": "A swinging ii-V-I in F with the kit set up around you: the ride on your right, the hats on your left, brushes circling your head, piano a little to the left and the saxophone straight ahead. An intro, the head with a turnaround, the head again into a solo chorus, a last head and a slowing outro: about a minute and a half.",
       "category": "Space",
-      "tags": [
-        "132 bpm",
-        "F major",
-        "azimuth",
-        "swing",
-        "song"
-      ],
+      "tags": ["132 bpm", "F major", "azimuth", "swing", "song"],
       "file": "binaural-jazz/brushes-in-the-round.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -36,13 +24,7 @@
       "name": "Wide Ballad",
       "description": "A ballad in E-flat where delays between the ears do the mixing: the piano grows wider each bar as its delay rises from 1 to 25 milliseconds, the brushes sway on delays under a millisecond, and the tenor sax has no delay at all. Piano alone, the tune twice (the second time an octave lower), a coda and a last chord, slowing to a stop: about a minute and forty seconds.",
       "category": "Time",
-      "tags": [
-        "60 bpm",
-        "Eb major",
-        "itd",
-        "ballad",
-        "song"
-      ],
+      "tags": ["60 bpm", "Eb major", "itd", "ballad", "song"],
       "file": "binaural-jazz/wide-ballad.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -51,14 +33,7 @@
       "name": "Modal Rotation",
       "description": "A modal vamp in D dorian that lifts to E-flat dorian and back, twice. The quartal pad steps from centred to diffuse through interaural phase and opens up through every section, while a vibraphone drone rolls slowly around inside your head, below the rates that trigger a pulse warning. About a minute and a half.",
       "category": "Phase",
-      "tags": [
-        "120 bpm",
-        "D dorian",
-        "iphase",
-        "irate",
-        "modal",
-        "song"
-      ],
+      "tags": ["120 bpm", "D dorian", "iphase", "irate", "modal", "song"],
       "file": "binaural-jazz/modal-rotation.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -67,13 +42,7 @@
       "name": "Split Quartet",
       "description": "Spectral fusion on the bandstand: the horn section's chords send alternate partials to each ear, and the kit splits its lows from its cymbals at 900 Hz. Neither ear hears the whole band; together, and in mono, it is complete. Three heads, each opening up a little more, with two guitar solos between them and a tag: under two minutes.",
       "category": "Spectrum",
-      "tags": [
-        "108 bpm",
-        "F blues",
-        "earsplit",
-        "fusion",
-        "song"
-      ],
+      "tags": ["108 bpm", "F blues", "earsplit", "fusion", "song"],
       "file": "binaural-jazz/split-quartet.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -82,14 +51,7 @@
       "name": "Ear-to-Ear Vibes",
       "description": "A bebop vibraphone leans right with a level difference between the ears, and a patterned ear swap flips some notes to the left, so the line hops between your ears. A guitar answers on the other side, swapping once a bar. Between the heads the vibes trade improvised choruses with new ear swaps each time, then a tag: about a minute and a half.",
       "category": "Level",
-      "tags": [
-        "144 bpm",
-        "C major",
-        "ild",
-        "earswap",
-        "bebop",
-        "song"
-      ],
+      "tags": ["144 bpm", "C major", "ild", "earswap", "bebop", "song"],
       "file": "binaural-jazz/ear-to-ear-vibes.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -98,14 +60,7 @@
       "name": "Smoky Club",
       "description": "Headphones on: a table near the stage. The band plays in front of you, the room tone is wide and diffuse, glasses clink at the bar behind you and footsteps pass in the lobby beyond the wall. The doors open, the band plays a set, steps off while the pianist plays alone, comes back with the trumpet's mute out and the lights go up: over two minutes.",
       "category": "Space",
-      "tags": [
-        "100 bpm",
-        "Bb major",
-        "azimuth",
-        "icorr",
-        "occlude",
-        "song"
-      ],
+      "tags": ["100 bpm", "Bb major", "azimuth", "icorr", "occlude", "song"],
       "file": "binaural-jazz/smoky-club.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -114,13 +69,7 @@
       "name": "Ghost Changes",
       "description": "The off-beat brushes are white noise, but between the ears they carry the chord tones of a ii-V-I (Huggins pitch). Each ear alone hears only hiss. A quiet vibraphone plays the changes first so you know what to listen for, returns once alongside the ghosts, and then the bass and ride drop out and only the noise carries the harmony. The effect is faint and differs between listeners. About a minute and forty seconds.",
       "category": "Dichotic",
-      "tags": [
-        "96 bpm",
-        "C major",
-        "dichotic",
-        "Huggins pitch",
-        "song"
-      ],
+      "tags": ["96 bpm", "C major", "dichotic", "Huggins pitch", "song"],
       "file": "binaural-jazz/ghost-changes.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -129,14 +78,7 @@
       "name": "Bebop Brightness",
       "description": "Nothing is panned, yet a fast bebop line's brightness bounces between your ears: each ear has its own low-pass, sweeping in opposite directions. The comping pad is thinner on the right, where a high-pass cuts its body. The head, three solo choruses with fresh lines, the head again and a tag: about a minute and a half.",
       "category": "Filtering",
-      "tags": [
-        "168 bpm",
-        "F major",
-        "lcutoff",
-        "rcutoff",
-        "bebop",
-        "song"
-      ],
+      "tags": ["168 bpm", "F major", "lcutoff", "rcutoff", "bebop", "song"],
       "file": "binaural-jazz/bebop-brightness.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -145,13 +87,7 @@
       "name": "Cents Bossa",
       "description": "Bossa nova for headphones: the nylon-string chords drift apart between the ears in cents, a chord at a time. At 2 cents they beat slowly, at 6 and 12 they shimmer and at 30 they bloom into a chorus. The flute, bass and clave stay centred. The guitar alone, the tune, a bridge where the flute rests and the room opens, the tune an octave lower and a last chord: about a minute and a half.",
       "category": "Pitch",
-      "tags": [
-        "136 bpm",
-        "C major",
-        "earsh",
-        "bossa nova",
-        "song"
-      ],
+      "tags": ["136 bpm", "C major", "earsh", "bossa nova", "song"],
       "file": "binaural-jazz/cents-bossa.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     },
@@ -160,14 +96,7 @@
       "name": "Last Call Delta",
       "description": "The last set, chairs on the tables: a slow ballad in F over a 2 Hz binaural drone in the delta range, below the rates that trigger a pulse warning. A sparse piano, soft brushes and a tenor sax far across the empty room, who walks closer for the second chorus. The drone rises and fades over the whole piece and the tempo slows into the last chord: under two minutes.",
       "category": "Beats",
-      "tags": [
-        "56 bpm",
-        "F major",
-        "binaural",
-        "delta",
-        "ballad",
-        "song"
-      ],
+      "tags": ["56 bpm", "F major", "binaural", "delta", "ballad", "song"],
       "file": "binaural-jazz/last-call-delta.tartlet",
       "savedAt": "2026-11-07T12:00:00.000Z"
     }

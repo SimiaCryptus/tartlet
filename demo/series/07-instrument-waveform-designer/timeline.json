@@ -65,12 +65,7 @@
         "badge": "Episode 7",
         "title": "Instrument & Waveform Designer",
         "subtitle": "Freehand cycle drawing, 16-harmonic drawbars, multi-step waveform patterns, and Sheet Music integration.",
-        "commands": [
-          "Source Waveform",
-          "16 Harmonics",
-          "Waveform Patterns",
-          "My Instruments"
-        ],
+        "commands": ["Source Waveform", "16 Harmonics", "Waveform Patterns", "My Instruments"],
         "theme": "system"
       },
       "id": 1,

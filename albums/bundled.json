@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Compositions",
-  "tags": [
-    "showcase",
-    "long-form",
-    "song form",
-    "world",
-    "genres"
-  ],
+  "tags": ["showcase", "long-form", "song form", "world", "genres"],
   "exportedAt": "2026-11-20T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "Rain Nocturne",
       "description": "A piano nocturne in D-flat in ternary form: rolling left-hand arpeggios, a singing theme, a searching middle section, the theme's return and a coda that slows to rest, with rain on the window.",
       "category": "Classical",
-      "tags": [
-        "66 bpm",
-        "Db major",
-        "piano",
-        "rain"
-      ],
+      "tags": ["66 bpm", "Db major", "piano", "rain"],
       "file": "bundled/rain-nocturne.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -35,12 +24,7 @@
       "name": "Clockwork Canon",
       "description": "A three-voice canon over a repeating ground. The ground plays alone first, the canon runs twice (the second time with the bass moving in eighths) and a cadence closes it. Every melody uses only chord tones, so each delayed voice fits the one before it.",
       "category": "Classical",
-      "tags": [
-        "70 bpm",
-        "C major",
-        "counterpoint",
-        "strings"
-      ],
+      "tags": ["70 bpm", "C major", "counterpoint", "strings"],
       "file": "bundled/clockwork-canon.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -49,11 +33,7 @@
       "name": "Phase Garden",
       "description": "Minimalism after Steve Reich: one piano sets the pulse, a second with figures of eleven notes drifts apart and back, a marimba and rotating clappers join, and the first piano is left alone at the end.",
       "category": "Minimalism",
-      "tags": [
-        "100 bpm",
-        "phasing",
-        "polymeter"
-      ],
+      "tags": ["100 bpm", "phasing", "polymeter"],
       "file": "bundled/phase-garden.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -62,12 +42,7 @@
       "name": "Moon Lullaby",
       "description": "A music-box waltz in 3/4: the box plays alone, the oom-pah-pah joins, a parent hums a verse, everyone sings together, and the music box winds down to sleep with crickets outside.",
       "category": "Classical",
-      "tags": [
-        "72 bpm",
-        "3/4",
-        "music box",
-        "waltz"
-      ],
+      "tags": ["72 bpm", "3/4", "music box", "waltz"],
       "file": "bundled/moon-lullaby.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -76,12 +51,7 @@
       "name": "The Tempest",
       "description": "A cinematic storm in D minor in five sections: calm, gathering, two waves of storm and the aftermath. A power-fifth string ostinato descends while timpani, brass, choir and wind build to a climax and fade.",
       "category": "Cinematic",
-      "tags": [
-        "90 bpm",
-        "D minor",
-        "orchestral",
-        "narrative"
-      ],
+      "tags": ["90 bpm", "D minor", "orchestral", "narrative"],
       "file": "bundled/the-tempest.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -90,12 +60,7 @@
       "name": "Midnight Bossa",
       "description": "Bossa nova on ii-V-I-VI in song form: the clave and guitar alone, a flute head, a vibraphone solo, the head again doubled an octave down, a second solo and a last Dm9 that rings out.",
       "category": "Latin",
-      "tags": [
-        "136 bpm",
-        "bossa nova",
-        "clave",
-        "D minor"
-      ],
+      "tags": ["136 bpm", "bossa nova", "clave", "D minor"],
       "file": "bundled/midnight-bossa.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -104,12 +69,7 @@
       "name": "Twelve-Bar Shuffle",
       "description": "Five choruses of twelve-bar blues in A: the harmonica takes the head twice, a guitar takes two solo choruses, the harp returns, and a V-IV-I turnaround ends it. Boogie bass, triplet ride and organ stabs on two and four throughout.",
       "category": "Blues",
-      "tags": [
-        "96 bpm",
-        "shuffle",
-        "12-bar",
-        "A blues"
-      ],
+      "tags": ["96 bpm", "shuffle", "12-bar", "A blues"],
       "file": "bundled/twelve-bar-shuffle.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -118,12 +78,7 @@
       "name": "Tango de Medianoche",
       "description": "Tango nuevo in D minor in A-B-A-B form: bandoneon chords on the 3-3-2 rhythm and a marcato bass under a passionate violin, a bandoneon solo, the violin an octave higher on its return, and a coda that slows home.",
       "category": "Latin",
-      "tags": [
-        "116 bpm",
-        "3-3-2",
-        "D minor",
-        "bandoneon"
-      ],
+      "tags": ["116 bpm", "3-3-2", "D minor", "bandoneon"],
       "file": "bundled/tango-medianoche.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -132,12 +87,7 @@
       "name": "Gamelan Garden",
       "description": "A Balinese-style gamelan in a pelog-like scale: a gong cycle, a balungan core melody and two kotekan parts that interlock into one shimmering line. The tempo breathes like a real ensemble, quickening into the busy ngecet and slowing to a stop.",
       "category": "World",
-      "tags": [
-        "100 bpm",
-        "pelog",
-        "interlocking",
-        "FM bells"
-      ],
+      "tags": ["100 bpm", "pelog", "interlocking", "FM bells"],
       "file": "bundled/gamelan-garden.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -146,12 +96,7 @@
       "name": "Kyoto Dawn",
       "description": "Koto plucks in the Japanese in scale, a gliding shakuhachi, a temple bell and water over stones: mist, a koto solo, a duet that returns an octave higher, and dusk.",
       "category": "World",
-      "tags": [
-        "60 bpm",
-        "in scale",
-        "koto",
-        "shakuhachi"
-      ],
+      "tags": ["60 bpm", "in scale", "koto", "shakuhachi"],
       "file": "bundled/kyoto-dawn.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -160,12 +105,7 @@
       "name": "Desert Caravan",
       "description": "E Phrygian dominant: maqsum on the darbuka, an oud riff, an ornamented ney flute and hot wind across the dunes. The caravan sets out, quickens through the second ney solo and comes to rest at the oasis.",
       "category": "World",
-      "tags": [
-        "104 bpm",
-        "phrygian dominant",
-        "maqsum",
-        "oud"
-      ],
+      "tags": ["104 bpm", "phrygian dominant", "maqsum", "oud"],
       "file": "bundled/desert-caravan.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -174,12 +114,7 @@
       "name": "Highland Jig",
       "description": "A jig in true 6/8 and AABB form, played through twice: a fiddle tune in D with its higher B strain, a tin whistle joining the second time round, bodhran, guitar, pipe drones and a final chord.",
       "category": "Folk",
-      "tags": [
-        "116 bpm",
-        "6/8",
-        "celtic",
-        "D major"
-      ],
+      "tags": ["116 bpm", "6/8", "celtic", "D major"],
       "file": "bundled/highland-jig.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -188,12 +123,7 @@
       "name": "Lagos Engine",
       "description": "Afrobeat that builds and breaks: the bell alone, then shekere, a restless bass and two interlocking guitars, a horn section's call and answer, a stripped-down break, the horns again in double time and a final band hit.",
       "category": "World",
-      "tags": [
-        "112 bpm",
-        "afrobeat",
-        "interlocking",
-        "horns"
-      ],
+      "tags": ["112 bpm", "afrobeat", "interlocking", "horns"],
       "file": "bundled/lagos-engine.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -202,12 +132,7 @@
       "name": "Evening Raga",
       "description": "Raga Yaman at dusk, from a slow unmetred alap through the pulsing jor and the gat with tabla to a racing jhala and a closing tihai, over a ringing tanpura. The tempo gathers speed throughout.",
       "category": "World",
-      "tags": [
-        "72 bpm",
-        "yaman",
-        "lydian",
-        "sitar"
-      ],
+      "tags": ["72 bpm", "yaman", "lydian", "sitar"],
       "file": "bundled/evening-raga.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -216,11 +141,7 @@
       "name": "Neon Boulevard",
       "description": "Synthwave in full song form: pad and arpeggio intro, a verse with a low melody, a chorus lead, a riser bridge, a bigger last chorus with an octave shimmer and an outro, over gated drums and a pumping octave bass.",
       "category": "Electronic",
-      "tags": [
-        "100 bpm",
-        "synthwave",
-        "A minor"
-      ],
+      "tags": ["100 bpm", "synthwave", "A minor"],
       "file": "bundled/neon-boulevard.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -229,12 +150,7 @@
       "name": "Rainy Window",
       "description": "Lo-fi study beats: dusty swung drums, descending Rhodes sevenths, a sleepy glass melody that forgets different notes each time, a soft interlude, vinyl crackle and rain, and a tape that slows to a stop.",
       "category": "Electronic",
-      "tags": [
-        "78 bpm",
-        "lo-fi",
-        "swing",
-        "Rhodes"
-      ],
+      "tags": ["78 bpm", "lo-fi", "swing", "Rhodes"],
       "file": "bundled/rainy-window.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -243,11 +159,7 @@
       "name": "Sunday Deep House",
       "description": "A deep house track built in sections: kick and ticks, then Dorian chord stabs through an opening filter, warm sub bass and an off-beat hat, a breakdown with a vocal 'ooh' and a clap roll, the drop and an outro.",
       "category": "Electronic",
-      "tags": [
-        "122 bpm",
-        "deep house",
-        "dorian"
-      ],
+      "tags": ["122 bpm", "deep house", "dorian"],
       "file": "bundled/sunday-deep-house.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -256,12 +168,7 @@
       "name": "Liquid Horizon",
       "description": "Liquid drum and bass in DJ-friendly sections: a pad intro, the drop with a two-step break and detuned reese, a rolling ride section, a breakdown with a distant voice, the second drop and an outro, with Rhodes arpeggios in the delay throughout.",
       "category": "Electronic",
-      "tags": [
-        "174 bpm",
-        "dnb",
-        "E minor",
-        "reese"
-      ],
+      "tags": ["174 bpm", "dnb", "E minor", "reese"],
       "file": "bundled/liquid-horizon.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -270,12 +177,7 @@
       "name": "Midnight Trap Lantern",
       "description": "Half-time trap in hook and verse form: a dark FM bell hook that rises an octave each time it returns, verses on rolling hi-hats and a gliding 808, and a choir pad from the first bar to the last.",
       "category": "Electronic",
-      "tags": [
-        "140 bpm",
-        "trap",
-        "808",
-        "C minor"
-      ],
+      "tags": ["140 bpm", "trap", "808", "C minor"],
       "file": "bundled/trap-lantern.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -284,12 +186,7 @@
       "name": "Funk Machine",
       "description": "E dorian funk with a count-in: a tight kit with ghost notes, a snapping bass, an auto-wah clavinet and horn punches every fourth bar, a breakdown to drums and bass, and a final band hit.",
       "category": "Funk",
-      "tags": [
-        "104 bpm",
-        "funk",
-        "dorian",
-        "clavinet"
-      ],
+      "tags": ["104 bpm", "funk", "dorian", "clavinet"],
       "file": "bundled/funk-machine.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -298,11 +195,7 @@
       "name": "8-Bit Quest",
       "description": "A chiptune adventure in levels: a title screen, a pulse-wave hero theme that changes duty cycle and gains an echo on each new level, a faster boss fight in A minor, and a victory fanfare.",
       "category": "Electronic",
-      "tags": [
-        "150 bpm",
-        "chiptune",
-        "C major"
-      ],
+      "tags": ["150 bpm", "chiptune", "C major"],
       "file": "bundled/eight-bit-quest.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -311,12 +204,7 @@
       "name": "Cathedral of Light",
       "description": "Organ pedals and bells open the service; a choir breathes slow D minor chords while a lone voice sings 'Ave Maria, gratia plena', then sings it again doubled below, and the choir closes with an 'amen' that brightens to D major.",
       "category": "Choral",
-      "tags": [
-        "56 bpm",
-        "choir",
-        "syllables",
-        "church"
-      ],
+      "tags": ["56 bpm", "choir", "syllables", "church"],
       "file": "bundled/cathedral-of-light.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -325,12 +213,7 @@
       "name": "Forest Morning",
       "description": "Headphones on: from dawn to noon. A stream and a robin at first light, then a lark circling, a distant woodpecker and a pastoral flute with harp; the flute climbs an octave and insects wake as the day warms.",
       "category": "Nature",
-      "tags": [
-        "80 bpm",
-        "spatial",
-        "ambience",
-        "G major"
-      ],
+      "tags": ["80 bpm", "spatial", "ambience", "G major"],
       "file": "bundled/forest-morning.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     },
@@ -339,12 +222,7 @@
       "name": "Orbital Station",
       "description": "Headphones on: approach, dock, life aboard and departure. A binaural drone through the hull, a pad that opens over the whole visit, telemetry blips, an airlock cycling, crackling radio chatter and engines that fall away behind you.",
       "category": "Space",
-      "tags": [
-        "70 bpm",
-        "binaural",
-        "sci-fi",
-        "C minor"
-      ],
+      "tags": ["70 bpm", "binaural", "sci-fi", "C minor"],
       "file": "bundled/orbital-station.tartlet",
       "savedAt": "2026-11-20T12:00:00.000Z"
     }

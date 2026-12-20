@@ -7,14 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Headphones",
-  "tags": [
-    "horror",
-    "lovecraft",
-    "binaural",
-    "headphones",
-    "dark ambient",
-    "spatial"
-  ],
+  "tags": ["horror", "lovecraft", "binaural", "headphones", "dark ambient", "spatial"],
   "exportedAt": "2026-11-12T12:00:00.000Z",
   "sketches": [
     {
@@ -22,13 +15,7 @@
       "name": "R'lyeh Rising",
       "description": "Headphones on: the sunken city far beneath the Pacific. The sea is muffled far above you, the city's hum steps from the centre of your head out into the stone, cyclopean masonry creaks from impossible angles and a drowned choir sings through the walls. On speakers the 180-degree bars of the hum nearly vanish.",
       "category": "Sunken City",
-      "tags": [
-        "48 bpm",
-        "C minor",
-        "iphase",
-        "elevation",
-        "occlude"
-      ],
+      "tags": ["48 bpm", "C minor", "iphase", "elevation", "occlude"],
       "file": "cthulhu/rlyeh-rising.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -37,13 +24,7 @@
       "name": "The Call",
       "description": "The noise of the deep is white noise, but between the ears it carries a chant (Huggins pitch). Each ear alone hears only hiss; only both together hear the call. A quiet hum gives the first bar every four bars so you know what to listen for, while whispers circle your head. The effect is faint and differs between listeners.",
       "category": "Dichotic",
-      "tags": [
-        "60 bpm",
-        "D phrygian",
-        "dichotic",
-        "Huggins pitch",
-        "azimuth"
-      ],
+      "tags": ["60 bpm", "D phrygian", "dichotic", "Huggins pitch", "azimuth"],
       "file": "cthulhu/the-call.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -52,13 +33,7 @@
       "name": "Shoggoth",
       "description": "Headphones on: eyes open and close at random places all over the dark around your head, the cry of tekeli-li circles you, and the shapeless bass sends its lows to one ear and its highs to the other. Only the kick stays in the middle.",
       "category": "Abominations",
-      "tags": [
-        "100 bpm",
-        "E phrygian",
-        "azimuth",
-        "earsplit",
-        "curve"
-      ],
+      "tags": ["100 bpm", "E phrygian", "azimuth", "earsplit", "curve"],
       "file": "cthulhu/shoggoth.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -67,13 +42,7 @@
       "name": "Father Dagon",
       "description": "Headphones on: off the reef at Innsmouth, in the black water. A 2 Hz binaural drone hums in the delta range, below the rates that trigger a pulse warning, Father Dagon circles slowly beneath you, the Deep Ones' hum rolls inside your head and bubbles drift past your ears.",
       "category": "The Deep",
-      "tags": [
-        "44 bpm",
-        "D minor",
-        "binaural",
-        "elevation",
-        "irate"
-      ],
+      "tags": ["44 bpm", "D minor", "binaural", "elevation", "irate"],
       "file": "cthulhu/father-dagon.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -82,13 +51,7 @@
       "name": "The Colour Out of Space",
       "description": "A meteor in the well: bells whose partials are shifted off any key strike from random places around you, a pad's ears drift apart in cents until it sickens into a wide, seasick blight, the well hums ring-modulated underneath and the insects on the farm fall silent one by one.",
       "category": "Cosmic",
-      "tags": [
-        "60 bpm",
-        "no key",
-        "earsh",
-        "fshift",
-        "icorr"
-      ],
+      "tags": ["60 bpm", "no key", "earsh", "fshift", "icorr"],
       "file": "cthulhu/colour-out-of-space.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -97,14 +60,7 @@
       "name": "Cultists in the Marsh",
       "description": "Headphones on: a bonfire in a Louisiana swamp, and the cultists chanting in a ring around you, one voice ahead, one on each side and one behind, each a little later than the last. Drums hop from ear to ear, frogs croak in the reeds and a quiet 6 Hz binaural beat in the theta range hums under it all. The player asks before playing, as with any steady pulse.",
       "category": "Cults",
-      "tags": [
-        "96 bpm",
-        "D minor",
-        "azimuth",
-        "ild",
-        "earswap",
-        "binaural"
-      ],
+      "tags": ["96 bpm", "D minor", "azimuth", "ild", "earswap", "binaural"],
       "file": "cthulhu/cultists-in-the-marsh.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -113,13 +69,7 @@
       "name": "Non-Euclidean Geometry",
       "description": "Angles that are wrong: one figure plays at three speeds from random places around you and they meet every eight bars, the hats are spread evenly around your head by the van der Corput sequence, a second drummer on your right slips a sixteenth each bar and the drone leans from ear to ear on tiny delays, as if the room were tilting.",
       "category": "Geometry",
-      "tags": [
-        "110 bpm",
-        "C phrygian dominant",
-        "converge",
-        "ints",
-        "itd"
-      ],
+      "tags": ["110 bpm", "C phrygian dominant", "converge", "ints", "itd"],
       "file": "cthulhu/non-euclidean-geometry.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -128,13 +78,7 @@
       "name": "The Necronomicon",
       "description": "Late at night in the restricted stacks at Miskatonic: nothing is panned, yet the organ's brightness creeps slowly from ear to ear, as each ear has its own low-pass sweeping the other way. A candle burns on your left, a clock ticks on your right, rain falls beyond the leaded windows and someone reads aloud just behind your shoulder.",
       "category": "Forbidden Books",
-      "tags": [
-        "60 bpm",
-        "D minor",
-        "lcutoff",
-        "rcutoff",
-        "azimuth"
-      ],
+      "tags": ["60 bpm", "D minor", "lcutoff", "rcutoff", "azimuth"],
       "file": "cthulhu/necronomicon.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -143,13 +87,7 @@
       "name": "Dead Cthulhu Dreaming",
       "description": "Headphones on: in his house at R'lyeh dead Cthulhu waits dreaming. A 2 Hz binaural drone hums in the delta range, below the rates that trigger a pulse warning, a drowned choir breathes through stone and water, his dreams circle slowly beneath you and the weight of the ocean presses in, different in each ear.",
       "category": "Dreams",
-      "tags": [
-        "40 bpm",
-        "C phrygian",
-        "binaural",
-        "delta",
-        "icorr"
-      ],
+      "tags": ["40 bpm", "C phrygian", "binaural", "delta", "icorr"],
       "file": "cthulhu/dead-cthulhu-dreaming.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -158,16 +96,7 @@
       "name": "The Stars Are Right",
       "description": "A piece in one pass: it plays once from the start and stops on its own. For four bars the cultists chant and the toms speed up while the noise in your ears spreads from a point into a wash; on bar five Cthulhu wakes and roars, dead centre. Then the city rises from below you and sinks again, the stars wheel high overhead and a 2 Hz delta drone, below the rates that trigger a pulse warning, carries the new aeon, slowing into sleep over the last four bars.",
       "category": "Awakening",
-      "tags": [
-        "64 bpm",
-        "C minor",
-        "icorr",
-        "elevation",
-        "song",
-        "sections",
-        "tempomap",
-        "once"
-      ],
+      "tags": ["64 bpm", "C minor", "icorr", "elevation", "song", "sections", "tempomap", "once"],
       "file": "cthulhu/the-stars-are-right.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     }

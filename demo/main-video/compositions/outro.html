@@ -7,8 +7,16 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 76% 24%, color-mix(in oklch, var(--brandColor, #ff4f6d) 24%, transparent), transparent 46%),
-        radial-gradient(circle at 24% 78%, color-mix(in oklch, var(--accentColor, #8b5cf6) 22%, transparent), transparent 48%),
+        radial-gradient(
+          circle at 76% 24%,
+          color-mix(in oklch, var(--brandColor, #ff4f6d) 24%, transparent),
+          transparent 46%
+        ),
+        radial-gradient(
+          circle at 24% 78%,
+          color-mix(in oklch, var(--accentColor, #8b5cf6) 22%, transparent),
+          transparent 48%
+        ),
         var(--bgCanvas, #0e0a14);
       font-family: Inter, sans-serif;
       color: var(--textColor, #f6f0f3);
@@ -30,13 +38,23 @@
       color: var(--brandColor, #ff4f6d);
       margin-bottom: 16px;
     }
-    .outro-heading { margin: 0 0 18px; font-size: 76px; font-weight: 900; letter-spacing: -0.025em; }
-    .outro-sub { margin: 0 0 32px; font-size: 28px; line-height: 1.4; color: var(--textMuted, #b2a3ad); }
+    .outro-heading {
+      margin: 0 0 18px;
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .outro-sub {
+      margin: 0 0 32px;
+      font-size: 28px;
+      line-height: 1.4;
+      color: var(--textMuted, #b2a3ad);
+    }
     .outro-url {
       display: inline-block;
       padding: 18px 36px;
       border-radius: 999px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 28px;
       font-weight: 700;
       color: var(--bgCanvas, #0e0a14);
@@ -52,22 +70,31 @@
     </div>
   </div>
   <script>
-    const hostRoot = document.currentScript.parentElement.querySelector("#root");
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
     let vars = {};
     try {
-      const raw = hostRoot.closest("[data-variable-values]")?.getAttribute("data-variable-values");
-      vars = raw ? JSON.parse(raw) : (window.__hyperframes?.getVariables?.() || {});
+      const raw = hostRoot.closest('[data-variable-values]')?.getAttribute('data-variable-values');
+      vars = raw ? JSON.parse(raw) : window.__hyperframes?.getVariables?.() || {};
     } catch {
       vars = window.__hyperframes?.getVariables?.() || {};
     }
-    if (vars.cta) document.getElementById("outro-cta").textContent = vars.cta;
-    if (vars.heading) document.getElementById("outro-heading").textContent = vars.heading;
-    if (vars.subtitle) document.getElementById("outro-sub").textContent = vars.subtitle;
-    if (vars.url) document.getElementById("outro-url").textContent = vars.url;
+    if (vars.cta) document.getElementById('outro-cta').textContent = vars.cta;
+    if (vars.heading) document.getElementById('outro-heading').textContent = vars.heading;
+    if (vars.subtitle) document.getElementById('outro-sub').textContent = vars.subtitle;
+    if (vars.url) document.getElementById('outro-url').textContent = vars.url;
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(".outro-card", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05)
-      .fromTo("#outro-url", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.35);
-    window.__timelines["outro"] = tl;
+    tl.fromTo(
+      '.outro-card',
+      { opacity: 0, y: 24, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' },
+      0.05,
+    ).fromTo(
+      '#outro-url',
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' },
+      0.35,
+    );
+    window.__timelines['outro'] = tl;
   </script>
 </template>

@@ -10,7 +10,7 @@ Each change that touches `@tartlet/ir`, `@tartlet/core`, `@tartlet/registry`, or
 
 ### 1.1 Overcredited: Strudel Is Only One Front-End, Not Tartlet's Identity
 
-Today, Tartlet's README, playground copy, and format docs describe Tartlet primarily as a runtime for *"compositions written in the Strudel language family."* That framing obscures what Tartlet actually is.
+Today, Tartlet's README, playground copy, and format docs describe Tartlet primarily as a runtime for _"compositions written in the Strudel language family."_ That framing obscures what Tartlet actually is.
 
 The hardest, most valuable parts of Tartlet have **nothing to do with Strudel**:
 
@@ -26,16 +26,16 @@ Strudel's cycle-subdivision mini-notation is merely **one input syntax** that cu
 
 Strudel and TidalCycles mini-notation were invented for **live-coding rhythmic loops**, where subdividing a fixed cycle (`"bd*2 [~ bd] sd ~"`) is fast to type. For **melody design, harmonic writing, and structured composition**, however, mini-notation imposes severe structural friction:
 
-| Musical Need | Strudel Mini-Notation Experience | Why It Hurts Composition & Tooling |
-| :--- | :--- | :--- |
-| **Explicit note durations** | Implicit subdivision: adding a note to `"c4 d4 e4"` silently shrinks every other note from `1/3` to `1/4`. Dotted rhythms require awkward `@` weights (`c4@3 d4@1`). | Composers think in beat durations (quarter, dotted eighth, half), not cycle-fraction ratios that shift on every edit. |
-| **Ties across beats & barlines** | No first-class tie primitive; holding a note across a cycle boundary requires `.slow()` or awkward `cat`/`arrange` workarounds. | Syncopated melodies, suspensions, and multi-bar phrases are unnatural to author and nearly impossible to read. |
-| **Key signatures & enharmonic spelling** | `noteToMidi` collapses `F#4` and `Gb4` immediately to MIDI `66` (even though `ir.Pitch` defines a `name` variant). No key-signature context on `note(...)`. | Destroys diatonic spelling needed for readable sheet music, transposition, and harmonic analysis. |
-| **Multi-voice polyphony** | Comma-stacking `[c4 e4, g3 ~]` couples voices to the same bracket tree. | Writing independent soprano/alto or piano left/right-hand rhythms on one staff becomes unreadable bracket soup. |
-| **Expressive markings** | Staccato, tenuto, accents, dynamics (`pp`–`ff`), crescendos/hairpins, slurs, and fermatas must be hand-coded as parallel `.legato()`, `.velocity()`, and `.gain(env(...))` chains. | Expression is decoupled from the notes it belongs to; editing the melody desynchronizes the expression strings. |
-| **Lyrics & vocal alignment** | Tartlet has a rich vocal `syl(...)` engine, but syllables must be aligned in a separate mini-notation string parallel to `note(...)`. | Adding or removing one melody note shifts every subsequent syllable out of sync. |
-| **Visual editing & round-tripping** | Mini-notation is a lossy, string-encoded micro-DSL. | You cannot drag a note, split a beat, add a tie, or insert a triplet in a UI and round-trip cleanly into idiomatic Strudel text. |
-| **LLM melody generation** | LLMs frequently miscount cycle subdivisions, bracket depths, and cross-track alignment in Strudel strings. | Benchmarks show LLMs are far stronger at **ABC notation** and structured score formats for tonal melodies and lead sheets. |
+| Musical Need                             | Strudel Mini-Notation Experience                                                                                                                                                   | Why It Hurts Composition & Tooling                                                                                               |
+| :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| **Explicit note durations**              | Implicit subdivision: adding a note to `"c4 d4 e4"` silently shrinks every other note from `1/3` to `1/4`. Dotted rhythms require awkward `@` weights (`c4@3 d4@1`).               | Composers think in beat durations (quarter, dotted eighth, half), not cycle-fraction ratios that shift on every edit.            |
+| **Ties across beats & barlines**         | No first-class tie primitive; holding a note across a cycle boundary requires `.slow()` or awkward `cat`/`arrange` workarounds.                                                    | Syncopated melodies, suspensions, and multi-bar phrases are unnatural to author and nearly impossible to read.                   |
+| **Key signatures & enharmonic spelling** | `noteToMidi` collapses `F#4` and `Gb4` immediately to MIDI `66` (even though `ir.Pitch` defines a `name` variant). No key-signature context on `note(...)`.                        | Destroys diatonic spelling needed for readable sheet music, transposition, and harmonic analysis.                                |
+| **Multi-voice polyphony**                | Comma-stacking `[c4 e4, g3 ~]` couples voices to the same bracket tree.                                                                                                            | Writing independent soprano/alto or piano left/right-hand rhythms on one staff becomes unreadable bracket soup.                  |
+| **Expressive markings**                  | Staccato, tenuto, accents, dynamics (`pp`–`ff`), crescendos/hairpins, slurs, and fermatas must be hand-coded as parallel `.legato()`, `.velocity()`, and `.gain(env(...))` chains. | Expression is decoupled from the notes it belongs to; editing the melody desynchronizes the expression strings.                  |
+| **Lyrics & vocal alignment**             | Tartlet has a rich vocal `syl(...)` engine, but syllables must be aligned in a separate mini-notation string parallel to `note(...)`.                                              | Adding or removing one melody note shifts every subsequent syllable out of sync.                                                 |
+| **Visual editing & round-tripping**      | Mini-notation is a lossy, string-encoded micro-DSL.                                                                                                                                | You cannot drag a note, split a beat, add a tie, or insert a triplet in a UI and round-trip cleanly into idiomatic Strudel text. |
+| **LLM melody generation**                | LLMs frequently miscount cycle subdivisions, bracket depths, and cross-track alignment in Strudel strings.                                                                         | Benchmarks show LLMs are far stronger at **ABC notation** and structured score formats for tonal melodies and lead sheets.       |
 
 ### 1.3 Recommendation in One Sentence
 
@@ -125,8 +125,8 @@ export interface SpelledPitch {
 export type ClefKind = 'treble' | 'bass' | 'alto' | 'tenor' | 'percussion' | 'treble-8vb';
 
 export interface TimeSignature {
-  readonly beats: number;     // e.g. 4, 3, 6, 7
-  readonly beatUnit: number;  // power of 2: 2, 4, 8, 16
+  readonly beats: number; // e.g. 4, 3, 6, 7
+  readonly beatUnit: number; // power of 2: 2, 4, 8, 16
   /** Optional grouping for asymmetric meters (e.g. [2, 2, 3] for 7/8). */
   readonly beamGroups?: readonly number[];
 }
@@ -138,12 +138,12 @@ export interface KeySignature {
 }
 
 export type Articulation =
-  | 'staccato'    // legato ≈ 0.45
+  | 'staccato' // legato ≈ 0.45
   | 'staccatissimo' // legato ≈ 0.25
-  | 'tenuto'      // legato ≈ 0.98
-  | 'accent'      // velocity × 1.25
-  | 'marcato'     // velocity × 1.35, legato ≈ 0.65
-  | 'fermata';    // optional playback stretch or advisory
+  | 'tenuto' // legato ≈ 0.98
+  | 'accent' // velocity × 1.25
+  | 'marcato' // velocity × 1.35, legato ≈ 0.65
+  | 'fermata'; // optional playback stretch or advisory
 
 export type DynamicMark = 'ppp' | 'pp' | 'p' | 'mp' | 'mf' | 'f' | 'ff' | 'fff';
 
@@ -171,9 +171,9 @@ export interface NoteItem {
   readonly dynamic?: DynamicMark;
   /** Optional vocal lyric/syllable wired directly to Tartlet's `syl` control! */
   readonly lyric?: {
-    readonly text: string;       // Display lyric ("hel-", "lo")
-    readonly phoneme?: string;   // Explicit Tartlet `syl` override ("heh", "loh")
-    readonly melisma?: boolean;  // Holds previous vowel (`_`)
+    readonly text: string; // Display lyric ("hel-", "lo")
+    readonly phoneme?: string; // Explicit Tartlet `syl` override ("heh", "loh")
+    readonly melisma?: boolean; // Holds previous vowel (`_`)
   };
   /** Optional explicit per-note Tartlet control overrides (velocity, nudge, pan, lpf, etc.). */
   readonly controls?: ReadonlyMap<string, number | string>;
@@ -200,13 +200,13 @@ export interface Voice {
 export interface Measure {
   readonly id: ScoreId;
   readonly timeSignature?: TimeSignature; // only present when changing
-  readonly keySignature?: KeySignature;   // only present when changing
-  readonly clef?: ClefKind;               // only present when changing
-  readonly tempoBpm?: Rational;           // quarter-note BPM change
+  readonly keySignature?: KeySignature; // only present when changing
+  readonly clef?: ClefKind; // only present when changing
+  readonly tempoBpm?: Rational; // quarter-note BPM change
   readonly repeatStart?: boolean;
-  readonly repeatEnd?: number;            // repeat count (default 2)
-  readonly volta?: readonly number[];     // 1st/2nd endings
-  readonly rehearsalMark?: string;        // e.g. "A", "Chorus"
+  readonly repeatEnd?: number; // repeat count (default 2)
+  readonly volta?: readonly number[]; // 1st/2nd endings
+  readonly rehearsalMark?: string; // e.g. "A", "Chorus"
   readonly voices: readonly Voice[];
 }
 
@@ -218,15 +218,15 @@ export interface Staff {
 
 export interface Part {
   readonly id: ScoreId;
-  readonly name: string;                  // e.g. "Lead Vocal", "Piano", "Cello"
+  readonly name: string; // e.g. "Lead Vocal", "Piano", "Cello"
   /** Tartlet sound/instrument chain applied to this part (e.g. sound, voice, sample bank, DSP presets). */
   readonly instrument: {
-    readonly sound: string;               // e.g. "triangle", "voice", "rhodes"
+    readonly sound: string; // e.g. "triangle", "voice", "rhodes"
     readonly controls?: ReadonlyMap<string, number | string>;
     /** Optional Tartlet transform expression string applied after score lowering (e.g. ".room(0.4).space('hall')"). */
     readonly fxChain?: string;
   };
-  readonly staves: readonly Staff[];      // 1 for melody, 2 for grand staff (piano)
+  readonly staves: readonly Staff[]; // 1 for melody, 2 for grand staff (piano)
   readonly muted?: boolean;
   readonly solo?: boolean;
 }
@@ -270,7 +270,7 @@ When `@tartlet/score` lowers a `Part` to `@tartlet/ir` / `@tartlet/core` events:
 - **Slurs**: Increase effective `legato` (e.g. `1.0` with gentle overlap or `mono` + `glide` when enabled on monophonic patches).
 - **Articulations**: Map deterministically to existing Tartlet controls (`staccato` → `legato: 0.45`, `accent` → `velocity *= 1.25`, `tenuto` → `legato: 0.98`), overridden cleanly if the user sets explicit per-note `controls`.
 - **Dynamics & Hairpins**: Map `ppp..fff` to a calibrated velocity curve (`0.18..1.0`) and interpolate linearly across hairpin spans using exact rational progress `t ∈ [0, 1]`.
-- **Lyrics → Tartlet `syl`**: Because lyrics live *on the `NoteItem`*, vocal parts automatically emit `syl` (and `_` for melismas) synchronized with exact note onsets and durations. Editing the melody never desynchronizes the lyrics.
+- **Lyrics → Tartlet `syl`**: Because lyrics live _on the `NoteItem`_, vocal parts automatically emit `syl` (and `_` for melismas) synchronized with exact note onsets and durations. Editing the melody never desynchronizes the lyrics.
 - **IR Integration (`ScoreNode`)**: Rather than exploding a 64-bar score into thousands of nested `CombineNode`s (`timecat`/`stack`), add a compact `ScoreNode` to `@tartlet/ir` (`tartlet/2`) containing a flat, sorted array of resolved `ScoreEvent`s per part (with `begin: Rational`, `end: Rational`, `midi: number`, `controls`, and `itemId` provenance). Compiling `ScoreNode` into a `Pattern<ControlMap>` uses binary search on `begin`/`end`, guaranteeing $O(\log N + k)$ query time and full compatibility with every existing Tartlet transform (`.fast`, `.rev`, `.transpose`, `.invert`, `.canon`, `.every`, etc.).
 
 ---
@@ -279,14 +279,14 @@ When `@tartlet/score` lowers a `Part` to `@tartlet/ir` / `@tartlet/core` events:
 
 Different musical tasks want different notations. Forcing melodies into Strudel is just as wrong as forcing Euclidean polyrhythms into 5-line staff notation. Tartlet should support **multiple first-class forms of expression** that interoperate cleanly:
 
-| Expression Form | Best For | Sync with `ScoreDocument` | LLM Friendliness | Role in Tartlet |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Sheet-Music Editor UI** | Melodies, harmonies, rhythms, ties, dynamics, lyrics, sight-reading, classical/jazz/choral/pop authoring | **Canonical (Bidirectional)** | Indirect (edits canonical model) | Primary visual melody & score workbench |
-| **2. Piano Roll & Step Grid UI** | Velocities, micro-timing (`nudge`), control curves (`lpf`, `gain`), drum kits, non-staff users | **Canonical (Bidirectional)** | Indirect | Complementary direct-manipulation view synchronized with Sheet Music |
-| **3. ABC Notation (`@tartlet/abc`)** | Fast text melody entry, lead sheets, folk/pop/classical themes, LLM composition, Markdown embedding | **Bidirectional (Parse ↔ Print)** | **Excellent** (compact, huge pre-training corpus) | Primary text notation for melodies; embeddable via `abc(...)` |
-| **4. Canonical Score JSON** | Lossless persistence, albums, version control diffs, programmatic generation, `<tartlet-player>` embedding | **Native (1:1)** | Good (with JSON Schema) | Machine-readable, lossless score interchange format |
-| **5. MusicXML & MIDI (`@tartlet/exchange`)** | Importing/exporting to MuseScore, Dorico, Sibelius, Finale, Logic, Ableton | **Import / Export** | Poor raw; great via tools | Ecosystem interoperability |
-| **6. Strudel Pattern DSL** | Live-coding loops, Euclidean rhythms, polymeters, generative transforms, sound design chains | **Composable** (wraps or layers with scores) | Good for loops/FX | Right-sized as Tartlet's *algorithmic & rhythmic pattern* language |
+| Expression Form                              | Best For                                                                                                   | Sync with `ScoreDocument`                    | LLM Friendliness                                  | Role in Tartlet                                                      |
+| :------------------------------------------- | :--------------------------------------------------------------------------------------------------------- | :------------------------------------------- | :------------------------------------------------ | :------------------------------------------------------------------- |
+| **1. Sheet-Music Editor UI**                 | Melodies, harmonies, rhythms, ties, dynamics, lyrics, sight-reading, classical/jazz/choral/pop authoring   | **Canonical (Bidirectional)**                | Indirect (edits canonical model)                  | Primary visual melody & score workbench                              |
+| **2. Piano Roll & Step Grid UI**             | Velocities, micro-timing (`nudge`), control curves (`lpf`, `gain`), drum kits, non-staff users             | **Canonical (Bidirectional)**                | Indirect                                          | Complementary direct-manipulation view synchronized with Sheet Music |
+| **3. ABC Notation (`@tartlet/abc`)**         | Fast text melody entry, lead sheets, folk/pop/classical themes, LLM composition, Markdown embedding        | **Bidirectional (Parse ↔ Print)**            | **Excellent** (compact, huge pre-training corpus) | Primary text notation for melodies; embeddable via `abc(...)`        |
+| **4. Canonical Score JSON**                  | Lossless persistence, albums, version control diffs, programmatic generation, `<tartlet-player>` embedding | **Native (1:1)**                             | Good (with JSON Schema)                           | Machine-readable, lossless score interchange format                  |
+| **5. MusicXML & MIDI (`@tartlet/exchange`)** | Importing/exporting to MuseScore, Dorico, Sibelius, Finale, Logic, Ableton                                 | **Import / Export**                          | Poor raw; great via tools                         | Ecosystem interoperability                                           |
+| **6. Strudel Pattern DSL**                   | Live-coding loops, Euclidean rhythms, polymeters, generative transforms, sound design chains               | **Composable** (wraps or layers with scores) | Good for loops/FX                                 | Right-sized as Tartlet's _algorithmic & rhythmic pattern_ language   |
 
 ### 4.1 ABC Notation Front-End (`@tartlet/abc`)
 
@@ -318,6 +318,7 @@ ABC notation is uniquely suited as Tartlet's **primary textual melody language**
 ### 4.2 Piano Roll & Step/Drum Grid UI
 
 A Sheet-Music Editor alone is not ideal for every track:
+
 - Percussion tracks (`bd`, `sd`, `hh`, `cp`) and micro-timed grooves are faster to edit on a **Step / Drum Grid**.
 - Fine-grained velocity sculpting, overlapping synth pads, and continuous parameter lanes (`lpf`, `gain`, `pan`) are faster on a **Piano Roll**.
 
@@ -328,7 +329,7 @@ Because both the Sheet-Music Editor and the Piano Roll operate on the **same `Sc
 A key design pitfall in multi-view editors is trying to force arbitrary algorithmic code (like `n(ints('norgard', 8)).every(4, rev)`) into an editable staff. Be explicit about the boundary:
 
 - **Score-backed tracks** (authored via Sheet Music, Piano Roll, ABC, or Score JSON) are **fully editable** in all visual views and can attach a **Tartlet FX / Transform chain** (instrument, filters, reverb, `.every(...)`, `.sections(...)`).
-- **Algorithmic / Strudel tracks** (authored in Strudel DSL) render in the Sheet-Music / Piano Roll panel as **read-only live-transcribed preview tracks** (computed from querying the compiled pattern over the visible measure window, with an explicit *"Freeze to Editable Score"* action that materializes N measures of events into a `ScoreDocument` for manual refinement!).
+- **Algorithmic / Strudel tracks** (authored in Strudel DSL) render in the Sheet-Music / Piano Roll panel as **read-only live-transcribed preview tracks** (computed from querying the compiled pattern over the visible measure window, with an explicit _"Freeze to Editable Score"_ action that materializes N measures of events into a `ScoreDocument` for manual refinement!).
 
 This gives composers an extraordinary workflow: **generate a motif or groove algorithmically with Strudel / `ints` / `lsys` → freeze 8 bars into the Sheet-Music Editor → refine the melody, ties, dynamics, and lyrics by hand → route back through Tartlet's vocal & acoustic engine.**
 
@@ -338,16 +339,17 @@ This gives composers an extraordinary workflow: **generate a motif or groove alg
 
 ### 5.1 Engraving Engine Evaluation & Recommendation
 
-| Engine | Language | License | Engraving Quality | Interactive Editing Fit | Bundle / Runtime |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **VexFlow 5** | Native TypeScript | **MIT** (Apache-2.0 compatible) | High; full SMuFL / Bravura font support, automatic beaming, accidental spacing, tuplets, multi-voice | **Best** — fine-grained object API + SVG output lets us own state, hit-testing, and incremental measure re-rendering | Pure JS/TS + Bravura WOFF2 (~300 KB); CSP-safe, zero WASM |
-| **Verovio** | C++ (WASM) | **GNU LGPL v3** (copyleft friction for modifications) | Publication-grade (MEI/MusicXML reflow) | Moderate — batch MEI→SVG rendering; editing requires round-tripping MEI XML through WASM | ~3–5 MB WASM bundle |
-| **abcjs** | JavaScript | **MIT** | Good for single-staff folk/lead sheets; weaker on multi-staff / complex polyphony | Limited — tightly coupled to ABC text string as state | Small pure JS |
-| **Custom SMuFL SVG** | TypeScript | Apache-2.0 | High effort (months to match beaming, collision avoidance, ledger lines, slurs) | Full control, but massive engineering cost before first usable release | Minimal |
+| Engine               | Language          | License                                               | Engraving Quality                                                                                    | Interactive Editing Fit                                                                                              | Bundle / Runtime                                          |
+| :------------------- | :---------------- | :---------------------------------------------------- | :--------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
+| **VexFlow 5**        | Native TypeScript | **MIT** (Apache-2.0 compatible)                       | High; full SMuFL / Bravura font support, automatic beaming, accidental spacing, tuplets, multi-voice | **Best** — fine-grained object API + SVG output lets us own state, hit-testing, and incremental measure re-rendering | Pure JS/TS + Bravura WOFF2 (~300 KB); CSP-safe, zero WASM |
+| **Verovio**          | C++ (WASM)        | **GNU LGPL v3** (copyleft friction for modifications) | Publication-grade (MEI/MusicXML reflow)                                                              | Moderate — batch MEI→SVG rendering; editing requires round-tripping MEI XML through WASM                             | ~3–5 MB WASM bundle                                       |
+| **abcjs**            | JavaScript        | **MIT**                                               | Good for single-staff folk/lead sheets; weaker on multi-staff / complex polyphony                    | Limited — tightly coupled to ABC text string as state                                                                | Small pure JS                                             |
+| **Custom SMuFL SVG** | TypeScript        | Apache-2.0                                            | High effort (months to match beaming, collision avoidance, ledger lines, slurs)                      | Full control, but massive engineering cost before first usable release                                               | Minimal                                                   |
 
 **Recommendation: VexFlow 5 (MIT, native TypeScript, SVG backend) + SMuFL Bravura (SIL OFL 1.1)**, isolated behind a thin internal adapter (`@tartlet/score-editor/src/engraver.ts`).
 
 Why this is the sweet spot for Tartlet:
+
 - **License & Clean-Room Safety:** MIT + SIL OFL 1.1 are fully compatible with Tartlet's Apache-2.0 license and clean-room rules.
 - **CSP & Zero-Eval:** VexFlow 5 renders pure SVG DOM nodes with no `eval` or `unsafe-inline` scripts.
 - **Own the Model, Rent the Engraving Math:** Tartlet owns `ScoreDocument`, commands, undo/redo, selection, hit-testing, and audio playback. VexFlow is strictly a stateless projection `Measure[] → SVG + LayoutBoxMap`.
@@ -374,6 +376,7 @@ Standard DOM click handlers on SVG notation fail because bounding boxes of slurs
 Serious notation editors (MuseScore, Dorico, Flat.io) succeed because beginners can click-and-drag while experienced users can enter melodies at typing speed without touching the mouse.
 
 #### Keyboard-First Note Entry Mode (Toggle with `N`)
+
 - **Duration palette:** `1` (64th), `2` (32nd), `3` (16th), `4` (eighth), `5` (quarter), `6` (half), `7` (whole); `.` toggles dotted; `Ctrl+3` / `Ctrl+5` enters tuplet mode.
 - **Pitch entry:** `A`–`G` inserts a note at the cursor (choosing the octave closest to the previous note, or configurable absolute octave); `Shift+A..G` stacks a chord tone on the current beat; `R` or `0` inserts a rest.
 - **Alterations & Octave:** `↑`/`↓` moves diatonically (respecting key signature), `Alt+↑`/`Alt+↓` moves chromatically (auto-updating accidentals), `Ctrl+↑`/`Ctrl+↓` shifts octave, `+`/`-`/`=` sets sharp/flat/natural.
@@ -381,11 +384,13 @@ Serious notation editors (MuseScore, Dorico, Flat.io) succeed because beginners 
 - **Navigation & Transport:** `←`/`→` steps through items, `Space` plays/pauses from the selected measure, `Shift+Space` auditions the current chord/note.
 
 #### Direct Manipulation (Mouse / Touch)
+
 - **Ghost note cursor** tracks staff lines/spaces and snaps to the active duration grid, showing ledger lines and key-signature-aware pitch name (`F#4`) in a subtle tooltip.
 - **Vertical drag** shifts pitch with immediate single-note audition via `player.noteOn(...)` / `player.noteOff(...)` (reusing Tartlet's existing realtime voice API!).
 - **Right-click / Inspector** adjusts articulations, dynamics, hairpins, clef/key/time changes, rehearsal marks, and per-part Tartlet instrument & DSP controls.
 
 #### Optional Live Input
+
 - **Web MIDI step-input & real-time capture** (guarded behind feature detection, zero core dependency): press a chord on a MIDI keyboard to enter it at the cursor in step mode, or record against a metronome click with configurable rational quantization (`1/8`, `1/16`, `1/12` triplets).
 
 ### 5.4 Playback Synchronization & Provenance
@@ -399,7 +404,7 @@ Serious notation editors (MuseScore, Dorico, Flat.io) succeed because beginners 
 In `apps/playground`, the existing dockable panel system (`apps/playground/src/panels.ts`) already supports modular panels. We recommend:
 
 1. **Add a `Score` panel (`data-panel="score"`)** as a first-class workspace view alongside `Editor` (Code) and `Player`, with view tabs inside the Score panel: **`Sheet Music` | `Piano Roll` | `ABC`**.
-2. **Track / Part Drawer:** Shows all parts in the current composition, clearly badging each as **Score** (editable in Sheet Music / Piano Roll / ABC) or **Pattern** (Strudel code, with a one-click *"Freeze to Score"* button).
+2. **Track / Part Drawer:** Shows all parts in the current composition, clearly badging each as **Score** (editable in Sheet Music / Piano Roll / ABC) or **Pattern** (Strudel code, with a one-click _"Freeze to Score"_ button).
 3. **Unified Instrument & FX Strip:** Lets composers assign any Tartlet synth, vocal (`voice`/`choir`), drum kit, calibrated URL clip, or WAV sample bank to a Score part, and tweak `gain`, `pan`, `lpf`, `room`, `space`, and `param(...)` sliders visually without writing code.
 4. **AI Assistant Upgrade (`apps/playground/src/assistant.ts`):** Offer a mode selector (**Melody / Score (ABC)** vs. **Pattern / Groove (Strudel)** vs. **Full Hybrid Song**). When generating melodies, the assistant outputs ABC or Score JSON, which immediately populates the Sheet-Music Editor for human refinement.
 
@@ -410,10 +415,10 @@ In `apps/playground`, the existing dockable panel system (`apps/playground/src/p
 Alongside technical changes, Tartlet's messaging and docs should accurately reflect its architecture:
 
 - **`README.md` & `apps/playground/index.html`:**
-  - Change tagline from *"plays compositions written in the Strudel language family"* to:
+  - Change tagline from _"plays compositions written in the Strudel language family"_ to:
     > **Tartlet — A deterministic, sandbox-safe music composition & synthesis runtime.** Author melodies in an interactive sheet-music editor, piano roll, ABC notation, or Strudel pattern expressions — all compiled to exact rational time and rendered through Tartlet's Web Audio, vocal, and acoustic engine.
 - **Documentation hierarchy (`docs/`):**
-  - Keep Strudel documented as *one* front-end (`docs/expressions-strudel.md` or a clearly scoped section of `docs/language.md`), alongside `docs/expressions-abc.md`, `docs/score-format.md`, and `docs/sheet-music-editor.md`.
+  - Keep Strudel documented as _one_ front-end (`docs/expressions-strudel.md` or a clearly scoped section of `docs/language.md`), alongside `docs/expressions-abc.md`, `docs/score-format.md`, and `docs/sheet-music-editor.md`.
 - **Album catalog (`albums/`):**
   - Extend `album-schema.ts` (backward-compatibly) so a sketch can store `source` (Tartlet/Strudel), `abc` (ABC notation), `score` (`ScoreDocument` JSON), or a hybrid bundle — allowing existing Strudel albums to keep working unchanged while new melodic/choral/chamber albums showcase the Sheet-Music Editor.
 
@@ -437,6 +442,7 @@ Existing core packages (`time`, `mini`, `syntax`, `random`, `schedule`, `webaudi
 ### 7.2 Static Limits & Safety
 
 Add to `LimitsConfig` in `@tartlet/ir`:
+
 - `maxMeasures`: `1024`
 - `maxParts`: `32`
 - `maxVoicesPerStaff`: `4`
@@ -446,14 +452,14 @@ Untrusted Score JSON and ABC strings are decoded with the same prototype-polluti
 
 ### 7.3 Proposed Diagnostics
 
-| ID | Severity | Meaning |
-| :--- | :--- | :--- |
-| `E-SCORE-SCHEMA` | error | Malformed Score JSON or unsupported `schemaVersion`. |
-| `E-SCORE-LIMIT` | error | Score exceeds `maxMeasures`, `maxParts`, or `maxScoreEvents`. |
-| `W-SCORE-MEASURE-OVERFLOW` | warning | Voice item durations exceed the measure's time signature (clipped or flagged visually in red in the editor, without muting playback). |
-| `W-SCORE-MEASURE-UNDERFLOW` | warning | Incomplete measure (auto-padded with invisible/courtesy rest during playback). |
-| `E-ABC-SYNTAX` | error | Malformed ABC header, pitch, duration, or tuplet, with exact `SourceRange` and repair hint. |
-| `W-ABC-UNSUPPORTED` | warning | Unrecognized ABC decoration/directive (ignored cleanly; track still plays). |
+| ID                          | Severity | Meaning                                                                                                                               |
+| :-------------------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `E-SCORE-SCHEMA`            | error    | Malformed Score JSON or unsupported `schemaVersion`.                                                                                  |
+| `E-SCORE-LIMIT`             | error    | Score exceeds `maxMeasures`, `maxParts`, or `maxScoreEvents`.                                                                         |
+| `W-SCORE-MEASURE-OVERFLOW`  | warning  | Voice item durations exceed the measure's time signature (clipped or flagged visually in red in the editor, without muting playback). |
+| `W-SCORE-MEASURE-UNDERFLOW` | warning  | Incomplete measure (auto-padded with invisible/courtesy rest during playback).                                                        |
+| `E-ABC-SYNTAX`              | error    | Malformed ABC header, pitch, duration, or tuplet, with exact `SourceRange` and repair hint.                                           |
+| `W-ABC-UNSUPPORTED`         | warning  | Unrecognized ABC decoration/directive (ignored cleanly; track still plays).                                                           |
 
 ### 7.4 Testing Strategy
 
@@ -474,27 +480,32 @@ Untrusted Score JSON and ABC strings are decoded with the same prototype-polluti
 ## 8. Part 6: Phased Implementation Roadmap
 
 ### Phase 1 — Canonical Score Model & `ScoreNode` Runtime (Foundation)
+
 1. Create `@tartlet/score` with `ScoreDocument`, `SpelledPitch`, measure/voice validation, tie/articulation/dynamic/lyric lowering, and immutable editing commands + undo/redo stack.
 2. Extend `@tartlet/ir` (`tartlet/2`, backward-compatible with `tartlet/1`) with `ScoreNode`, and add $O(\log N)$ `compileScore` to `@tartlet/core`.
 3. Add property tests (`laws.test.ts` coverage for `ScoreNode`) and static limits.
 
 ### Phase 2 — ABC Notation Front-End & Hybrid Embedding
+
 1. Create `@tartlet/abc` (pure lexer/parser/printer with exact `SourceRange` diagnostics).
 2. Add `abc("...")` constructor to `@tartlet/registry` / `@tartlet/check` so ABC melodies can be written standalone or embedded inside Tartlet scripts and piped into `.s('voice')`, `.space(...)`, `.canon(...)`, and `song(...)`.
 3. Update the playground AI assistant to support ABC melody generation.
 
 ### Phase 3 — Interactive Sheet-Music Editor UI (`@tartlet/score-editor`)
+
 1. Build `@tartlet/score-editor` on VexFlow 5 (SVG) + Bravura SMuFL font with the `LayoutIndex` spatial hit-testing layer.
 2. Implement mouse/touch direct manipulation (ghost note preview, pitch drag + live `AudioEngine.noteOn` audition, marquee selection) and keyboard-first note entry (`1`–`7`, `A`–`G`, `R`, `.`, `T`, `Ctrl+L` lyrics).
 3. Wire playhead tracking, active-note provenance highlighting, measure loop regions, and the Part/Instrument/DSP inspector.
 4. Integrate the dockable `Score` panel into `apps/playground` with live bidirectional sync to the ABC view.
 
 ### Phase 4 — Piano Roll, Drum Grid & Hybrid "Freeze to Score"
+
 1. Add synchronized Piano Roll and Step/Drum Grid views over the same `ScoreDocument` Command Engine (supporting velocity bars, micro-timing `nudge`, and control automation lanes).
-2. Add live read-only staff preview for Strudel/algorithmic tracks with a one-click *"Freeze N bars to Editable Score"* workflow.
+2. Add live read-only staff preview for Strudel/algorithmic tracks with a one-click _"Freeze N bars to Editable Score"_ workflow.
 3. Add optional Web MIDI step-input and quantized recording.
 
 ### Phase 5 — Ecosystem Interchange & Repositioning
+
 1. Create `@tartlet/exchange` for MusicXML and Standard MIDI File (SMF Type 1) import/export (incorporating the MIDI export spec from [claudes_ideas.md](claudes_ideas.md#21-midi-export)).
 2. Update `README.md`, `apps/playground/index.html`, `docs/`, and album schemas to position Tartlet as a multi-expression composition & synthesis runtime, and ship starter melodic/choral/chamber albums built with the Sheet-Music Editor.
 
@@ -503,7 +514,7 @@ Untrusted Score JSON and ABC strings are decoded with the same prototype-polluti
 ## 9. Open Questions (For ADRs / `TS-n` Resolution)
 
 1. **Cycle convention for mixed-meter scores:** Should `1 cycle = 1 whole note` (cleanest for mixed meters and `BPM / 240` tempo) or `1 cycle = 1 measure` (matches Strudel's `setcpm(bpm / 4)` mental model in 4/4, but shifts pulse in 3/4 unless tempo is scaled)? Recommendation: `1 cycle = 1 whole note` internally, with explicit measure-boundary metadata for UI and `song(...)` alignment.
-2. **Embedded Score JSON vs. ABC inside `.tartlet` text files:** For single-file `.tartlet` documents, ABC (`abc(\`...\`)`) is human-readable and diff-friendly, whereas full multi-staff scores with hairpins and custom per-note controls are losslessly represented in `.tartlet.score.json` (or a multi-file/JSON project bundle). Should `.tartlet` documents support referencing an inline or companion score block?
+2. **Embedded Score JSON vs. ABC inside `.tartlet` text files:** For single-file `.tartlet` documents, ABC (`abc(\`...\`)`) is human-readable and diff-friendly, whereas full multi-staff scores with hairpins and custom per-note controls are losslessly represented in `.tartlet.score.json`(or a multi-file/JSON project bundle). Should`.tartlet` documents support referencing an inline or companion score block?
 3. **VexFlow 5 bundle & offline PWA caching:** Bravura WOFF2 + VexFlow 5 should be bundled locally inside `apps/playground` (never fetched from a CDN) to preserve Tartlet's 100% local-first, offline PWA and strict CSP guarantees.
 4. **Auto-respelling vs. user-pinned accidentals:** When a user transposes a melody or changes key signature in the Sheet-Music Editor, should notes automatically respell to match the new key signature unless the user explicitly pinned `showAccidental`? Recommendation: yes, with an explicit "Respell Enharmonically (`J`)" command for manual override.
 5. **Drum staff mapping:** For percussion tracks, should the Sheet-Music Editor offer a 5-line GM percussion clef mapped to Tartlet's kit (`bd`, `sd`, `hh`, `oh`, `cp`, `rim`, `lt`, `mt`, `ht`, `cr`, `rd`), or default percussion parts directly to the Step/Drum Grid view with staff view as an opt-in? Recommendation: default percussion parts to Step/Drum Grid, with optional 5-line percussion staff toggle.

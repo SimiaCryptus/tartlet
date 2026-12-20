@@ -4,28 +4,28 @@
 
 This document is the dedicated Layer 3 strategy reference for Tartlet, conforming to the overarching standards in [layered-strategy-architecture.md](layered-strategy-architecture.md). It synthesizes and aligns [binaural.md](binaural.md), [acoustic_rendering.md](acoustic_rendering.md), the bus/orbit sections of [dsp.md](dsp.md), and [model.md](model.md) §5 into a single authoritative guide covering all four pillars: **Documentation**, **DSL & Language**, **Implementation & Tests**, and **User Interface**.
 
-| Pillar / Surface | Status | Scope & Traceability |
-| :--- | :--- | :--- |
-| **1. Stereo & Headset 3D Spatial Audio** | **Implemented** | `pan`, HRTF `PannerNode` (`azimuth`, `elevation`, `distance`), `posglide`, `occlude`, distance air-absorption & wet shift (`TS-40`, `TS-70`, `TS-71`, `TS-72`). |
-| **2. Binaural & Psychoacoustic Ear Stage** | **Implemented** | Tiers B0–B4: `binaural`, `earsh`, `itd`, `ild`, `iphase`, `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit`/`splitfreq`, `dichotic`/`dichoticq`, `isochronic`/`isodepth`, `irate`, plus static `Program.advisories` (`TS-61`, `TS-62`, `TS-64`–`TS-68`). *Deferred:* `note`-driven dichotic pitch and continuous in-note sweeps (`TS-33`). |
-| **3. Listening Chamber & Acoustic Space Rendering** | **Implemented** | Generated `space` presets (`room`, `hall`, `plate`, `church`, `outdoor`) + early reflections (`TS-41`, `TS-69`, `TS-70`, `TS-84`); deterministic geometric/modal chamber renderer Tier A2 `space('model')` (`spaceshape`, `spacesize`, `spaceratio`, `spacemat`, `spacesrc`) with worker & LRU cache. *Proposed:* host-supplied `ir:` responses (Tier I3, ADR-004). |
-| **4. Shared Orbit Buses, Echo & Safety Chain** | **Implemented** | `orbit` (`0–15`), `delay`/`delaytime`/`delayfeedback`, `cab` (`TS-83`), orbit `spectral`/`ssend` (`TS-79`), orbit `comp*` (`TS-87`), latency compensation (`TS-85`), and non-bypassable master safety chain (`TartletSafety`). *Deferred:* cross-orbit sidechain ducking. |
-| **5. Playground Rendering UI (`data-panel="rendering"`)** | **Missing** | No Rendering & Space Studio panel exists in `apps/playground/index.html`. Only the session-level `pulse-dialog` modal and `.has-pulse` animation suppression for `I-EXT-PULSE` are implemented in `apps/playground/src/main.ts`. |
+| Pillar / Surface                                          | Status          | Scope & Traceability                                                                                                                                                                                                                                                                                                                                                |
+| :-------------------------------------------------------- | :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1. Stereo & Headset 3D Spatial Audio**                  | **Implemented** | `pan`, HRTF `PannerNode` (`azimuth`, `elevation`, `distance`), `posglide`, `occlude`, distance air-absorption & wet shift (`TS-40`, `TS-70`, `TS-71`, `TS-72`).                                                                                                                                                                                                     |
+| **2. Binaural & Psychoacoustic Ear Stage**                | **Implemented** | Tiers B0–B4: `binaural`, `earsh`, `itd`, `ild`, `iphase`, `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit`/`splitfreq`, `dichotic`/`dichoticq`, `isochronic`/`isodepth`, `irate`, plus static `Program.advisories` (`TS-61`, `TS-62`, `TS-64`–`TS-68`). _Deferred:_ `note`-driven dichotic pitch and continuous in-note sweeps (`TS-33`). |
+| **3. Listening Chamber & Acoustic Space Rendering**       | **Implemented** | Generated `space` presets (`room`, `hall`, `plate`, `church`, `outdoor`) + early reflections (`TS-41`, `TS-69`, `TS-70`, `TS-84`); deterministic geometric/modal chamber renderer Tier A2 `space('model')` (`spaceshape`, `spacesize`, `spaceratio`, `spacemat`, `spacesrc`) with worker & LRU cache. _Proposed:_ host-supplied `ir:` responses (Tier I3, ADR-004). |
+| **4. Shared Orbit Buses, Echo & Safety Chain**            | **Implemented** | `orbit` (`0–15`), `delay`/`delaytime`/`delayfeedback`, `cab` (`TS-83`), orbit `spectral`/`ssend` (`TS-79`), orbit `comp*` (`TS-87`), latency compensation (`TS-85`), and non-bypassable master safety chain (`TartletSafety`). _Deferred:_ cross-orbit sidechain ducking.                                                                                           |
+| **5. Playground Rendering UI (`data-panel="rendering"`)** | **Missing**     | No Rendering & Space Studio panel exists in `apps/playground/index.html`. Only the session-level `pulse-dialog` modal and `.has-pulse` animation suppression for `I-EXT-PULSE` are implemented in `apps/playground/src/main.ts`.                                                                                                                                    |
 
 ---
 
 ## 1. Musical Subproblem & Acoustic / Psychoacoustic Taxonomy
 
-Rendering Strategies solve the third orthogonal musical subproblem: **where and how a sound is heard**. Once Layer 2 (*Choreography Strategies*) decides *what happens and when* and Layer 1 (*Instrument Strategies*) decides *what makes the sound*, Layer 3 sculpts the spatial, interaural, and acoustic listening field—from stereo and 3D headset placement to headphone-only psychoacoustic illusions, physically modeled listening chambers, and shared per-orbit effect buses.
+Rendering Strategies solve the third orthogonal musical subproblem: **where and how a sound is heard**. Once Layer 2 (_Choreography Strategies_) decides _what happens and when_ and Layer 1 (_Instrument Strategies_) decides _what makes the sound_, Layer 3 sculpts the spatial, interaural, and acoustic listening field—from stereo and 3D headset placement to headphone-only psychoacoustic illusions, physically modeled listening chambers, and shared per-orbit effect buses.
 
 ### Taxonomy of Rendering Strategy Families
 
-| Strategy Family | Primary Acoustic / Psychoacoustic Principle | Execution Scope | Key DSL Controls |
-| :--- | :--- | :--- | :--- |
-| **1. Stereo & Headset 3D Spatial Audio** | Equal-power stereo panning; HRTF azimuth/elevation/distance cues, air absorption, position glide, and acoustic occlusion | Per-voice (before ear stage) | `pan`, `azimuth`, `elevation`, `distance`, `posglide`, `occlude` |
-| **2. Binaural & Psychoacoustic Tricks** | Interaural pitch/beat, ITD lateralization & Haas precedence, ILD, interaural phase, decorrelation, Huggins dichotic pitch, spectral fusion, amplitude pulsing | Per-voice (source-level two-ear & post-panner ear stage) | `binaural`, `earsh`, `itd`, `ild`, `iphase`, `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit`, `splitfreq`, `dichotic`, `dichoticq`, `isochronic`, `isodepth`, `irate` |
-| **3. Listening Chamber & Acoustic Space** | Early reflections, image-source specular taps, 8-band ray-traced diffuse decay (Eyring $T_{60}$), and low-frequency standing-wave modes below Schroeder $f_s$ | Shared per-`orbit` wet send | `space` (presets & `'model'`), `spaceshape`, `spacesize`, `spaceratio`, `spacemat`, `spacesrc`, `room`, `size`, `spacepre`, `spacedamp` |
-| **4. Shared Orbit Buses, Echo & Safety** | Multi-track bus grouping, feedback echo, speaker cabinet convolution, shared STFT spectral send, glue compression, and non-bypassable master protection | Shared per-`orbit` dry/wet buses → Master | `orbit`, `delay`, `delaytime`, `delayfeedback`, `cab`, `ssend` (+ `spectral`), `comp`, `compratio`, `compknee`, `compattack`, `comprelease` |
+| Strategy Family                           | Primary Acoustic / Psychoacoustic Principle                                                                                                                   | Execution Scope                                          | Key DSL Controls                                                                                                                                                                                 |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Stereo & Headset 3D Spatial Audio**  | Equal-power stereo panning; HRTF azimuth/elevation/distance cues, air absorption, position glide, and acoustic occlusion                                      | Per-voice (before ear stage)                             | `pan`, `azimuth`, `elevation`, `distance`, `posglide`, `occlude`                                                                                                                                 |
+| **2. Binaural & Psychoacoustic Tricks**   | Interaural pitch/beat, ITD lateralization & Haas precedence, ILD, interaural phase, decorrelation, Huggins dichotic pitch, spectral fusion, amplitude pulsing | Per-voice (source-level two-ear & post-panner ear stage) | `binaural`, `earsh`, `itd`, `ild`, `iphase`, `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit`, `splitfreq`, `dichotic`, `dichoticq`, `isochronic`, `isodepth`, `irate` |
+| **3. Listening Chamber & Acoustic Space** | Early reflections, image-source specular taps, 8-band ray-traced diffuse decay (Eyring $T_{60}$), and low-frequency standing-wave modes below Schroeder $f_s$ | Shared per-`orbit` wet send                              | `space` (presets & `'model'`), `spaceshape`, `spacesize`, `spaceratio`, `spacemat`, `spacesrc`, `room`, `size`, `spacepre`, `spacedamp`                                                          |
+| **4. Shared Orbit Buses, Echo & Safety**  | Multi-track bus grouping, feedback echo, speaker cabinet convolution, shared STFT spectral send, glue compression, and non-bypassable master protection       | Shared per-`orbit` dry/wet buses → Master                | `orbit`, `delay`, `delaytime`, `delayfeedback`, `cab`, `ssend` (+ `spectral`), `comp`, `compratio`, `compknee`, `compattack`, `comprelease`                                                      |
 
 ### Canonical Rendering Signal Flow
 
@@ -71,6 +71,7 @@ flowchart LR
 ```
 
 Notice two critical routing invariants verified in `packages/webaudio/src/engine.ts`:
+
 1. **Two-ear voices bypass `pan` and HRTF**: If an event uses `binaural`, `earsh`, `iphase`, `earsplit("harmonics")`, `icorr < 1`, or `dichotic > 0`, it already owns a dedicated stereo image and connects directly to `earStage(...)`, skipping `placer(...)` and `air(...)`.
 2. **Wet sends tap post-`occlude`, pre-placement/cabinet**: Reverb, early reflections, delay, and orbit spectral sends tap `post` (after `occlude`, so muffled sounds stay muffled in the room, and before `cab`, so speaker cabinets shape only the dry path).
 
@@ -82,7 +83,7 @@ Every Layer 3 control obeys the core Tartlet invariants (pure core, closed sandb
 
 ### 2.1 Strict Factual Discipline (No Health Claims)
 
-Documentation, registry descriptions, playground presets, and AI system prompts must describe **only what a control does to the audio signal** (e.g., *"detunes the left ear down and right ear up by half the beat rate"*). Never make unverified medical, therapeutic, cognitive, sleep, focus, relaxation, or brainwave-entrainment claims.
+Documentation, registry descriptions, playground presets, and AI system prompts must describe **only what a control does to the audio signal** (e.g., _"detunes the left ear down and right ear up by half the beat rate"_). Never make unverified medical, therapeutic, cognitive, sleep, focus, relaxation, or brainwave-entrainment claims.
 
 ### 2.2 Perceptual Safety, Hearing Protection & Static Advisories
 
@@ -107,7 +108,7 @@ Documentation, registry descriptions, playground presets, and AI system prompts 
 
 ### 2.3 Bounded Acoustic Rendering, Static Geometry & Caching
 
-1. **Closed Analytic Shapes & Published Material Tables**: Chamber geometry (`SPACE_SHAPES`: `box`, `cylinder`, `dome`, `corridor`) and wall absorption/scattering (`SPACE_MATERIALS`: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow`) are static tables in `packages/webaudio/src/acoustics.ts` sourced from Vorländer (*Auralization*), Cox & D'Antonio (*Acoustic Absorbers and Diffusers*), and Fletcher & Rossing (*The Physics of Musical Instruments*). No arbitrary meshes, wall tables, or URL fetches exist.
+1. **Closed Analytic Shapes & Published Material Tables**: Chamber geometry (`SPACE_SHAPES`: `box`, `cylinder`, `dome`, `corridor`) and wall absorption/scattering (`SPACE_MATERIALS`: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow`) are static tables in `packages/webaudio/src/acoustics.ts` sourced from Vorländer (_Auralization_), Cox & D'Antonio (_Acoustic Absorbers and Diffusers_), and Fletcher & Rossing (_The Physics of Musical Instruments_). No arbitrary meshes, wall tables, or URL fetches exist.
 2. **Constant-Only Spatial Positions**: `spacesrc` (and Layer 1's `cavsrc`, `cavmic`) are enforced as constant-only in `@tartlet/check` (`CONST_ONLY`) so patterned positions cannot trigger unbounded IR renders. Patterning them emits `W-ARG-UNSUPPORTED` and falls back to the default (`0.3`).
 3. **Strict Compile-Time & Runtime Compute Caps** (`packages/webaudio/src/acoustics.ts` & `renders.ts`):
    - `MAX_RAYS = 4096`, `MAX_ORDER = 64`, `IMAGE_ORDER = 3`, `MAX_MODES = 64`, `MODE_SEARCH = 16`, `BIN_SECONDS = 0.001` (1 ms bins), `SPACE_MAX_SECONDS = 10` s (100 ms for per-voice cavities).
@@ -148,14 +149,14 @@ Controls targeting shared orbit buses (`space('model')` + `spaceshape`/`spacesiz
 
 ### DSL Reference — Spatial Audio
 
-| Control | Level | Type / Range | Default | Unit | Patternable | Mono / Speaker Fold-Down |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- |
-| `pan` | L2 | number `[0, 1]` | `0.5` | normalized (`0`=L, `1`=R) | Yes | Equal-power sum to center; clean in mono. |
-| `azimuth` | L2 | number `[-180, 180]` | `0` | degrees | Yes | **Headphones (`I-EXT-HEADPHONES`)**. Front/back & pinna HRTF cues collapse on speakers; mild comb coloration in mono. |
-| `elevation` | L2 | number `[-90, 90]` | `0` | degrees | Yes | **Headphones (`I-EXT-HEADPHONES`)**. Vertical pinna notches vanish on speakers and sound like subtle EQ in mono. |
-| `distance` | L2 | number `[0.5, 50]` | `1` | meters (ref = 1) | Yes | **Headphones (`I-EXT-HEADPHONES`)**. Attenuation, air-absorption LPF, and reverb wet shift still translate well to speakers/mono. |
-| `posglide` | L3 | number `[0, 2]` | `0.05` | seconds | Yes | Smooths HRTF coordinate transitions; no extra mono artifact beyond HRTF. |
-| `occlude` | L3 | number `[0, 1]` | `0` | normalized | Yes | Gain + LPF attenuation; translates identically to speakers and mono. |
+| Control     | Level | Type / Range         | Default | Unit                      | Patternable | Mono / Speaker Fold-Down                                                                                                          |
+| :---------- | :---: | :------------------- | :------ | :------------------------ | :---------: | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `pan`       |  L2   | number `[0, 1]`      | `0.5`   | normalized (`0`=L, `1`=R) |     Yes     | Equal-power sum to center; clean in mono.                                                                                         |
+| `azimuth`   |  L2   | number `[-180, 180]` | `0`     | degrees                   |     Yes     | **Headphones (`I-EXT-HEADPHONES`)**. Front/back & pinna HRTF cues collapse on speakers; mild comb coloration in mono.             |
+| `elevation` |  L2   | number `[-90, 90]`   | `0`     | degrees                   |     Yes     | **Headphones (`I-EXT-HEADPHONES`)**. Vertical pinna notches vanish on speakers and sound like subtle EQ in mono.                  |
+| `distance`  |  L2   | number `[0.5, 50]`   | `1`     | meters (ref = 1)          |     Yes     | **Headphones (`I-EXT-HEADPHONES`)**. Attenuation, air-absorption LPF, and reverb wet shift still translate well to speakers/mono. |
+| `posglide`  |  L3   | number `[0, 2]`      | `0.05`  | seconds                   |     Yes     | Smooths HRTF coordinate transitions; no extra mono artifact beyond HRTF.                                                          |
+| `occlude`   |  L3   | number `[0, 1]`      | `0`     | normalized                |     Yes     | Gain + LPF attenuation; translates identically to speakers and mono.                                                              |
 
 ### Idiomatic Example — Orbiting Bell & Occluded Horizon Pad
 
@@ -163,18 +164,37 @@ Controls targeting shared orbit buses (`space('model')` + `spaceshape`/`spacesiz
 setcpm(72 / 4);
 
 const orbitingBell = (x) =>
-  x.azimuth(saw.range(-180, 180).slow(8))
+  x
+    .azimuth(saw.range(-180, 180).slow(8))
     .elevation(sine.range(-25, 45).slow(6))
     .distance(sine.range(1.2, 6).slow(8))
     .posglide(0.18);
 
 const behindWall = (x) => x.occlude(0.65).distance(8).azimuth(-45);
 
-bell: n('0 4 7 9 7 4').scale('D:dorian').s('sine').fm(1.8).fmh(2.76)
-  .decay(0.6).sustain(0).release(0.8).orbitingBell().room(0.25).gain(0.24);
+bell: n('0 4 7 9 7 4')
+  .scale('D:dorian')
+  .s('sine')
+  .fm(1.8)
+  .fmh(2.76)
+  .decay(0.6)
+  .sustain(0)
+  .release(0.8)
+  .orbitingBell()
+  .room(0.25)
+  .gain(0.24);
 
-pad: note('<[d3,f3,a3] [c3,e3,g3]>').slow(2).s('triangle').timbre('soft')
-  .attack(1).sustain(1).release(1.5).behindWall().space('hall').room(0.4).gain(0.22);
+pad: note('<[d3,f3,a3] [c3,e3,g3]>')
+  .slow(2)
+  .s('triangle')
+  .timbre('soft')
+  .attack(1)
+  .sustain(1)
+  .release(1.5)
+  .behindWall()
+  .space('hall')
+  .room(0.4)
+  .gain(0.22);
 ```
 
 ---
@@ -206,24 +226,24 @@ Layer 3 treats the left and right ears as independent channels, exposing seven w
 
 ### DSL Reference — Binaural & Interaural Controls
 
-| Control | Level | Type / Range | Default | Unit | Voice Constraint (`W-ARG-UNSUPPORTED`) | Patternable | Advisories & Mono / Speaker Fold-Down |
-| :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| `binaural` | L2 | number `[0, 40]` | `0` | Hz | Oscillator voices | Yes | `I-EXT-HEADPHONES`; `I-EXT-PULSE` if constant in `3–30` Hz. Mono/speakers: acoustic amplitude beating (audible AM) instead of pure binaural beat. |
-| `earsh` | L3 | number `[-100, 100]` | `0` | cents | Oscillator voices | Yes | `I-EXT-HEADPHONES`. Mono/speakers: audible detuned chorus / pitch-dependent beating. |
-| `itd` | L3 | number `[-40, 40]` | `0` | ms | Any voice | Yes | `I-EXT-HEADPHONES`. Mono: comb filtering (notches at $(2k+1)/(2\cdot|\text{itd}|)$). |
-| `ild` | L3 | number `[-12, 12]` | `0` | dB | Any voice | Yes | `I-EXT-HEADPHONES`. Mono: sums cleanly with preserved loudness; lateral bias disappears. |
-| `iphase` | L3 | number `[0, 180]` | `0` | degrees | Oscillator only (`W-ARG-UNSUPPORTED` on noise/drums) | Yes | `I-EXT-HEADPHONES`; `I-EXT-MONO` if constant `>= 150°`. Mono: severe phase cancellation (near silence at `180°`). |
-| `earswap` | L3 | number `[0, 1]` | `0` | bool (`>= 0.5`) | Any voice | Yes | `I-EXT-HEADPHONES`. Mono: no audible effect (L+R is commutative). |
-| `lcutoff`, `rcutoff` | L3 | number `[20, 20000]` | off | Hz | Any voice | Yes | `I-EXT-HEADPHONES`. Mono: averages left/right spectra; wandering brightness collapses to static EQ. |
-| `lhcutoff`, `rhcutoff` | L3 | number `[20, 20000]` | off | Hz | Any voice | Yes | `I-EXT-HEADPHONES`. Mono: averages left/right high-pass spectra. |
-| `icorr` | L3 | number `[0, 1]` | `1` | correlation | Noise only (`W-ARG-UNSUPPORTED` on oscillators) | Yes | `I-EXT-HEADPHONES`. Mono: independent noise beds sum to plain mono noise (~3 dB lower at `icorr = 0`). |
-| `earsplit` | L3 | enum: `none`, `harmonics`, `bands` | `none` | mode | `harmonics`: osc only (`W-ARG-UNSUPPORTED` on noise/drums); unknown mode → `W-ARG-MODE` | Yes | `I-EXT-HEADPHONES`. Mono: **fuses completely** (Linkwitz–Riley `bands` sums flat; `harmonics` recombines all partials). |
-| `splitfreq` | L3 | number `[100, 8000]` | `1000` | Hz | Requires `earsplit("bands")` | Yes | Crossover for `earsplit("bands")`; flat sum in mono. |
-| `dichotic` | L3 | number `[0, 2000]` (`0` or `100–2000`) | `0` | Hz | Noise only (`W-ARG-UNSUPPORTED` on oscillators) | Yes | `I-EXT-HEADPHONES`. Mono/speakers: Huggins pitch disappears; allpass sum creates a faint notch in mono. |
-| `dichoticq` | L3 | number `[1, 50]` | `10` | Q factor | Noise with `dichotic > 0` | Yes | Controls band narrowness of Huggins pitch. |
-| `isochronic` | L3 | number `[0, 40]` | `0` | Hz | Any voice | Yes | `I-EXT-PULSE` if constant in `3–30` Hz (no `headphones` flag). **Speaker-compatible**; identical in mono. |
-| `isodepth` | L3 | number `[0, 1]` | `1` | depth | Any voice with `isochronic > 0` | Yes | Scales isochronic AM depth; identical in mono. |
-| `irate` | L3 | number `[0, 10]` | `0` | Hz | Oscillator only (`W-ARG-UNSUPPORTED` on noise/drums) | Yes | `I-EXT-HEADPHONES`; `I-EXT-PULSE` if constant in `3–30` Hz. Mono: audible slow AM beating. |
+| Control                | Level | Type / Range                           | Default | Unit            | Voice Constraint (`W-ARG-UNSUPPORTED`)                                                  | Patternable | Advisories & Mono / Speaker Fold-Down                                                                                                             |
+| :--------------------- | :---: | :------------------------------------- | :------ | :-------------- | :-------------------------------------------------------------------------------------- | :---------: | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `binaural`             |  L2   | number `[0, 40]`                       | `0`     | Hz              | Oscillator voices                                                                       |     Yes     | `I-EXT-HEADPHONES`; `I-EXT-PULSE` if constant in `3–30` Hz. Mono/speakers: acoustic amplitude beating (audible AM) instead of pure binaural beat. |
+| `earsh`                |  L3   | number `[-100, 100]`                   | `0`     | cents           | Oscillator voices                                                                       |     Yes     | `I-EXT-HEADPHONES`. Mono/speakers: audible detuned chorus / pitch-dependent beating.                                                              |
+| `itd`                  |  L3   | number `[-40, 40]`                     | `0`     | ms              | Any voice                                                                               |     Yes     | `I-EXT-HEADPHONES`. Mono: comb filtering (notches at $(2k+1)/(2\cdot                                                                              | \text{itd} | )$). |
+| `ild`                  |  L3   | number `[-12, 12]`                     | `0`     | dB              | Any voice                                                                               |     Yes     | `I-EXT-HEADPHONES`. Mono: sums cleanly with preserved loudness; lateral bias disappears.                                                          |
+| `iphase`               |  L3   | number `[0, 180]`                      | `0`     | degrees         | Oscillator only (`W-ARG-UNSUPPORTED` on noise/drums)                                    |     Yes     | `I-EXT-HEADPHONES`; `I-EXT-MONO` if constant `>= 150°`. Mono: severe phase cancellation (near silence at `180°`).                                 |
+| `earswap`              |  L3   | number `[0, 1]`                        | `0`     | bool (`>= 0.5`) | Any voice                                                                               |     Yes     | `I-EXT-HEADPHONES`. Mono: no audible effect (L+R is commutative).                                                                                 |
+| `lcutoff`, `rcutoff`   |  L3   | number `[20, 20000]`                   | off     | Hz              | Any voice                                                                               |     Yes     | `I-EXT-HEADPHONES`. Mono: averages left/right spectra; wandering brightness collapses to static EQ.                                               |
+| `lhcutoff`, `rhcutoff` |  L3   | number `[20, 20000]`                   | off     | Hz              | Any voice                                                                               |     Yes     | `I-EXT-HEADPHONES`. Mono: averages left/right high-pass spectra.                                                                                  |
+| `icorr`                |  L3   | number `[0, 1]`                        | `1`     | correlation     | Noise only (`W-ARG-UNSUPPORTED` on oscillators)                                         |     Yes     | `I-EXT-HEADPHONES`. Mono: independent noise beds sum to plain mono noise (~3 dB lower at `icorr = 0`).                                            |
+| `earsplit`             |  L3   | enum: `none`, `harmonics`, `bands`     | `none`  | mode            | `harmonics`: osc only (`W-ARG-UNSUPPORTED` on noise/drums); unknown mode → `W-ARG-MODE` |     Yes     | `I-EXT-HEADPHONES`. Mono: **fuses completely** (Linkwitz–Riley `bands` sums flat; `harmonics` recombines all partials).                           |
+| `splitfreq`            |  L3   | number `[100, 8000]`                   | `1000`  | Hz              | Requires `earsplit("bands")`                                                            |     Yes     | Crossover for `earsplit("bands")`; flat sum in mono.                                                                                              |
+| `dichotic`             |  L3   | number `[0, 2000]` (`0` or `100–2000`) | `0`     | Hz              | Noise only (`W-ARG-UNSUPPORTED` on oscillators)                                         |     Yes     | `I-EXT-HEADPHONES`. Mono/speakers: Huggins pitch disappears; allpass sum creates a faint notch in mono.                                           |
+| `dichoticq`            |  L3   | number `[1, 50]`                       | `10`    | Q factor        | Noise with `dichotic > 0`                                                               |     Yes     | Controls band narrowness of Huggins pitch.                                                                                                        |
+| `isochronic`           |  L3   | number `[0, 40]`                       | `0`     | Hz              | Any voice                                                                               |     Yes     | `I-EXT-PULSE` if constant in `3–30` Hz (no `headphones` flag). **Speaker-compatible**; identical in mono.                                         |
+| `isodepth`             |  L3   | number `[0, 1]`                        | `1`     | depth           | Any voice with `isochronic > 0`                                                         |     Yes     | Scales isochronic AM depth; identical in mono.                                                                                                    |
+| `irate`                |  L3   | number `[0, 10]`                       | `0`     | Hz              | Oscillator only (`W-ARG-UNSUPPORTED` on noise/drums)                                    |     Yes     | `I-EXT-HEADPHONES`; `I-EXT-PULSE` if constant in `3–30` Hz. Mono: audible slow AM beating.                                                        |
 
 ### Idiomatic Example — Haas Widener, Spectral Fusion & Wandering Ear Filter
 
@@ -233,21 +253,32 @@ setcpm(84 / 4);
 // Reusable Layer 3 ear-stage helpers
 const haasPluck = (x) => x.itd(10).ild(3);
 const splitPad = (x) => x.earsplit('harmonics').earsh(6);
-const wanderAir = (x) =>
-  x.icorr(0.25)
-    .lcutoff(saw.range(500, 4200).slow(8))
-    .rcutoff(isaw.range(500, 4200).slow(8));
+const wanderAir = (x) => x.icorr(0.25).lcutoff(saw.range(500, 4200).slow(8)).rcutoff(isaw.range(500, 4200).slow(8));
 
-pluck: n('0 2 4 7 4 2').scale('E:minor').s('triangle').timbre('bright')
-  .decay(0.25).sustain(0).release(0.3).haasPluck().gain(0.26);
+pluck: n('0 2 4 7 4 2')
+  .scale('E:minor')
+  .s('triangle')
+  .timbre('bright')
+  .decay(0.25)
+  .sustain(0)
+  .release(0.3)
+  .haasPluck()
+  .gain(0.26);
 
-pad: note('<[e3,g3,b3] [c3,e3,g3]>').slow(2).s('sawtooth').lpf(1800)
-  .attack(0.6).sustain(1).release(1.2).splitPad().gain(0.16);
+pad: note('<[e3,g3,b3] [c3,e3,g3]>')
+  .slow(2)
+  .s('sawtooth')
+  .lpf(1800)
+  .attack(0.6)
+  .sustain(1)
+  .release(1.2)
+  .splitPad()
+  .gain(0.16);
 
 bed: s('pink').slow(4).attack(0.5).sustain(1).release(0.5).wanderAir().gain(0.12);
 ```
 
-*(Note on mono fold-down: `splitPad` reconstructs cleanly in mono, `haasPluck` introduces mild comb coloration at 10 ms, and `wanderAir` collapses to a steady filtered pink bed.)*
+_(Note on mono fold-down: `splitPad` reconstructs cleanly in mono, `haasPluck` introduces mild comb coloration at 10 ms, and `wanderAir` collapses to a steady filtered pink bed.)_
 
 ---
 
@@ -259,14 +290,14 @@ Tartlet provides two complementary ways to place an `orbit` in a reverberant spa
 
 Defined in `packages/webaudio/src/dsp.ts`, each preset generates a deterministic stereo exponentially decaying noise IR with progressive low-pass damping, paired with a separate multi-tap early-reflection bus (`earlyTaps`, tapped at `room * 0.6`):
 
-| `space` Preset | Base + Span (`size 0..1`) | Default Predelay | Default Damping | Density | Bus Wet Gain | Character |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `room` | `0.3–1.5 s` | `4 ms` | `0.60` | `1.0` | `0.50` | Tight domestic room, warm decay |
-| `hall` | `1.2–4.0 s` | `20 ms` | `0.40` | `1.0` | `0.50` | Concert hall tail with clear pre-delay |
-| `plate` | `0.8–3.0 s` | `0 ms` | `0.15` | `1.0` | `0.55` | Instant, bright metallic plate reverb |
-| `church` | `2.5–7.0 s` | `40 ms` | `0.55` | `1.0` | `0.45` | Long cathedral bloom with wide pre-delay |
-| `outdoor` | `0.15–0.75 s` | `10 ms` | `0.80` | `0.08` | `0.35` | Sparse, dark exterior slapbacks |
-| `model` | Computed from room physics (up to `10 s`) | `0 ms` (or `spacepre`) | Material + ISO air (or `spacedamp`) | Physical | `0.50` | Deterministic geometric + modal chamber IR |
+| `space` Preset | Base + Span (`size 0..1`)                 |    Default Predelay    |           Default Damping           | Density  | Bus Wet Gain | Character                                  |
+| :------------- | :---------------------------------------- | :--------------------: | :---------------------------------: | :------: | :----------: | :----------------------------------------- |
+| `room`         | `0.3–1.5 s`                               |         `4 ms`         |               `0.60`                |  `1.0`   |    `0.50`    | Tight domestic room, warm decay            |
+| `hall`         | `1.2–4.0 s`                               |        `20 ms`         |               `0.40`                |  `1.0`   |    `0.50`    | Concert hall tail with clear pre-delay     |
+| `plate`        | `0.8–3.0 s`                               |         `0 ms`         |               `0.15`                |  `1.0`   |    `0.55`    | Instant, bright metallic plate reverb      |
+| `church`       | `2.5–7.0 s`                               |        `40 ms`         |               `0.55`                |  `1.0`   |    `0.45`    | Long cathedral bloom with wide pre-delay   |
+| `outdoor`      | `0.15–0.75 s`                             |        `10 ms`         |               `0.80`                |  `0.08`  |    `0.35`    | Sparse, dark exterior slapbacks            |
+| `model`        | Computed from room physics (up to `10 s`) | `0 ms` (or `spacepre`) | Material + ISO air (or `spacedamp`) | Physical |    `0.50`    | Deterministic geometric + modal chamber IR |
 
 `spacepre` (`0–200 ms`, quantized in 10 ms steps) and `spacedamp` (`0–1`, quantized in 0.1 steps) reshape the tail of both presets and `space("model")` (`shapeTail`).
 
@@ -286,20 +317,20 @@ Implemented in pure Node-testable TypeScript (`packages/webaudio/src/acoustics.t
 
 ### DSL Reference — Chamber & Space Controls
 
-| Control | Level | Type / Range | Default | Unit | Patternable | Notes & Diagnostics |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- |
-| `space` | L3 | enum: `room`, `hall`, `plate`, `church`, `outdoor`, `model` | *(generic reverb)* | preset / mode | Yes | Unknown value → `W-ARG-MODE`. `model` emits `I-DSP-RENDER` (info) and `I-DSP-ORBIT` on orbit conflict. |
-| `room` | L2 | number `[0, 1]` *(compat: `reverb`)* | `0` | send gain | Yes | Reverb send level (plus `distanceWet` when 3D-placed). |
-| `size` | L2 | number `[0, 1]` | `0.3` | normalized | Yes | Scales preset duration or trims modeled tail (`0.5 + step/10` up to `1.0`). |
-| `spacepre` | L3 | number `[0, 200]` | preset / `0` | ms | Yes | Pre-delay before reverb tail (`W-ARG-UNSUPPORTED` without `space`). |
-| `spacedamp` | L3 | number `[0, 1]` | preset / `0` | normalized | Yes | Additional high-frequency tail darkening (`W-ARG-UNSUPPORTED` without `space`). |
-| `spaceshape` | L3 | enum: `box`, `cylinder`, `dome`, `corridor` | `box` | shape | Yes | Requires `space("model")` (`W-ARG-UNSUPPORTED` otherwise; unknown → `W-ARG-MODE`). |
-| `spacesize` | L3 | number `[2, 100]` | `15` | meters | Yes | Largest interior dimension; quantized to quarter-octave steps in cache. |
-| `spaceratio` | L3 | number `[0.1, 1]` | `0.6` | aspect ratio | Yes | Ratio of smaller dimensions to `spacesize`; quantized to `1/8` steps. |
-| `spacemat` | L3 | enum: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow` | `plaster` | material | Yes | Controls 8-band absorption & scattering; unknown → `W-ARG-MODE`. |
-| `spacesrc` | L3 | number `[0, 1]` | `0.3` | share of size | **Constant only** | Source-to-listener distance share (`CONST_ONLY`; patterned value → `W-ARG-UNSUPPORTED`). |
+| Control      | Level | Type / Range                                                                                | Default            | Unit          |    Patternable    | Notes & Diagnostics                                                                                    |
+| :----------- | :---: | :------------------------------------------------------------------------------------------ | :----------------- | :------------ | :---------------: | :----------------------------------------------------------------------------------------------------- |
+| `space`      |  L3   | enum: `room`, `hall`, `plate`, `church`, `outdoor`, `model`                                 | _(generic reverb)_ | preset / mode |        Yes        | Unknown value → `W-ARG-MODE`. `model` emits `I-DSP-RENDER` (info) and `I-DSP-ORBIT` on orbit conflict. |
+| `room`       |  L2   | number `[0, 1]` _(compat: `reverb`)_                                                        | `0`                | send gain     |        Yes        | Reverb send level (plus `distanceWet` when 3D-placed).                                                 |
+| `size`       |  L2   | number `[0, 1]`                                                                             | `0.3`              | normalized    |        Yes        | Scales preset duration or trims modeled tail (`0.5 + step/10` up to `1.0`).                            |
+| `spacepre`   |  L3   | number `[0, 200]`                                                                           | preset / `0`       | ms            |        Yes        | Pre-delay before reverb tail (`W-ARG-UNSUPPORTED` without `space`).                                    |
+| `spacedamp`  |  L3   | number `[0, 1]`                                                                             | preset / `0`       | normalized    |        Yes        | Additional high-frequency tail darkening (`W-ARG-UNSUPPORTED` without `space`).                        |
+| `spaceshape` |  L3   | enum: `box`, `cylinder`, `dome`, `corridor`                                                 | `box`              | shape         |        Yes        | Requires `space("model")` (`W-ARG-UNSUPPORTED` otherwise; unknown → `W-ARG-MODE`).                     |
+| `spacesize`  |  L3   | number `[2, 100]`                                                                           | `15`               | meters        |        Yes        | Largest interior dimension; quantized to quarter-octave steps in cache.                                |
+| `spaceratio` |  L3   | number `[0.1, 1]`                                                                           | `0.6`              | aspect ratio  |        Yes        | Ratio of smaller dimensions to `spacesize`; quantized to `1/8` steps.                                  |
+| `spacemat`   |  L3   | enum: `concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow` | `plaster`          | material      |        Yes        | Controls 8-band absorption & scattering; unknown → `W-ARG-MODE`.                                       |
+| `spacesrc`   |  L3   | number `[0, 1]`                                                                             | `0.3`              | share of size | **Constant only** | Source-to-listener distance share (`CONST_ONLY`; patterned value → `W-ARG-UNSUPPORTED`).               |
 
-*(Note: Modeled space IRs are mono-convolved per orbit and fold down cleanly on speakers and mono without phase cancellation.)*
+_(Note: Modeled space IRs are mono-convolved per orbit and fold down cleanly on speakers and mono without phase cancellation.)_
 
 ### Idiomatic Example — Reusable Modeled Stone Hall
 
@@ -307,7 +338,8 @@ Implemented in pure Node-testable TypeScript (`packages/webaudio/src/acoustics.t
 setcpm(88 / 4);
 
 const stoneHall = (x) =>
-  x.orbit(1)
+  x
+    .orbit(1)
     .space('model')
     .spaceshape('dome')
     .spacesize(28)
@@ -317,13 +349,19 @@ const stoneHall = (x) =>
     .spacepre(25)
     .room(0.5);
 
-const dryRoom = (x) =>
-  x.orbit(0).space('room').size(0.25).room(0.18);
+const dryRoom = (x) => x.orbit(0).space('room').size(0.25).room(0.18);
 
 drums: s('bd ~ [~ bd] ~, ~ cp ~ cp, hh*8').dryRoom().gain(0.65);
-choir: note('<[d3,a3,d4] [c3,g3,c4] [bb2,f3,d4] [a2,e3,c#4]>').slow(2)
-  .s('choir').voicetype('alto').vowel('<ah oo eh ah>')
-  .attack(0.6).sustain(1).release(1.4).stoneHall().gain(0.28);
+choir: note('<[d3,a3,d4] [c3,g3,c4] [bb2,f3,d4] [a2,e3,c#4]>')
+  .slow(2)
+  .s('choir')
+  .voicetype('alto')
+  .vowel('<ah oo eh ah>')
+  .attack(0.6)
+  .sustain(1)
+  .release(1.4)
+  .stoneHall()
+  .gain(0.28);
 ```
 
 ---
@@ -342,19 +380,19 @@ Orbits (`orbit(0)` through `orbit(15)`) partition a composition into independent
 
 ### DSL Reference — Orbit Buses & Echo
 
-| Control | Level | Type / Range | Default | Unit | Patternable | Notes & Diagnostics |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- |
-| `orbit` | L2 | number `[0, 15]` (rounded) | `0` | bus index | Yes | Routes dry (`cab`, `comp`) and wet (`space`, `delay`, `ssend`) stages to bus `n`. |
-| `delay` | L2 | number `[0, 1]` | `0` | send gain | Yes | Send level to orbit echo bus. |
-| `delaytime` | L2 | number `[0.01, 2]` | `0.25` | seconds | Yes | Echo delay time on the orbit bus. |
-| `delayfeedback` | L2 | number `[0, 0.98]` *(compat: `feedback`; adapter clamps `≤ 0.95`)* | `0.5` | gain | Yes | Feedback into 5 kHz damped delay loop. |
-| `cab` | L3 | enum: `none`, `small`, `open`, `closed`, `combo`, `stack` | `none` | cabinet IR | Yes | Shared dry-path speaker cabinet IR (`W-ARG-MODE` on unknown value). Uncompensated latency. |
-| `ssend` | L3 | number `[0, 1]` | `0` | send gain | Yes | Send to shared orbit `spectral` worklet (`none`, `freeze`, `blur`, `gate`, `robot`, `whisper`, `comb`, `shift`). Uncompensated (~21 ms) wet pre-delay. |
-| `comp` | L3 | number `[-60, 0]` (`0` = off) | `0` | dB | Yes | Orbit dry-path compressor threshold (`I-DSP-ORBIT` on track disagreement). |
-| `compratio` | L3 | number `[1, 20]` | `4` | ratio | Yes | Orbit compressor ratio above threshold. |
-| `compknee` | L3 | number `[0, 40]` | `6` | dB | Yes | Orbit compressor soft-knee width. |
-| `compattack` | L3 | number `[0, 1]` | `0.003` | seconds | Yes | Orbit compressor attack time. |
-| `comprelease` | L3 | number `[0, 1]` | `0.25` | seconds | Yes | Orbit compressor release time. |
+| Control         | Level | Type / Range                                                       | Default | Unit       | Patternable | Notes & Diagnostics                                                                                                                                    |
+| :-------------- | :---: | :----------------------------------------------------------------- | :------ | :--------- | :---------: | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orbit`         |  L2   | number `[0, 15]` (rounded)                                         | `0`     | bus index  |     Yes     | Routes dry (`cab`, `comp`) and wet (`space`, `delay`, `ssend`) stages to bus `n`.                                                                      |
+| `delay`         |  L2   | number `[0, 1]`                                                    | `0`     | send gain  |     Yes     | Send level to orbit echo bus.                                                                                                                          |
+| `delaytime`     |  L2   | number `[0.01, 2]`                                                 | `0.25`  | seconds    |     Yes     | Echo delay time on the orbit bus.                                                                                                                      |
+| `delayfeedback` |  L2   | number `[0, 0.98]` _(compat: `feedback`; adapter clamps `≤ 0.95`)_ | `0.5`   | gain       |     Yes     | Feedback into 5 kHz damped delay loop.                                                                                                                 |
+| `cab`           |  L3   | enum: `none`, `small`, `open`, `closed`, `combo`, `stack`          | `none`  | cabinet IR |     Yes     | Shared dry-path speaker cabinet IR (`W-ARG-MODE` on unknown value). Uncompensated latency.                                                             |
+| `ssend`         |  L3   | number `[0, 1]`                                                    | `0`     | send gain  |     Yes     | Send to shared orbit `spectral` worklet (`none`, `freeze`, `blur`, `gate`, `robot`, `whisper`, `comb`, `shift`). Uncompensated (~21 ms) wet pre-delay. |
+| `comp`          |  L3   | number `[-60, 0]` (`0` = off)                                      | `0`     | dB         |     Yes     | Orbit dry-path compressor threshold (`I-DSP-ORBIT` on track disagreement).                                                                             |
+| `compratio`     |  L3   | number `[1, 20]`                                                   | `4`     | ratio      |     Yes     | Orbit compressor ratio above threshold.                                                                                                                |
+| `compknee`      |  L3   | number `[0, 40]`                                                   | `6`     | dB         |     Yes     | Orbit compressor soft-knee width.                                                                                                                      |
+| `compattack`    |  L3   | number `[0, 1]`                                                    | `0.003` | seconds    |     Yes     | Orbit compressor attack time.                                                                                                                          |
+| `comprelease`   |  L3   | number `[0, 1]`                                                    | `0.25`  | seconds    |     Yes     | Orbit compressor release time.                                                                                                                         |
 
 ### Idiomatic Example — Multi-Orbit Bus Staging (Glued Drums, Cabinet Lead, Dub Echo)
 
@@ -366,7 +404,15 @@ const ampLead = (x) => x.orbit(1).curve('tube').drive(12).cab('combo').delay(0.3
 const hallPad = (x) => x.orbit(2).space('hall').size(0.6).room(0.5);
 
 drums: s('bd ~ [~ bd] ~, ~ sd ~ sd, hh*8').drumBus().gain(0.75);
-lead: n('0 3 5 7 5 3').scale('A:minor').s('sawtooth').lpf(2200).decay(0.25).sustain(0.2).release(0.2).ampLead().gain(0.32);
+lead: n('0 3 5 7 5 3')
+  .scale('A:minor')
+  .s('sawtooth')
+  .lpf(2200)
+  .decay(0.25)
+  .sustain(0.2)
+  .release(0.2)
+  .ampLead()
+  .gain(0.32);
 pad: note('<[a2,c3,e3] [f2,a2,c3]>').slow(2).s('triangle').attack(0.8).sustain(1).release(1.2).hallPad().gain(0.22);
 ```
 
@@ -376,24 +422,25 @@ pad: note('<[a2,c3,e3] [f2,a2,c3]>').slow(2).s('triangle').attack(0.8).sustain(1
 
 ### Package & Module Map
 
-| Package / App | Key Files | Layer 3 Responsibilities |
-| :--- | :--- | :--- |
-| `@tartlet/registry` | `src/registry.ts`, `src/dsp.ts`, `src/sounds.ts` | Single source of truth for all rendering controls, ranges, `SPACE_NAMES`, `SPACE_SHAPES`, `SPACE_MATERIALS`, `CAB_NAMES`, `SPECTRAL_MODES`. |
-| `@tartlet/ir` | `src/index.ts`, `src/codec.ts` | Typed `Advisory` interface (`{ output, headphones, pulse?: [min, max] }`) on `Program` with untrusted JSON codec validation. |
-| `@tartlet/check` | `src/check.ts` | Static validation of enums (`W-ARG-MODE`), voice-kind/owner compatibility (`W-ARG-UNSUPPORTED`), `CONST_ONLY` (`spacesrc`), `I-DSP-ORBIT`, `I-DSP-RENDER`, `I-DSP-LATENCY`, `I-EXT-HEADPHONES`, `I-EXT-PULSE`, `I-EXT-MONO`, and `Program.advisories`. |
+| Package / App       | Key Files                                                                                                                                  | Layer 3 Responsibilities                                                                                                                                                                                                                                 |
+| :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tartlet/registry` | `src/registry.ts`, `src/dsp.ts`, `src/sounds.ts`                                                                                           | Single source of truth for all rendering controls, ranges, `SPACE_NAMES`, `SPACE_SHAPES`, `SPACE_MATERIALS`, `CAB_NAMES`, `SPECTRAL_MODES`.                                                                                                              |
+| `@tartlet/ir`       | `src/index.ts`, `src/codec.ts`                                                                                                             | Typed `Advisory` interface (`{ output, headphones, pulse?: [min, max] }`) on `Program` with untrusted JSON codec validation.                                                                                                                             |
+| `@tartlet/check`    | `src/check.ts`                                                                                                                             | Static validation of enums (`W-ARG-MODE`), voice-kind/owner compatibility (`W-ARG-UNSUPPORTED`), `CONST_ONLY` (`spacesrc`), `I-DSP-ORBIT`, `I-DSP-RENDER`, `I-DSP-LATENCY`, `I-EXT-HEADPHONES`, `I-EXT-PULSE`, `I-EXT-MONO`, and `Program.advisories`.   |
 | `@tartlet/webaudio` | `src/engine.ts`, `src/dsp.ts`, `src/acoustics.ts`, `src/renders.ts`, `src/render-host.ts`, `src/render-worker.ts`, `src/safety-worklet.ts` | HRTF/stereo placer, air absorption, occlusion, two-ear voices, post-panner `earStage`, orbit reverb/delay/cab/comp/spectral buses, deterministic geometric/modal IR renderer, worker + LRU cache + fallback, and non-bypassable `TartletSafety` worklet. |
-| `apps/playground` | `index.html`, `src/main.ts`, `src/panels.ts` | Dockable panel manager (`initPanels`); currently implements only `#pulse-dialog` and `.has-pulse` for `I-EXT-PULSE`. **No Rendering panel yet.** |
+| `apps/playground`   | `index.html`, `src/main.ts`, `src/panels.ts`                                                                                               | Dockable panel manager (`initPanels`); currently implements only `#pulse-dialog` and `.has-pulse` for `I-EXT-PULSE`. **No Rendering panel yet.**                                                                                                         |
 
 ### Test Coverage & Known Gaps
 
-| Test Suite | Location | What Is Currently Verified |
-| :--- | :--- | :--- |
-| **Pure Acoustics & Render Cache (Node)** | `packages/webaudio/test/acoustics.test.ts` | Material/shape registry parity with citations; exact image-source delays ($d/343$); box eigenmodes (1 m cube = 171.5 Hz); Helmholtz formula; lossless ray conservation ($\alpha=0$); diffuse-box Eyring $T_{60}$; material decay monotonicity (`felt < metal`, `carpet < concrete`); unit energy, length caps, finiteness, byte-repeatability, `acousticWorkCap`; LRU cache & `MAX_RENDER_STARTS` rate limit. |
-| **Pure DSP & Space Helpers (Node)** | `packages/webaudio/test/dsp.test.ts` | `spaceImpulse`, `spaceSeconds`, `earlyTaps`, `airCutoff`, `distanceWet`, `occlusion`, `cabResponse`, STFT spectral kernel reconstruction, and curve/filter bounds. |
-| **Safety Worklet & Voice Lifecycle (Node)** | `packages/webaudio/test/realtime-voice.test.ts` | `TartletSafety` multi-channel NaN/Inf recovery, DC blocking, and `0.98` ceiling enforcement; real-time voice stealing and budget accounting. |
-| **Checker, Advisories & Conformance** | `packages/conformance/test/binaural.test.ts`, `headphones.test.ts`, `acoustics.test.ts`, `shapers.test.ts`, `environment.test.ts`, `impulse.test.ts`, `spectral.test.ts` | Golden events, `I-EXT-HEADPHONES`, `I-EXT-PULSE`, `I-EXT-MONO`, `Program.advisories` IR codec round-trip, `W-ARG-UNSUPPORTED` (voice kinds, `body`+`cavity`, patterned `cavsrc`/`spacesrc`), `W-ARG-MODE`, `I-DSP-RENDER`, and `I-DSP-ORBIT` (compressor & space model conflicts). |
+| Test Suite                                  | Location                                                                                                                                                                 | What Is Currently Verified                                                                                                                                                                                                                                                                                                                                                                                    |
+| :------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Pure Acoustics & Render Cache (Node)**    | `packages/webaudio/test/acoustics.test.ts`                                                                                                                               | Material/shape registry parity with citations; exact image-source delays ($d/343$); box eigenmodes (1 m cube = 171.5 Hz); Helmholtz formula; lossless ray conservation ($\alpha=0$); diffuse-box Eyring $T_{60}$; material decay monotonicity (`felt < metal`, `carpet < concrete`); unit energy, length caps, finiteness, byte-repeatability, `acousticWorkCap`; LRU cache & `MAX_RENDER_STARTS` rate limit. |
+| **Pure DSP & Space Helpers (Node)**         | `packages/webaudio/test/dsp.test.ts`                                                                                                                                     | `spaceImpulse`, `spaceSeconds`, `earlyTaps`, `airCutoff`, `distanceWet`, `occlusion`, `cabResponse`, STFT spectral kernel reconstruction, and curve/filter bounds.                                                                                                                                                                                                                                            |
+| **Safety Worklet & Voice Lifecycle (Node)** | `packages/webaudio/test/realtime-voice.test.ts`                                                                                                                          | `TartletSafety` multi-channel NaN/Inf recovery, DC blocking, and `0.98` ceiling enforcement; real-time voice stealing and budget accounting.                                                                                                                                                                                                                                                                  |
+| **Checker, Advisories & Conformance**       | `packages/conformance/test/binaural.test.ts`, `headphones.test.ts`, `acoustics.test.ts`, `shapers.test.ts`, `environment.test.ts`, `impulse.test.ts`, `spectral.test.ts` | Golden events, `I-EXT-HEADPHONES`, `I-EXT-PULSE`, `I-EXT-MONO`, `Program.advisories` IR codec round-trip, `W-ARG-UNSUPPORTED` (voice kinds, `body`+`cavity`, patterned `cavsrc`/`spacesrc`), `W-ARG-MODE`, `I-DSP-RENDER`, and `I-DSP-ORBIT` (compressor & space model conflicts).                                                                                                                            |
 
 **Remaining Test Gaps to Close:**
+
 1. **Browser `OfflineAudioContext` Acoustic & Binaural Property Tests** (`e2e/`): Cross-correlation peak at requested `itd`, L/R fundamental delta for `earsh`, ILD power conservation, mono cancellation at `iphase(180)`, `icorr` coherence drop, Huggins `dichotic` phase peak, `earsplit` mono reconstruction, and chamber spectral centroid shifts.
 2. **Rendering Studio UI & DSL Emission Tests** (`apps/playground/test/rendering.test.ts`): Unit tests verifying that Spatial, Binaural, Chamber, and Orbit controls emit minimal, default-omitting Tartlet DSL that passes `check()` with zero errors.
 3. **Playwright E2E Studio Flow** (`e2e/`): Opening `data-panel="rendering"`, verifying advisory badges and mono fold-down toggle, auditioning a chamber impulse, and inserting a `const` stage helper into the editor.
@@ -402,7 +449,7 @@ pad: note('<[a2,c3,e3] [f2,a2,c3]>').slow(2).s('triangle').attack(0.8).sustain(1
 
 ## 8. User Interface Architecture & Roadmap: Rendering & Space Studio
 
-To close Tartlet's largest Layer 3 gap and satisfy Pillar 4 (*Strategy-Mode Parity* and the *Four-Action Panel Loop*), add a dedicated dockable panel **`data-panel="rendering"`** (**"Rendering & Space"**) in `apps/playground/index.html` and `apps/playground/src/rendering.ts`, registered with `apps/playground/src/panels.ts` (supporting dock left/right/center/bottom, float, collapse, `localStorage` layout persistence, mobile bottom-tab navigation, and `tokens.css` theming).
+To close Tartlet's largest Layer 3 gap and satisfy Pillar 4 (_Strategy-Mode Parity_ and the _Four-Action Panel Loop_), add a dedicated dockable panel **`data-panel="rendering"`** (**"Rendering & Space"**) in `apps/playground/index.html` and `apps/playground/src/rendering.ts`, registered with `apps/playground/src/panels.ts` (supporting dock left/right/center/bottom, float, collapse, `localStorage` layout persistence, mobile bottom-tab navigation, and `tokens.css` theming).
 
 ### 8.1 Persistent Header: Advisory & Mono Fold-Down Bar
 
@@ -430,38 +477,39 @@ Organized as a dual-channel (**Left Ear / Right Ear**) interactive schematic:
   - `ild` slider (`-12..+12 dB`) with equal-power L/R dB meters showing the ±12 dB comfort cap.
   - `iphase` dial (`0–180°`) with a live mono-sum attenuation readout (highlighting `>= 150°` cancellation) and `earswap` toggle.
 - **Spectral & Noise Strip**: `lcutoff`/`rcutoff` and `lhcutoff`/`rhcutoff` dual filter sliders, `icorr` (`0–1`) correlation meter, `earsplit` selector (`none` / `harmonics` / `bands` + `splitfreq` `100–8000 Hz`), and `dichotic` (`0 / 100–2000 Hz`) + `dichoticq` (`1–50`).
-- **Built-In Psychoacoustic Experiment Presets** (mirroring `albums/binaural.json`, strictly factual descriptions, zero health claims): *Binaural Beat vs. Isochronic Pulse*, *Haas Precedence Widener*, *Spectral Fusion (`earsplit`)*, *Wandering Ear Filter*, *Antiphasic Diffuse Drone (Mono Test)*, and *Decorrelated Pink Wash*.
+- **Built-In Psychoacoustic Experiment Presets** (mirroring `albums/binaural.json`, strictly factual descriptions, zero health claims): _Binaural Beat vs. Isochronic Pulse_, _Haas Precedence Widener_, _Spectral Fusion (`earsplit`)_, _Wandering Ear Filter_, _Antiphasic Diffuse Drone (Mono Test)_, and _Decorrelated Pink Wash_.
 
 ### 8.4 Tab 3 — Listening Chamber & Echo Designer
 
 - **Mode Selector**: Toggle between **Generated Presets** (`room`, `hall`, `plate`, `church`, `outdoor`) and **Modeled Chamber** (`space('model')`).
 - **Interactive Chamber Schematic**: Shape picker (`box`, `cylinder`, `dome`, `corridor`), `spacesize` (`2–100 m`), `spaceratio` (`0.1–1`), `spacemat` swatch grid (`concrete` through `snow`, showing absorption brightness), and draggable static `spacesrc` (`0–1`) distance marker.
 - **Acoustic Telemetry & IR Preview**:
-  - Computes and displays exact dimensions ($L_x \times L_y \times L_z$), volume $V$, estimated mid-band **Eyring $T_{60}$**, and **Schroeder frequency $f_s$** immediately via pure `acoustics.ts` helpers (`geometry`, `acousticDecays`).
-  - Renders an **IR Waveform & Decay Envelope Preview** asynchronously via `AcousticRenders` / `render-worker.ts`, showing non-blocking *"Rendering chamber IR… (using fallback preset)"* status when a new quantized key is computing.
+  - Computes and displays exact dimensions ($L_x \times L_y \times L_z$), volume $V$, estimated mid-band **Eyring $T\_{60}$**, and **Schroeder frequency $f_s$** immediately via pure `acoustics.ts` helpers (`geometry`, `acousticDecays`).
+  - Renders an **IR Waveform & Decay Envelope Preview** asynchronously via `AcousticRenders` / `render-worker.ts`, showing non-blocking _"Rendering chamber IR… (using fallback preset)"_ status when a new quantized key is computing.
 - **Tail & Echo Controls**: `room` (`0–1`), `size` (`0–1`), `spacepre` (`0–200 ms`), `spacedamp` (`0–1`), plus orbit echo (`delay`, `delaytime`, `delayfeedback` capped at `0.95`).
 - **Live Chamber Audition**: **"Audition Impulse / Clap / Note in Chamber"** buttons trigger a dry click, clap (`cp`), or sustained chord through the modeled space immediately.
 
 ### 8.5 Tab 4 — Orbit Bus Mixer
 
 - **Active Orbit Inspector (`0..15`)**: Reads the compiled `Program` from the active composition and renders one strip per used `orbit`, summarizing assigned tracks, `space` / `model` settings, `delay*`, `cab`, `ssend` spectral mode, and `comp*` compressor parameters.
-- **Conflict Highlighting**: Flags any orbit carrying an `I-DSP-ORBIT` diagnostic with an inline explanation (*"last onset wins"*) and a one-click suggestion to move a conflicting track to the next free orbit.
+- **Conflict Highlighting**: Flags any orbit carrying an `I-DSP-ORBIT` diagnostic with an inline explanation (_"last onset wins"_) and a one-click suggestion to move a conflicting track to the next free orbit.
 - **Master Safety Chain Readout**: Read-only status strip confirming **Master Compressor (−14 dB, 3:1) + TartletSafety Worklet (DC Blocker, NaN Guard, 0.98 Brickwall Limiter): Active & Non-Bypassable**.
 
 ### 8.6 Idiomatic DSL Emission & Implementation Roadmap
 
 Every tab shares a unified studio footer implementing the Four-Action Panel Loop:
+
 - **Minimal DSL Output**: Omits all default-valued controls (e.g., `azimuth(0)`, `distance(1)`, `ild(0)`, `spacemat('plaster')`).
 - **Two Emission Formats**:
   1. **Insert Inline Chain** at cursor: `.azimuth(45).distance(2.5).itd(8)`
   2. **Insert Reusable Helper**:
      ```js
-     const stoneDome = (x) =>
-       x.orbit(1).space('model').spaceshape('dome').spacesize(28).spacemat('stone').room(0.5);
+     const stoneDome = (x) => x.orbit(1).space('model').spaceshape('dome').spacesize(28).spacemat('stone').room(0.5);
      ```
 - **Load Reference Sketch**: Loads a complete, valid multi-track sketch demonstrating the active tab's settings.
 
 **Delivery Checklist (Phase 1 of [layered-strategy-architecture.md](layered-strategy-architecture.md#recommended-delivery-phases)):**
+
 1. Add `data-panel="rendering"` markup to `apps/playground/index.html` and wire `initRenderingPanel(...)` in `apps/playground/src/main.ts` alongside `panels.ts`.
 2. Implement pure DSL formatter & acoustic telemetry helpers (`apps/playground/src/rendering-dsl.ts`) with Node unit tests (`apps/playground/test/rendering.test.ts`) proving `check()` passes with zero errors for every tab and preset.
 3. Wire live audition (HRTF ping, binaural tone/noise, chamber clap/note, mono fold-down toggle) through `AudioEngine` / `<tartlet-player>`.

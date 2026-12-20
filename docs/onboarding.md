@@ -110,19 +110,19 @@ Any validated composition or album opens directly in `https://tartlet.cognotik.c
 
 ### 2.2 `<tartlet-player>` Attributes, Properties & Events
 
-| Interface      | Name                                                 | Notes                                                                                  |
-| -------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Attribute      | `document-id`, `blob-index`, `seed`                  | Deterministic seed inputs (`inline`, `0`, `default`). Keep stable across edits.        |
-| Attribute      | `sample-base`                                        | Same-origin root path for declared `sample()` / `samples()` WAVs and manifests.        |
-| Property       | `source` (get/set)                                   | Triggers a background check without side effects; live-updates tempo & patterns.       |
-| Property       | `program`, `diagnostics`, `playing`, `params`        | Latest checked IR, diagnostics list, playback state, and live `param(...)` values.     |
-| Property       | `resolveSample`                                      | Optional host hook `(path) => Promise<ArrayBuffer \| null>` (set before `source`).     |
-| Method         | `play()`, `stop()`                                   | `play()` must be called from a user gesture to unlock Web Audio.                       |
-| Method         | `setParam(name, value)`, `setParams(mapOrObj)`       | Updates live `param(...)` controls in real time across scheduler and sustained voices. |
-| Method         | `noteOn(id, controls)`, `updateVoice(id, controls, glideSec?)`, `noteOff(id)`, `releaseAll()` | Polyphonic realtime note injection & continuous voice modulation. |
-| Event          | `diagnostics` (`detail`: `Diagnostic[]`)             | Fires after every check and after sample loading completes.                            |
-| Event          | `statechange` (`detail`: `{ playing }`)              | Fires when transport starts or stops.                                                  |
-| Event          | `beforeplay` (`detail`: `{ advisories }`, cancelable) | Cancel to show a host warning (e.g. steady 3–30 Hz pulse advisory `I-EXT-PULSE`).     |
+| Interface | Name                                                                                          | Notes                                                                                  |
+| --------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Attribute | `document-id`, `blob-index`, `seed`                                                           | Deterministic seed inputs (`inline`, `0`, `default`). Keep stable across edits.        |
+| Attribute | `sample-base`                                                                                 | Same-origin root path for declared `sample()` / `samples()` WAVs and manifests.        |
+| Property  | `source` (get/set)                                                                            | Triggers a background check without side effects; live-updates tempo & patterns.       |
+| Property  | `program`, `diagnostics`, `playing`, `params`                                                 | Latest checked IR, diagnostics list, playback state, and live `param(...)` values.     |
+| Property  | `resolveSample`                                                                               | Optional host hook `(path) => Promise<ArrayBuffer \| null>` (set before `source`).     |
+| Method    | `play()`, `stop()`                                                                            | `play()` must be called from a user gesture to unlock Web Audio.                       |
+| Method    | `setParam(name, value)`, `setParams(mapOrObj)`                                                | Updates live `param(...)` controls in real time across scheduler and sustained voices. |
+| Method    | `noteOn(id, controls)`, `updateVoice(id, controls, glideSec?)`, `noteOff(id)`, `releaseAll()` | Polyphonic realtime note injection & continuous voice modulation.                      |
+| Event     | `diagnostics` (`detail`: `Diagnostic[]`)                                                      | Fires after every check and after sample loading completes.                            |
+| Event     | `statechange` (`detail`: `{ playing }`)                                                       | Fires when transport starts or stops.                                                  |
+| Event     | `beforeplay` (`detail`: `{ advisories }`, cancelable)                                         | Cancel to show a host warning (e.g. steady 3–30 Hz pulse advisory `I-EXT-PULSE`).      |
 
 ### 2.3 Theming & CSP
 
@@ -158,17 +158,17 @@ default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 
 node .tartlet/tartlet.mjs <command> [file] [options]
 ```
 
-| Command                                                        | Description                                                                                     | Exit Code             |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- |
-| `check <file> [--json] [--all] [--min-seconds <n>]`            | Parse & check composition. Default prints compact model repair payload + piece length.          | `1` on any error      |
-| `sanity <file> [--cycles <n>]`                                 | Query `n` cycles (default `4`, max `4096`); report silent outputs, density, pitch, and length.  | `1` if `ok` is `false`|
-| `events <file> [begin] [end]`                                  | Print queried events in decimal cycle span `[begin, end)` (default `0` to `1`), one JSON/line.  | `0`                   |
-| `ir <file>`                                                    | Emit lowered `tartlet/1` Music IR as JSON.                                                      | `0`                   |
-| `prompt`                                                       | Print the authoritative registry-generated system prompt for LLM composition authoring.         | `0`                   |
-| `samples import <dir> --into <col> [--bank b] [--license spdx] [--root note]` | Validate, normalize, and hash WAV files into a sample bank with a `manifest.json`. | `0`                   |
-| `samples verify <collection>`                                  | Re-hash and re-validate every WAV and license in a collection.                                  | `1` on any problem    |
-| `samples list <collection> [--json]`                           | List every bank entry, kind, take count, root notes, and license.                               | `0`                   |
-| `corpus <runs-dir>`                                            | Classify `*.json` model-output records under `<runs-dir>` and rank misses.                      | `0`                   |
+| Command                                                                       | Description                                                                                    | Exit Code              |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------- |
+| `check <file> [--json] [--all] [--min-seconds <n>]`                           | Parse & check composition. Default prints compact model repair payload + piece length.         | `1` on any error       |
+| `sanity <file> [--cycles <n>]`                                                | Query `n` cycles (default `4`, max `4096`); report silent outputs, density, pitch, and length. | `1` if `ok` is `false` |
+| `events <file> [begin] [end]`                                                 | Print queried events in decimal cycle span `[begin, end)` (default `0` to `1`), one JSON/line. | `0`                    |
+| `ir <file>`                                                                   | Emit lowered `tartlet/1` Music IR as JSON.                                                     | `0`                    |
+| `prompt`                                                                      | Print the authoritative registry-generated system prompt for LLM composition authoring.        | `0`                    |
+| `samples import <dir> --into <col> [--bank b] [--license spdx] [--root note]` | Validate, normalize, and hash WAV files into a sample bank with a `manifest.json`.             | `0`                    |
+| `samples verify <collection>`                                                 | Re-hash and re-validate every WAV and license in a collection.                                 | `1` on any problem     |
+| `samples list <collection> [--json]`                                          | List every bank entry, kind, take count, root notes, and license.                              | `0`                    |
+| `corpus <runs-dir>`                                                           | Classify `*.json` model-output records under `<runs-dir>` and rank misses.                     | `0`                    |
 
 ### `sanity` Output Schema
 
@@ -322,9 +322,7 @@ setcpm(108 / 4);
 const filterHz = param('cutoff', 1100, 300, 3600);
 const reverbAmt = param('space', 0.35, 0, 0.75);
 
-drums: s('bd(3,8), [~ sd]*2, hh*8')
-  .gain(0.78)
-  .room(0.12);
+drums: s('bd(3,8), [~ sd]*2, hh*8').gain(0.78).room(0.12);
 
 bass: note('<d2 d2 f2 c2>')
   .s('sawtooth')

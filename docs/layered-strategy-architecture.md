@@ -10,9 +10,9 @@ It complements (and does not replace) [architecture.md](architecture.md) (the lo
 
 A complete piece of music solves three distinct, orthogonal musical subproblems:
 
-1. **Choreography Strategies** (*What happens, and when?*): Organizing musical time, pitch, rhythm, polyphony, articulation, lyrics, procedural variation, and long-form song structure.
-2. **Instrument Strategies** (*What makes the sound?*): Realizing abstract musical events into audible timbres via parametric synthesis, percussion models, vocal/choir phoneme synthesis, procedural textures, per-voice resonators, or calibrated WAV samples.
-3. **Rendering Strategies** (*Where and how is it heard?*): Placing voices in a spatial and psychoacoustic listening field—stereo panning, HRTF headset localization, binaural/interaural effects, and simulated listening chambers, echoes, and shared orbit buses.
+1. **Choreography Strategies** (_What happens, and when?_): Organizing musical time, pitch, rhythm, polyphony, articulation, lyrics, procedural variation, and long-form song structure.
+2. **Instrument Strategies** (_What makes the sound?_): Realizing abstract musical events into audible timbres via parametric synthesis, percussion models, vocal/choir phoneme synthesis, procedural textures, per-voice resonators, or calibrated WAV samples.
+3. **Rendering Strategies** (_Where and how is it heard?_): Placing voices in a spatial and psychoacoustic listening field—stereo panning, HRTF headset localization, binaural/interaural effects, and simulated listening chambers, echoes, and shared orbit buses.
 
 In Tartlet, **every strategy in all three layers is implemented into the same closed, deterministic DSL and typed Music IR** (`@tartlet/ir`), compiled into pure rational-time queries (`@tartlet/core`), and realized through a non-bypassable audio safety chain (`@tartlet/webaudio`). However, each layer solves its own musical subproblem and must present **polished documentation and a dedicated, idiomatic UI** aligned to established musical and audio-engineering terminology.
 
@@ -56,11 +56,11 @@ flowchart TB
 
 ### Current Maturity Matrix
 
-| Strategy Layer | Musical Subproblem | Engine & DSL Maturity | UI Maturity | Primary Gaps to Close |
-| :--- | :--- | :--- | :--- | :--- |
-| **Instrument Strategies** | Sound synthesis, timbral shaping, sample playback | **High** (oscillators, FM, unison, drums, vocals/choir, noise/textures/foley, body/cavity IR, STFT, WAV samples & clips) | **Partial (1 mode)** (`instrument.ts` covers only 16-harmonic periodic synth; `clips.ts` is isolated) | Expand UI beyond 1 parametric synth mode to cover subtractive/FM, drums, vocals, textures, resonators, and unified WAV sample banks. |
-| **Choreography Strategies** | Melody, rhythm, harmony, procedural sequences, song form | **High** (mini-notation, pattern algebra, user functions, `song`/`tempomap`, `@tartlet/score`, `@tartlet/abc`, `@tartlet/exchange`) | **Strong for notation; missing for procedural** (`@tartlet/score-editor` Sheet Music & Piano Roll are strong) | Add live compiled preview for procedural DSL tracks, a "Freeze / Bake to Score" import workflow, and a `song()` / section timeline view. |
-| **Rendering Strategies** | Headset spatial audio, binaural psychoacoustics, listening chambers & echo | **High** (HRTF 3D panner, binaural/ITD/ILD/phase/earsplit, deterministic geometric/modal chamber IRs, orbit delay/reverb/cab) | **Missing** (no panel in `apps/playground`) | Build a dedicated Rendering & Space Studio UI (Spatial Stage, Binaural Lab, Chamber/Echo Designer, Orbit Mixer) plus headphone/pulse advisory UX. |
+| Strategy Layer              | Musical Subproblem                                                         | Engine & DSL Maturity                                                                                                               | UI Maturity                                                                                                   | Primary Gaps to Close                                                                                                                             |
+| :-------------------------- | :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Instrument Strategies**   | Sound synthesis, timbral shaping, sample playback                          | **High** (oscillators, FM, unison, drums, vocals/choir, noise/textures/foley, body/cavity IR, STFT, WAV samples & clips)            | **Partial (1 mode)** (`instrument.ts` covers only 16-harmonic periodic synth; `clips.ts` is isolated)         | Expand UI beyond 1 parametric synth mode to cover subtractive/FM, drums, vocals, textures, resonators, and unified WAV sample banks.              |
+| **Choreography Strategies** | Melody, rhythm, harmony, procedural sequences, song form                   | **High** (mini-notation, pattern algebra, user functions, `song`/`tempomap`, `@tartlet/score`, `@tartlet/abc`, `@tartlet/exchange`) | **Strong for notation; missing for procedural** (`@tartlet/score-editor` Sheet Music & Piano Roll are strong) | Add live compiled preview for procedural DSL tracks, a "Freeze / Bake to Score" import workflow, and a `song()` / section timeline view.          |
+| **Rendering Strategies**    | Headset spatial audio, binaural psychoacoustics, listening chambers & echo | **High** (HRTF 3D panner, binaural/ITD/ILD/phase/earsplit, deterministic geometric/modal chamber IRs, orbit delay/reverb/cab)       | **Missing** (no panel in `apps/playground`)                                                                   | Build a dedicated Rendering & Space Studio UI (Spatial Stage, Binaural Lab, Chamber/Echo Designer, Orbit Mixer) plus headphone/pulse advisory UX. |
 
 ---
 
@@ -70,15 +70,15 @@ No strategy is considered complete until it satisfies all four pillars below. Th
 
 ### Pillar 1: Documentation Standard
 
-1. **Domain-Aligned Terminology**: Documentation must use standard terminology from the corresponding musical or audio discipline (e.g., *subtractive/FM/additive/modal synthesis*, *keyzone & velocity layer*, *meter, tuplet, voice leading, ternary/strophic form*, *ITD/ILD, Haas precedence zone, HRTF azimuth/elevation, Schroeder frequency, Eyring $T_{60}$*). Avoid inventing internal jargon when established terminology exists.
+1. **Domain-Aligned Terminology**: Documentation must use standard terminology from the corresponding musical or audio discipline (e.g., _subtractive/FM/additive/modal synthesis_, _keyzone & velocity layer_, _meter, tuplet, voice leading, ternary/strophic form_, _ITD/ILD, Haas precedence zone, HRTF azimuth/elevation, Schroeder frequency, Eyring $T\_{60}$_). Avoid inventing internal jargon when established terminology exists.
 2. **Mandatory Document Structure**: Every strategy family document in `docs/` must include:
    - **Status Header**: Explicitly stating which tiers/controls are implemented, which are partial, and which remain proposals, with `TS-n` references.
-   - **Musical Subproblem & Theory**: Concise explanation of *why* the strategy exists and the musical/acoustic principles behind it.
+   - **Musical Subproblem & Theory**: Concise explanation of _why_ the strategy exists and the musical/acoustic principles behind it.
    - **Constraints & Safety Envelope**: Bounded compute, gain staging, latency, determinism, and perceptual safety limits.
    - **DSL Reference Table**: Every control/function with canonical name, aliases, type/enum set, clamped range, default, unit, and whether it accepts patterned values or constants only.
    - **Idiomatic Examples**: Copy-pasteable, valid Tartlet compositions demonstrating musical use (not just isolated syntax fragments).
    - **Perceptual & Fold-Down Notes** (where applicable): Explicit notes on mono/speaker fold-down, headphone requirements, and CPU/polyphony cost units.
-3. **Strict Factual Discipline**: Documentation, registry descriptions, and system prompts describe *what a control does to the signal*, never unverified medical, therapeutic, or cognitive/brainwave-entrainment claims.
+3. **Strict Factual Discipline**: Documentation, registry descriptions, and system prompts describe _what a control does to the signal_, never unverified medical, therapeutic, or cognitive/brainwave-entrainment claims.
 4. **Synchronization Across Surfaces**: When a strategy graduates from proposal to implemented, update:
    - `docs/language.md` (complete language reference),
    - `docs/onboarding.md` (human & AI agent quick reference),
@@ -117,15 +117,15 @@ No strategy is considered complete until it satisfies all four pillars below. Th
    - Every audio signal terminates in the non-bypassable master safety chain (`AudioWorklet` DC blocker, NaN/Infinity guard, compressor, brickwall limiter at 0.98).
 4. **Required Test Matrix** (aligned with [testing.md](testing.md)):
 
-| Test Kind | Location | What Every Strategy Must Prove |
-| :--- | :--- | :--- |
+| Test Kind                                       | Location                                                            | What Every Strategy Must Prove                                                                                                                         |
+| :---------------------------------------------- | :------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **P (Parse) / X & R (Diagnostics & Rejection)** | `packages/syntax/test`, `packages/mini/test`, `packages/check/test` | Valid syntax parses; invalid enums, out-of-range constants, hostile paths, and forbidden JS constructs produce exact diagnostic IDs and safe recovery. |
-| **E (Golden Events)** | `packages/core/test`, `packages/conformance/fixtures` | Hand-written rational-time expectations (never copy-pasted from runtime output) verifying event onset, duration, and `ControlMap` values. |
-| **L (Algebraic Laws)** | `packages/core/test/laws.test.ts` | `fast-check` property tests verifying purity, span-splitting, and containment for all Choreography constructs. |
-| **D (Determinism & Edit Stability)** | `packages/conformance/test` | Same seed → identical events; different seed → distinct draws; appending a downstream method or editing another track never perturbs earlier draws. |
-| **Z-10 (Codec & Untrusted Input)** | `packages/ir/test`, `packages/samples/test`, `packages/score/test` | Round-trip JSON serialization and strict rejection of malformed/hostile IR, WAV, manifest, or Score payloads. |
-| **Pure DSP & Acoustics Unit Tests** | `packages/webaudio/test` | Energy normalization, filter/curve bounds, ILD clamping, acoustic $T_{60}$/mode/ray determinism, cache eviction, and latency reporting in Node. |
-| **UI & E2E Tests** | `apps/playground/test`, `packages/score-editor/test`, `e2e/` | DSL serialization round-trips, mode switching, live audition wiring, advisory banners, and Playwright end-to-end flows. |
+| **E (Golden Events)**                           | `packages/core/test`, `packages/conformance/fixtures`               | Hand-written rational-time expectations (never copy-pasted from runtime output) verifying event onset, duration, and `ControlMap` values.              |
+| **L (Algebraic Laws)**                          | `packages/core/test/laws.test.ts`                                   | `fast-check` property tests verifying purity, span-splitting, and containment for all Choreography constructs.                                         |
+| **D (Determinism & Edit Stability)**            | `packages/conformance/test`                                         | Same seed → identical events; different seed → distinct draws; appending a downstream method or editing another track never perturbs earlier draws.    |
+| **Z-10 (Codec & Untrusted Input)**              | `packages/ir/test`, `packages/samples/test`, `packages/score/test`  | Round-trip JSON serialization and strict rejection of malformed/hostile IR, WAV, manifest, or Score payloads.                                          |
+| **Pure DSP & Acoustics Unit Tests**             | `packages/webaudio/test`                                            | Energy normalization, filter/curve bounds, ILD clamping, acoustic $T_{60}$/mode/ray determinism, cache eviction, and latency reporting in Node.        |
+| **UI & E2E Tests**                              | `apps/playground/test`, `packages/score-editor/test`, `e2e/`        | DSL serialization round-trips, mode switching, live audition wiring, advisory banners, and Playwright end-to-end flows.                                |
 
 ### Pillar 4: User Interface Standard
 
@@ -150,25 +150,27 @@ No strategy is considered complete until it satisfies all four pillars below. Th
 
 Tartlet's runtime already implements six distinct instrument strategy families, with a seventh planned:
 
-| Strategy Family | Engine & Package Surface | Key DSL Controls / Directives | Current UI Status |
-| :--- | :--- | :--- | :--- |
-| **1. Harmonic / Periodic Wavetable Synth** | `@tartlet/webaudio` (`TIMBRES`, `partialTable`, `formatTimbreWave`) | `s('sine')`, `timbre(...)`, `attack/decay/sustain/release`, `lpf/lpq`, `fm/fmh`, `unison/detune`, `shape` | **Implemented** (`apps/playground/src/instrument.ts` — the sole current mode) |
-| **2. Subtractive, FM & Noise Synth** | `@tartlet/webaudio` (`engine.ts`, `dsp.ts`), `@tartlet/resources` | `sine`, `triangle`, `sawtooth`, `square`, `pw`, `white`/`pink`/`brown`, `lpenv`/`lpattack`..`lprelease`, `penv`/`pdecay`, `vib`/`vibdepth`, `trem`/`tremdepth`, `glide`/`mono`, `hpf`, EQ/shelf/peak/notch/tilt, `drive`/`curve`, `crush` | **Missing** (only a subset exposed inside Harmonic mode) |
-| **3. Synthesized Drum & Percussion Kit** | `@tartlet/resources` (`DRUMS`), `@tartlet/webaudio` | `bd`, `sd`, `hh`, `oh`, `cp`, `rim`, `lt`, `mt`, `ht`, `cr`, `rd`, `speed`, `penv`/`pdecay`, `mono` (choke groups), `shape`/`crush` | **Missing** |
-| **4. Vocal & Choir Phoneme Synthesis** | `@tartlet/registry` (`parseSyllable`, `VOWELS`, `VOICE_TYPES`), `@tartlet/webaudio` | `voice`, `choir`, `vowel`, `syl`, `voicetype`, `formant`, `vglide`, `ring` (`vseed`) | **Missing** |
-| **5. Procedural Textures, Ambience, Foley & Creatures** | `@tartlet/resources` (`AMBIENCES`, `FOLEY`, `CREATURES`, `TEXTURE_SOUNDS`), `@tartlet/webaudio` | Named texture/ambience/foley/creature sounds, `grain`, `tilt` (`tseed`) | **Missing** |
-| **6. Per-Voice Resonators & Spectral Shaping** | `@tartlet/webaudio` (`acoustics.ts`, `spectral-worklet.ts`, `gate-worklet.ts`) | `body`, `cavity`/`cavsize`/`cavratio`/`material`/`cavhole`/`cavsrc`/`cavmic`/`cavmix`, `spectral`, `fshift`, `ringmod`/`ringmix`, `gate` (`dseed`) | **Missing** |
-| **7. WAV Samples & Multisample Banks** | `@tartlet/samples` (`parseWav`, `normalize`, `parseManifest`, `planImpulse`, `planNote`, `loadSamples`), `@tartlet/cli` | `sample(name, path)`, `samples(path)`, `importClip(name, url, root?)`, `name:i` variants, `speed`, `rseed` round-robin | **Fragmented** (`apps/playground/src/clips.ts` handles URL clips only; no bank/keyzone/manifest browser) |
-| **8. Physical & Modal Models** *(Planned)* | Proposed Tier 2 (`instruments.md`) | `pluck`, `marimba`, `bell`, `flute`, `piano`, etc. via static worklets | **Planned** |
+| Strategy Family                                         | Engine & Package Surface                                                                                                | Key DSL Controls / Directives                                                                                                                                                                                                             | Current UI Status                                                                                        |
+| :------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| **1. Harmonic / Periodic Wavetable Synth**              | `@tartlet/webaudio` (`TIMBRES`, `partialTable`, `formatTimbreWave`)                                                     | `s('sine')`, `timbre(...)`, `attack/decay/sustain/release`, `lpf/lpq`, `fm/fmh`, `unison/detune`, `shape`                                                                                                                                 | **Implemented** (`apps/playground/src/instrument.ts` — the sole current mode)                            |
+| **2. Subtractive, FM & Noise Synth**                    | `@tartlet/webaudio` (`engine.ts`, `dsp.ts`), `@tartlet/resources`                                                       | `sine`, `triangle`, `sawtooth`, `square`, `pw`, `white`/`pink`/`brown`, `lpenv`/`lpattack`..`lprelease`, `penv`/`pdecay`, `vib`/`vibdepth`, `trem`/`tremdepth`, `glide`/`mono`, `hpf`, EQ/shelf/peak/notch/tilt, `drive`/`curve`, `crush` | **Missing** (only a subset exposed inside Harmonic mode)                                                 |
+| **3. Synthesized Drum & Percussion Kit**                | `@tartlet/resources` (`DRUMS`), `@tartlet/webaudio`                                                                     | `bd`, `sd`, `hh`, `oh`, `cp`, `rim`, `lt`, `mt`, `ht`, `cr`, `rd`, `speed`, `penv`/`pdecay`, `mono` (choke groups), `shape`/`crush`                                                                                                       | **Missing**                                                                                              |
+| **4. Vocal & Choir Phoneme Synthesis**                  | `@tartlet/registry` (`parseSyllable`, `VOWELS`, `VOICE_TYPES`), `@tartlet/webaudio`                                     | `voice`, `choir`, `vowel`, `syl`, `voicetype`, `formant`, `vglide`, `ring` (`vseed`)                                                                                                                                                      | **Missing**                                                                                              |
+| **5. Procedural Textures, Ambience, Foley & Creatures** | `@tartlet/resources` (`AMBIENCES`, `FOLEY`, `CREATURES`, `TEXTURE_SOUNDS`), `@tartlet/webaudio`                         | Named texture/ambience/foley/creature sounds, `grain`, `tilt` (`tseed`)                                                                                                                                                                   | **Missing**                                                                                              |
+| **6. Per-Voice Resonators & Spectral Shaping**          | `@tartlet/webaudio` (`acoustics.ts`, `spectral-worklet.ts`, `gate-worklet.ts`)                                          | `body`, `cavity`/`cavsize`/`cavratio`/`material`/`cavhole`/`cavsrc`/`cavmic`/`cavmix`, `spectral`, `fshift`, `ringmod`/`ringmix`, `gate` (`dseed`)                                                                                        | **Missing**                                                                                              |
+| **7. WAV Samples & Multisample Banks**                  | `@tartlet/samples` (`parseWav`, `normalize`, `parseManifest`, `planImpulse`, `planNote`, `loadSamples`), `@tartlet/cli` | `sample(name, path)`, `samples(path)`, `importClip(name, url, root?)`, `name:i` variants, `speed`, `rseed` round-robin                                                                                                                    | **Fragmented** (`apps/playground/src/clips.ts` handles URL clips only; no bank/keyzone/manifest browser) |
+| **8. Physical & Modal Models** _(Planned)_              | Proposed Tier 2 (`instruments.md`)                                                                                      | `pluck`, `marimba`, `bell`, `flute`, `piano`, etc. via static worklets                                                                                                                                                                    | **Planned**                                                                                              |
 
 ### 3.2 Engineering Standards for Instrument Strategies
 
 #### Documentation
+
 - Consolidate the conceptual overview under a single **Instrument Strategies Guide** that cross-links the deep-dive references ([instruments.md](instruments.md), [vocals.md](vocals.md), [noise.md](noise.md), [samples.md](samples.md), and the per-voice sections of [dsp.md](dsp.md) and [acoustic_rendering.md](acoustic_rendering.md)).
 - Document every sound family with: **excitation source**, **shaping/resonance stages**, **pitched vs. unpitched status** (affecting `E-CAP-PITCHED`), **polyphony cost units**, and **recommended DSL patch idioms**.
 - For WAV samples, document the sample standard (peak normalization target, silence trimming, PCM 16/24-bit & float32, pitch calibration, content-hash pinning, and license/consent metadata).
 
 #### DSL & Language
+
 - **Uniform Patch Convention**: Reusable instrument definitions are expressed as unary pattern transforms:
   ```js
   const warmKeys = (x) => x.s('triangle').fm(1.2).fmh(2).lpf(1400).attack(0.01).release(0.35);
@@ -179,6 +181,7 @@ Tartlet's runtime already implements six distinct instrument strategy families, 
 - **Fixed Per-Voice Signal Order**: Per-voice DSP stages follow the fixed canonical order in [dsp.md](dsp.md#where-new-stages-sit) (source → LPF/HPF → EQ/shift → drive/shape/crush → vowel/formant → body/cavity IR → spectral → tremolo) so patches are predictable and comparable.
 
 #### Implementation & Tests
+
 - All pure waveform tables, formant tables, noise generators, WAV parsers, and sample interpreters live in DOM-free modules (`dsp.ts`, `@tartlet/samples`) with full Node unit tests.
 - Every new synthesis strategy must include:
   - **Voice-cost accounting test** verifying polyphony cap and oldest-voice stealing (`realtime-voice.test.ts`).
@@ -188,14 +191,15 @@ Tartlet's runtime already implements six distinct instrument strategy families, 
   - **Patch emission test** (`apps/playground/test/instrument.test.ts`) proving that every UI mode emits valid Tartlet DSL that passes `check()` with zero errors.
 
 #### User Interface: Multi-Mode Instrument Studio
+
 Evolve `apps/playground/src/instrument.ts` from a single parametric waveform designer into a **Multi-Mode Instrument Studio** with a mode selector bar and shared audition/library/emit footer:
 
-1. **Harmonic / Wavetable Mode** *(existing)*: 16-harmonic bar editor, freehand cycle drawing, multi-step waveform pattern (`cycle`/`alternate`), ADSR, FM, unison.
+1. **Harmonic / Wavetable Mode** _(existing)_: 16-harmonic bar editor, freehand cycle drawing, multi-step waveform pattern (`cycle`/`alternate`), ADSR, FM, unison.
 2. **Subtractive / FM / Noise Mode**: Oscillator & noise source picker (`sine`, `triangle`, `sawtooth`, `square` + `pw`, `white`/`pink`/`brown`), filter envelope (`lpenv`, `lpattack`..`lprelease`), pitch envelope (`penv`/`pdecay`), LFOs (`vib`/`trem`), `mono`/`glide`, and tone/drive controls.
 3. **Drum & Percussion Mode**: Pad grid for `DRUMS` kit + pitch/decay/choke (`mono`) + distortion/crush shaping, with one-click kit audition.
 4. **Vocal & Choir Mode**: `voice`/`choir` selector, `voicetype` (`bass`..`child`), interactive vowel/syllable (`syl`) test strip, `formant` throat-size slider, `ring`, `vglide`, and vibrato controls.
-5. **Sample & Bank Mode** *(unifying `clips.ts`)*: Browse loaded sample banks and URL clips, inspect waveform & calibration metadata (`sourceSampleRate → sampleRate`, detected Hz, root note, retune cents), view keyzones/velocity layers/takes (`planNote` / `planImpulse`), audition pitched arpeggios or impulse hits, and emit `sample(...)` / `samples(...)` / `importClip(...)` directives.
-6. **Resonator & Spectral FX Tab** *(optional post-source strip shared across modes)*: Attach per-voice `body` presets, modeled `cavity` (`box`/`cylinder`/`sphere`/`tube` + `material` + `cavhole`), `fshift`/`ringmod`, or `spectral` STFT modes.
+5. **Sample & Bank Mode** _(unifying `clips.ts`)_: Browse loaded sample banks and URL clips, inspect waveform & calibration metadata (`sourceSampleRate → sampleRate`, detected Hz, root note, retune cents), view keyzones/velocity layers/takes (`planNote` / `planImpulse`), audition pitched arpeggios or impulse hits, and emit `sample(...)` / `samples(...)` / `importClip(...)` directives.
+6. **Resonator & Spectral FX Tab** _(optional post-source strip shared across modes)_: Attach per-voice `body` presets, modeled `cavity` (`box`/`cylinder`/`sphere`/`tube` + `material` + `cavhole`), `fshift`/`ringmod`, or `spectral` STFT modes.
 7. **Shared Studio Footer**: Live audition keyboard/trigger pads, estimated polyphony cost badge, Save to Custom Instrument Library (immediately selectable inside `@tartlet/score-editor`), **Insert Patch**, and **Load Reference Sketch**.
 
 ---
@@ -208,38 +212,42 @@ Evolve `apps/playground/src/instrument.ts` from a single parametric waveform des
 
 ### 4.1 Taxonomy of Choreography Strategies
 
-| Strategy Family | Engine & Package Surface | Key DSL / Representation | Current UI Status |
-| :--- | :--- | :--- | :--- |
-| **1. Explicit Notation & Score** | `@tartlet/score` (`ScoreDocument`, commands, lowering), `@tartlet/abc` (`abc(...)`), `@tartlet/exchange` (MIDI/MusicXML) | `abc(...)`, canonical Score JSON, MIDI/MusicXML import | **Strong** (`@tartlet/score-editor`: VexFlow SVG Sheet Music + Piano Roll, live audition, undo/redo) |
-| **2. Pattern Algebra & Mini-Notation** | `@tartlet/mini`, `@tartlet/syntax`, `@tartlet/core` | `"bd*2 [~ bd] sd ~"`, `<...>`, `(k,n,r)`, `fast`/`slow`/`rev`/`every`/`off`/`jux`/`ply`/`euclid`/`struct`/`mask`/`scale`/`transpose` | **Code-only** (no visual event preview) |
-| **3. Procedural & Functional Construction** | `@tartlet/check` (inline expansion), `@tartlet/core`, `@tartlet/random` | User functions (`const groove = (k) => ...`), `.apply(...)`, user methods, seeded `?` / `|` / `degradeBy` / `chooseCycle`, continuous signals, live `param(...)` | **Code-only** (no preview, no seed exploration, no bake-to-score) |
-| **4. Long-Form Song & Tempo Choreography** | `@tartlet/check` (checker-level lowering to `form` & `silence`), `@tartlet/time` | `song(...)`, `.sections(...)`, `.exceptSections(...)`, `bysec(...)`, `env(..., 'section'\|'song')`, `.atStart()`, `.atEnd()`, `.variant()`, `tempomap(...)` | **Code-only** (no arrangement timeline) |
+| Strategy Family                             | Engine & Package Surface                                                                                                 | Key DSL / Representation                                                                                                                                    | Current UI Status                                                                                    |
+| :------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| **1. Explicit Notation & Score**            | `@tartlet/score` (`ScoreDocument`, commands, lowering), `@tartlet/abc` (`abc(...)`), `@tartlet/exchange` (MIDI/MusicXML) | `abc(...)`, canonical Score JSON, MIDI/MusicXML import                                                                                                      | **Strong** (`@tartlet/score-editor`: VexFlow SVG Sheet Music + Piano Roll, live audition, undo/redo) |
+| **2. Pattern Algebra & Mini-Notation**      | `@tartlet/mini`, `@tartlet/syntax`, `@tartlet/core`                                                                      | `"bd*2 [~ bd] sd ~"`, `<...>`, `(k,n,r)`, `fast`/`slow`/`rev`/`every`/`off`/`jux`/`ply`/`euclid`/`struct`/`mask`/`scale`/`transpose`                        | **Code-only** (no visual event preview)                                                              |
+| **3. Procedural & Functional Construction** | `@tartlet/check` (inline expansion), `@tartlet/core`, `@tartlet/random`                                                  | User functions (`const groove = (k) => ...`), `.apply(...)`, user methods, seeded `?` / `                                                                   | `/`degradeBy`/`chooseCycle`, continuous signals, live `param(...)`                                   | **Code-only** (no preview, no seed exploration, no bake-to-score) |
+| **4. Long-Form Song & Tempo Choreography**  | `@tartlet/check` (checker-level lowering to `form` & `silence`), `@tartlet/time`                                         | `song(...)`, `.sections(...)`, `.exceptSections(...)`, `bysec(...)`, `env(..., 'section'\|'song')`, `.atStart()`, `.atEnd()`, `.variant()`, `tempomap(...)` | **Code-only** (no arrangement timeline)                                                              |
 
 ### 4.2 Engineering Standards for Choreography Strategies
 
 #### Documentation
+
 - Maintain a unified **Choreography Strategies Guide** connecting the multi-expression score architecture ([score_editor_and_expressions.md](score_editor_and_expressions.md)), pattern language ([language.md](language.md)), user functions & stdlib ([language_extensions.md](language_extensions.md)), and long-form composition ([compotitions.md](compotitions.md), [symphonic.md](symphonic.md)).
 - Clearly explain the **dual representation model**:
-  - *Symbolic / Explicit Scores* preserve notational intent (spelled pitches `F#4` vs `Gb4`, ties across barlines, time/key signatures, articulations, lyrics) for engraving and direct manipulation.
-  - *Procedural / Pattern Expressions* preserve generative intent (concise rules, Euclidean/stochastic variation, functional transforms, section-relative form) for live-coding, algorithmic composition, and LLM authoring.
+  - _Symbolic / Explicit Scores_ preserve notational intent (spelled pitches `F#4` vs `Gb4`, ties across barlines, time/key signatures, articulations, lyrics) for engraving and direct manipulation.
+  - _Procedural / Pattern Expressions_ preserve generative intent (concise rules, Euclidean/stochastic variation, functional transforms, section-relative form) for live-coding, algorithmic composition, and LLM authoring.
 - Document exact structure rules (`fmap`, `appLeft`, `appRight`, `bindWindow`) and rational-time invariants so composers and tool authors understand how rhythms combine.
 
 #### DSL & Language
+
 - **Universal Pattern Interoperability**: Every Choreography strategy compiles to `Pattern<ControlMap>` in `@tartlet/core`. A melody written in Sheet Music (`abc(...)` or `ScoreNode`) can be transformed with `.every(4, rev)`, `.sections('chorus')`, or `.variant(x => x.add(12))` identically to a mini-notation pattern.
 - **Structural Termination**: User-defined choreography builders (`const riff = (root) => ...`) are lowered by bounded inline expansion (`maxExpandedNodes`) with declare-before-use ordering, guaranteeing termination without runtime loop detection.
 - **Section-Local Time**: `song(...)` and `.sections(...)` restart each section at local cycle `0`, keeping parts decoupled from absolute bar numbers when arrangement lengths change.
 - **Lossless vs. Lossy Boundary**: Explicitly specify which transforms are lossless (e.g., `ScoreDocument ↔ Score JSON ↔ ABC`) and which are one-way projections (e.g., baking a procedural pattern into a `ScoreDocument` for a finite span and seed).
 
 #### Implementation & Tests
+
 - **Query Locality**: Compiled scores and `form`/`song` timelines must support $O(\log N)$ span lookup without scanning from cycle `0`.
 - **Algebraic Law Compliance**: Every new combinator or choreography construct must be added to `packages/core/test/laws.test.ts` (`SOURCES` or `BUILT`) and pass `fast-check` purity, span-splitting, and containment tests.
-- **Procedural-to-Score Bake Tests** *(required when implementing procedural import)*:
+- **Procedural-to-Score Bake Tests** _(required when implementing procedural import)_:
   - Deterministic realization for `(source, trackId, span, seed)`.
   - Exact rational preservation (no float rounding drift when converting `Event<ControlMap>` into `NoteItem` onsets/durations and ties across measure boundaries).
   - Diatonic enharmonic spelling guided by target `KeySignature`.
   - Voice separation for polyphonic overlaps and rhythm quantization reporting when sub-grid micro-events are snapped.
 
 #### User Interface: Bridging Notation and Procedural Choreography
+
 Keep `@tartlet/score-editor` (Sheet Music + Piano Roll) as the flagship notation editor, and extend the Choreography UI with three tightly integrated capabilities:
 
 1. **Live Procedural Preview (Read-Only Compiled View)**:
@@ -262,16 +270,17 @@ Keep `@tartlet/score-editor` (Sheet Music + Piano Roll) as the flagship notation
 
 ### 5.1 Taxonomy of Rendering Strategies
 
-| Strategy Family | Engine & Package Surface | Key DSL Controls | Current UI Status |
-| :--- | :--- | :--- | :--- |
-| **1. Stereo & Headset 3D Spatial Audio** | `@tartlet/webaudio` (`engine.ts` equal-power panner & HRTF `PannerNode`) | `pan`, `azimuth`, `elevation`, `distance` | **Missing** |
-| **2. Binaural Experiments & Psychoacoustic Tricks** | `@tartlet/webaudio` (`engine.ts`, `dsp.ts`), `@tartlet/check` (`Program.advisories`) | `binaural` (Hz beat), `earsh` (cents), `itd` (ms), `ild` (dB), `iphase` (°), `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit` (`harmonics`/`bands`) + `splitfreq` (`iseed`) | **Missing** |
-| **3. Listening Chamber & Acoustic Space Rendering** | `@tartlet/webaudio` (`acoustics.ts`, `renders.ts`, `render-host.ts`, `render-worker.ts`) | `space` (presets + `'model'`), `spaceshape` (`box`/`cylinder`/`dome`/`corridor`), `spacesize`, `spaceratio`, `spacemat`, `spacesrc`, `room`, `size`, `spacepre`, `spacedamp` | **Missing** |
-| **4. Shared Orbit Buses & Echo / Safety Chain** | `@tartlet/webaudio` (`engine.ts`, `safety-worklet.ts`) | `orbit`, `delay`/`delaytime`/`delayfeedback`, `cab`, orbit `spectral`, orbit `compressor`; non-bypassable master safety chain | **Missing** |
+| Strategy Family                                     | Engine & Package Surface                                                                 | Key DSL Controls                                                                                                                                                                                      | Current UI Status |
+| :-------------------------------------------------- | :--------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------- |
+| **1. Stereo & Headset 3D Spatial Audio**            | `@tartlet/webaudio` (`engine.ts` equal-power panner & HRTF `PannerNode`)                 | `pan`, `azimuth`, `elevation`, `distance`                                                                                                                                                             | **Missing**       |
+| **2. Binaural Experiments & Psychoacoustic Tricks** | `@tartlet/webaudio` (`engine.ts`, `dsp.ts`), `@tartlet/check` (`Program.advisories`)     | `binaural` (Hz beat), `earsh` (cents), `itd` (ms), `ild` (dB), `iphase` (°), `earswap`, `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr`, `earsplit` (`harmonics`/`bands`) + `splitfreq` (`iseed`) | **Missing**       |
+| **3. Listening Chamber & Acoustic Space Rendering** | `@tartlet/webaudio` (`acoustics.ts`, `renders.ts`, `render-host.ts`, `render-worker.ts`) | `space` (presets + `'model'`), `spaceshape` (`box`/`cylinder`/`dome`/`corridor`), `spacesize`, `spaceratio`, `spacemat`, `spacesrc`, `room`, `size`, `spacepre`, `spacedamp`                          | **Missing**       |
+| **4. Shared Orbit Buses & Echo / Safety Chain**     | `@tartlet/webaudio` (`engine.ts`, `safety-worklet.ts`)                                   | `orbit`, `delay`/`delaytime`/`delayfeedback`, `cab`, orbit `spectral`, orbit `compressor`; non-bypassable master safety chain                                                                         | **Missing**       |
 
 ### 5.2 Engineering Standards for Rendering Strategies
 
 #### Documentation
+
 - Maintain a unified **Rendering & Acoustics Reference** synthesizing [binaural.md](binaural.md), [acoustic_rendering.md](acoustic_rendering.md), the bus/orbit sections of [dsp.md](dsp.md), and [model.md](model.md) §5.
 - Ground every control in clear acoustic and psychoacoustic definitions:
   - **Spatialization**: azimuth/elevation coordinate convention, HRTF distance attenuation, and dry/wet shift.
@@ -280,18 +289,19 @@ Keep `@tartlet/score-editor` (Sheet Music + Piano Roll) as the flagship notation
 - Document **mono/speaker fold-down behavior** and **headphone requirements** for every binaural/spatial control, and enforce the strict **no-health-claims** rule.
 
 #### DSL & Language
+
 - **Per-Voice vs. Per-Orbit Separation**:
   - Per-voice spatial and ear-stage controls (`pan`, `azimuth`, `elevation`, `distance`, `binaural`, `itd`, `ild`, `iphase`, `earsh`, `earswap`, `lcutoff`/`rcutoff`, `icorr`, `earsplit`) attach to individual events and may be patterned per onset.
   - Shared acoustic environment controls (`space`, `spaceshape`, `spacesize`, `spaceratio`, `spacemat`, `spacesrc`, `room`, `size`, `spacepre`, `spacedamp`, `delay*`, `cab`) operate per `orbit`. Disagreement between tracks on the same `orbit` emits `I-DSP-ORBIT`.
 - **Static Geometry & Materials**: Chamber geometry (`spaceshape`) and absorption/scattering materials (`spacemat`) come from closed static sets; `spacesrc` is constant-only so patterned controls cannot trigger unbounded ray-trace renders.
 - **Reusable Stage Helpers**: Encourage idiomatic `const` stage helpers in DSL output:
   ```js
-  const stoneHall = (x) =>
-    x.orbit(1).space('model').spaceshape('box').spacesize(24).spacemat('stone').room(0.45);
+  const stoneHall = (x) => x.orbit(1).space('model').spaceshape('box').spacesize(24).spacemat('stone').room(0.45);
   ```
 - **Static Advisories**: The checker computes `Program.advisories` (`headphones`, `pulse`) deterministically so hosts can display headphone indicators and photosensitive/pulse warnings without executing audio.
 
 #### Implementation & Tests
+
 - **Deterministic Offline/Worker IR Synthesis**: All chamber IRs are rendered deterministically in `acoustics.ts` / `render-worker.ts` using fixed ray/reflection/mode caps, quantized cache keys, bounded LRU eviction (8 per-orbit, 32 per-voice), and non-blocking fallback to nearest preset while rendering.
 - **Gain & Resonance Safety**: Every rendered IR is DC-removed, trimmed at −60 dB or length cap (10 s per orbit, 100 ms per voice), and normalized to unit energy; low-absorption materials (`metal`, `glass`) floor low-band $\alpha$ and cap per-mode energy. Feedback delay is clamped below `0.95`.
 - **Test Requirements**:
@@ -300,7 +310,8 @@ Keep `@tartlet/score-editor` (Sheet Music + Piano Roll) as the flagship notation
   - `packages/check/test`: `I-DSP-ORBIT` conflict detection, constant-only enforcement on `spacesrc`, and `Program.advisories` accuracy for headphones and pulse rates.
   - `apps/playground/test`: Rendering Studio DSL emission tests verifying valid `check()` output for Spatial, Binaural, and Chamber presets.
 
-#### User Interface: Rendering & Space Studio *(New Panel)*
+#### User Interface: Rendering & Space Studio _(New Panel)_
+
 Add a dedicated dockable panel (`data-panel="rendering"`, title **"Space & Audio"** or **"Rendering"**) in `apps/playground` structured into four focused tabs plus a persistent advisory header:
 
 1. **Advisory & Monitoring Bar (Persistent Header)**:
@@ -313,7 +324,7 @@ Add a dedicated dockable panel (`data-panel="rendering"`, title **"Space & Audio
      - Pitch & Beat: `binaural` (Hz) and `earsh` (cents) with live beat-rate readout.
      - Time & Level: `itd` slider (`−40..+40 ms`) visually segmented into **Localization (< 0.7 ms)**, **Haas Widening (1–30 ms)**, and **Echo (> 30 ms)** zones; `ild` (`−12..+12 dB`); `iphase` (`0–180°`); `earswap`.
      - Spectral & Noise: `lcutoff`/`rcutoff`, `lhcutoff`/`rhcutoff`, `icorr` (correlation meter), and `earsplit` (`none` / `harmonics` / `bands` + `splitfreq`).
-   - Built-in **Psychoacoustic Experiment Presets** (e.g., *Binaural Beat Pad*, *Haas Widener*, *Spectral Fusion Harmonics*, *Wandering Ear Filter*, *Antiphasic Diffuse Drone*) with one-click audition and DSL insertion.
+   - Built-in **Psychoacoustic Experiment Presets** (e.g., _Binaural Beat Pad_, _Haas Widener_, _Spectral Fusion Harmonics_, _Wandering Ear Filter_, _Antiphasic Diffuse Drone_) with one-click audition and DSL insertion.
 4. **Listening Chamber & Echo Designer Tab**:
    - Interactive room schematic for `space('model')`: select `spaceshape` (`box`, `cylinder`, `dome`, `corridor`), `spacesize` (2–100 m), `spaceratio`, `spacemat` (`concrete`, `stone`, `brick`, `plaster`, `wood`, `glass`, `carpet`, `curtain`, `snow`), and `spacesrc` position.
    - Displays computed acoustic telemetry (room dimensions, estimated Eyring $T_{60}$, Schroeder frequency $f_s$) and a rendered **IR Decay Envelope / Waveform Preview** alongside `room`, `size`, `spacepre`, `spacedamp`, and `delay` (`delaytime`, `delayfeedback`) echo controls.
@@ -333,16 +344,12 @@ setcpm(96 / 4);
 song('intro@4 verse@8 chorus@8 outro@4', 'once');
 
 // --- Layer 1: Instrument Strategies (emitted by Instrument Studio) ---
-const glassLead = (x) =>
-  x.s('sine').timbre('h1 h3:.45 h5:.2').fm(0.8).fmh(2).attack(0.01).release(0.45).lpf(3200);
-const choirPad = (x) =>
-  x.s('choir').voicetype('alto').vowel('<ah oo>').attack(0.3).release(0.9).gain(0.28);
+const glassLead = (x) => x.s('sine').timbre('h1 h3:.45 h5:.2').fm(0.8).fmh(2).attack(0.01).release(0.45).lpf(3200);
+const choirPad = (x) => x.s('choir').voicetype('alto').vowel('<ah oo>').attack(0.3).release(0.9).gain(0.28);
 
 // --- Layer 3: Rendering Strategies (emitted by Rendering & Space Studio) ---
-const stoneHall = (x) =>
-  x.orbit(1).space('model').spaceshape('box').spacesize(22).spacemat('stone').room(0.45);
-const wideHeadset = (x) =>
-  x.azimuth('<-35 35>').distance(2.5).itd(8).earsplit('harmonics');
+const stoneHall = (x) => x.orbit(1).space('model').spaceshape('box').spacesize(22).spacemat('stone').room(0.45);
+const wideHeadset = (x) => x.azimuth('<-35 35>').distance(2.5).itd(8).earsplit('harmonics');
 
 // --- Layer 2: Choreography Strategies (Score / ABC + Procedural Patterns) ---
 const melody = abc('K:Dm\nL:1/8\n| D2 F A d2 c A | G2 F E D4 |');
@@ -355,6 +362,7 @@ pad: note('<[d3,f3,a3] [c3,e3,g3]>').choirPad().stoneHall().sections('intro chor
 ```
 
 Notice how:
+
 - Changing `glassLead` in the Instrument Studio never alters the melody's rational timing or the hall's acoustics.
 - Baking or editing `melody` in the Sheet Music Editor never breaks the synth patch or spatial stage.
 - Switching `stoneHall` from `stone` to `wood` in the Chamber Designer never perturbs pattern seeds or instrument patches.
@@ -364,7 +372,9 @@ Notice how:
 ## 7. Governance & Prioritized Implementation Roadmap
 
 ### Strategy Readiness Gate
+
 Before marking any strategy or UI mode complete:
+
 1. **Spec & Registry**: `TS-n` recorded in `spec-issues.md` (and ADR if invariants/IR version change); `@tartlet/registry` updated.
 2. **Docs**: Strategy doc updated with status header, parameter table, theory, safety/fold-down notes, and links from `docs/language.md` and `docs/onboarding.md`.
 3. **Implementation & Tests**: Pure core/DSP split preserved (`pnpm check` passes); required `P`/`E`/`L`/`D`/`Z-10`/DSP/UI tests added and passing.

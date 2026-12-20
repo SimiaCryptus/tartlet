@@ -7,15 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Showcase",
-  "tags": [
-    "functions",
-    "library",
-    "scales",
-    "generative",
-    "form",
-    "song",
-    "showcase"
-  ],
+  "tags": ["functions", "library", "scales", "generative", "form", "song", "showcase"],
   "exportedAt": "2026-11-05T12:00:00.000Z",
   "sketches": [
     {
@@ -23,12 +15,7 @@
       "name": "Hirajoshi Garden",
       "description": "Two kotos built from one function and one phrase builder, rising and falling through the hirajoshi scale, under a legato shakuhachi, water and a temple bell.",
       "category": "Functions",
-      "tags": [
-        "84 bpm",
-        "D hirajoshi",
-        "builders",
-        "defaults"
-      ],
+      "tags": ["84 bpm", "D hirajoshi", "builders", "defaults"],
       "file": "alchemy/hirajoshi-garden.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -37,12 +24,7 @@
       "name": "Canon Engine",
       "description": "A theme written once as scale degrees; a function turns it into each entry of a three-voice canon, another dresses every entry as a bowed string, over a ground bass and an echoing harpsichord.",
       "category": "Functions",
-      "tags": [
-        "76 bpm",
-        "C major",
-        "canon",
-        "methods"
-      ],
+      "tags": ["76 bpm", "C major", "canon", "methods"],
       "file": "alchemy/canon-engine.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -51,12 +33,7 @@
       "name": "Ratchet Lab",
       "description": "Acid techno built from two tiny functions: one that takes another function and stacks a changed copy, and a ratchet used as a method value, a partial application and through apply.",
       "category": "Functions",
-      "tags": [
-        "128 bpm",
-        "C minor",
-        "acid",
-        "higher-order"
-      ],
+      "tags": ["128 bpm", "C minor", "acid", "higher-order"],
       "file": "alchemy/ratchet-lab.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -65,12 +42,7 @@
       "name": "Break Surgery",
       "description": "Drum and bass cut up live: one break, dealt back in new orders with shuffle, rebuilt with repeats by scramble, held on its first quarter by linger, with brak stabs and a pressed bass.",
       "category": "Library",
-      "tags": [
-        "172 bpm",
-        "E minor",
-        "shuffle",
-        "brak"
-      ],
+      "tags": ["172 bpm", "E minor", "shuffle", "brak"],
       "file": "alchemy/break-surgery.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -79,12 +51,7 @@
       "name": "Hungarian Dance",
       "description": "A csárdás in A hungarian minor: a fiddle and a cimbalom each defined once as a function, an accented oom-pah, and a band that rushes every eighth bar with hurry.",
       "category": "Scales",
-      "tags": [
-        "132 bpm",
-        "A hungarian minor",
-        "dance",
-        "accent"
-      ],
+      "tags": ["132 bpm", "A hungarian minor", "dance", "accent"],
       "file": "alchemy/hungarian-dance.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -93,12 +60,7 @@
       "name": "Number Garden",
       "description": "Melodies grown from plain arithmetic: counting by threes modulo eight, halving and rounding down, even-only random degrees, rounded smooth noise and a sine squeezed into a narrow pan.",
       "category": "Library",
-      "tags": [
-        "96 bpm",
-        "F lydian",
-        "arithmetic",
-        "generative"
-      ],
+      "tags": ["96 bpm", "F lydian", "arithmetic", "generative"],
       "file": "alchemy/number-garden.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -107,12 +69,7 @@
       "name": "Whole-Tone Dream",
       "description": "One run up the whole-tone scale, reshaped four ways: a halo passed as a function value, a second half that plays the first backwards, a zoomed middle, a compressed bass and a clock that only ticks half the time.",
       "category": "Library",
-      "tags": [
-        "72 bpm",
-        "C whole tone",
-        "zoom",
-        "compress"
-      ],
+      "tags": ["72 bpm", "C whole tone", "zoom", "compress"],
       "file": "alchemy/whole-tone-dream.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -121,12 +78,7 @@
       "name": "Lydian Dominant Lift",
       "description": "Funk in G lydian dominant: swung drums with swingBy, a bass that sits a hair behind the beat with nudge and plays short with legato, pushed chords with press, and a lead with seeded flourishes.",
       "category": "Scales",
-      "tags": [
-        "100 bpm",
-        "G lydian dominant",
-        "funk",
-        "swing"
-      ],
+      "tags": ["100 bpm", "G lydian dominant", "funk", "swing"],
       "file": "alchemy/lydian-dominant-lift.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -135,12 +87,7 @@
       "name": "Egyptian Night",
       "description": "A singer defined once as a function with a voice-type default: an alto sings a syllable line in the egyptian pentatonic, a tenor answers below, and a choir, a hum and a frame drum hold the night.",
       "category": "Voices",
-      "tags": [
-        "60 bpm",
-        "D egyptian",
-        "voices",
-        "string defaults"
-      ],
+      "tags": ["60 bpm", "D egyptian", "voices", "string defaults"],
       "file": "alchemy/egyptian-night.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -149,12 +96,7 @@
       "name": "Seed Garden",
       "description": "A generative garden in E in sen: one seeded melody shared by two hands, thinned by degradeBy and undegradeBy, ornamented by often and rarely, with bells that choose whole cycles to hurry. Change the seed for a new garden.",
       "category": "Library",
-      "tags": [
-        "90 bpm",
-        "E in sen",
-        "seeded",
-        "generative"
-      ],
+      "tags": ["90 bpm", "E in sen", "seeded", "generative"],
       "file": "alchemy/seed-garden.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -163,13 +105,7 @@
       "name": "Long Way Home",
       "description": "A whole song in D dorian from one song line: each track says where it plays, bysec sets the loudness and lifts the last chorus into F major, envelopes open over every section and arc over the whole piece, variant makes the primed sections differ, and a tempo map slows the outro to a real stop.",
       "category": "Form",
-      "tags": [
-        "96 bpm",
-        "D dorian",
-        "song",
-        "sections",
-        "tempomap"
-      ],
+      "tags": ["96 bpm", "D dorian", "song", "sections", "tempomap"],
       "file": "alchemy/long-way-home.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     },
@@ -178,13 +114,7 @@
       "name": "Theme and Endings",
       "description": "A theme in A minor played twice with numbered endings, the first a half cadence and the second a full one. The theme is through-composed with arrange, every section starts lightly with atStart, a bell rings once, and a tempo step drops the coda to a slower pace.",
       "category": "Form",
-      "tags": [
-        "84 bpm",
-        "A minor",
-        "repeats",
-        "endings",
-        "arrange"
-      ],
+      "tags": ["84 bpm", "A minor", "repeats", "endings", "arrange"],
       "file": "alchemy/theme-and-endings.tartlet",
       "savedAt": "2026-11-05T12:00:00.000Z"
     }

@@ -67,19 +67,19 @@ printf 'setcpm(120/4);\n$: s("bd sd hh*4");\n' | node tartlet.mjs validate - --s
 tartlet <command> [file|-] [options]
 ```
 
-| Command                 | Description                                                                        | Exit Codes                         |
-| :---------------------- | :--------------------------------------------------------------------------------- | :--------------------------------- |
-| `parse <file\|->`       | Parse source into concrete syntax tree (AST) and lexer/parser diagnostics          | `0` clean · `1` syntax err · `2` IO |
-| `check <file\|->`       | Type-check & diagnose a composition (alias: `validate`)                            | `0` clean · `1` failed · `2` usage |
-| `validate <file\|->`    | Alias for `check`; supports `--strict` and `--sanity` for one-shot CI/agent checks | `0` clean · `1` failed · `2` usage |
-| `render <file\|->`      | Synthesize audio offline to stereo WAV (pure JS) or MP3 (via `ffmpeg` on `PATH`)   | `0` ok · `1` errors · `2` usage/IO |
-| `sanity <file\|->`      | Compile and verify event density, silent tracks, pitch range, and piece length     | `0` ok · `1` failed · `2` usage/IO |
-| `events <file\|->`      | Query discrete musical events in rational cycle interval `[begin, end)`            | `0` ok · `2` usage/IO              |
-| `ir <file\|->`          | Emit canonical encoded Music IR JSON (`encodeProgram`)                             | `0` ok · `2` usage/IO              |
-| `share <file\|->`       | Encode composition into a clickable `https://tartlet.cognotik.com/#src=...` URL    | `0` ok · `2` usage/IO              |
-| `prompt`                | Print registry-generated LLM system prompt (`systemPrompt()`)                      | `0` ok                             |
-| `samples <subcmd>`      | Manage local WAV sample collections (`import`, `verify`, `list`)                   | `0` ok · `1` issues · `2` usage    |
-| `corpus <runs-dir>`     | Classify LLM generation corpus `.json` outputs                                     | `0` ok · `2` usage/IO              |
+| Command              | Description                                                                        | Exit Codes                          |
+| :------------------- | :--------------------------------------------------------------------------------- | :---------------------------------- |
+| `parse <file\|->`    | Parse source into concrete syntax tree (AST) and lexer/parser diagnostics          | `0` clean · `1` syntax err · `2` IO |
+| `check <file\|->`    | Type-check & diagnose a composition (alias: `validate`)                            | `0` clean · `1` failed · `2` usage  |
+| `validate <file\|->` | Alias for `check`; supports `--strict` and `--sanity` for one-shot CI/agent checks | `0` clean · `1` failed · `2` usage  |
+| `render <file\|->`   | Synthesize audio offline to stereo WAV (pure JS) or MP3 (via `ffmpeg` on `PATH`)   | `0` ok · `1` errors · `2` usage/IO  |
+| `sanity <file\|->`   | Compile and verify event density, silent tracks, pitch range, and piece length     | `0` ok · `1` failed · `2` usage/IO  |
+| `events <file\|->`   | Query discrete musical events in rational cycle interval `[begin, end)`            | `0` ok · `2` usage/IO               |
+| `ir <file\|->`       | Emit canonical encoded Music IR JSON (`encodeProgram`)                             | `0` ok · `2` usage/IO               |
+| `share <file\|->`    | Encode composition into a clickable `https://tartlet.cognotik.com/#src=...` URL    | `0` ok · `2` usage/IO               |
+| `prompt`             | Print registry-generated LLM system prompt (`systemPrompt()`)                      | `0` ok                              |
+| `samples <subcmd>`   | Manage local WAV sample collections (`import`, `verify`, `list`)                   | `0` ok · `1` issues · `2` usage     |
+| `corpus <runs-dir>`  | Classify LLM generation corpus `.json` outputs                                     | `0` ok · `2` usage/IO               |
 
 Common flags on all commands: `-h` / `--help`, `-v` / `--version`, `-o` / `--out <path>`, and `--json` where supported.
 
@@ -172,11 +172,11 @@ Recursively walk `<runs-dir>` for `.json` files with a string `output` field, ex
 - **`stdout`**: Reserved exclusively for command output (JSON, repair payloads, share URLs, system prompt, or raw audio bytes when rendering to stdout).
 - **`stderr`**: All CLI usage errors, file/ffmpeg errors, and `--force` refusal diagnostics.
 
-| Exit Code | Meaning |
-| :---: | :--- |
-| `0` | Success (clean parse/validate/check, sanity passed, render succeeded, or output emitted). |
-| `1` | Domain failure (syntax errors in `parse`, error/strict-warning diagnostics in `check`/`validate`, failed `sanity`, broken source in `render`, or `samples verify` problems). |
-| `2` | CLI usage error, missing file/argument, invalid flag, or I/O / `ffmpeg` error. |
+| Exit Code | Meaning                                                                                                                                                                      |
+| :-------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|    `0`    | Success (clean parse/validate/check, sanity passed, render succeeded, or output emitted).                                                                                    |
+|    `1`    | Domain failure (syntax errors in `parse`, error/strict-warning diagnostics in `check`/`validate`, failed `sanity`, broken source in `render`, or `samples verify` problems). |
+|    `2`    | CLI usage error, missing file/argument, invalid flag, or I/O / `ffmpeg` error.                                                                                               |
 
 ---
 

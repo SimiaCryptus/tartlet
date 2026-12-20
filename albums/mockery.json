@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Parody",
-  "tags": [
-    "parody",
-    "satire",
-    "pop",
-    "clichés",
-    "absurd"
-  ],
+  "tags": ["parody", "satire", "pop", "clichés", "absurd"],
   "exportedAt": "2026-11-12T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "Four Chords Forever",
       "description": "C, G, Am, F: the progression under every song you know, with a strummed guitar, a dutiful beat and a singer who knows exactly four words.",
       "category": "Pop",
-      "tags": [
-        "112 bpm",
-        "C major",
-        "I-V-vi-IV",
-        "voice"
-      ],
+      "tags": ["112 bpm", "C major", "I-V-vi-IV", "voice"],
       "file": "mockery/four-chords-forever.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -35,12 +24,7 @@
       "name": "The Truck Driver's Gear Change",
       "description": "A ballad that lifts a half step every two bars, with a drum fill to announce it and a crash to confirm it. After sixteen bars it is a fifth higher, then it loops back down as if nothing happened.",
       "category": "Pop",
-      "tags": [
-        "96 bpm",
-        "C major",
-        "key change",
-        "ballad"
-      ],
+      "tags": ["96 bpm", "C major", "key change", "ballad"],
       "file": "mockery/truck-drivers-gear-change.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -49,12 +33,7 @@
       "name": "The Millennial Whoop",
       "description": "A fifth and a third, back and forth, on 'wo', forever: a choir whoops over a freshly discovered ukulele, stomp-clap percussion, a whimsical glockenspiel and a shout of 'hey'.",
       "category": "Pop",
-      "tags": [
-        "116 bpm",
-        "C major",
-        "whoop",
-        "stomp-clap"
-      ],
+      "tags": ["116 bpm", "C major", "whoop", "stomp-clap"],
       "file": "mockery/millennial-whoop.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -63,12 +42,7 @@
       "name": "The Drop That Never Comes",
       "description": "Seven bars of festival build-up: a snare roll that keeps accelerating, a white-noise riser, plucks opening wider and a hype man asking if you are ready. Bar eight is the drop. The drop is a sad trombone. Then it starts building again.",
       "category": "Electronic",
-      "tags": [
-        "128 bpm",
-        "F minor",
-        "build-up",
-        "anticlimax"
-      ],
+      "tags": ["128 bpm", "F minor", "build-up", "anticlimax"],
       "file": "mockery/drop-that-never-comes.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -77,12 +51,7 @@
       "name": "Guitar Solo (Extended Cut)",
       "description": "Every note of the pentatonic scale, as fast as possible, for as long as possible. Over bars nine to sixteen the band slowly gives up and goes home, and so does the crowd. The solo does not notice.",
       "category": "Rock",
-      "tags": [
-        "120 bpm",
-        "E minor pentatonic",
-        "overdrive",
-        "fadeout"
-      ],
+      "tags": ["120 bpm", "E minor pentatonic", "overdrive", "fadeout"],
       "file": "mockery/guitar-solo-extended.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -91,12 +60,7 @@
       "name": "Elevator to Floor 47",
       "description": "Bossa nova with every edge sanded off: seventh chords that never resolve, a flute that has never felt anything strongly, the hum of the shaft, a ding at every floor and a robot announcing that you are going up.",
       "category": "Easy Listening",
-      "tags": [
-        "100 bpm",
-        "C major",
-        "muzak",
-        "bossa"
-      ],
+      "tags": ["100 bpm", "C major", "muzak", "bossa"],
       "file": "mockery/elevator-to-floor-47.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -105,12 +69,7 @@
       "name": "Hold Music",
       "description": "Your call is important: an original tune of no importance, crushed down a phone line. In bar seven a robot reassures you, and when the music comes back it picks up somewhere in the middle, as hold music always does.",
       "category": "Easy Listening",
-      "tags": [
-        "110 bpm",
-        "C major",
-        "phone",
-        "robot"
-      ],
+      "tags": ["110 bpm", "C major", "phone", "robot"],
       "file": "mockery/hold-music.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -119,12 +78,7 @@
       "name": "The Rhyming Dictionary",
       "description": "A crooner's love song written with a rhyming dictionary that only has two pages: every word rhymes with moon or with heart. The strings come in exactly when you knew they would.",
       "category": "Ballad",
-      "tags": [
-        "72 bpm",
-        "C major",
-        "crooner",
-        "syllables"
-      ],
+      "tags": ["72 bpm", "C major", "crooner", "syllables"],
       "file": "mockery/rhyming-dictionary.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -133,12 +87,7 @@
       "name": "Smooth Saxophone Excess",
       "description": "Smooth jazz at its smoothest: a saxophone with far too much vibrato and glide, an unnecessary run up the scale at the end of every phrase, chords so major-seventh they are lying down, a sliding fretless bass and a wind chime for no reason.",
       "category": "Jazz",
-      "tags": [
-        "84 bpm",
-        "C major",
-        "smooth jazz",
-        "saxophone"
-      ],
+      "tags": ["84 bpm", "C major", "smooth jazz", "saxophone"],
       "file": "mockery/smooth-saxophone-excess.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     },
@@ -147,13 +96,7 @@
       "name": "The Big Finish",
       "description": "The rock-show ending: four bars of song, then a huge held chord with a drum roll. Then one more bar because the crowd is still there, and another ending. And another. The band drags the last encore, and then, at last, comes the real ending, followed by applause. The song plays once and stops.",
       "category": "Rock",
-      "tags": [
-        "140 bpm",
-        "E",
-        "song",
-        "once",
-        "ritardando"
-      ],
+      "tags": ["140 bpm", "E", "song", "once", "ritardando"],
       "file": "mockery/the-big-finish.tartlet",
       "savedAt": "2026-11-12T12:00:00.000Z"
     }

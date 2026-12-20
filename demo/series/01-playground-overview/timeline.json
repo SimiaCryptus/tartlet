@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Playground Overview",
         "subtitle": "Deterministic Strudel-style music in a sandboxed workspace with live editing and graceful diagnostics.",
-        "commands": [
-          "Live Editor",
-          "Exact Time",
-          "Safe Diagnostics"
-        ],
+        "commands": ["Live Editor", "Exact Time", "Safe Diagnostics"],
         "theme": "system"
       },
       "id": 1,

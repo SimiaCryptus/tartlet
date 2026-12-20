@@ -65,11 +65,7 @@
         "badge": "Episode 5",
         "title": "Expressive Theremin",
         "subtitle": "Continuous 2D voice modulation, pitch quantization, vocal timbres, and Tartlet accompaniment.",
-        "commands": [
-          "updateVoice()",
-          "Scale Snap",
-          "Hold + Jam"
-        ],
+        "commands": ["updateVoice()", "Scale Snap", "Hold + Jam"],
         "theme": "system"
       },
       "id": 1,

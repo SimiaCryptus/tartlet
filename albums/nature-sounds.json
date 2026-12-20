@@ -7,13 +7,7 @@
   "author": "Claude, for Tartlet",
   "license": "Apache-2.0",
   "category": "Nature",
-  "tags": [
-    "nature",
-    "ambience",
-    "field recording",
-    "spatial",
-    "relax"
-  ],
+  "tags": ["nature", "ambience", "field recording", "spatial", "relax"],
   "exportedAt": "2026-11-13T12:00:00.000Z",
   "sketches": [
     {
@@ -21,12 +15,7 @@
       "name": "Spring Rain",
       "description": "Soft rain on new leaves, drops falling from the branches at random points around you, a blackbird singing through the shower and thunder far away.",
       "category": "Rain",
-      "tags": [
-        "rain",
-        "drips",
-        "birdsong",
-        "spatial"
-      ],
+      "tags": ["rain", "drips", "birdsong", "spatial"],
       "file": "nature-sounds/spring-rain.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -35,14 +24,7 @@
       "name": "Thunderstorm",
       "description": "A storm that passes in about a minute and a half: it builds on your left, breaks right over your head and rolls away behind you, then stops. The rain swells and fades, the gusts are wide and the gutter overflows while it is heavy.",
       "category": "Rain",
-      "tags": [
-        "storm",
-        "thunder",
-        "azimuth",
-        "elevation",
-        "song",
-        "sections"
-      ],
+      "tags": ["storm", "thunder", "azimuth", "elevation", "song", "sections"],
       "file": "nature-sounds/thunderstorm.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -51,11 +33,7 @@
       "name": "Mountain Stream",
       "description": "A clear stream runs past you from left to right, pebbles knock in the current, a dipper calls from a rock and a waterfall roars somewhere behind the trees.",
       "category": "Water",
-      "tags": [
-        "stream",
-        "waterfall",
-        "posglide"
-      ],
+      "tags": ["stream", "waterfall", "posglide"],
       "file": "nature-sounds/mountain-stream.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -64,12 +42,7 @@
       "name": "Ocean Shore",
       "description": "Waves on a shingle beach: the surf rolls in, the stones rattle as each wave draws back, sea spray hisses in both ears and gulls wheel slowly overhead.",
       "category": "Water",
-      "tags": [
-        "surf",
-        "gulls",
-        "icorr",
-        "elevation"
-      ],
+      "tags": ["surf", "gulls", "icorr", "elevation"],
       "file": "nature-sounds/ocean-shore.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -78,12 +51,7 @@
       "name": "Summer Night",
       "description": "A warm night in the open: crickets in the grass on both sides, close chirps scattered around you, frogs at a pond behind you and an owl calling far off to the left.",
       "category": "Night",
-      "tags": [
-        "crickets",
-        "frogs",
-        "owl",
-        "spatial"
-      ],
+      "tags": ["crickets", "frogs", "owl", "spatial"],
       "file": "nature-sounds/summer-night.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -92,11 +60,7 @@
       "name": "Campfire",
       "description": "A fire crackling right in front of you, logs settling now and then, crickets in the dark and a light wind moving through the trees around the clearing.",
       "category": "Night",
-      "tags": [
-        "fire",
-        "crickets",
-        "creak"
-      ],
+      "tags": ["fire", "crickets", "creak"],
       "file": "nature-sounds/campfire.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -105,14 +69,7 @@
       "name": "Dawn Chorus",
       "description": "A woodland from the last of the dark to full morning, in about a minute and three quarters: a stream far off, then a robin at first light, then birds singing from all around you, each in its own place, a lark crossing high overhead and a dove cooing behind you as the morning settles.",
       "category": "Birdsong",
-      "tags": [
-        "birds",
-        "azimuth",
-        "posglide",
-        "morning",
-        "song",
-        "sections"
-      ],
+      "tags": ["birds", "azimuth", "posglide", "morning", "song", "sections"],
       "file": "nature-sounds/dawn-chorus.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -121,12 +78,7 @@
       "name": "Windswept Ridge",
       "description": "High on a bare ridge: a strong wind, gusts whose brightness wanders from ear to ear, a lone pine creaking, grass hissing at your feet and a raven calling far below.",
       "category": "Wind",
-      "tags": [
-        "wind",
-        "lcutoff",
-        "rcutoff",
-        "creak"
-      ],
+      "tags": ["wind", "lcutoff", "rcutoff", "creak"],
       "file": "nature-sounds/windswept-ridge.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -135,12 +87,7 @@
       "name": "Rain Under the Canopy",
       "description": "Sheltering under thick trees: the rain is muffled by the leaves above, heavy drops fall through at random, a stream swells nearby and a bird sings from somewhere in the wet.",
       "category": "Rain",
-      "tags": [
-        "rain",
-        "occlude",
-        "elevation",
-        "forest"
-      ],
+      "tags": ["rain", "occlude", "elevation", "forest"],
       "file": "nature-sounds/rain-under-the-canopy.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -149,12 +96,7 @@
       "name": "Sea Cave",
       "description": "Inside a sea cave: the waves boom through the rock, water drips from the roof at points around you, a trickle runs down the wall and the whole space rings like a church.",
       "category": "Water",
-      "tags": [
-        "surf",
-        "drips",
-        "occlude",
-        "space"
-      ],
+      "tags": ["surf", "drips", "occlude", "space"],
       "file": "nature-sounds/sea-cave.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -163,12 +105,7 @@
       "name": "Summer Meadow",
       "description": "Noon in a hay meadow: grasshoppers all around, bees circling your head, warm wind in the long grass, a skylark high above and a brook at the bottom of the field.",
       "category": "Meadow",
-      "tags": [
-        "insects",
-        "bees",
-        "skylark",
-        "azimuth"
-      ],
+      "tags": ["insects", "bees", "skylark", "azimuth"],
       "file": "nature-sounds/summer-meadow.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     },
@@ -177,12 +114,7 @@
       "name": "Frozen Lake",
       "description": "A still winter afternoon on the ice: a cold wind, snow hissing across the surface, your footsteps crunching, and the ice booming and cracking far out across the lake.",
       "category": "Winter",
-      "tags": [
-        "wind",
-        "ice",
-        "snow",
-        "distance"
-      ],
+      "tags": ["wind", "ice", "snow", "distance"],
       "file": "nature-sounds/frozen-lake.tartlet",
       "savedAt": "2026-11-13T12:00:00.000Z"
     }
