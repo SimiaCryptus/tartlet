@@ -333,8 +333,21 @@ export function renderDocHtml(doc: DocSpec, md: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(doc.title)}</title>
   <meta name="description" content="${escHtml(doc.description)}" />
+  <link rel="canonical" href="https://tartlet.cognotik.com/${doc.slug}.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tartlet" />
+  <meta property="og:title" content="${escHtml(doc.title)}" />
+  <meta property="og:description" content="${escHtml(doc.description)}" />
+  <meta property="og:url" content="https://tartlet.cognotik.com/${doc.slug}.html" />
+  <meta property="og:image" content="https://tools.cognotik.com/companion/tartlet/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escHtml(doc.title)}" />
+  <meta name="twitter:description" content="${escHtml(doc.description)}" />
+  <meta name="twitter:image" content="https://tools.cognotik.com/companion/tartlet/og-image.png" />
   <meta name="color-scheme" content="light dark" />
-  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="alternate" type="text/markdown" href="./${doc.slug}.md" />
   <style>
     :root {
