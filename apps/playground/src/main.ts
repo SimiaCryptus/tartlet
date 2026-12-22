@@ -343,7 +343,7 @@ el('reset-btn').addEventListener('click', () => {
     flash('No album sketch to restore');
     return;
   }
-  loadSketch(current);
+  void loadSketch(current);
   flash(`Restored "${current.name}"`);
 });
 
@@ -390,7 +390,7 @@ function loadFromHash(): boolean {
   if (sketchId !== undefined) {
     const s = catalog.byId(sketchId);
     if (s) {
-      loadSketch(s);
+      void loadSketch(s);
       return true;
     }
     flash('That sketch link is not known');
@@ -402,7 +402,7 @@ function loadFromHash(): boolean {
     const source = decode(src);
     const known = catalog.bySource(source);
     if (known) {
-      loadSketch(known);
+      void loadSketch(known);
       return true;
     }
     editor.value = source;
@@ -563,7 +563,7 @@ function skip(dir: 1 | -1): void {
   const j = i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length;
   const next = list[j];
   if (!next) return;
-  loadSketch(next);
+  void loadSketch(next);
   if (!player.playing) void player.play();
 }
 const background = initBackgroundAudio(el('bg-audio') as HTMLInputElement, {
