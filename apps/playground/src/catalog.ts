@@ -1,7 +1,7 @@
 // Bundled album catalog: discovers albums through albums/manifest.json and shows them in the
 // Albums window with album, category, search and tag filters. Extra albums can be mounted from
 // any URL (the playground passes the ?album= parameters), which makes them shareable as links.
-import { resolveAlbum, slugify, type ParsedAlbum } from './album-schema';
+import { parseAlbumMetadata, slugify, type ParsedAlbum } from './album-schema';
 import { hasRating, starText, type Rating } from './ratings';
 
 export interface CatalogSketch {
@@ -11,8 +11,9 @@ export interface CatalogSketch {
   readonly category: string;
   readonly tags: readonly string[];
   readonly author: string;
-  readonly source: string;
+  source: string;
   readonly file?: string;
+  readonly fileUrl?: string;
   readonly seed?: string;
   /** Rating and comment stored in the album file (the user's own ratings take precedence). */
   readonly rating?: number;
@@ -22,17 +23,19 @@ export interface CatalogSketch {
 
 export interface CatalogAlbum {
   readonly id: string;
-  readonly name: string;
-  readonly description: string;
-  readonly author: string;
-  readonly license: string;
-  readonly category: string;
-  readonly tags: readonly string[];
+  name: string;
+  description: string;
+  author: string;
+  license: string;
+  category: string;
+  tags: readonly string[];
   readonly sketches: CatalogSketch[];
   /** Absolute URL of the album file; mounting this URL elsewhere shares the album. */
   readonly url: string;
   /** True when the album was mounted from a link rather than listed in the manifest. */
   readonly mounted: boolean;
+  /** True once the album's JSON metadata has been fetched. */
+  loaded: boolean;
 }
 
 export interface Catalog {
@@ -40,18 +43,81 @@ export interface Catalog {
   readonly sketches: readonly CatalogSketch[];
   byId(id: string): CatalogSketch | undefined;
   bySource(source: string): CatalogSketch | undefined;
+  ensureAlbum(id: string): Promise<boolean>;
+  ensureAllAlbums(): Promise<boolean>;
+  registerSource(sketch: CatalogSketch): void;
 }
 
-function makeCatalog(albums: CatalogAlbum[]): Catalog {
-  const sketches = albums.flatMap((a) => a.sketches);
-  const ids = new Map(sketches.map((s) => [s.id, s]));
+const inflightSketches = new WeakMap<CatalogSketch, Promise<string>>();
+
+/** Lazily fetches a sketch's external `.tartlet` source file once and caches it on `sketch.source`. */
+export async function ensureSketchSource(sketch: CatalogSketch): Promise<string> {
+  if (sketch.source) return sketch.source;
+  if (!sketch.fileUrl) return '';
+  let pending = inflightSketches.get(sketch);
+  if (!pending) {
+    pending = fetchText(sketch.fileUrl)
+      .then((text) => {
+        sketch.source = text;
+        return text;
+      })
+      .finally(() => {
+        inflightSketches.delete(sketch);
+      });
+    inflightSketches.set(sketch, pending);
+  }
+  return pending;
+}
+
+function makeCatalog(albums: CatalogAlbum[], loadAlbumJson?: (album: CatalogAlbum) => Promise<boolean>): Catalog {
+  const ids = new Map<string, CatalogSketch>();
   const sources = new Map<string, CatalogSketch>();
-  for (const s of sketches) if (!sources.has(s.source)) sources.set(s.source, s);
+  const sketches: CatalogSketch[] = [];
+  const indexSketch = (s: CatalogSketch): void => {
+    if (!ids.has(s.id)) {
+      ids.set(s.id, s);
+      sketches.push(s);
+    }
+    if (s.source && !sources.has(s.source)) sources.set(s.source, s);
+  };
+  for (const a of albums) for (const s of a.sketches) indexSketch(s);
+
+  const albumLoads = new Map<string, Promise<boolean>>();
+  const ensureAlbum = async (id: string): Promise<boolean> => {
+    const album = albums.find((a) => a.id === id);
+    if (!album || album.loaded || !loadAlbumJson) return false;
+    let p = albumLoads.get(id);
+    if (!p) {
+      p = loadAlbumJson(album)
+        .then((ok) => {
+          if (ok) {
+            for (const s of album.sketches) indexSketch(s);
+          }
+          return ok;
+        })
+        .finally(() => {
+          albumLoads.delete(id);
+        });
+      albumLoads.set(id, p);
+    }
+    return p;
+  };
+
   return {
     albums,
     sketches,
     byId: (id) => ids.get(id),
-    bySource: (source) => sources.get(source),
+    bySource: (source) => (source ? sources.get(source) : undefined),
+    ensureAlbum,
+    async ensureAllAlbums(): Promise<boolean> {
+      const pending = albums.filter((a) => !a.loaded);
+      if (pending.length === 0) return false;
+      const results = await Promise.all(pending.map((a) => ensureAlbum(a.id)));
+      return results.some(Boolean);
+    },
+    registerSource(sketch: CatalogSketch) {
+      if (sketch.source && !sources.has(sketch.source)) sources.set(sketch.source, sketch);
+    },
   };
 }
 
@@ -135,6 +201,45 @@ function unique(base: string, used: Set<string>): string {
   return id;
 }
 
+function titleFromId(id: string): string {
+  return id
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+function populateAlbum(album: CatalogAlbum, parsed: ParsedAlbum, sketchIds: Set<string>): void {
+  const m = parsed.meta;
+  if (parsed.name) album.name = parsed.name;
+  album.description = m.description ?? '';
+  album.author = m.author ?? '';
+  album.license = m.license ?? '';
+  album.category = m.category ?? '';
+  album.tags = m.tags ?? [];
+  album.sketches.length = 0;
+  for (const s of parsed.sketches) {
+    const base = s.id ?? `${album.id}-${slugify(s.name) || 'sketch'}`;
+    const fileUrl = s.file ? new URL(s.file, album.url).href : undefined;
+    album.sketches.push({
+      id: unique(base, sketchIds),
+      name: s.name,
+      description: s.description ?? '',
+      category: s.category ?? album.category,
+      tags: s.tags ?? [],
+      author: s.author ?? album.author,
+      source: s.source,
+      ...(s.file ? { file: s.file } : {}),
+      ...(fileUrl ? { fileUrl } : {}),
+      ...(s.seed ? { seed: s.seed } : {}),
+      ...(s.rating ? { rating: s.rating } : {}),
+      ...(s.comment ? { comment: s.comment } : {}),
+      album,
+    });
+  }
+  album.loaded = true;
+}
+
 function buildAlbum(
   src: AlbumSource,
   parsed: ParsedAlbum,
@@ -150,39 +255,45 @@ function buildAlbum(
   const album: CatalogAlbum = {
     id,
     name: parsed.name || fallback || id,
-    description: m.description ?? '',
-    author: m.author ?? '',
-    license: m.license ?? '',
-    category: m.category ?? '',
-    tags: m.tags ?? [],
+    description: '',
+    author: '',
+    license: '',
+    category: '',
+    tags: [],
     sketches: [],
     url: src.url,
     mounted: src.mounted,
+    loaded: false,
   };
-  for (const s of parsed.sketches) {
-    const base = s.id ?? `${id}-${slugify(s.name) || 'sketch'}`;
-    album.sketches.push({
-      id: unique(base, sketchIds),
-      name: s.name,
-      description: s.description ?? '',
-      category: s.category ?? album.category,
-      tags: s.tags ?? [],
-      author: s.author ?? album.author,
-      source: s.source,
-      ...(s.file ? { file: s.file } : {}),
-      ...(s.seed ? { seed: s.seed } : {}),
-      ...(s.rating ? { rating: s.rating } : {}),
-      ...(s.comment ? { comment: s.comment } : {}),
-      album,
-    });
-  }
+  populateAlbum(album, parsed, sketchIds);
   return album;
 }
 
+function buildStubAlbum(src: AlbumSource, albumIds: Set<string>): CatalogAlbum {
+  const fallback = src.file
+    .replace(/[?#].*$/, '')
+    .replace(/^.*\//, '')
+    .replace(/\.json$/i, '');
+  const id = unique(slugify(src.id ?? fallback) || 'album', albumIds);
+  return {
+    id,
+    name: titleFromId(src.id ?? fallback) || id,
+    description: '',
+    author: '',
+    license: '',
+    category: '',
+    tags: [],
+    sketches: [],
+    url: src.url,
+    mounted: src.mounted,
+    loaded: false,
+  };
+}
+
 /**
- * Loads every album listed in the manifest, then the extra album URLs (already absolute).
- * When no album from the manifest loads, `fallback` (the built-in examples) is used instead.
- * Never throws; failures are reported in `errors`.
+ * Discovers albums through the manifest without eagerly downloading all album JSONs or `.tartlet` files.
+ * Only the initial/active album (plus any explicitly mounted `?album=` URLs) is fetched on boot;
+ * remaining albums and `.tartlet` track files are lazy-loaded on selection.
  */
 export async function loadCatalog(
   manifestUrl: string,
@@ -201,31 +312,44 @@ export async function loadCatalog(
   for (const url of mounted) {
     if (!sources.some((s) => s.url === url)) sources.push({ file: url, url, mounted: true });
   }
-  const loaded = await Promise.all(
-    sources.map(async (src) => {
-      try {
-        return {
-          src,
-          parsed: await resolveAlbum(await fetchJson(src.url), (file) => fetchText(new URL(file, src.url).href)),
-        };
-      } catch (e) {
-        errors.push(`Could not load ${src.mounted ? src.url : src.file}: ${message(e)}.`);
-        return null;
-      }
-    }),
-  );
+
   const albumIds = new Set<string>();
   const sketchIds = new Set<string>();
-  const albums: CatalogAlbum[] = [];
-  const listedLoaded = loaded.some((item) => item !== null && !item.src.mounted);
+  const albums: CatalogAlbum[] = sources.map((src) => buildStubAlbum(src, albumIds));
+
+  let prefAlbum = '';
+  try {
+    prefAlbum = localStorage.getItem(ALBUM_PREF_KEY) ?? '';
+  } catch {
+    prefAlbum = '';
+  }
+
+  const loadAlbumJson = async (album: CatalogAlbum): Promise<boolean> => {
+    try {
+      const parsed = parseAlbumMetadata(await fetchJson(album.url));
+      populateAlbum(album, parsed, sketchIds);
+      return true;
+    } catch (e) {
+      errors.push(`Could not load ${album.mounted ? album.url : album.id}: ${message(e)}.`);
+      album.loaded = true;
+      return false;
+    }
+  };
+
+  // Eagerly fetch only the initial album (saved preference or first manifest album) + mounted albums
+  const initialTargets = new Set<CatalogAlbum>();
+  for (const a of albums) if (a.mounted) initialTargets.add(a);
+  const preferred = prefAlbum ? albums.find((a) => a.id === prefAlbum) : undefined;
+  if (preferred) initialTargets.add(preferred);
+  else if (albums[0]) initialTargets.add(albums[0]);
+
+  const initialResults = await Promise.all([...initialTargets].map((a) => loadAlbumJson(a)));
+  const listedLoaded = initialResults.some(Boolean);
   if (fallback && !listedLoaded) {
     const src: AlbumSource = { id: 'examples', file: 'examples', url: `${manifestUrl}#builtin`, mounted: false };
-    albums.push(buildAlbum(src, fallback, albumIds, sketchIds));
+    albums.unshift(buildAlbum(src, fallback, albumIds, sketchIds));
   }
-  for (const item of loaded) {
-    if (item) albums.push(buildAlbum(item.src, item.parsed, albumIds, sketchIds));
-  }
-  return { catalog: makeCatalog(albums), errors };
+  return { catalog: makeCatalog(albums, loadAlbumJson), errors };
 }
 
 // ---- UI
@@ -494,9 +618,42 @@ export function initCatalog(root: HTMLElement, onPick: (s: CatalogSketch) => voi
     statusEl.classList.toggle('error', problems.length > 0);
   }
 
+  function updateAlbumOptions(): void {
+    const currentVal = albumSel.value;
+    albumSel.replaceChildren(
+      new Option('All albums', ''),
+      ...catalog.albums.map((a) => {
+        const suffix = a.loaded ? ` (${String(a.sketches.length)})` : '';
+        return new Option(`${a.name}${a.mounted ? ' · linked' : ''}${suffix}`, a.id);
+      }),
+    );
+    albumSel.value = catalog.albums.some((a) => a.id === currentVal) ? currentVal : '';
+    albumSel.disabled = catalog.albums.length === 0;
+  }
+
   function selectAlbum(id: string): void {
-    albumSel.value = catalog.albums.some((a) => a.id === id) ? id : '';
+    const nextId = catalog.albums.some((a) => a.id === id) ? id : '';
+    albumSel.value = nextId;
     savePref(albumSel.value);
+    const target = nextId ? catalog.albums.find((a) => a.id === nextId) : undefined;
+    if (target && !target.loaded) {
+      statusEl.textContent = `Loading "${target.name}"…`;
+      void catalog.ensureAlbum(target.id).then((changed) => {
+        if (changed) updateAlbumOptions();
+        fillCategories();
+        render();
+      });
+      return;
+    }
+    if (!nextId && catalog.albums.some((a) => !a.loaded)) {
+      statusEl.textContent = 'Loading albums…';
+      void catalog.ensureAllAlbums().then((changed) => {
+        if (changed) updateAlbumOptions();
+        fillCategories();
+        render();
+      });
+      return;
+    }
     fillCategories();
     render();
   }
@@ -505,7 +662,16 @@ export function initCatalog(root: HTMLElement, onPick: (s: CatalogSketch) => voi
     selectAlbum(albumSel.value);
   });
   categorySel.addEventListener('change', render);
-  searchInput.addEventListener('input', render);
+  searchInput.addEventListener('input', () => {
+    if (!albumSel.value && searchInput.value.trim() && catalog.albums.some((a) => !a.loaded)) {
+      void catalog.ensureAllAlbums().then((changed) => {
+        if (changed) updateAlbumOptions();
+        fillCategories();
+        render();
+      });
+    }
+    render();
+  });
   searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && searchInput.value) {
       e.preventDefault();
@@ -531,12 +697,13 @@ export function initCatalog(root: HTMLElement, onPick: (s: CatalogSketch) => voi
     setCatalog(c, errors = []) {
       catalog = c;
       problems = errors;
-      const keep = albumSel.value || loadPref();
+      const keep = albumSel.value || loadPref() || c.albums.find((a) => a.loaded)?.id || '';
       albumSel.replaceChildren(
         new Option('All albums', ''),
-        ...c.albums.map(
-          (a) => new Option(`${a.name}${a.mounted ? ' · linked' : ''} (${String(a.sketches.length)})`, a.id),
-        ),
+        ...c.albums.map((a) => {
+          const suffix = a.loaded ? ` (${String(a.sketches.length)})` : '';
+          return new Option(`${a.name}${a.mounted ? ' · linked' : ''}${suffix}`, a.id);
+        }),
       );
       albumSel.value = c.albums.some((a) => a.id === keep) ? keep : '';
       albumSel.disabled = c.albums.length === 0;

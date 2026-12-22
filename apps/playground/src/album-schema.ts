@@ -216,6 +216,20 @@ export function parseAlbum(data: unknown): ParsedAlbum {
 }
 
 /**
+ * Reads an album's metadata and sketch entries without fetching external `.tartlet` files.
+ * External sketches carry `file` and `source: ''` until loaded on demand.
+ */
+export function parseAlbumMetadata(data: unknown): ParsedAlbum {
+  const { name, meta, items } = extractAlbumRaw(data);
+  const sketches: SketchData[] = items
+    .map((v) => parseSketchEntry(v))
+    .filter((s): s is RawSketchEntry => s !== null)
+    .map((entry) => ({ ...entry, source: entry.source ?? '' }));
+  if (sketches.length === 0) throw new Error('No sketches were found in that file.');
+  return { name, meta, sketches };
+}
+
+/**
  * Reads an album file and resolves any sketches that reference external `.tartlet` files via `file`.
  * Sketches with inline `source` are kept as-is; sketches with only `file` are loaded via `loadFile`.
  */

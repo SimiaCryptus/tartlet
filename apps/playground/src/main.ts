@@ -33,6 +33,7 @@ import { PRESETS } from './presets';
 import { createRatingStore, initRatingPanel, sourceKey } from './ratings';
 import {
   EMPTY_CATALOG,
+  ensureSketchSource,
   initCatalog,
   loadCatalog,
   resolveAlbumUrl,
@@ -155,15 +156,28 @@ function scheduleApply(): void {
   timer = setTimeout(apply, 300);
 }
 
-function loadSketch(s: CatalogSketch): void {
+let sketchLoadSeq = 0;
+async function loadSketch(s: CatalogSketch): Promise<void> {
+  const seq = ++sketchLoadSeq;
   drive?.detach();
   current = s;
   origin = s;
   fileStem = s.id;
-  editor.value = s.source;
   presetTitle.textContent = s.name;
   browser.markActive(s.id);
   library.forget();
+  let src = s.source;
+  if (!src && s.fileUrl) {
+    try {
+      src = await ensureSketchSource(s);
+      catalog.registerSource(s);
+    } catch {
+      flash(`Could not load "${s.name}"`);
+      return;
+    }
+    if (seq !== sketchLoadSeq) return;
+  }
+  editor.value = src;
   if (s.seed !== undefined) {
     seedInput.value = s.seed;
     applySeed();
@@ -177,7 +191,7 @@ function loadSketch(s: CatalogSketch): void {
 const browser = initCatalog(
   el('panel-presets'),
   (s) => {
-    loadSketch(s);
+    void loadSketch(s);
     // On phones the album list fills the screen; jump to the player so the sketch can be heard.
     if (panels.isMobile()) panels.show('player');
   },
@@ -185,8 +199,8 @@ const browser = initCatalog(
     mount: mountAlbum,
     unmount: (a) => void unmountAlbum(a),
     shareAlbum,
-    downloadAlbum,
-    ratingOf: (source) => ratings.get(source),
+    downloadAlbum: (a) => void downloadAlbum(a),
+    ratingOf: (source) => (source ? ratings.get(source) : undefined),
   },
 );
 
@@ -861,7 +875,9 @@ function shareAlbum(album: CatalogAlbum): void {
   );
 }
 /** Saves an album (built in or mounted) as a JSON file with the user's ratings and comments. */
-function downloadAlbum(album: CatalogAlbum): void {
+async function downloadAlbum(album: CatalogAlbum): Promise<void> {
+  if (!album.loaded) await catalog.ensureAlbum(album.id);
+  await Promise.all(album.sketches.map((s) => ensureSketchSource(s)));
   const now = new Date().toISOString();
   let rated = 0;
   const sketches: SketchData[] = album.sketches.map((s) => {
@@ -1084,7 +1100,7 @@ async function start(): Promise<void> {
   if (linked) browser.selectAlbum(linked.id);
   if (!loadFromHash()) {
     const first = linked?.sketches[0] ?? catalog.byId('groove') ?? catalog.sketches[0];
-    if (first) loadSketch(first);
+    if (first) await loadSketch(first);
     else {
       presetTitle.textContent = 'Untitled';
       updateCounts();
