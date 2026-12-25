@@ -1,0 +1,30 @@
+# Tartlet — Agent Guide
+
+> A deterministic, sandbox-safe music runtime for documents and browser games. Author Strudel-family mini-notation compositions, validate and render them headlessly with the zero-dependency Node.js CLI, and embed `<tartlet-player>` or procedural Web Audio SFX.
+
+## Agent Onboarding
+
+- [Onboarding Reference (Markdown)](https://tartlet.cognotik.com/onboarding.md): Fetch the standalone zero-dependency CLI, author `.tartlet` compositions, validate with `check` and `sanity`, render WAV/MP3, and embed `<tartlet-player>`.
+- [Onboarding Reference (HTML)](https://tartlet.cognotik.com/onboarding.html): Rendered HTML version of the onboarding guide.
+
+## Agent Entry Points
+
+- [Standalone Tartlet CLI](https://tartlet.cognotik.com/tartlet.mjs): Single-file, zero-dependency Node.js 22+ CLI (`curl -fsSL https://tartlet.cognotik.com/tartlet.mjs -o tartlet.mjs`) for parsing, `check`, `sanity`, and audio rendering.
+- [Standalone Browser Runtime](https://tartlet.cognotik.com/tartlet-player.mjs): Zero-dependency `<tartlet-player>` web component and Web Audio core.
+- [Tartlet Playground](https://tartlet.cognotik.com/): Interactive browser studio for writing, visualizing, and playing `.tartlet` compositions.
+
+## Documentation
+
+- [CLI Reference](https://tartlet.cognotik.com/cli.md): Command-line checking, sanity verification, and WAV/MP3 rendering ([HTML](https://tartlet.cognotik.com/cli.html)).
+- [Language Reference](https://tartlet.cognotik.com/language.md): Closed expression language and Strudel-style mini-notation syntax ([HTML](https://tartlet.cognotik.com/language.html)).
+- [Format Specification](https://tartlet.cognotik.com/format.md): `.tartlet` file and document block format specification.
+- [Audio Model](https://tartlet.cognotik.com/model.md): Synthesis graph, voices, timing, and deterministic scheduling model.
+- [Embedding Guide](https://tartlet.cognotik.com/embedding.md): Embedding `<tartlet-player>` and procedural SFX ([HTML](https://tartlet.cognotik.com/embedding.html)).
+- [Diagnostics & Recovery](https://tartlet.cognotik.com/diagnostics.md): Static validation and diagnostic rules ([HTML](https://tartlet.cognotik.com/diagnostics.html)).
+- [Samples & Banks](https://tartlet.cognotik.com/samples.md): Built-in synth instruments and sample reference ([HTML](https://tartlet.cognotik.com/samples.html)).
+
+## Related
+
+- [llms.txt](https://tartlet.cognotik.com/llms.txt): Site discovery index for LLMs.
+- [Tool Overview](https://tools.cognotik.com/tartlet/): Standalone overview, demos, and showcase video on Cognotik Tools.
+- [Source Repository](https://github.com/SimiaCryptus/tartlet): Open-source repository for Tartlet.
