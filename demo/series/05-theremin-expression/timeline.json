@@ -3,8 +3,8 @@
   "slug": "05-theremin-expression",
   "title": "Episode 5 — Continuous-Pitch Theremin & Accompaniment",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:13:40.912Z",
-  "clockOriginEpochMs": 1797617565228,
+  "generatedAt": "2026-12-25T04:21:51.543Z",
+  "clockOriginEpochMs": 1798172454149,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 50160,
-    "rawVideoDurationMs": 49640
+    "durationMs": 51600,
+    "rawVideoDurationMs": 51080
   },
   "segments": {
     "introSplash": {
       "startMs": 10,
-      "endMs": 2492,
-      "durationMs": 2482,
+      "endMs": 2467,
+      "durationMs": 2457,
       "label": "Expressive Theremin"
     },
     "gameplay": {
-      "startMs": 2492,
-      "endMs": 45802,
-      "durationMs": 43310,
+      "startMs": 2467,
+      "endMs": 47288,
+      "durationMs": 44821,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 45802,
-      "endMs": 49660,
-      "durationMs": 3858,
+      "startMs": 47288,
+      "endMs": 51142,
+      "durationMs": 3854,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 5: Continuous-pitch theremin, scale snap, and accompaniment",
         "status": "passed",
         "startMs": 0,
-        "endMs": 49662,
-        "durationMs": 49724
+        "endMs": 51143,
+        "durationMs": 51214
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Expressive Theremin",
       "startMs": 10,
-      "endMs": 2492,
+      "endMs": 2467,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -65,17 +65,21 @@
         "badge": "Episode 5",
         "title": "Expressive Theremin",
         "subtitle": "Continuous 2D voice modulation, pitch quantization, vocal timbres, and Tartlet accompaniment.",
-        "commands": ["updateVoice()", "Scale Snap", "Hold + Jam"],
+        "commands": [
+          "updateVoice()",
+          "Scale Snap",
+          "Hold + Jam"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2482
+      "durationMs": 2457
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2660,
-      "endMs": 11700,
+      "startMs": 2577,
+      "endMs": 11617,
       "durationMs": 9040,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "theremin-initial",
-      "startMs": 12165,
-      "endMs": 12562,
+      "startMs": 12083,
+      "endMs": 12883,
       "data": {
         "slug": "theremin-initial",
         "narrative": "Continuous-pitch Theremin stage ready for 2D pointer or touch input.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 397
+      "durationMs": 800
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12582,
-      "endMs": 20982,
+      "startMs": 12904,
+      "endMs": 21304,
       "durationMs": 8400,
       "data": {
         "cueIndex": 2,
@@ -116,8 +120,8 @@
     {
       "kind": "screenshot",
       "label": "theremin-active-glide",
-      "startMs": 21443,
-      "endMs": 21931,
+      "startMs": 21763,
+      "endMs": 22625,
       "data": {
         "slug": "theremin-active-glide",
         "narrative": "Active 2D glide sweeping frequency, note name, volume, and tone meters live.",
@@ -125,13 +129,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 488
+      "durationMs": 862
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21935,
-      "endMs": 29455,
+      "startMs": 22632,
+      "endMs": 30152,
       "durationMs": 7520,
       "data": {
         "cueIndex": 3,
@@ -144,8 +148,8 @@
     {
       "kind": "click",
       "label": "snap-btn",
-      "startMs": 22880,
-      "endMs": 23338,
+      "startMs": 23615,
+      "endMs": 24081,
       "point": {
         "x": 582,
         "y": 955,
@@ -170,16 +174,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21935
+        "glideStartMs": 22632
       },
       "id": 7,
-      "durationMs": 458
+      "durationMs": 466
     },
     {
       "kind": "click",
       "label": "settings-btn",
-      "startMs": 24277,
-      "endMs": 24778,
+      "startMs": 25023,
+      "endMs": 25547,
       "point": {
         "x": 858,
         "y": 955,
@@ -204,16 +208,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23352
+        "glideStartMs": 24092
       },
       "id": 8,
-      "durationMs": 501
+      "durationMs": 524
     },
     {
       "kind": "select",
       "label": "timbre",
-      "startMs": 24785,
-      "endMs": 26478,
+      "startMs": 25553,
+      "endMs": 27256,
       "point": {
         "x": 1224,
         "y": 172.6,
@@ -239,13 +243,13 @@
         "value": "aah"
       },
       "id": 9,
-      "durationMs": 1693
+      "durationMs": 1703
     },
     {
       "kind": "screenshot",
       "label": "theremin-sound-lab",
-      "startMs": 29917,
-      "endMs": 30289,
+      "startMs": 30615,
+      "endMs": 31353,
       "data": {
         "slug": "theremin-sound-lab",
         "narrative": "Sound Lab drawer open with scale snap active and Voice — Aah timbre selected.",
@@ -253,13 +257,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 372
+      "durationMs": 738
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30290,
-      "endMs": 37890,
+      "startMs": 31353,
+      "endMs": 38953,
       "durationMs": 7600,
       "data": {
         "cueIndex": 4,
@@ -272,8 +276,8 @@
     {
       "kind": "click",
       "label": "sheet-close",
-      "startMs": 31499,
-      "endMs": 32009,
+      "startMs": 32512,
+      "endMs": 32990,
       "point": {
         "x": 1389,
         "y": 43,
@@ -298,16 +302,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30290
+        "glideStartMs": 31353
       },
       "id": 12,
-      "durationMs": 510
+      "durationMs": 478
     },
     {
       "kind": "click",
       "label": "hold-btn",
-      "startMs": 32875,
-      "endMs": 33332,
+      "startMs": 33889,
+      "endMs": 34327,
       "point": {
         "x": 444,
         "y": 955,
@@ -332,16 +336,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32021
+        "glideStartMs": 32997
       },
       "id": 13,
-      "durationMs": 457
+      "durationMs": 438
     },
     {
       "kind": "click",
       "label": "jam-btn",
-      "startMs": 34326,
-      "endMs": 34835,
+      "startMs": 35274,
+      "endMs": 35765,
       "point": {
         "x": 720,
         "y": 955,
@@ -366,16 +370,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33390
+        "glideStartMs": 34378
       },
       "id": 14,
-      "durationMs": 509
+      "durationMs": 491
     },
     {
       "kind": "screenshot",
       "label": "theremin-hold-and-jam",
-      "startMs": 38349,
-      "endMs": 38831,
+      "startMs": 39423,
+      "endMs": 40312,
       "data": {
         "slug": "theremin-hold-and-jam",
         "narrative": "Sustained vocal drone snapped to the scale with Tartlet Jam accompaniment running.",
@@ -383,13 +387,13 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 482
+      "durationMs": 889
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 38831,
-      "endMs": 45231,
+      "startMs": 40312,
+      "endMs": 46712,
       "durationMs": 6400,
       "data": {
         "cueIndex": 5,
@@ -402,8 +406,8 @@
     {
       "kind": "click",
       "label": "panic-btn",
-      "startMs": 39705,
-      "endMs": 40213,
+      "startMs": 41217,
+      "endMs": 41688,
       "point": {
         "x": 996,
         "y": 955,
@@ -428,16 +432,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38831
+        "glideStartMs": 40312
       },
       "id": 17,
-      "durationMs": 508
+      "durationMs": 471
     },
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 45802,
-      "endMs": 49660,
+      "startMs": 47288,
+      "endMs": 51142,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -465,7 +469,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3858
+      "durationMs": 3854
     }
   ]
 }

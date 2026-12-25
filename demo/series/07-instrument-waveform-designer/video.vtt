@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:04.267 --> 00:00:13.947
+00:00:03.848 --> 00:00:13.528
 Welcome to Episode 7 of Tartlet. The new Instrument panel lets you design custom source waveforms and multi-step waveform patterns right inside the playground.
 
 2
-00:00:16.103 --> 00:00:25.863
+00:00:14.953 --> 00:00:24.713
 Start from a built-in shape, drag directly on the oscilloscope to draw a cycle freehand, or sculpt individual partials on the 16-harmonic drawbar editor.
 
 3
-00:00:30.589 --> 00:00:40.989
+00:00:29.653 --> 00:00:40.053
 Add extra waveform steps and insert morphed transitions to turn static oscillators into evolving source waveform patterns, then audition them live on the built-in keyboard.
 
 4
-00:01:02.022 --> 00:01:10.582
+00:01:00.451 --> 00:01:09.011
 Give your patch a name and save it to your persistent browser library. Saved instruments stay ready across sessions with instant audition and recall.
 
 5
-00:01:21.993 --> 00:01:35.353
+00:01:20.521 --> 00:01:33.881
 Every saved custom instrument automatically appears in the Sheet Music composer under My Instruments. Assign it to any staff part, audition notes live, and play or export clean Tartlet code with zero diagnostics.
 
 6
-00:01:42.558 --> 00:01:50.238
+00:01:40.816 --> 00:01:48.496
 Design your own waveforms, sequence them as patterns, and compose with them across both Strudel code and Sheet Music in Tartlet.
 

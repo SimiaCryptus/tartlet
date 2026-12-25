@@ -1,24 +1,24 @@
 1
-00:00:03,657 --> 00:00:12,057
+00:00:03,179 --> 00:00:11,579
 Tartlet Playground ships with dozens of curated albums, a play queue, a local library, QR sharing, and thirteen color themes.
 
 2
-00:00:12,561 --> 00:00:20,081
+00:00:12,057 --> 00:00:19,577
 Use the Albums dock to search across sketches by name, mood, or tag, then click any card to load it immediately.
 
 3
-00:00:25,309 --> 00:00:30,509
+00:00:25,268 --> 00:00:30,468
 Queue listed sketches for hands-free listening and jot down personal notes in the rating panel.
 
 4
-00:00:48,737 --> 00:00:56,097
+00:00:48,889 --> 00:00:56,249
 Save your favorite sketches into My Library with custom tags so you can export or share an entire album as JSON.
 
 5
-00:01:04,571 --> 00:01:12,491
+00:01:05,079 --> 00:01:12,999
 Click Share to generate a self-contained link and QR code. The entire sketch lives in the URL with no backend required.
 
 6
-00:01:19,747 --> 00:01:26,467
+00:01:21,319 --> 00:01:28,039
 Finally, open the Theme menu to switch palettes — like Synthwave — or toggle the built-in language Cheat Sheet.
 

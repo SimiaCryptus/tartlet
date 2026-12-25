@@ -3,8 +3,8 @@
   "slug": "07-instrument-waveform-designer",
   "title": "Episode 7 — Instrument & Source Waveform Pattern Designer",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:17:32.419Z",
-  "clockOriginEpochMs": 1797617727087,
+  "generatedAt": "2026-12-25T04:25:41.833Z",
+  "clockOriginEpochMs": 1798172618230,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 115360,
-    "rawVideoDurationMs": 114840
+    "durationMs": 113480,
+    "rawVideoDurationMs": 112960
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2488,
-      "durationMs": 2478,
+      "startMs": 9,
+      "endMs": 2468,
+      "durationMs": 2459,
       "label": "Instrument & Waveform Designer"
     },
     "gameplay": {
-      "startMs": 2488,
-      "endMs": 111002,
-      "durationMs": 108514,
+      "startMs": 2468,
+      "endMs": 109150,
+      "durationMs": 106682,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 111002,
-      "endMs": 114893,
-      "durationMs": 3891,
+      "startMs": 109150,
+      "endMs": 113013,
+      "durationMs": 3863,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 7: Instrument Waveform Designer, Persistent Library & Sheet Music Bridge",
         "status": "passed",
         "startMs": 0,
-        "endMs": 114894,
-        "durationMs": 114965
+        "endMs": 113015,
+        "durationMs": 113070
       }
     ]
   },
@@ -49,33 +49,38 @@
     {
       "kind": "splash_intro",
       "label": "Instrument & Waveform Designer",
-      "startMs": 10,
-      "endMs": 2488,
+      "startMs": 9,
+      "endMs": 2468,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 7",
         "title": "Instrument & Waveform Designer",
         "subtitle": "Freehand cycle drawing, 16-harmonic drawbars, multi-step waveform patterns, and Sheet Music integration.",
-        "commands": ["Source Waveform", "16 Harmonics", "Waveform Patterns", "My Instruments"],
+        "commands": [
+          "Source Waveform",
+          "16 Harmonics",
+          "Waveform Patterns",
+          "My Instruments"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2478
+      "durationMs": 2459
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4267,
-      "endMs": 13947,
+      "startMs": 3848,
+      "endMs": 13528,
       "durationMs": 9680,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "instrument-panel-initial",
-      "startMs": 14522,
-      "endMs": 16103,
+      "startMs": 14029,
+      "endMs": 14953,
       "data": {
         "slug": "instrument-panel-initial",
         "narrative": "Tartlet Playground with the Instrument & Source Waveform Pattern Designer panel in the right dock.",
@@ -97,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 1581
+      "durationMs": 924
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16103,
-      "endMs": 25863,
+      "startMs": 14953,
+      "endMs": 24713,
       "durationMs": 9760,
       "data": {
         "cueIndex": 2,
@@ -116,8 +121,8 @@
     {
       "kind": "click",
       "label": "Reed",
-      "startMs": 20821,
-      "endMs": 21758,
+      "startMs": 19361,
+      "endMs": 20346,
       "point": {
         "x": 1119.1,
         "y": 581.1,
@@ -140,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16103
+        "glideStartMs": 14953
       },
       "id": 5,
-      "durationMs": 937
+      "durationMs": 985
     },
     {
       "kind": "screenshot",
       "label": "waveform-sculpted",
-      "startMs": 29194,
-      "endMs": 30589,
+      "startMs": 27955,
+      "endMs": 29652,
       "data": {
         "slug": "waveform-sculpted",
         "narrative": "Freehand source waveform drawing synced live with the 16-harmonic drawbars and generated .timbre(...) patch.",
@@ -157,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 1395
+      "durationMs": 1697
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 30589,
-      "endMs": 40989,
+      "startMs": 29653,
+      "endMs": 40053,
       "durationMs": 10400,
       "data": {
         "cueIndex": 3,
@@ -176,8 +181,8 @@
     {
       "kind": "click",
       "label": "inst-step-add",
-      "startMs": 35376,
-      "endMs": 36354,
+      "startMs": 34134,
+      "endMs": 35075,
       "point": {
         "x": 1123.8,
         "y": 319.1,
@@ -201,16 +206,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30589
+        "glideStartMs": 29653
       },
       "id": 8,
-      "durationMs": 978
+      "durationMs": 941
     },
     {
       "kind": "click",
       "label": "Glass",
-      "startMs": 41090,
-      "endMs": 42030,
+      "startMs": 39392,
+      "endMs": 40664,
       "point": {
         "x": 1168.4,
         "y": 581.1,
@@ -233,16 +238,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36354
+        "glideStartMs": 35075
       },
       "id": 9,
-      "durationMs": 940
+      "durationMs": 1272
     },
     {
       "kind": "click",
       "label": "inst-step-morph",
-      "startMs": 47189,
-      "endMs": 48118,
+      "startMs": 45426,
+      "endMs": 46393,
       "point": {
         "x": 1228,
         "y": 319.1,
@@ -266,16 +271,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42030
+        "glideStartMs": 40664
       },
       "id": 10,
-      "durationMs": 929
+      "durationMs": 967
     },
     {
       "kind": "click",
       "label": "inst-play-pattern",
-      "startMs": 52762,
-      "endMs": 53776,
+      "startMs": 50933,
+      "endMs": 51908,
       "point": {
         "x": 1382.5,
         "y": 743.2,
@@ -300,16 +305,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48170
+        "glideStartMs": 46416
       },
       "id": 11,
-      "durationMs": 1014
+      "durationMs": 975
     },
     {
       "kind": "click",
       "label": "Play C4",
-      "startMs": 59910,
-      "endMs": 60496,
+      "startMs": 57856,
+      "endMs": 58793,
       "point": {
         "x": 1112.9,
         "y": 783.2,
@@ -334,16 +339,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55035
+        "glideStartMs": 53131
       },
       "id": 12,
-      "durationMs": 586
+      "durationMs": 937
     },
     {
       "kind": "screenshot",
       "label": "waveform-pattern-steps",
-      "startMs": 61097,
-      "endMs": 62021,
+      "startMs": 59342,
+      "endMs": 60450,
       "data": {
         "slug": "waveform-pattern-steps",
         "narrative": "A 3-step morphed source waveform pattern ready for auditioning and live playback.",
@@ -351,13 +356,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 924
+      "durationMs": 1108
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 62022,
-      "endMs": 70582,
+      "startMs": 60451,
+      "endMs": 69011,
       "durationMs": 8560,
       "data": {
         "cueIndex": 4,
@@ -370,8 +375,8 @@
     {
       "kind": "click",
       "label": "inst-name",
-      "startMs": 66656,
-      "endMs": 67551,
+      "startMs": 65399,
+      "endMs": 66272,
       "point": {
         "x": 1173.5,
         "y": 250.6,
@@ -394,16 +399,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62022
+        "glideStartMs": 60451
       },
       "id": 15,
-      "durationMs": 895
+      "durationMs": 873
     },
     {
       "kind": "click",
       "label": "inst-name",
-      "startMs": 73182,
-      "endMs": 73877,
+      "startMs": 71608,
+      "endMs": 72013,
       "point": {
         "x": 1173.5,
         "y": 250.6,
@@ -426,16 +431,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 67752
+        "glideStartMs": 66392
       },
       "id": 16,
-      "durationMs": 695
+      "durationMs": 405
     },
     {
       "kind": "type",
       "label": "inst-name",
-      "startMs": 73877,
-      "endMs": 74718,
+      "startMs": 72014,
+      "endMs": 72716,
       "point": {
         "x": 1173.5,
         "y": 250.6,
@@ -460,13 +465,13 @@
         "text": "auroraLead"
       },
       "id": 17,
-      "durationMs": 841
+      "durationMs": 702
     },
     {
       "kind": "click",
       "label": "inst-save",
-      "startMs": 78588,
-      "endMs": 79824,
+      "startMs": 77229,
+      "endMs": 78191,
       "point": {
         "x": 1148.6,
         "y": 529.1,
@@ -491,16 +496,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 74718
+        "glideStartMs": 72716
       },
       "id": 18,
-      "durationMs": 1236
+      "durationMs": 962
     },
     {
       "kind": "screenshot",
       "label": "instrument-saved-library",
-      "startMs": 80645,
-      "endMs": 81993,
+      "startMs": 78884,
+      "endMs": 80521,
       "data": {
         "slug": "instrument-saved-library",
         "narrative": "Custom instrument saved to the persistent My Instruments browser library.",
@@ -508,13 +513,13 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 1348
+      "durationMs": 1637
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 81993,
-      "endMs": 95353,
+      "startMs": 80521,
+      "endMs": 93881,
       "durationMs": 13360,
       "data": {
         "cueIndex": 5,
@@ -527,8 +532,8 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 82515,
-      "endMs": 87684,
+      "startMs": 81020,
+      "endMs": 85761,
       "point": {
         "x": 503.5,
         "y": 515,
@@ -554,13 +559,13 @@
         "value": "custom:auroraLead"
       },
       "id": 21,
-      "durationMs": 5169
+      "durationMs": 4741
     },
     {
       "kind": "click",
       "label": "click",
-      "startMs": 91903,
-      "endMs": 93190,
+      "startMs": 89973,
+      "endMs": 91280,
       "point": {
         "x": 563,
         "y": 676.6,
@@ -582,16 +587,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 87684
+        "glideStartMs": 85761
       },
       "id": 22,
-      "durationMs": 1287
+      "durationMs": 1307
     },
     {
       "kind": "click",
       "label": "▶ Play Score",
-      "startMs": 98365,
-      "endMs": 99450,
+      "startMs": 96194,
+      "endMs": 97247,
       "point": {
         "x": 373,
         "y": 376.4,
@@ -615,16 +620,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 93703
+        "glideStartMs": 91757
       },
       "id": 23,
-      "durationMs": 1085
+      "durationMs": 1053
     },
     {
       "kind": "screenshot",
       "label": "sheet-music-custom-instrument",
-      "startMs": 101472,
-      "endMs": 102558,
+      "startMs": 99147,
+      "endMs": 100815,
       "data": {
         "slug": "sheet-music-custom-instrument",
         "narrative": "Saved custom instrument selected in Sheet Music Composer and playing through Tartlet with zero diagnostics.",
@@ -632,13 +637,13 @@
         "index": 5
       },
       "id": 24,
-      "durationMs": 1086
+      "durationMs": 1668
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 102558,
-      "endMs": 110238,
+      "startMs": 100816,
+      "endMs": 108496,
       "durationMs": 7680,
       "data": {
         "cueIndex": 6,
@@ -651,8 +656,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 111002,
-      "endMs": 114893,
+      "startMs": 109150,
+      "endMs": 113013,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -680,7 +685,7 @@
         }
       },
       "id": 26,
-      "durationMs": 3891
+      "durationMs": 3863
     }
   ]
 }

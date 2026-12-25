@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:04.344 --> 00:00:15.864
+00:00:03.645 --> 00:00:15.165
 Welcome to Episode 6 of Tartlet. Beyond Strudel pattern expressions, Tartlet now includes a full interactive sheet-music editor, piano roll, and ABC notation workbench.
 
 2
-00:00:17.165 --> 00:00:28.685
+00:00:16.892 --> 00:00:28.412
 The Sheet Music panel opens with a two-part D minor nocturne, complete with key and time signatures, ties across barlines, dynamics, and hairpins — all stored in exact rational time.
 
 3
-00:00:29.191 --> 00:00:39.111
+00:00:28.889 --> 00:00:38.809
 Click any note to select and audition it live, shift pitches with the arrow keys, or add new measures. Press Play Score to hear the composition rendered through Tartlet.
 
 4
-00:00:50.643 --> 00:00:58.563
+00:00:49.722 --> 00:00:57.642
 Switch to the Piano Roll tab to inspect and edit the exact same canonical score on a keyboard grid, with instant bidirectional sync.
 
 5
-00:01:00.633 --> 00:01:13.193
+00:00:59.718 --> 00:01:12.278
 The ABC tab exposes a compact, human- and AI-friendly melody notation. Click Send to Tartlet Code to embed it via the native abc constructor and compose it with Tartlet synthesis and effects.
 
 6
-00:01:20.898 --> 00:01:31.698
+00:01:21.557 --> 00:01:32.357
 With Sheet Music, Piano Roll, ABC, Score JSON, MIDI, and MusicXML alongside Strudel patterns, Tartlet gives every melody the right form of expression.
 

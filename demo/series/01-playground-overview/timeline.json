@@ -3,8 +3,8 @@
   "slug": "01-playground-overview",
   "title": "Episode 1 — Playground Overview & Live Editing",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:08:44.411Z",
-  "clockOriginEpochMs": 1797617249717,
+  "generatedAt": "2026-12-25T04:16:46.872Z",
+  "clockOriginEpochMs": 1798172130887,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 67680,
-    "rawVideoDurationMs": 67160
+    "durationMs": 68760,
+    "rawVideoDurationMs": 68240
   },
   "segments": {
     "introSplash": {
-      "startMs": 23,
-      "endMs": 2546,
-      "durationMs": 2523,
+      "startMs": 25,
+      "endMs": 2531,
+      "durationMs": 2506,
       "label": "Playground Overview"
     },
     "gameplay": {
-      "startMs": 2546,
-      "endMs": 63290,
-      "durationMs": 60744,
+      "startMs": 2531,
+      "endMs": 64480,
+      "durationMs": 61949,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 63290,
-      "endMs": 67185,
-      "durationMs": 3895,
+      "startMs": 64480,
+      "endMs": 68354,
+      "durationMs": 3874,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Playground overview, live editing, and graceful diagnostics",
         "status": "passed",
         "startMs": 0,
-        "endMs": 67188,
-        "durationMs": 67298
+        "endMs": 68355,
+        "durationMs": 68448
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "Playground Overview",
-      "startMs": 23,
-      "endMs": 2546,
+      "startMs": 25,
+      "endMs": 2531,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 1",
         "title": "Playground Overview",
         "subtitle": "Deterministic Strudel-style music in a sandboxed workspace with live editing and graceful diagnostics.",
-        "commands": ["Live Editor", "Exact Time", "Safe Diagnostics"],
+        "commands": [
+          "Live Editor",
+          "Exact Time",
+          "Safe Diagnostics"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2523
+      "durationMs": 2506
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3916,
-      "endMs": 12236,
+      "startMs": 3512,
+      "endMs": 11832,
       "durationMs": 8320,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "playground-initial",
-      "startMs": 12806,
-      "endMs": 13661,
+      "startMs": 12339,
+      "endMs": 13765,
       "data": {
         "slug": "playground-initial",
         "narrative": "Initial Tartlet Playground workspace with Albums dock, Player, and Monaco code editor.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 855
+      "durationMs": 1426
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13661,
-      "endMs": 20221,
+      "startMs": 13766,
+      "endMs": 20326,
       "durationMs": 6560,
       "data": {
         "cueIndex": 2,
@@ -116,8 +120,8 @@
     {
       "kind": "click",
       "label": "Play",
-      "startMs": 18289,
-      "endMs": 19347,
+      "startMs": 18811,
+      "endMs": 20024,
       "point": {
         "x": 378,
         "y": 216.6,
@@ -142,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13661
+        "glideStartMs": 13766
       },
       "id": 5,
-      "durationMs": 1058
+      "durationMs": 1213
     },
     {
       "kind": "screenshot",
       "label": "playground-playing",
-      "startMs": 21318,
-      "endMs": 22543,
+      "startMs": 21897,
+      "endMs": 23605,
       "data": {
         "slug": "playground-playing",
         "narrative": "Active playback of the default three-track composition with zero issues.",
@@ -159,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 1225
+      "durationMs": 1708
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22543,
-      "endMs": 28783,
+      "startMs": 23605,
+      "endMs": 29845,
       "durationMs": 6240,
       "data": {
         "cueIndex": 3,
@@ -178,8 +182,8 @@
     {
       "kind": "click",
       "label": "apply-btn",
-      "startMs": 27523,
-      "endMs": 29256,
+      "startMs": 29073,
+      "endMs": 30541,
       "point": {
         "x": 392.4,
         "y": 637.9,
@@ -204,16 +208,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22599
+        "glideStartMs": 23628
       },
       "id": 8,
-      "durationMs": 1733
+      "durationMs": 1468
     },
     {
       "kind": "screenshot",
       "label": "live-edit-applied",
-      "startMs": 31223,
-      "endMs": 32236,
+      "startMs": 32406,
+      "endMs": 33972,
       "data": {
         "slug": "live-edit-applied",
         "narrative": "Edited four-line sketch compiled and applied live with zero diagnostics.",
@@ -221,13 +225,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 1013
+      "durationMs": 1566
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32236,
-      "endMs": 39676,
+      "startMs": 33972,
+      "endMs": 41412,
       "durationMs": 7440,
       "data": {
         "cueIndex": 4,
@@ -240,21 +244,21 @@
     {
       "kind": "click",
       "label": "apply-btn",
-      "startMs": 36871,
-      "endMs": 38334,
+      "startMs": 39307,
+      "endMs": 40503,
       "point": {
         "x": 392.4,
-        "y": 982.2,
+        "y": 637.2,
         "normX": 0.2725,
-        "normY": 0.9822
+        "normY": 0.6372
       },
       "box": {
         "x": 331,
-        "y": 963.9,
+        "y": 618.9,
         "width": 122.8,
         "height": 36.1,
         "normX": 0.2299,
-        "normY": 0.9639,
+        "normY": 0.6189,
         "normWidth": 0.0853,
         "normHeight": 0.0361
       },
@@ -266,16 +270,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32300
+        "glideStartMs": 33996
       },
       "id": 11,
-      "durationMs": 1463
+      "durationMs": 1196
     },
     {
       "kind": "screenshot",
       "label": "graceful-diagnostic",
-      "startMs": 40256,
-      "endMs": 41826,
+      "startMs": 41920,
+      "endMs": 43464,
       "data": {
         "slug": "graceful-diagnostic",
         "narrative": "Broken track surfaced in the diagnostics badge while valid tracks remain playable.",
@@ -283,13 +287,13 @@
         "index": 4
       },
       "id": 12,
-      "durationMs": 1570
+      "durationMs": 1544
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 41826,
-      "endMs": 49666,
+      "startMs": 43464,
+      "endMs": 51304,
       "durationMs": 7840,
       "data": {
         "cueIndex": 5,
@@ -302,21 +306,21 @@
     {
       "kind": "click",
       "label": "reset-btn",
-      "startMs": 46513,
-      "endMs": 47473,
+      "startMs": 47636,
+      "endMs": 48582,
       "point": {
         "x": 491.5,
-        "y": 982.2,
+        "y": 638.2,
         "normX": 0.3413,
-        "normY": 0.9822
+        "normY": 0.6382
       },
       "box": {
         "x": 459.8,
-        "y": 965.2,
+        "y": 620.2,
         "width": 63.4,
         "height": 36.1,
         "normX": 0.3193,
-        "normY": 0.9652,
+        "normY": 0.6202,
         "normWidth": 0.044,
         "normHeight": 0.0361
       },
@@ -327,16 +331,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41826
+        "glideStartMs": 43464
       },
       "id": 14,
-      "durationMs": 960
+      "durationMs": 946
     },
     {
       "kind": "click",
       "label": "reroll-btn",
-      "startMs": 52358,
-      "endMs": 53417,
+      "startMs": 53495,
+      "endMs": 54633,
       "point": {
         "x": 362.8,
         "y": 680.1,
@@ -345,11 +349,11 @@
       },
       "box": {
         "x": 331,
-        "y": 1006,
+        "y": 662,
         "width": 63.6,
         "height": 36.1,
         "normX": 0.2299,
-        "normY": 1.006,
+        "normY": 0.662,
         "normWidth": 0.0442,
         "normHeight": 0.0361
       },
@@ -360,16 +364,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47548
+        "glideStartMs": 48607
       },
       "id": 15,
-      "durationMs": 1059
+      "durationMs": 1138
     },
     {
       "kind": "screenshot",
       "label": "reset-and-reroll",
-      "startMs": 53543,
-      "endMs": 55133,
+      "startMs": 54684,
+      "endMs": 56467,
       "data": {
         "slug": "reset-and-reroll",
         "narrative": "Restored clean sketch with a newly rerolled deterministic seed.",
@@ -377,13 +381,13 @@
         "index": 5
       },
       "id": 16,
-      "durationMs": 1590
+      "durationMs": 1783
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 55133,
-      "endMs": 62493,
+      "startMs": 56467,
+      "endMs": 63827,
       "durationMs": 7360,
       "data": {
         "cueIndex": 6,
@@ -396,8 +400,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 63290,
-      "endMs": 67185,
+      "startMs": 64480,
+      "endMs": 68354,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -425,7 +429,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3895
+      "durationMs": 3874
     }
   ]
 }

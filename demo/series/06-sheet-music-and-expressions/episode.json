@@ -3,7 +3,7 @@
   "slug": "06-sheet-music-and-expressions",
   "title": "Episode 6 — Sheet-Music Editor & Multi-Expression Composition",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:15:26.958Z",
+  "generatedAt": "2026-12-25T04:23:38.132Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 96.8,
+    "durationSec": 97.32,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "ABC notation view and native abc(...) composition bridged into the Tartlet code editor with zero diagnostics."
         }
       ],
-      "durationMs": 96429
+      "durationMs": 96918
     }
   ]
 }

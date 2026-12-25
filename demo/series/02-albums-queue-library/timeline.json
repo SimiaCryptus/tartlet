@@ -3,8 +3,8 @@
   "slug": "02-albums-queue-library",
   "title": "Episode 2 — Albums, Play Queue, Library & Themes",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:10:33.246Z",
-  "clockOriginEpochMs": 1797617324576,
+  "generatedAt": "2026-12-25T04:18:38.121Z",
+  "clockOriginEpochMs": 1798172207028,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 99760,
-    "rawVideoDurationMs": 99240
+    "durationMs": 102120,
+    "rawVideoDurationMs": 101600
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2495,
-      "durationMs": 2486,
+      "endMs": 2473,
+      "durationMs": 2464,
       "label": "Albums, Queue & Themes"
     },
     "gameplay": {
-      "startMs": 2495,
-      "endMs": 95470,
-      "durationMs": 92975,
+      "startMs": 2473,
+      "endMs": 97741,
+      "durationMs": 95268,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 95470,
-      "endMs": 99343,
-      "durationMs": 3873,
+      "startMs": 97741,
+      "endMs": 101610,
+      "durationMs": 3869,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Albums, play queue, library, QR sharing, and themes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 99345,
-        "durationMs": 99415
+        "endMs": 101612,
+        "durationMs": 101676
       }
     ]
   },
@@ -50,11 +50,11 @@
       "kind": "splash_intro",
       "label": "Albums, Queue & Themes",
       "startMs": 9,
-      "endMs": 2495,
+      "endMs": 2473,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -65,17 +65,22 @@
         "badge": "Episode 2",
         "title": "Albums, Queue & Themes",
         "subtitle": "Browse curated albums, build a play queue, save to your library, share via QR, and customize themes.",
-        "commands": ["Albums", "Play Queue", "Share QR", "13 Themes"],
+        "commands": [
+          "Albums",
+          "Play Queue",
+          "Share QR",
+          "13 Themes"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2486
+      "durationMs": 2464
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3657,
-      "endMs": 12057,
+      "startMs": 3179,
+      "endMs": 11579,
       "durationMs": 8400,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12561,
-      "endMs": 20081,
+      "startMs": 12057,
+      "endMs": 19577,
       "durationMs": 7520,
       "data": {
         "cueIndex": 2,
@@ -102,8 +107,8 @@
     {
       "kind": "click",
       "label": "cat-search",
-      "startMs": 16818,
-      "endMs": 17506,
+      "startMs": 16600,
+      "endMs": 17311,
       "point": {
         "x": 156,
         "y": 284.6,
@@ -127,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12700
+        "glideStartMs": 12120
       },
       "id": 4,
-      "durationMs": 688
+      "durationMs": 711
     },
     {
       "kind": "type",
       "label": "cat-search",
-      "startMs": 17506,
-      "endMs": 18608,
+      "startMs": 17311,
+      "endMs": 18009,
       "point": {
         "x": 156,
         "y": 284.6,
@@ -162,46 +167,46 @@
         "text": "binaural"
       },
       "id": 5,
-      "durationMs": 1102
+      "durationMs": 698
     },
     {
       "kind": "click",
-      "label": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. P",
-      "startMs": 23051,
-      "endMs": 24150,
+      "label": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. h",
+      "startMs": 22600,
+      "endMs": 23671,
       "point": {
         "x": 156,
-        "y": 735.3,
+        "y": 946.9,
         "normX": 0.1083,
-        "normY": 0.7353
+        "normY": 0.9469
       },
       "box": {
         "x": 29,
-        "y": 681.3,
+        "y": 953.9,
         "width": 254,
         "height": 108,
         "normX": 0.0201,
-        "normY": 0.6813,
+        "normY": 0.9539,
         "normWidth": 0.1764,
         "normHeight": 0.108
       },
       "target": {
         "tag": "button",
         "className": "preset",
-        "text": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. P"
+        "text": "Binaural Headphones on: a slow binaural drone, circling hats and placed bells. h"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18644
+        "glideStartMs": 18039
       },
       "id": 6,
-      "durationMs": 1099
+      "durationMs": 1071
     },
     {
       "kind": "screenshot",
       "label": "catalog-search-loaded",
-      "startMs": 24182,
-      "endMs": 25309,
+      "startMs": 23693,
+      "endMs": 25268,
       "data": {
         "slug": "catalog-search-loaded",
         "narrative": "Filtered Albums catalog with a binaural sketch loaded into the player and editor.",
@@ -209,13 +214,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 1127
+      "durationMs": 1575
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25309,
-      "endMs": 30509,
+      "startMs": 25268,
+      "endMs": 30468,
       "durationMs": 5200,
       "data": {
         "cueIndex": 3,
@@ -228,8 +233,8 @@
     {
       "kind": "click",
       "label": "q-add-current",
-      "startMs": 28825,
-      "endMs": 29691,
+      "startMs": 28553,
+      "endMs": 29084,
       "point": {
         "x": 1148.3,
         "y": 528.6,
@@ -253,16 +258,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25309
+        "glideStartMs": 25268
       },
       "id": 9,
-      "durationMs": 866
+      "durationMs": 531
     },
     {
       "kind": "click",
       "label": "Play",
-      "startMs": 33197,
-      "endMs": 33731,
+      "startMs": 32890,
+      "endMs": 33697,
       "point": {
         "x": 378,
         "y": 216.6,
@@ -287,16 +292,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29720
+        "glideStartMs": 29109
       },
       "id": 10,
-      "durationMs": 534
+      "durationMs": 807
     },
     {
       "kind": "click",
       "label": "pulse-play",
-      "startMs": 38939,
-      "endMs": 39972,
+      "startMs": 39054,
+      "endMs": 39767,
       "point": {
         "x": 487.4,
         "y": 566.2,
@@ -321,16 +326,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33770
+        "glideStartMs": 33720
       },
       "id": 11,
-      "durationMs": 1033
+      "durationMs": 713
     },
     {
       "kind": "click",
       "label": "rating-comment",
-      "startMs": 45703,
-      "endMs": 46244,
+      "startMs": 45655,
+      "endMs": 46216,
       "point": {
         "x": 690,
         "y": 487.9,
@@ -355,16 +360,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41864
+        "glideStartMs": 41637
       },
       "id": 12,
-      "durationMs": 541
+      "durationMs": 561
     },
     {
       "kind": "type",
       "label": "rating-comment",
-      "startMs": 46244,
-      "endMs": 48033,
+      "startMs": 46216,
+      "endMs": 47979,
       "point": {
         "x": 690,
         "y": 487.9,
@@ -391,13 +396,13 @@
         "text": "Great focus groove for coding sessions."
       },
       "id": 13,
-      "durationMs": 1789
+      "durationMs": 1763
     },
     {
       "kind": "screenshot",
       "label": "queue-and-notes",
-      "startMs": 48059,
-      "endMs": 48737,
+      "startMs": 48001,
+      "endMs": 48889,
       "data": {
         "slug": "queue-and-notes",
         "narrative": "Sketch added to the Play Queue alongside saved personal rating notes.",
@@ -405,13 +410,13 @@
         "index": 2
       },
       "id": 14,
-      "durationMs": 678
+      "durationMs": 888
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 48737,
-      "endMs": 56097,
+      "startMs": 48889,
+      "endMs": 56249,
       "durationMs": 7360,
       "data": {
         "cueIndex": 4,
@@ -424,8 +429,8 @@
     {
       "kind": "click",
       "label": "lib-name",
-      "startMs": 52667,
-      "endMs": 53182,
+      "startMs": 53109,
+      "endMs": 53670,
       "point": {
         "x": 1254,
         "y": 786,
@@ -448,16 +453,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48805
+        "glideStartMs": 48940
       },
       "id": 16,
-      "durationMs": 515
+      "durationMs": 561
     },
     {
       "kind": "type",
       "label": "lib-name",
-      "startMs": 53182,
-      "endMs": 53938,
+      "startMs": 53670,
+      "endMs": 54397,
       "point": {
         "x": 1254,
         "y": 786,
@@ -482,13 +487,13 @@
         "text": "Focus Pulse"
       },
       "id": 17,
-      "durationMs": 756
+      "durationMs": 727
     },
     {
       "kind": "click",
       "label": "lib-tags",
-      "startMs": 57559,
-      "endMs": 58073,
+      "startMs": 57919,
+      "endMs": 58486,
       "point": {
         "x": 1194.6,
         "y": 857,
@@ -511,16 +516,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54011
+        "glideStartMs": 54444
       },
       "id": 18,
-      "durationMs": 514
+      "durationMs": 567
     },
     {
       "kind": "type",
       "label": "lib-tags",
-      "startMs": 58073,
-      "endMs": 58968,
+      "startMs": 58486,
+      "endMs": 59352,
       "point": {
         "x": 1194.6,
         "y": 857,
@@ -545,13 +550,13 @@
         "text": "binaural, focus"
       },
       "id": 19,
-      "durationMs": 895
+      "durationMs": 866
     },
     {
       "kind": "click",
       "label": "lib-save",
-      "startMs": 62714,
-      "endMs": 63561,
+      "startMs": 62985,
+      "endMs": 63879,
       "point": {
         "x": 1356.6,
         "y": 858.4,
@@ -576,16 +581,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 58968
+        "glideStartMs": 59352
       },
       "id": 20,
-      "durationMs": 847
+      "durationMs": 894
     },
     {
       "kind": "screenshot",
       "label": "library-saved",
-      "startMs": 63639,
-      "endMs": 64571,
+      "startMs": 63924,
+      "endMs": 65079,
       "data": {
         "slug": "library-saved",
         "narrative": "Custom sketch saved to My Library with tags and album export controls.",
@@ -593,13 +598,13 @@
         "index": 3
       },
       "id": 21,
-      "durationMs": 932
+      "durationMs": 1155
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 64571,
-      "endMs": 72491,
+      "startMs": 65079,
+      "endMs": 72999,
       "durationMs": 7920,
       "data": {
         "cueIndex": 5,
@@ -612,8 +617,8 @@
     {
       "kind": "click",
       "label": "share-btn",
-      "startMs": 68210,
-      "endMs": 69117,
+      "startMs": 69040,
+      "endMs": 69960,
       "point": {
         "x": 643.8,
         "y": 638.1,
@@ -637,16 +642,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 64571
+        "glideStartMs": 65079
       },
       "id": 23,
-      "durationMs": 907
+      "durationMs": 920
     },
     {
       "kind": "screenshot",
       "label": "share-qr-dialog",
-      "startMs": 72996,
-      "endMs": 74749,
+      "startMs": 73492,
+      "endMs": 75432,
       "data": {
         "slug": "share-qr-dialog",
         "narrative": "Serverless Share dialog encoding the entire sketch in a link and QR code.",
@@ -654,13 +659,13 @@
         "index": 4
       },
       "id": 24,
-      "durationMs": 1753
+      "durationMs": 1940
     },
     {
       "kind": "click",
       "label": "Close",
-      "startMs": 78705,
-      "endMs": 79715,
+      "startMs": 80280,
+      "endMs": 81293,
       "point": {
         "x": 988.3,
         "y": 354.9,
@@ -685,16 +690,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 74749
+        "glideStartMs": 75432
       },
       "id": 25,
-      "durationMs": 1010
+      "durationMs": 1013
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 79747,
-      "endMs": 86467,
+      "startMs": 81319,
+      "endMs": 88039,
       "durationMs": 6720,
       "data": {
         "cueIndex": 6,
@@ -707,8 +712,8 @@
     {
       "kind": "click",
       "label": "theme-btn",
-      "startMs": 83270,
-      "endMs": 84630,
+      "startMs": 85513,
+      "endMs": 86388,
       "point": {
         "x": 1155.7,
         "y": 28.5,
@@ -733,16 +738,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 79747
+        "glideStartMs": 81319
       },
       "id": 27,
-      "durationMs": 1360
+      "durationMs": 875
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 88601,
-      "endMs": 89563,
+      "startMs": 90761,
+      "endMs": 91700,
       "point": {
         "x": 1102,
         "y": 384.2,
@@ -766,28 +771,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 84631
+        "glideStartMs": 86389
       },
       "id": 28,
-      "durationMs": 962
+      "durationMs": 939
     },
     {
       "kind": "click",
       "label": "help-btn",
-      "startMs": 93615,
-      "endMs": 94433,
+      "startMs": 95745,
+      "endMs": 96595,
       "point": {
-        "x": 952.2,
+        "x": 871.8,
         "y": 28.5,
-        "normX": 0.6612,
+        "normX": 0.6054,
         "normY": 0.0285
       },
       "box": {
-        "x": 892,
+        "x": 811.6,
         "y": 10.5,
         "width": 120.4,
         "height": 36,
-        "normX": 0.6195,
+        "normX": 0.5636,
         "normY": 0.0105,
         "normWidth": 0.0836,
         "normHeight": 0.036
@@ -800,16 +805,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 89606
+        "glideStartMs": 91724
       },
       "id": 29,
-      "durationMs": 818
+      "durationMs": 850
     },
     {
       "kind": "screenshot",
       "label": "synthwave-and-cheatsheet",
-      "startMs": 94494,
-      "endMs": 95271,
+      "startMs": 96644,
+      "endMs": 97575,
       "data": {
         "slug": "synthwave-and-cheatsheet",
         "narrative": "Playground switched to the Synthwave ThemeCAD palette with the Cheat Sheet dock open.",
@@ -817,13 +822,13 @@
         "index": 5
       },
       "id": 30,
-      "durationMs": 777
+      "durationMs": 931
     },
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 95470,
-      "endMs": 99343,
+      "startMs": 97741,
+      "endMs": 101610,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -851,7 +856,7 @@
         }
       },
       "id": 31,
-      "durationMs": 3873
+      "durationMs": 3869
     }
   ]
 }

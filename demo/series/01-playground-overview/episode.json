@@ -3,7 +3,7 @@
   "slug": "01-playground-overview",
   "title": "Episode 1 — Playground Overview & Live Editing",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:08:44.414Z",
+  "generatedAt": "2026-12-25T04:16:46.875Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 67.68,
+    "durationSec": 68.76,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Restored clean sketch with a newly rerolled deterministic seed."
         }
       ],
-      "durationMs": 67298
+      "durationMs": 68448
     }
   ]
 }

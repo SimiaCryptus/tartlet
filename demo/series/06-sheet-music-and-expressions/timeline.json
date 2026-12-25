@@ -3,8 +3,8 @@
   "slug": "06-sheet-music-and-expressions",
   "title": "Episode 6 — Sheet-Music Editor & Multi-Expression Composition",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:15:26.954Z",
-  "clockOriginEpochMs": 1797617621018,
+  "generatedAt": "2026-12-25T04:23:38.129Z",
+  "clockOriginEpochMs": 1798172511644,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 96800,
-    "rawVideoDurationMs": 96280
+    "durationMs": 97320,
+    "rawVideoDurationMs": 96800
   },
   "segments": {
     "introSplash": {
-      "startMs": 8,
-      "endMs": 2484,
-      "durationMs": 2476,
+      "startMs": 11,
+      "endMs": 2471,
+      "durationMs": 2460,
       "label": "Sheet Music & Multi-Expression"
     },
     "gameplay": {
-      "startMs": 2484,
-      "endMs": 92482,
-      "durationMs": 89998,
+      "startMs": 2471,
+      "endMs": 92997,
+      "durationMs": 90526,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 92482,
-      "endMs": 96363,
-      "durationMs": 3881,
+      "startMs": 92997,
+      "endMs": 96858,
+      "durationMs": 3861,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 6: Sheet-Music Editor, Piano Roll, ABC Notation & Tartlet Code Bridge",
         "status": "passed",
         "startMs": 0,
-        "endMs": 96364,
-        "durationMs": 96429
+        "endMs": 96859,
+        "durationMs": 96918
       }
     ]
   },
@@ -49,33 +49,38 @@
     {
       "kind": "splash_intro",
       "label": "Sheet Music & Multi-Expression",
-      "startMs": 8,
-      "endMs": 2484,
+      "startMs": 11,
+      "endMs": 2471,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.7,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 6",
         "title": "Sheet Music & Multi-Expression",
         "subtitle": "Interactive staff engraving, Piano Roll, ABC notation, and canonical Score IR in exact rational time.",
-        "commands": ["Sheet Music", "Piano Roll", "ABC Notation", "MIDI / MusicXML"],
+        "commands": [
+          "Sheet Music",
+          "Piano Roll",
+          "ABC Notation",
+          "MIDI / MusicXML"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2476
+      "durationMs": 2460
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4344,
-      "endMs": 15864,
+      "startMs": 3645,
+      "endMs": 15165,
       "durationMs": 11520,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "sheet-music-initial",
-      "startMs": 16423,
-      "endMs": 17165,
+      "startMs": 15660,
+      "endMs": 16892,
       "data": {
         "slug": "sheet-music-initial",
         "narrative": "Tartlet Playground featuring the new interactive Sheet Music panel with Evening Nocturne in D Minor.",
@@ -97,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 742
+      "durationMs": 1232
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 17165,
-      "endMs": 28685,
+      "startMs": 16892,
+      "endMs": 28412,
       "durationMs": 11520,
       "data": {
         "cueIndex": 2,
@@ -116,8 +121,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 29191,
-      "endMs": 39111,
+      "startMs": 28889,
+      "endMs": 38809,
       "durationMs": 9920,
       "data": {
         "cueIndex": 3,
@@ -130,8 +135,8 @@
     {
       "kind": "click",
       "label": "click",
-      "startMs": 33932,
-      "endMs": 34631,
+      "startMs": 33181,
+      "endMs": 34271,
       "point": {
         "x": 563,
         "y": 676.6,
@@ -153,16 +158,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29191
+        "glideStartMs": 28889
       },
       "id": 6,
-      "durationMs": 699
+      "durationMs": 1090
     },
     {
       "kind": "click",
       "label": "+ Bar",
-      "startMs": 40550,
-      "endMs": 41588,
+      "startMs": 39456,
+      "endMs": 40449,
       "point": {
         "x": 929.7,
         "y": 474.6,
@@ -186,16 +191,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35490
+        "glideStartMs": 34999
       },
       "id": 7,
-      "durationMs": 1038
+      "durationMs": 993
     },
     {
       "kind": "click",
       "label": "▶ Play Score",
-      "startMs": 45947,
-      "endMs": 47361,
+      "startMs": 45053,
+      "endMs": 46167,
       "point": {
         "x": 373,
         "y": 376.4,
@@ -219,16 +224,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41588
+        "glideStartMs": 40449
       },
       "id": 8,
-      "durationMs": 1414
+      "durationMs": 1114
     },
     {
       "kind": "screenshot",
       "label": "sheet-music-playing",
-      "startMs": 49723,
-      "endMs": 50643,
+      "startMs": 48453,
+      "endMs": 49722,
       "data": {
         "slug": "sheet-music-playing",
         "narrative": "Interactive note editing, measure addition, and live playback of the score through Tartlet.",
@@ -236,13 +241,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 920
+      "durationMs": 1269
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 50643,
-      "endMs": 58563,
+      "startMs": 49722,
+      "endMs": 57642,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -255,8 +260,8 @@
     {
       "kind": "click",
       "label": "Piano Roll",
-      "startMs": 55287,
-      "endMs": 56394,
+      "startMs": 54913,
+      "endMs": 56316,
       "point": {
         "x": 455.4,
         "y": 346,
@@ -280,16 +285,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50644
+        "glideStartMs": 49722
       },
       "id": 11,
-      "durationMs": 1107
+      "durationMs": 1403
     },
     {
       "kind": "screenshot",
       "label": "piano-roll-view",
-      "startMs": 59124,
-      "endMs": 60633,
+      "startMs": 58137,
+      "endMs": 59718,
       "data": {
         "slug": "piano-roll-view",
         "narrative": "Synchronized Piano Roll view over the exact same canonical ScoreDocument.",
@@ -297,13 +302,13 @@
         "index": 3
       },
       "id": 12,
-      "durationMs": 1509
+      "durationMs": 1581
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 60633,
-      "endMs": 73193,
+      "startMs": 59718,
+      "endMs": 72278,
       "durationMs": 12560,
       "data": {
         "cueIndex": 5,
@@ -316,8 +321,8 @@
     {
       "kind": "click",
       "label": "ABC",
-      "startMs": 65498,
-      "endMs": 66594,
+      "startMs": 64386,
+      "endMs": 65473,
       "point": {
         "x": 517,
         "y": 346,
@@ -341,16 +346,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 60633
+        "glideStartMs": 59718
       },
       "id": 14,
-      "durationMs": 1096
+      "durationMs": 1087
     },
     {
       "kind": "click",
       "label": "→ Tartlet Code",
-      "startMs": 72229,
-      "endMs": 72953,
+      "startMs": 71589,
+      "endMs": 72786,
       "point": {
         "x": 471.9,
         "y": 376.4,
@@ -374,16 +379,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 67589
+        "glideStartMs": 66417
       },
       "id": 15,
-      "durationMs": 724
+      "durationMs": 1197
     },
     {
       "kind": "screenshot",
       "label": "abc-and-tartlet-bridge",
-      "startMs": 74304,
-      "endMs": 75263,
+      "startMs": 74049,
+      "endMs": 75878,
       "data": {
         "slug": "abc-and-tartlet-bridge",
         "narrative": "ABC notation view and native abc(...) composition bridged into the Tartlet code editor with zero diagnostics.",
@@ -391,13 +396,13 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 959
+      "durationMs": 1829
     },
     {
       "kind": "click",
       "label": "Sheet Music",
-      "startMs": 79570,
-      "endMs": 80898,
+      "startMs": 80477,
+      "endMs": 81557,
       "point": {
         "x": 369,
         "y": 346,
@@ -421,16 +426,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 75263
+        "glideStartMs": 75878
       },
       "id": 17,
-      "durationMs": 1328
+      "durationMs": 1080
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 80898,
-      "endMs": 91698,
+      "startMs": 81557,
+      "endMs": 92357,
       "durationMs": 10800,
       "data": {
         "cueIndex": 6,
@@ -443,8 +448,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 92482,
-      "endMs": 96363,
+      "startMs": 92997,
+      "endMs": 96858,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -472,7 +477,7 @@
         }
       },
       "id": 19,
-      "durationMs": 3881
+      "durationMs": 3861
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "04-synth-keyboard",
   "title": "Episode 4 — Neon Poly Synth & Scale-Locked Pads",
   "projectName": "Tartlet",
-  "generatedAt": "2026-12-18T18:12:45.123Z",
-  "clockOriginEpochMs": 1797617499054,
+  "generatedAt": "2026-12-25T04:20:54.023Z",
+  "clockOriginEpochMs": 1798172386031,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 59640,
-    "rawVideoDurationMs": 59120
+    "durationMs": 61520,
+    "rawVideoDurationMs": 61000
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2489,
-      "durationMs": 2480,
+      "startMs": 12,
+      "endMs": 2475,
+      "durationMs": 2463,
       "label": "Neon Poly Synth"
     },
     "gameplay": {
-      "startMs": 2489,
-      "endMs": 55333,
-      "durationMs": 52844,
+      "startMs": 2475,
+      "endMs": 57192,
+      "durationMs": 54717,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 55333,
-      "endMs": 59184,
-      "durationMs": 3851,
+      "startMs": 57192,
+      "endMs": 61042,
+      "durationMs": 3850,
       "label": "Explore Tartlet · Music Runtime"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Neon poly synth, scale-locked pads, presets, and backing beat",
         "status": "passed",
         "startMs": 0,
-        "endMs": 59186,
-        "durationMs": 59255
+        "endMs": 61044,
+        "durationMs": 61108
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "Neon Poly Synth",
-      "startMs": 9,
-      "endMs": 2489,
+      "startMs": 12,
+      "endMs": 2475,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 4",
         "title": "Neon Poly Synth",
         "subtitle": "Multi-touch scale-locked pads, live presets, realtime param() sculpting, and Tartlet backing beat.",
-        "commands": ["Scale-Locked Pads", "Live Presets", "Backing Beat"],
+        "commands": [
+          "Scale-Locked Pads",
+          "Live Presets",
+          "Backing Beat"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2480
+      "durationMs": 2463
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2707,
-      "endMs": 12387,
+      "startMs": 2629,
+      "endMs": 12309,
       "durationMs": 9680,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "synth-welcome",
-      "startMs": 12850,
-      "endMs": 13443,
+      "startMs": 12783,
+      "endMs": 13715,
       "data": {
         "slug": "synth-welcome",
         "narrative": "Neon Poly Synth launch screen ready to unlock Web Audio.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 593
+      "durationMs": 932
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13443,
-      "endMs": 20643,
+      "startMs": 13715,
+      "endMs": 20915,
       "durationMs": 7200,
       "data": {
         "cueIndex": 2,
@@ -116,8 +120,8 @@
     {
       "kind": "click",
       "label": "TAP TO PLAY",
-      "startMs": 14987,
-      "endMs": 15562,
+      "startMs": 15481,
+      "endMs": 16080,
       "point": {
         "x": 720,
         "y": 570.7,
@@ -141,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13443
+        "glideStartMs": 13715
       },
       "id": 5,
-      "durationMs": 575
+      "durationMs": 599
     },
     {
       "kind": "screenshot",
       "label": "synth-chord-active",
-      "startMs": 21108,
-      "endMs": 21726,
+      "startMs": 21375,
+      "endMs": 22392,
       "data": {
         "slug": "synth-chord-active",
         "narrative": "Polyphonic C-major triad illuminated across the neon scale-locked pads.",
@@ -158,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 618
+      "durationMs": 1017
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21753,
-      "endMs": 28633,
+      "startMs": 22420,
+      "endMs": 29300,
       "durationMs": 6880,
       "data": {
         "cueIndex": 3,
@@ -177,8 +181,8 @@
     {
       "kind": "click",
       "label": "triangle wave",
-      "startMs": 22633,
-      "endMs": 23048,
+      "startMs": 23330,
+      "endMs": 23752,
       "point": {
         "x": 146.2,
         "y": 93,
@@ -203,16 +207,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21753
+        "glideStartMs": 22420
       },
       "id": 8,
-      "durationMs": 415
+      "durationMs": 422
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 23048,
-      "endMs": 24258,
+      "startMs": 23752,
+      "endMs": 24970,
       "point": {
         "x": 407.3,
         "y": 93,
@@ -237,13 +241,13 @@
         "value": "A"
       },
       "id": 9,
-      "durationMs": 1210
+      "durationMs": 1218
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 24258,
-      "endMs": 25463,
+      "startMs": 24970,
+      "endMs": 26177,
       "point": {
         "x": 581.9,
         "y": 93,
@@ -268,13 +272,13 @@
         "value": "minor pentatonic"
       },
       "id": 10,
-      "durationMs": 1205
+      "durationMs": 1207
     },
     {
       "kind": "click",
       "label": "Octave up (])",
-      "startMs": 26283,
-      "endMs": 26709,
+      "startMs": 26987,
+      "endMs": 27386,
       "point": {
         "x": 801.5,
         "y": 93,
@@ -299,16 +303,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25463
+        "glideStartMs": 26178
       },
       "id": 11,
-      "durationMs": 426
+      "durationMs": 399
     },
     {
       "kind": "screenshot",
       "label": "synth-scale-locked",
-      "startMs": 29093,
-      "endMs": 29713,
+      "startMs": 29758,
+      "endMs": 30751,
       "data": {
         "slug": "synth-scale-locked",
         "narrative": "Grid dynamically relabeled to A minor pentatonic on Triangle waveform.",
@@ -316,13 +320,13 @@
         "index": 3
       },
       "id": 12,
-      "durationMs": 620
+      "durationMs": 993
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29713,
-      "endMs": 37553,
+      "startMs": 30751,
+      "endMs": 38591,
       "durationMs": 7840,
       "data": {
         "cueIndex": 4,
@@ -335,8 +339,8 @@
     {
       "kind": "click",
       "label": "Sound settings",
-      "startMs": 30564,
-      "endMs": 31035,
+      "startMs": 31605,
+      "endMs": 32070,
       "point": {
         "x": 1386,
         "y": 35,
@@ -360,16 +364,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29713
+        "glideStartMs": 30751
       },
       "id": 14,
-      "durationMs": 471
+      "durationMs": 465
     },
     {
       "kind": "click",
       "label": "Glass Pad Slow & dreamy",
-      "startMs": 32719,
-      "endMs": 33317,
+      "startMs": 33567,
+      "endMs": 34173,
       "point": {
         "x": 1324.3,
         "y": 125.6,
@@ -393,16 +397,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31054
+        "glideStartMs": 32077
       },
       "id": 15,
-      "durationMs": 598
+      "durationMs": 606
     },
     {
       "kind": "screenshot",
       "label": "synth-sound-settings",
-      "startMs": 38014,
-      "endMs": 38416,
+      "startMs": 39054,
+      "endMs": 39781,
       "data": {
         "slug": "synth-sound-settings",
         "narrative": "Sound Settings drawer with curated presets and live Tone, Envelope, and Space sliders.",
@@ -410,13 +414,13 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 402
+      "durationMs": 727
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 38424,
-      "endMs": 44424,
+      "startMs": 39791,
+      "endMs": 45791,
       "durationMs": 6000,
       "data": {
         "cueIndex": 5,
@@ -429,8 +433,8 @@
     {
       "kind": "click",
       "label": "Beat",
-      "startMs": 39578,
-      "endMs": 40176,
+      "startMs": 40949,
+      "endMs": 41523,
       "point": {
         "x": 882.6,
         "y": 93,
@@ -454,16 +458,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38424
+        "glideStartMs": 39791
       },
       "id": 18,
-      "durationMs": 598
+      "durationMs": 574
     },
     {
       "kind": "screenshot",
       "label": "synth-beat-active",
-      "startMs": 44887,
-      "endMs": 45474,
+      "startMs": 46256,
+      "endMs": 47334,
       "data": {
         "slug": "synth-beat-active",
         "narrative": "Looping Tartlet backing beat running alongside the live polyphonic synth.",
@@ -471,13 +475,13 @@
         "index": 5
       },
       "id": 19,
-      "durationMs": 587
+      "durationMs": 1078
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 45474,
-      "endMs": 54754,
+      "startMs": 47334,
+      "endMs": 56614,
       "durationMs": 9280,
       "data": {
         "cueIndex": 6,
@@ -490,8 +494,8 @@
     {
       "kind": "click",
       "label": "All notes off (Esc)",
-      "startMs": 46323,
-      "endMs": 46801,
+      "startMs": 48185,
+      "endMs": 48661,
       "point": {
         "x": 1334,
         "y": 35,
@@ -515,16 +519,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45475
+        "glideStartMs": 47335
       },
       "id": 21,
-      "durationMs": 478
+      "durationMs": 476
     },
     {
       "kind": "splash_outro",
       "label": "Explore Tartlet · Music Runtime",
-      "startMs": 55333,
-      "endMs": 59184,
+      "startMs": 57192,
+      "endMs": 61042,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -552,7 +556,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3851
+      "durationMs": 3850
     }
   ]
 }
